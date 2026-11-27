@@ -1,0 +1,509 @@
+{
+  "reviewed": "2026-11-27",
+  "sources": {
+  "hip": [
+    "Banco de España · Síntesis de indicadores 1.5, edición del 5/11/2026",
+    "https://www.bde.es/webbe/es/estadisticas/compartido/datos/pdf/si_1_5.pdf",
+    "Vivienda tipo y financiación teórica"
+  ],
+  "regH": [
+    "Registradores · Estadística Registral Inmobiliaria, 2026 T3, cap. 18",
+    "https://www.registradores.org/documents/d/guest/eri_3t_2026",
+    "Hipotecas inscritas y coste salarial"
+  ],
+  "ipvaH": [
+    "INE · Índice de Precios de Vivienda en Alquiler, 2024",
+    "https://www.ine.es/dyngs/Prensa/es/IPVA2024.htm",
+    "Fuentes tributarias y control de las características de las viviendas"
+  ],
+  "serH": [
+    "MIVAU · SERPAVI 2026, tablas 1 y 2",
+    "https://publicaciones.transportes.gob.es/downloadcustom/sample/4078",
+    "Muestra tributaria de viviendas en alquiler. Ingresos de 2024"
+  ],
+  "idenH": [
+    "Idealista · Histórico de alquiler en Torrejón",
+    "https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/madrid-comunidad/madrid-provincia/torrejon-de-ardoz/historico/",
+    "Anuncios del portal"
+  ],
+  "renH": [
+    "INE · ECV3959, renta neta media por hogar",
+    "https://www.ine.es/consul/serie.do?d=true&s=ECV3959",
+    "Encuesta de Condiciones de Vida"
+  ],
+  "bdealq": [
+    "Banco de España · Informe Anual 2025, cuadros 2.5 y 2.6",
+    "https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesAnuales/InformesAnuales/25/InfAnual_2025.pdf",
+    "Panel de hogares y alquileres de la AEAT, datos de 2024"
+  ],
+"randstad": ["Europa Press · Análisis de Randstad Research", "https://www.europapress.es/economia/laboral-00346/noticia-empleo-fijo-discontinuo-sube-408000-personas-reforma-pese-firmarse-10-millones-contratos-20261019111707.html", "Prensa económica sobre el análisis de una empresa de empleo"],
+"cot25": ["BOE · Tipos de cotización de 2025","https://www.boe.es/buscar/pdf/2025/BOE-A-2025-3780-consolidado.pdf","Norma"],
+"cot26": ["BOE · Tipos de cotización de 2026","https://www.boe.es/eli/es/o/2026/03/30/pjc297/dof/spa","Norma"],
+"aeat25": ["AEAT · Deducción del ejercicio 2025","https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/guia-principales-novedades/deducciones-cuota-liquida-total.html","Aplicación del IRPF"],
+"aeat26": ["AEAT · Boletín RDL 5/2026","https://sede.agenciatributaria.gob.es/static_files/Sede/Actualidad/Novedades/2026/BOLINFORM%20_RDL_5_2026.pdf","Interpretación administrativa de la norma"],
+"bol25": ["MIVAU · Boletín anual utilizado en el contraste","https://www.rtve.es/contenidos/documentos/VerificaRTVE/observatorio-vivienda-2025","Documento estadístico ministerial reproducido por RTVE"],
+"bol26": ["MIVAU · Boletín 2026 T2","https://www.rtve.es/contenidos/documentos/VerificaRTVE/observatorio-vivienda-20262T","Documento estadístico ministerial reproducido por RTVE"],
+"fianzas": ["Generalitat · Fianzas de alquiler y saldos","https://habitatge.gencat.cat/ca/dades/indicadors_estadistiques/estadistiques_de_construccio_i_mercat_immobiliari/mercat_de_lloguer/saldos/index.html","Registro autonómico de contratos"],
+"galicia": ["Xunta · Resultados electorales","https://conselleriadepresidencia.xunta.gal/es/relacions-institucionais-e-parlamentarias/informe-dos-resultados-electorais","Escrutinio oficial"],
+"civio": ["Civio · Base sobre megatenedores","https://datos.civio.es/dataset/megatenedores-en-espana/","Investigación mediante solicitudes de transparencia"],
+"csic": ["Consumo y CSIC · Concentración inmobiliaria","https://www.dsca.gob.es/sites/default/files/prensa/Informe_2_concentracion_inmobiliaria.pdf","Investigación administrativa"],
+"tur": ["INE · Medición de viviendas turísticas","https://ine.es/experimental/viv_turistica/experimental_viv_turistica.htm","Estadística experimental basada en plataformas"],
+"voto": ["Congreso · Voto nominal de 10 de enero de 2024","https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion015/20240110/Votacion004/VOT_20240111114809.pdf","Registro nominal de una de las votaciones"],
+"sex": ["Interior · Delitos contra la libertad sexual, 2025","https://www.interior.gob.es/opencms/pdf/archivos-y-documentacion/documentacion-y-publicaciones/publicaciones-descargables/publicaciones-periodicas/informe-sobre-delitos-contra-la-libertad-e-indemnidad-sexual-en-Espana/Informe_DelitosSexuales25_v210926.pdf","Registro policial"],
+"IGE": ["Instituto Galego de Estatística · Vivienda protegida, tabla 1627","https://www.ige.gal/igebdt/selector.jsp?COD=1627","Estadística autonómica"],
+"fisc25": ["Eurostat · Ratio de impuestos en 2025","https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261029-3","Contabilidad armonizada"],
+"emig": ["INE · Migraciones y cambios de residencia","https://www.ine.es/up/yFzj1rqvi1","Registro de movimientos"],
+"edad": ["Funcas · Inflación de 2025","https://www.funcas.es/wp-content/uploads/2026/01/IPC2512.pdf","Análisis de los datos de precios"],
+    "epa": [
+      "INE · EPA 2026 T3",
+      "https://www.ine.es/dyngs/Prensa/es/EPA3T26.htm",
+      "Encuesta de hogares"
+    ],
+    "epamet": [
+      "INE · Metodología EPA, apartado de ocupación",
+      "https://www.ine.es/inebaseDYN/epa30308/docs/resumetepa21.pdf",
+      "Definición estadística"
+    ],
+    "sepe": [
+      "SEPE · Clasificación de demandantes",
+      "https://www.sepe.es/dam/jcr%3A9c8cd095-94c7-438b-8a37-fc517b3fdc01/ESTADISTICA_DE_EMPLEO.pdf",
+      "Registro administrativo"
+    ],
+    "fedea": [
+      "FEDEA · Florentino Felgueroso, 2024",
+      "https://documentos.fedea.net/pubs/eee/2024/eee2024-10.pdf",
+      "Reconstrucción sobre microdatos de afiliación"
+    ],
+    "uv": [
+      "Universitat de València · Documento PES 1/2025",
+      "https://www.uv.es/catpescv/publicacions/documents-pes/2025/DocPES_1_2025.pdf",
+      "Investigación universitaria"
+    ],
+    "ugt": [
+      "UGT · Balance del empleo 2025",
+      "https://ugt.es/sites/default/files/EMPLEO_2025_BALANCE_EN_PERSPECTIVA.pdf",
+      "Análisis sindical sobre datos oficiales"
+    ],
+    "mites": [
+      "Trabajo · Análisis del mercado laboral, III T 2026",
+      "https://www.mites.gob.es/ficheros/ministerio/sec_trabajo/analisis_mercado_trabajo/numeros/159/ANLISIS-DEL-MERCADO-DE-TRABAJO-159-IIIT.2026.pdf",
+      "Reutiliza la EPA"
+    ],
+    "sal": [
+      "INE · Salario del empleo principal 2025",
+      "https://www.ine.es/dyngs/Prensa/dsEPA2025.pdf",
+      "EPA y registros salariales"
+    ],
+    "horas": [
+      "INE · Horas efectivas por ocupado, EPA408561",
+      "https://www.ine.es/consul/serie.do?d=true&s=EPA408561",
+      "Encuesta de hogares"
+    ],
+    "smi": [
+      "BOE · SMI aplicable en 2026",
+      "https://www.boe.es/eli/es/rd/2026/02/18/126/dof/spa/pdf",
+      "Norma"
+    ],
+    "ley": [
+      "BOE · IRPF, disposición adicional 61.ª",
+      "https://www.boe.es/biblioteca_juridica/codigos/pdf/064_Impuesto_sobre_la_Renta_de_las_Personas_Fisicas.pdf",
+      "Norma, ejercicio 2026"
+    ],
+    "bde": [
+      "Banco de España · Progresividad en frío",
+      "https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosOcasionales/24/Fich/do2422.pdf",
+      "Estimación con microdatos fiscales"
+    ],
+    "oecd": [
+      "OCDE · Estudio económico de España, 2023",
+      "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/10/oecd-economic-surveys-spain-2023_0bc32856/5b50cc51-en.pdf",
+      "Síntesis internacional de evaluaciones"
+    ],
+    "ideal": [
+      "Idealista · Oferta y contactos por anuncio",
+      "https://www.idealista.com/news/inmobiliario/vivienda/2026/11/27/926499-alquilar-es-ya-una-mision-imposible-no-hay-oferta-y-la-demanda-por-vivienda-esta",
+      "Medición propia de un portal comercial"
+    ],
+    "pais": [
+      "El País · Anuncios, rotación y fianzas",
+      "https://elpais.com/economia/vivienda/2026-11-26/han-desaparecido-400000-pisos-de-alquiler-en-espana-hay-menos-anuncios-pero-mas-casas-alquiladas.html",
+      "Prensa sobre Idealista e Incasòl"
+    ],
+    "ipv": [
+      "INE · Precios de compraventa",
+      "https://www.ine.es/dyngs/Prensa/IPV2T26.htm",
+      "Precios de transacción"
+    ],
+    "funcas": [
+      "Funcas · Panel de previsiones",
+      "https://www.funcas.es/coyuntura-economica/espana/panel-de-previsiones/panel-de-previsiones/",
+      "Previsiones de analistas"
+    ],
+    "ce": [
+      "Comisión Europea · Previsiones de otoño, España",
+      "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/spain/economic-forecast-spain_en",
+      "Previsión macroeconómica"
+    ],
+    "fiscal": [
+      "Comisión Europea · Tablas fiscales, España §9",
+      "https://economy-finance.ec.europa.eu/document/download/4ede7294-2ec4-480b-86d6-66929aa55626_en?filename=SWD_2026_1050_1_EN_Fiscal-tables_v1.pdf",
+      "Contabilidad SEC y previsión"
+    ],
+    "ihe": [
+      "Asociación de Inspectores de Hacienda · Programas fiscales del 29-N",
+      "https://nosoloimpuestos.es/2026/11/23/analisis-de-la-politica-tributaria-de-los-programas-electorales-parte-i-de-iii/",
+      "Lectura profesional de los textos electorales"
+    ],
+    "pens": [
+      "FEDEA · Cuentas de las pensiones, noviembre de 2026",
+      "https://documentos.fedea.net/documento/ap2026-27/texto",
+      "Reconstrucción de las cuentas contributivas"
+    ],
+    "salud": [
+      "SNS · Listas de espera, diciembre 2025, rectificación",
+      "https://www.sanidad.gob.es/ca/estadEstudios/estadisticas/inforRecopilaciones/docs/LISTAS_PUBLICACION_Dic_2025_rectificado.pdf",
+      "Registros autonómicos"
+    ],
+    "ocu": [
+      "OCU · Encuesta de espera para especialista",
+      "https://www.ocu.org/salud/derechos-paciente/noticias/encuesta-espera-especialistas",
+      "Encuesta propia a usuarios"
+    ],
+    "pisa": [
+      "OCDE · PISA 2022, España",
+      "https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/spain_f1a3afc1-en.html",
+      "Pruebas muestrales internacionales"
+    ],
+    "mig": [
+      "Funcas · Indicadores sociales, 2026",
+      "https://www.funcas.es/wp-content/uploads/2026/02/2601-I_Sociales.pdf",
+      "Explotación de estadísticas demográficas"
+    ],
+    "censo": [
+      "INE · Censo anual 2026",
+      "https://www.ine.es/dyngs/Prensa/Censo22026.htm",
+      "Censo basado en registros"
+    ],
+    "vict": [
+      "REIS · Victimización e inseguridad",
+      "https://reis.cis.es/index.php/reis/article/view/2011",
+      "Investigación sobre encuestas de victimización"
+    ],
+    "foessa": [
+      "Fundación FOESSA · IX Informe, 2025",
+      "https://www.foessa.es/main-files/uploads/sites/16/2026/02/IX-Informe-FOESSA_english.pdf",
+      "Encuesta de integración y necesidades sociales"
+    ],
+    "ecv": [
+      "INE · Condiciones de Vida 2025",
+      "https://www.ine.es/dyngs/Prensa/es/ECV2025.htm",
+      "Encuesta armonizada EU-SILC"
+    ],
+    "ember": [
+      "Ember · Sistema eléctrico español",
+      "https://ember-energy.org/countries-and-regions/spain/",
+      "Análisis internacional de datos eléctricos"
+    ],
+    "race": [
+      "Fundación RACE · Riesgo en la red estatal",
+      "https://www.race.es/wp-content/uploads/2026/02/Informe-Evaluacion-de-la-Accidentalidad-en-la-Red-de-Carreteras-del-Estado.pdf",
+      "Evaluación de riesgo con exposición al tráfico"
+    ],
+    "ti": [
+      "Transparencia Internacional · Índice 2025",
+      "https://transparencia.org.es/actualidad/indice-de-percepcion-de-la-corrupcion-2025/",
+      "Agregación de percepciones expertas"
+    ],
+    "sipri": [
+      "SIPRI · Military Expenditure Database",
+      "https://www.sipri.org/databases/milex",
+      "Estimación independiente con fuentes abiertas"
+    ],
+    "airef": [
+      "AIReF · Tres perímetros de gasto en defensa",
+      "https://www.airef.es/wp-content/uploads/2025/04/Informes_presupuestos_iniciales/BOX-3.-Quantification-of-Defence.pdf",
+      "Análisis de definiciones contables"
+    ],
+    "debate": [
+      "RTVE Play · Emisión íntegra del debate",
+      "https://www.rtve.es/play/videos/especiales-informativos/debate-cuatro-candidatos-elecciones-2026/17333107/",
+      "Grabación original"
+    ],
+    "efecheck": [
+      "EFE Verifica · Verificaciones del debate",
+      "https://verifica.efe.com/verificaciones-del-debate-a-cuatro-entre-sanchez-feijoo-abascal-y-colau/",
+      "Verificación periodística, incluye colaboraciones de Comprobado"
+    ],
+    "maldita": [
+      "Maldita y Verificat · Comprobado",
+      "https://maldita.es/desinfo/20261126/verificaciones-del-debate-a-cuatro-para-las-elecciones-del-29n/",
+      "Verificación colaborativa"
+    ],
+    "rtve": [
+      "VerificaRTVE · 26-N",
+      "https://www.rtve.es/noticias/20261126/debate-cuatro-verificacion-datos-elecciones-generales-2026/17330993.shtml",
+      "Verificación periodística"
+    ],
+    "directiva": [
+      "BOE · Estatuto de los Trabajadores, artículo 27",
+      "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a27",
+      "Norma"
+    ],
+    "europa": [
+      "Eurostat · Contabilidad nacional por países",
+      "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=en",
+      "Cuentas armonizadas"
+    ],
+    "interior": [
+      "Ministerio del Interior · Estadísticas de criminalidad",
+      "https://estadisticasdecriminalidad.ses.mir.es/",
+      "Datos policiales"
+    ],
+    "cron": [
+      "La Moncloa · Cronología de presidentes",
+      "https://www.lamoncloa.gob.es/presidente/presidentes-desde-1823/paginas/index.aspx",
+      "Registro institucional"
+    ]
+  },
+  "files": [
+    {
+      "topic": "Vivienda",
+      "title": "¿Cuánto sube el alquiler para quien cambia de piso?",
+      "finding": "El IPVA aumentó un 3,5 % en 2024. Los precios de los contratos firmados ese año subieron un 8,8 % y los de los contratos existentes, un 2,8 %. El resultado depende de si la pregunta afecta a un inquilino que se muda o a uno que continúa en su piso.",
+      "contrast": "En Torrejón de Ardoz, SERPAVI sitúa en 710 €/mes la mediana de 7.467 observaciones de pisos en 2024. La mitad central quedó entre 600 y 820 €. Su mediana por superficie fue de 9,2 €/m² al mes. Idealista situó los anuncios de diciembre de 2024 en 12,4 €/m². Cambian el origen, la población observada y el periodo.",
+      "test": "Para verificar una declaración, especifica municipio, tipología, contrato nuevo o vigente, periodo y unidad. Restar precios anunciados y declarados no permite estimar el descuento conseguido en una negociación sin emparejar los mismos pisos.",
+      "refs": [
+        "ipvaH",
+        "serH",
+        "idenH"
+      ]
+    },
+    {
+      "topic": "Vivienda",
+      "title": "¿Cuántos ingresos necesita un hogar para comprar vivienda?",
+      "finding": "En España, entre 2025 T3 y 2026 T2, el indicador de precio de vivienda en años de renta bruta por hogar pasó de 7,7 a 8,4. En el mismo intervalo, el esfuerzo teórico del primer año de hipoteca pasó del 34,3 % al 38,0 %. El Banco de España calcula la cuota de una operación estándar con un préstamo del 80 % del valor de tasación.",
+      "contrast": "En 2026 T3 los Registradores estimaron una cuota de 857,6 €/mes, el 35,3 % del coste salarial. En Madrid fueron 1.354,3 € y el 45,5 %; en Extremadura, 477,7 € y el 24,2 %. El indicador de Registradores se refiere a nuevas hipotecas, con el coste salarial como denominador. El Banco de España utiliza una vivienda tipo y renta bruta del hogar.",
+      "test": "Antes de comparar, anota si el denominador es un sueldo o toda la renta del hogar. Para calcular el dinero que necesita una familia concreta, incorpora entrada, gastos de compra, plazo y tipo de interés. La ECV sitúa el ingreso neto medio del hogar en 38.994 € en 2024; es una media nacional de ingresos netos.",
+      "refs": [
+        "hip",
+        "regH",
+        "renH"
+      ]
+    },
+    {
+      "topic": "Vivienda",
+      "title": "¿Cuántos hogares afrontan un alquiler superior al 30 % de sus ingresos?",
+      "finding": "Para 2024, el Banco de España estima un sobresfuerzo potencial del 32,5 % de los hogares no propietarios. En la ciudad de Madrid alcanza el 41,3 %, en Barcelona el 43,5 % y en Zaragoza el 23,8 %. El informe aproxima el alquiler territorial con datos de la sección censal.",
+      "contrast": "La cifra de hogares que supera el umbral del 30 % y la parte media de la renta destinada al alquiler son dos medidas distintas. El informe sitúa esta última en el 26,7 %. Incluye hogares no propietarios que viven en alquiler social o por cesión y estima qué alquiler podrían afrontar a precios de su zona.",
+      "test": "Comprueba quién forma parte de la muestra, qué gastos entran y si se observa el pago de cada hogar o se estima con el alquiler de la zona. Para evaluar a una familia usa sus ingresos netos y su alquiler efectivo.",
+      "refs": [
+        "bdealq",
+        "serH",
+        "renH"
+      ]
+    },
+{"topic":"Empleo","title":"¿Por qué UGT, FEDEA y Randstad dan cifras diferentes sobre fijos discontinuos?","finding":"Para el cuarto trimestre de 2022, el gráfico G19 de UGT estima con microdatos de la EPA 601.000 personas en actividad y 105.000 en inactividad contractual. FEDEA reconstruye historiales de afiliación y estima al cierre de 2022 en torno a 1,42 millones de personas con relación fija discontinua, cerca de la mitad sin actividad en esa relación.","contrast":"El cuestionario de una encuesta y la reconstrucción de vínculos entre altas administrativas observan cosas diferentes. La identificación de un vínculo todavía vigente entre llamamientos depende de la fuente y de los supuestos. Una persona puede ejercer otra actividad mientras espera. Randstad compara, además, la acumulación de contratos firmados con el cambio del número de personas que ocupan esos puestos.","test":"No se obtiene una cifra de paro oculto restando los dos estudios o sumando sus resultados al SEPE. Haría falta conciliar por persona y fecha los vínculos activos, los días realmente cobrados y la situación en otros empleos. La gráfica permite consultar cada cuarto trimestre de la estimación UGT–EPA hasta 2025.","refs":["ugt","fedea","randstad","epamet","sepe"]},
+{"topic":"Fiscalidad","title":"Con el SMI, ¿cuánto de la subida llega al bolsillo?","finding":"Ejemplo comparable en territorio común. Una persona con contrato indefinido ordinario, jornada completa, todo el año, doce meses de alta, ningún otro rendimiento y cuota final de IRPF de cero tras la deducción. Tomamos el bruto como base anual aproximada de cotización. En 2025: 16.576 € brutos − 1.074,12 € de cotización ≈ 15.501,88 € netos anuales. En 2026: 17.094 € − 1.111,11 € ≈ 15.982,89 €. Ganancia nominal aproximada: 481,01 € al año.","contrast":"De los 518 € de subida bruta, unos 36,99 € más van a cotizaciones en este ejemplo. Se aplican los tipos ordinarios del trabajador del 6,48 % y 6,50 % respectivamente, incluidos desempleo, formación y MEI. El redondeo mensual y la base mínima del grupo de cotización pueden variar el resultado. Quien tributa con rentas adicionales o trabaja parte del año requiere otra liquidación.","test":"La mejora de poder de compra depende de la inflación del periodo. El crecimiento neto de este ejemplo es aproximadamente 3,10 %. Si el coste de la cesta personal sube más que eso, el poder adquisitivo cae. El promedio anual definitivo de precios de 2026 aún requiere el cierre de diciembre.","refs":["smi","aeat25","aeat26","cot25","cot26","bde"]},
+    {
+      "topic": "Empleo",
+      "title": "¿Aumentó el trabajo disponible y mejoraron los puestos?",
+      "finding": "En 2026 T3 la EPA registra 465.500 ocupados más que un año antes y 21.900 parados menos. Frente al trimestre anterior el paro sube en 95.900. Es posible que crezcan a la vez la ocupación y el paro cuando más personas entran en la población activa.",
+      "contrast": "La temporalidad asalariada pasó del 26,2 % al 15,4 % entre los terceros trimestres de 2021 y 2026. La parcialidad involuntaria entre quienes trabajan a tiempo parcial pasó del 53,3 % al 43,7 %. En 2026 T3 todavía afecta a 1,29 millones. Ambas tasas mejoran en ese intervalo. Cada una responde a una pregunta distinta.",
+      "test": "Seguir días efectivos de alta al año, horas, rotación, salario mediano real y transiciones de las mismas personas. El estudio de la Universitat de València encuentra mayor rotación dentro de modalidades indefinidas y diferencias por decil salarial. Un cambio en la composición sectorial también modifica las medias.",
+      "refs": [
+        "epa",
+        "mites",
+        "horas",
+        "uv",
+        "ugt"
+      ]
+    },
+    {
+      "topic": "Empleo",
+      "title": "¿Dónde aparece un fijo discontinuo en periodo de inactividad?",
+      "finding": "En el SEPE, un demandante fijo discontinuo con relación laboral puede figurar fuera del paro registrado durante la inactividad. Esa regla administrativa es anterior a la reforma de 2021. La expansión del contrato cambia cuántas personas quedan afectadas por la regla.",
+      "contrast": "En la EPA cuenta la semana de referencia. Durante la temporada baja, mantener tareas regulares vinculadas al empleo puede clasificar a la persona como ocupada. En ausencia de empleo se aplican los criterios de búsqueda y disponibilidad para clasificarla como parada o inactiva. Puede además trabajar en otro puesto.",
+      "test": "FEDEA reconstruyó trayectorias con la Muestra Continua de Vidas Laborales de 2022 y estimó 1,42 millones de personas con esa relación tras nueve meses de reforma, cerca de la mitad en inactividad en ese contrato. La estimación corresponde a 2022. Sumarla al paro actual mezclaría fechas, situaciones y personas potencialmente solapadas. Falta una serie mensual conciliada de personas únicas, actividad en otros empleos y días cobrados.",
+      "refs": [
+        "sepe",
+        "epamet",
+        "fedea",
+        "ugt"
+      ]
+    },
+    {
+      "topic": "Empleo",
+      "title": "¿Cuánto gana una persona situada en la mitad de la distribución?",
+      "finding": "En 2025 el salario medio mensual bruto del empleo principal fue de 2.497,2 € y la mediana de 2.092,4 €. La diferencia fue de 404,8 €. La mitad de los asalariados queda a cada lado de la mediana.",
+      "contrast": "De 2024 a 2025 la mediana subió un 4,55 % nominal. Con un IPCA medio anual del 2,7 %, la ganancia real aproximada fue del 1,8 %: (2.092,4 / 2.001,4) / 1,027 − 1. El IPCA representa una cesta media.",
+      "test": "Las personas observadas pueden cambiar de un año a otro. Para evaluar a los nuevos empleados hacen falta trayectorias de entrada y salida, horas y salarios por decil. Una media agregada no puede atribuir el resultado a una reforma concreta.",
+      "refs": [
+        "sal",
+        "uv",
+        "epamet"
+      ]
+    },
+    {
+      "topic": "Fiscalidad",
+      "title": "¿Qué queda de la subida del SMI después de cotizaciones, IRPF y precios?",
+      "finding": "A jornada completa y año completo, el mínimo pasó de 16.576 € brutos en 2025 a 17.094 € en 2026. Son 518 € anuales adicionales, o 37 € por paga en catorce pagas. La variación nominal es del 3,125 %.",
+      "contrast": "En el IRPF de territorio común de 2026, la deducción por rendimientos del trabajo alcanza 590,89 € hasta 17.094 € si se satisfacen los requisitos, incluido el límite de 6.500 € de otras rentas computables. Entre 17.094 y 20.048,45 €, se reduce en 0,20 € por euro adicional. Con 18.094 €, el importe teórico es 390,89 €, sujeto al límite de cuota.",
+      "test": "La retención es un anticipo. El cambio de renta disponible se calcula con las cuotas finales de ambos años, cotizaciones, prestaciones y días trabajados. Las normas forales requieren un cálculo propio. Para medir la progresividad en frío se compara con la misma renta real y una escala indexada; para medir empleo, se estudia a trabajadores comparables.",
+      "refs": [
+        "smi",
+        "ley",
+        "bde",
+        "oecd",
+        "ihe"
+      ]
+    },
+    {
+      "topic": "Vivienda",
+      "title": "¿Dónde están las viviendas que se anuncian, se construyen o se alquilan?",
+      "finding": "En 2025 se terminaron 93.650 viviendas en España, de ellas 12.858 protegidas en la serie revisada. La calificación protegida admite promotores públicos y privados. Para atribuir construcción al Estado se necesita el promotor de cada actuación.",
+      "contrast": "Idealista contabiliza unas 393.000 viviendas anunciadas menos entre 2018 y 2025. Su registro refleja lo que llega al portal. Las fianzas permiten estudiar contratos firmados y extinguidos allí donde el depósito es obligatorio. Un contrato más largo puede reducir los anuncios y mantener la vivienda alquilada.",
+      "test": "Compara el flujo de contratos, el saldo de altas y bajas, las viviendas habitadas en alquiler y la renta de entrada como proporción de la renta disponible local. El IPV mide transacciones de compra; el anuncio recoge el precio solicitado. Los datos de Cataluña tienen cobertura autonómica.",
+      "refs": [
+        "ideal",
+        "pais",
+        "ipv",
+        "maldita"
+      ]
+    },
+    {
+      "topic": "Economía",
+      "title": "¿El crecimiento llega al residente medio?",
+      "finding": "Compara el PIB real total con el PIB real por habitante y con la UE en los mismos años. El crecimiento demográfico permite que la economía crezca más rápido que la producción por residente.",
+      "contrast": "El PIB por habitante todavía puede ocultar diferencias entre hogares. Cruza salarios medianos reales y riesgo de pobreza. Para una afirmación de liderazgo europeo, especifica países, año, trimestre y si la comparación es interanual o trimestral.",
+      "test": "La previsión de la Comisión y el consenso del panel de Funcas son estimaciones fechadas. Guarda la versión inicial y contrasta después con el cierre revisado de contabilidad nacional.",
+      "refs": [
+        "europa",
+        "ce",
+        "funcas",
+        "sal"
+      ]
+    },
+    {
+      "topic": "Deuda y gasto",
+      "title": "¿Mejora el presupuesto o cambia el denominador?",
+      "finding": "Para el conjunto de administraciones españolas, la Comisión registra en 2025 ingresos del 42,9 % del PIB, gastos del 45,3 % y déficit del 2,4 %. Compara el saldo con los intereses, la deuda en euros y la ratio deuda/PIB.",
+      "contrast": "El crecimiento nominal puede reducir la ratio aunque aumente el principal. Un crédito disponible, una obligación reconocida y un pago son hitos distintos. Distingue el gasto extraordinario de un compromiso recurrente.",
+      "test": "Al comparar programas exige base común, calendario, administraciones afectadas e identificación de medidas que se solapan. Una cifra de financiación movilizada puede incluir préstamos y avales.",
+      "refs": [
+        "fiscal",
+        "ce",
+        "ihe"
+      ]
+    },
+    {
+      "topic": "Pensiones",
+      "title": "¿Qué parte se financia con cotizaciones y cuál con otras vías?",
+      "finding": "El cociente de esta web usa todas las cotizaciones sociales en el numerador y solo pensiones contributivas con mínimos en el denominador. Da un 92,5 % en 2025. Parte de esas cotizaciones también financia otras prestaciones.",
+      "contrast": "FEDEA compara ingresos y gastos contributivos bajo otro perímetro y estima una cobertura inferior a tres cuartas partes para el conjunto que analiza. Las dos cifras responden a perímetros diferentes. Una transferencia estatal mejora el saldo de la Seguridad Social y desplaza la financiación al presupuesto general.",
+      "test": "Publica derechos reconocidos, pagos, transferencias, intereses y saldo consolidado. Revisa el saldo de la hucha por separado y distingue previsión de cierre de saldo observado. La sostenibilidad futura exige hipótesis sobre demografía, empleo y productividad.",
+      "refs": [
+        "pens",
+        "fiscal"
+      ]
+    },
+    {
+      "topic": "Sanidad",
+      "title": "¿Más gasto se traduce en atención más rápida?",
+      "finding": "Compara gasto sanitario, gasto directo de los hogares y esperas. La lista quirúrgica y la lista de primera consulta tienen entradas, salidas y relojes diferentes.",
+      "contrast": "El SNS publica registros remitidos por las comunidades. OCU recoge las esperas declaradas por pacientes. Su encuesta aporta una observación distinta, con su propia muestra y posibles sesgos de recuerdo.",
+      "test": "Compara la misma especialidad, comunidad y fecha; examina número en lista, demora y porcentaje por encima de un umbral. Los pacientes pendientes y los ya atendidos tienen distribuciones distintas.",
+      "refs": [
+        "salud",
+        "ocu"
+      ]
+    },
+    {
+      "topic": "Educación",
+      "title": "¿Más plazas o más aprendizaje?",
+      "finding": "Cruza gasto y abandono temprano con una evaluación comparable de competencias. Una plaza autorizada se convierte en un servicio cuando se ocupa y dispone de personal.",
+      "contrast": "PISA evalúa a alumnado de 15 años y ofrece incertidumbre muestral. El abandono recoge la situación educativa de jóvenes de 18 a 24. Pueden evolucionar en direcciones distintas.",
+      "test": "Compara cohortes y nivel socioeconómico. Una diferencia pequeña entre países exige consultar intervalos de confianza. El gasto autonómico puede explicar más que el calendario del Gobierno central.",
+      "refs": [
+        "pisa",
+        "fiscal"
+      ]
+    },
+    {
+      "topic": "Inmigración",
+      "title": "¿Se cuentan llegadas, saldo o residentes?",
+      "finding": "Las llegadas son movimientos. El saldo descuenta salidas, mientras que el censo cuenta residentes en una fecha. Una persona puede realizar más de un movimiento.",
+      "contrast": "País de nacimiento y nacionalidad producen grupos diferentes tras una nacionalización. Funcas presenta ambas variables a partir de estadísticas demográficas; conserva el origen compartido de los datos.",
+      "test": "Para consecuencias fiscales exige cotizaciones e impuestos, prestaciones y servicios con el mismo año, población y perímetro. Una partida de pensiones por sí sola no determina un saldo fiscal.",
+      "refs": [
+        "censo",
+        "mig",
+        "efecheck"
+      ]
+    },
+    {
+      "topic": "Seguridad",
+      "title": "¿Aumenta el delito, la denuncia o el registro?",
+      "finding": "Los hechos policiales conocidos, los hechos esclarecidos, las condenas y las experiencias declaradas corresponden a fases distintas. Un mismo suceso puede pasar por varias.",
+      "contrast": "Las encuestas de victimización captan experiencias de personas que pueden no haber denunciado. En delitos sensibles cambian tanto la propensión a denunciar como la clasificación jurídica.",
+      "test": "Compara tasas por población, misma tipología y legislación. Marca cambios de codificación y consulta el tamaño muestral de las encuestas. La evolución temporal tampoco atribuye causalidad a un grupo demográfico.",
+      "refs": [
+        "interior",
+        "vict"
+      ]
+    },
+    {
+      "topic": "Familia y bienestar",
+      "title": "¿A quién alcanza una mejora de renta?",
+      "finding": "La tasa AROPE fue del 25,7 % en 2025 frente al 25,8 % en 2024. La diferencia es pequeña. Comprueba el error muestral y el año de ingresos que utiliza la encuesta.",
+      "contrast": "FOESSA realiza una encuesta propia de exclusión multidimensional que contempla ámbitos como empleo, vivienda o vínculos sociales. Sus niveles absolutos y los de AROPE miden conceptos distintos.",
+      "test": "Desagrega por edad, menores a cargo y tenencia de vivienda. Contrasta cobertura presupuestada, solicitudes concedidas y población elegible que queda fuera.",
+      "refs": [
+        "ecv",
+        "foessa"
+      ]
+    },
+    {
+      "topic": "Energía y clima",
+      "title": "¿Se habla de toda la energía o solo de la electricidad?",
+      "finding": "Eurostat sitúa la cuota renovable en el consumo final bruto de energía en el 26 % en 2025. Ember sitúa en el 75 % la electricidad española de bajas emisiones ese año.",
+      "contrast": "La electricidad es solo una parte de la energía y las fuentes de bajas emisiones incluyen la nuclear. Ambas cifras pueden coexistir. Ember compila datos de sistemas eléctricos; hay que revisar el origen de cada país.",
+      "test": "Examina generación, importaciones, precio mayorista, tarifas y factura final. Separa impuestos y cargos fijos, potencia contratada y kWh consumidos.",
+      "refs": [
+        "ember"
+      ]
+    },
+    {
+      "topic": "Infraestructuras",
+      "title": "¿La inversión anunciada llegó al usuario?",
+      "finding": "Un proyecto puede estar presupuestado, licitado, adjudicado, en obras o en servicio. Para medir la utilidad hay que observar también demanda, tiempos, fiabilidad y mantenimiento.",
+      "contrast": "RACE/iRAP evalúa tramos de la red estatal y relaciona accidentes graves con el tráfico soportado. Un total de fallecidos nacional y el riesgo por vehículo-kilómetro tienen denominadores diferentes.",
+      "test": "Comprueba alcance de la red, periodos y desvíos durante obras. Compara el coste adjudicado con la liquidación final y la fecha de apertura efectiva.",
+      "refs": [
+        "race",
+        "fiscal"
+      ]
+    },
+    {
+      "topic": "Instituciones",
+      "title": "¿Qué demuestra un indicador de corrupción?",
+      "finding": "España obtuvo 55/100 en el índice de percepción de Transparencia Internacional de 2025. Eurostat difunde el mismo índice; esas dos publicaciones comparten una sola medición.",
+      "contrast": "El índice agrega percepciones expertas. Para una acusación concreta hacen falta expediente, fechas y resoluciones que distingan investigación, juicio y sentencia firme.",
+      "test": "Un aumento de procedimientos puede deberse a más infracciones, más detección o ambas cosas. Para comparar juzgados, registra entradas, salidas, asuntos pendientes y duración.",
+      "refs": [
+        "ti",
+        "efecheck"
+      ]
+    },
+    {
+      "topic": "Exterior y defensa",
+      "title": "¿Cuánto se gasta y bajo qué criterio?",
+      "finding": "La contabilidad presupuestaria española, la clasificación funcional COFOG y el criterio de la OTAN tienen perímetros distintos. AIReF documenta esas diferencias.",
+      "contrast": "SIPRI construye series comparables a partir de fuentes abiertas. Comparar sus estimaciones puede detectar diferencias de cobertura; puede reutilizar los mismos documentos presupuestarios nacionales.",
+      "test": "Registra año, organismo, compromisos futuros, ejecución y consolidación. Una meta plurianual expresada en porcentaje del PIB requiere definir año objetivo y partidas elegibles.",
+      "refs": [
+        "airef",
+        "sipri"
+      ]
+    }
+  ]
+}

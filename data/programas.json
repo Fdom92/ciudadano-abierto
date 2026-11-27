@@ -1,0 +1,618 @@
+{
+  "reviewed": "2026-11-27",
+  "scope": "Cuatro programas completos enlazados. Selección comparativa de dieciséis propuestas por candidatura. Los análisis de ejecución y las fórmulas de coste son editoriales.",
+  "parties": [
+    {
+      "party": "PSOE",
+      "actor": "Pedro Sánchez",
+      "url": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf",
+      "document": "La fuerza de la gente. Programa de las elecciones generales del 29 de noviembre de 2026",
+      "scope": "Elecciones generales del 29 de noviembre de 2026. Muestra de dieciséis compromisos del programa estatal.",
+      "proposals": [
+        {
+          "topic": "Vivienda",
+          "title": "Movilizar cada año el 1 % del PIB para vivienda",
+          "reference": "Compromiso 38",
+          "evidence": "Incluye administraciones públicas e ICO.",
+          "feasibility": "Seguir por separado créditos, avales y pagos ejecutados. El volumen movilizado puede incluir financiación recuperable.",
+          "cost": "El 1 % equivale a 10.000 M€ por cada billón de PIB. El coste presupuestario depende de la mezcla de instrumentos.",
+          "source": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf#page=27"
+        },
+        {
+          "topic": "Vivienda",
+          "title": "Constituir un parque estatal de 100.000 viviendas",
+          "reference": "Compromiso 42",
+          "evidence": "Contabiliza adquisiciones y obra nueva del Estado.",
+          "feasibility": "Contrastar el inventario de CASA 47 con altas, bajas, entregas y titularidad. Evitar doble conteo con promociones autonómicas.",
+          "cost": "Faltan costes unitarios por modalidad y calendario de entregas para estimar el total.",
+          "source": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf#page=28"
+        },
+        {
+          "topic": "Pensiones",
+          "title": "Incorporar la actualización con el IPC a la Constitución",
+          "reference": "Compromisos 100 y 365",
+          "evidence": "El objetivo es reforzar la protección jurídica de la revalorización.",
+          "feasibility": "Seguir la iniciativa y el procedimiento parlamentario de reforma. La actualización anual y la reforma constitucional son hitos diferentes.",
+          "cost": "Para aislar el coste adicional habría que comparar la fórmula futura con la revalorización vigente.",
+          "source": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf#page=40"
+        },
+        {
+          "topic": "Fiscalidad",
+          "title": "Elevar hasta el 35 % la tributación de las rentas de capital más altas",
+          "reference": "Compromiso 130",
+          "evidence": "El tipo máximo propuesto corresponde a rentas superiores a 300.000 €. Se mantienen los dos primeros tramos.",
+          "feasibility": "Estimar con bases fiscales por tramo y contrastar después la recaudación efectiva.",
+          "cost": "El incremento recae sobre la parte de la base afectada. El tipo marginal por sí solo no permite estimar ingresos.",
+          "source": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf#page=48"
+        },
+        {
+          "topic": "Sanidad",
+          "title": "Primera consulta de psicología pública en un máximo de 30 días",
+          "reference": "Compromiso 143",
+          "evidence": "Prevé ampliar la psicología clínica en el SNS.",
+          "feasibility": "Medir por comunidad el porcentaje de primeras consultas dentro de plazo y las personas que siguen esperando.",
+          "cost": "Plantillas, horas disponibles y volumen anual de derivaciones determinarían el gasto.",
+          "source": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf#page=50"
+        },
+        {
+          "topic": "Educación",
+          "title": "Universalizar la educación infantil de 0 a 3 años",
+          "reference": "Compromiso 157",
+          "evidence": "El programa prevé ampliar las escuelas infantiles públicas.",
+          "feasibility": "Contrastar plazas ofertadas y ocupadas por cohortes de edad y municipios con demanda pendiente.",
+          "cost": "Requiere inversión en plazas y gasto anual en personal. La medida citada carece de una ficha de coste desglosada.",
+          "source": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf#page=51"
+        },
+        {
+          "topic": "Familia y bienestar",
+          "title": "Crear una prestación progresiva por crianza",
+          "reference": "Compromisos 127 y 192",
+          "evidence": "Se dirige a hogares con menores e integra apoyo adicional de renta baja con el CAPI.",
+          "feasibility": "Seguir cobertura real por decil de renta y su coordinación con beneficios existentes.",
+          "cost": "El documento vincula su financiación a capital y patrimonio. El importe por hogar y los ingresos efectivos condicionan el saldo.",
+          "source": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf#page=47"
+        },
+        {
+          "topic": "Deuda y gasto",
+          "title": "Presentar un plan fiscal plurianual en primavera de 2027",
+          "reference": "Compromisos 125 y 126",
+          "evidence": "Incluye una senda descendente de déficit y deuda en relación con el PIB.",
+          "feasibility": "Verificar fecha de remisión a la Comisión, senda pactada, ejecución anual y revisiones del PIB.",
+          "cost": "Es un compromiso de planificación. Su efecto depende de las medidas presupuestarias posteriores.",
+          "source": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf#page=47"
+        },
+        {
+          "topic": "Infraestructuras",
+          "title": "Mantener la inversión ferroviaria comprometida hasta 2030",
+          "reference": "Compromiso 128",
+          "evidence": "Cifra de referencia del partido, 19.000 M€ comprometidos hasta 2030.",
+          "feasibility": "Comprobar obligaciones reconocidas y obras entregadas por ejercicio y tramo.",
+          "cost": "Separar la financiación previamente comprometida de la adicional y comprobar cuánto corresponde a conservación.",
+          "source": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf#page=47"
+        },
+        {
+          "topic": "Inmigración",
+          "title": "Desplegar el plan estatal de integración hasta 2030",
+          "reference": "Compromiso 388",
+          "evidence": "Cooperación entre administraciones y entidades sociales.",
+          "feasibility": "Seguir convenios, colectivos atendidos y resultados de integración por territorio.",
+          "cost": "El programa fija una dotación inicial de 500 M€. Es preciso identificar qué ejercicios cubre.",
+          "source": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf#page=92"
+        },
+        {
+          "topic": "Economía",
+          "title": "Resolver reclamaciones financieras en un máximo de 90 días",
+          "reference": "Compromiso 97",
+          "evidence": "Prevé una autoridad única para seguros, banca e inversión con acceso gratuito.",
+          "feasibility": "Medir tiempos desde la admisión y porcentaje de resoluciones en plazo.",
+          "cost": "Estimar plantilla y costes de tramitación por expediente, incluyendo la reorganización de servicios existentes.",
+          "source": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf#page=39"
+        },
+        {
+          "topic": "Energía y clima",
+          "title": "Reconocer de oficio un bono social que reúna varias ayudas",
+          "reference": "Compromiso 93",
+          "evidence": "Incluye energía y transporte. Incorporaría agua y telecomunicaciones por convenio.",
+          "feasibility": "Seguir cruce de registros, convenios firmados, hogares elegibles y cobertura efectiva.",
+          "cost": "La integración podría facilitar que más hogares cobren derechos existentes. Calcular esa diferencia y el coste de gestión.",
+          "source": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf#page=38"
+        },
+        {
+          "topic": "Empleo",
+          "title": "Publicar información sobre salarios y productividad en un observatorio",
+          "reference": "Compromiso 92",
+          "evidence": "Incluye otorgar rango legal al observatorio de márgenes empresariales.",
+          "feasibility": "Verificar creación formal, publicación de series y cobertura de asalariados.",
+          "cost": "Identificar dotación, costes estadísticos y recursos reutilizados de organismos existentes.",
+          "source": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf#page=38"
+        },
+        {
+          "topic": "Instituciones",
+          "title": "Dar un mandato de cinco años a la Fiscalía General del Estado",
+          "reference": "Compromiso 436",
+          "evidence": "Plantea desvincularlo de la legislatura y limitar instrucciones gubernamentales sobre casos concretos.",
+          "feasibility": "Comprobar la reforma legal y el procedimiento aplicado a las siguientes designaciones.",
+          "cost": "Predomina el cambio institucional. Los gastos de implantación dependen del desarrollo normativo.",
+          "source": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf#page=100"
+        },
+        {
+          "topic": "Seguridad",
+          "title": "Fijar mapas de riesgo de corrupción y crear una agencia independiente",
+          "reference": "Compromiso 445",
+          "evidence": "Incluye una ley orgánica de integridad pública y supervisión coordinada.",
+          "feasibility": "Verificar aprobación, independencia prevista, recursos y mapas de riesgo publicados.",
+          "cost": "Calcular presupuesto del organismo y coste de los sistemas de supervisión por administración.",
+          "source": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf#page=102"
+        },
+        {
+          "topic": "Pensiones",
+          "title": "Reconocer un año adicional cotizado por cada hijo",
+          "reference": "Compromiso 101",
+          "evidence": "El compromiso incluye reforzar el complemento por hijos.",
+          "feasibility": "Seguir norma, destinatarios, años reconocidos y efecto en la brecha de pensiones.",
+          "cost": "Estimar con carreras contributivas individuales, límites y solapamiento con periodos ya reconocidos.",
+          "source": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf#page=40"
+        }
+      ]
+    },
+    {
+      "party": "PP",
+      "actor": "Alberto Núñez Feijóo",
+      "url": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf",
+      "document": "Reconstrucción nacional. El programa del cambio necesario para España",
+      "scope": "Elecciones generales del 29 de noviembre de 2026. Muestra de dieciséis compromisos del programa estatal.",
+      "proposals": [
+        {
+          "topic": "Vivienda",
+          "title": "Alcanzar un millón de viviendas de nueva construcción",
+          "reference": "Medida 144, apartado 4.1",
+          "evidence": "Incluye promoción en suelo público y privado y publicación anual de viviendas iniciadas y terminadas.",
+          "feasibility": "Comprobar entregas anuales, licencias, suelo disponible y capacidad del sector. Identificar la parte pública del total.",
+          "cost": "El volumen construido incluye promotores privados. Falta el reparto financiero para calcular gasto público.",
+          "source": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf#page=53"
+        },
+        {
+          "topic": "Vivienda",
+          "title": "Incentivar el ahorro de menores de 40 años para su primera casa",
+          "reference": "Medida 155",
+          "evidence": "Propone una deducción del 20 % sobre aportaciones de hasta 2.000 € anuales.",
+          "feasibility": "Seguir ley tributaria, titulares, aportaciones efectivas y acceso a la compra.",
+          "cost": "Hasta 400 € al año por titular en deducción sobre aportaciones. Avales y exención de rendimientos se valoran aparte.",
+          "source": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf#page=55"
+        },
+        {
+          "topic": "Empleo",
+          "title": "Bonificar la cuota de nuevos autónomos",
+          "reference": "Medida 170",
+          "evidence": "Primer año sin cuota. Segundo año condicionado a ingresos inferiores al SMI.",
+          "feasibility": "Contrastar nuevas altas, permanencia e ingresos en cada cohorte.",
+          "cost": "La cifra requiere altas elegibles y diferencia entre cuota vigente y propuesta.",
+          "source": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf#page=59"
+        },
+        {
+          "topic": "Fiscalidad",
+          "title": "Rebajar el IRPF de jóvenes en sus primeros cuatro años de tributación",
+          "reference": "Medida 179",
+          "evidence": "Entre 18 y 35 años, rebajas escalonadas del 100 %, 75 %, 50 % y 25 %.",
+          "feasibility": "Evaluar la distribución por renta y la elegibilidad durante cada ejercicio tras la reforma.",
+          "cost": "El coste depende de las cuotas que habrían pagado las cuatro cohortes. Las reducciones porcentuales no equivalen a una paga fija.",
+          "source": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf#page=60"
+        },
+        {
+          "topic": "Sanidad",
+          "title": "Incorporar al menos 4.500 médicos adicionales en primaria",
+          "reference": "Medida 220",
+          "evidence": "Coordinación con los servicios autonómicos de salud.",
+          "feasibility": "Verificar incremento neto de médicos y equivalentes a tiempo completo, jubilaciones y plazas de difícil cobertura.",
+          "cost": "Estimación reproducible con coste laboral por plaza, fechas de alta y financiación autonómica.",
+          "source": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf#page=69"
+        },
+        {
+          "topic": "Educación",
+          "title": "Financiar la gratuidad de educación infantil de 0 a 3 años",
+          "reference": "Medida 163",
+          "evidence": "Prevé acuerdo con las comunidades y financiación estatal de la mitad de cada plaza pública o concertada.",
+          "feasibility": "Medir cuánto paga cada familia y qué demanda queda fuera por falta de plazas.",
+          "cost": "La aportación estatal depende del número de plazas participantes y del coste financiable por plaza.",
+          "source": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf#page=57"
+        },
+        {
+          "topic": "Familia y bienestar",
+          "title": "Unificar las deducciones familiares en un abono mensual reembolsable",
+          "reference": "Medida 158",
+          "evidence": "Alcanza a familias con cuota insuficiente en el IRPF e incluye actualización de mínimos.",
+          "feasibility": "Seguir desarrollo tributario, hogares que cobran y sustitución de deducciones actuales.",
+          "cost": "Hay que descontar la recaudación ya sacrificada por deducciones sustituidas.",
+          "source": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf#page=56"
+        },
+        {
+          "topic": "Energía y clima",
+          "title": "Retirar el calendario de cierre de cinco emplazamientos nucleares",
+          "reference": "Medida 228",
+          "evidence": "Incluye Almaraz, Ascó, Vandellós, Cofrentes y Trillo.",
+          "feasibility": "Distinguir cambio de calendario, autorización individual, inversión del operador y generación efectiva.",
+          "cost": "La distribución del coste depende de inversiones, condiciones de operación y acuerdos con los titulares.",
+          "source": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf#page=71"
+        },
+        {
+          "topic": "Inmigración",
+          "title": "Introducir una vía de visados por puntos para trabajar",
+          "reference": "Medidas 40 y 41",
+          "evidence": "Prevé baremo de capacitación e idioma y cupos anuales por sector.",
+          "feasibility": "Verificar norma, baremo, visados concedidos y puestos cubiertos por rama de actividad.",
+          "cost": "Costes de gestión consular y comprobación de requisitos según solicitudes y tiempos de tramitación.",
+          "source": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf#page=22"
+        },
+        {
+          "topic": "Infraestructuras",
+          "title": "Priorizar el mantenimiento y la seguridad de las infraestructuras",
+          "reference": "Medida 116",
+          "evidence": "El compromiso asigna prioridad presupuestaria a la conservación.",
+          "feasibility": "Comparar la ejecución real en reposición y conservación a precios constantes con una base plurianual.",
+          "cost": "Una nueva prioridad puede reasignar créditos ya existentes. El incremento depende del presupuesto aprobado.",
+          "source": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf#page=45"
+        },
+        {
+          "topic": "Economía",
+          "title": "Evaluar las nuevas normas económicas por su efecto en la productividad",
+          "reference": "Medida 186",
+          "evidence": "Propone incorporar una evaluación específica y revisar normas vigentes.",
+          "feasibility": "Comprobar expedientes con informe publicado, alternativas examinadas y evaluaciones posteriores.",
+          "cost": "Estimar la dedicación de los equipos evaluadores y los costes de obtener datos empresariales.",
+          "source": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf#page=62"
+        },
+        {
+          "topic": "Seguridad",
+          "title": "Mejorar las alertas públicas ante emergencias",
+          "reference": "Medida 48",
+          "evidence": "Incluye detección anticipada y mensajes accesibles para la población.",
+          "feasibility": "Medir cobertura territorial, tiempo entre detección y aviso y resultados de simulacros.",
+          "cost": "Cuantificar sistemas y formación adicionales respecto a las redes de avisos existentes.",
+          "source": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf#page=24"
+        },
+        {
+          "topic": "Instituciones",
+          "title": "Programar nuevas plazas en la Administración de Justicia",
+          "reference": "Medida 33",
+          "evidence": "Menciona a jueces, fiscales, letrados y personal funcionario.",
+          "feasibility": "Distinguir plazas convocadas, cubiertas y crecimiento neto. Comparar cargas y tiempos de resolución.",
+          "cost": "Calcular retribución, formación y medios materiales por plaza cubierta.",
+          "source": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf#page=20"
+        },
+        {
+          "topic": "Economía",
+          "title": "Aumentar la deducción por investigación e innovación",
+          "reference": "Medida 189",
+          "evidence": "Combina incentivo fiscal y compra pública de innovación.",
+          "feasibility": "Revisar tipo efectivo, empresas beneficiarias e inversión adicional de las participantes.",
+          "cost": "La pérdida recaudatoria depende de proyectos elegibles y aprovechamiento de deducciones por cada empresa.",
+          "source": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf#page=62"
+        },
+        {
+          "topic": "Exterior y defensa",
+          "title": "Reforzar personal y atención digital en los consulados",
+          "reference": "Medida 249",
+          "evidence": "El programa propone ampliar la plantilla y los medios de la red consular.",
+          "feasibility": "Comparar tiempos de cita por sede y expedientes resueltos por puesto.",
+          "cost": "Contrastar nuevas plazas y gasto digital por consulado en presupuestos y contratos.",
+          "source": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf#page=76"
+        },
+        {
+          "topic": "Familia y bienestar",
+          "title": "Bonificar la cuota del autónomo que vuelve tras su permiso parental",
+          "reference": "Medida 161",
+          "evidence": "La exención propuesta alcanza dos años tras la reincorporación.",
+          "feasibility": "Comprobar la duración efectiva y las altas que reúnen los requisitos.",
+          "cost": "El coste depende de las cuotas y meses cubiertos, descontando bonificaciones ya aplicables.",
+          "source": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-LA-RECONSTRUCCION-NACIONAL.pdf#page=56"
+        }
+      ]
+    },
+    {
+      "party": "Vox",
+      "actor": "Santiago Abascal",
+      "url": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf",
+      "document": "Es sentido común",
+      "scope": "Elecciones generales del 29 de noviembre de 2026. Muestra de dieciséis compromisos del programa estatal.",
+      "proposals": [
+        {
+          "topic": "Vivienda",
+          "title": "Aumentar la inversión pública por habitante en vivienda protegida",
+          "reference": "Medida 29 · p. 23",
+          "evidence": "Combina promoción de vivienda, cesiones de suelo, avales y crédito.",
+          "feasibility": "Registrar inversión ejecutada por habitante y viviendas entregadas por régimen y titularidad.",
+          "cost": "Sin importe objetivo por habitante en la medida. Los avales exigen estimar riesgo y pérdidas.",
+          "source": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf#page=23"
+        },
+        {
+          "topic": "Vivienda",
+          "title": "Suprimir la carga de IVA o ITP en la primera vivienda habitual elegible",
+          "reference": "Medida 34 · p. 24",
+          "evidence": "Propone IVA cero en obra nueva y bonificación íntegra de ITP en segunda mano para familias españolas.",
+          "feasibility": "Comprobar reformas estatal y autonómicas y compatibilidad de los cambios de IVA con el marco europeo.",
+          "cost": "La pérdida depende de compraventas elegibles, bases y tipos previos, distintos según territorio.",
+          "source": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf#page=24"
+        },
+        {
+          "topic": "Empleo",
+          "title": "Cuota cero para autónomos cuyos ingresos queden por debajo del SMI",
+          "reference": "Medida 2 · p. 9",
+          "evidence": "Por encima del umbral plantea cuotas progresivas desde 50 €.",
+          "feasibility": "Verificar definición de ingresos, regularización y continuidad de las prestaciones.",
+          "cost": "Simular por tramo con rendimientos y cuotas vigentes para estimar el cambio en cotizaciones.",
+          "source": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf#page=9"
+        },
+        {
+          "topic": "Fiscalidad",
+          "title": "Reducir IRPF según hijos y rebajar IVA y Sociedades",
+          "reference": "Medida 2 · p. 9",
+          "evidence": "La sección enumera los tres impuestos y la prioridad para productos esenciales.",
+          "feasibility": "Evaluar cada cambio con sus tipos, bases y calendario cuando se concreten.",
+          "cost": "Las reducciones de tipos y bases no se cuantifican en el punto citado. Un ahorro genérico de gasto no acredita financiación.",
+          "source": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf#page=9"
+        },
+        {
+          "topic": "Sanidad",
+          "title": "Compartir la historia clínica con una tarjeta sanitaria única",
+          "reference": "Medida 60 · p. 37",
+          "evidence": "Propone acceso territorial común a los datos asistenciales.",
+          "feasibility": "Comprobar interoperabilidad efectiva, acceso por profesionales y controles de privacidad en cada servicio de salud.",
+          "cost": "Depende de sistemas existentes, integración, mantenimiento y formación.",
+          "source": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf#page=37"
+        },
+        {
+          "topic": "Educación",
+          "title": "Unificar evaluaciones y la prueba de acceso a la universidad",
+          "reference": "Medida 66 · p. 41",
+          "evidence": "Incluye currículo común, reválidas e inspección.",
+          "feasibility": "Verificar legislación educativa, acuerdos de implantación, primera convocatoria y criterios comunes.",
+          "cost": "Se precisan costes de diseño, corrección, adaptación curricular y formación.",
+          "source": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf#page=41"
+        },
+        {
+          "topic": "Familia y bienestar",
+          "title": "Financiar cotizaciones por dedicación al cuidado de hijos",
+          "reference": "Medida 94 · p. 51",
+          "evidence": "La propuesta asigna al Estado la financiación para españoles dedicados al cuidado.",
+          "feasibility": "Definir beneficiarios, base de cotización, periodos y compatibilidad con otras actividades.",
+          "cost": "Coste anual aproximable con beneficiarios, base y tipo de cotización financiado.",
+          "source": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf#page=51"
+        },
+        {
+          "topic": "Seguridad",
+          "title": "Reforzar el sistema de protección civil",
+          "reference": "Medida 90 · p. 47",
+          "evidence": "Incluye prevención y respuesta coordinada ante incendios e inundaciones.",
+          "feasibility": "Medir recursos, formación, cobertura de avisos y tiempos de movilización territorial.",
+          "cost": "La medida no fija una dotación en su enunciado. Haría falta un presupuesto plurianual por administración.",
+          "source": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf#page=47"
+        },
+        {
+          "topic": "Energía y clima",
+          "title": "Retirar el límite regulatorio de inversión en redes eléctricas",
+          "reference": "Medida 8",
+          "evidence": "Plantea plazos máximos para autorizar líneas y subestaciones.",
+          "feasibility": "Medir inversión efectivamente ejecutada y nueva capacidad de conexión por zona.",
+          "cost": "Estimar por separado financiación del operador y eventual retribución vía tarifas.",
+          "source": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf#page=11"
+        },
+        {
+          "topic": "Inmigración",
+          "title": "Eliminar la autorización de residencia por arraigo",
+          "reference": "Medida 11",
+          "evidence": "Incluye cambiar las vías de acceso al estatus legal descritas en el programa.",
+          "feasibility": "Examinar la reforma y el régimen transitorio. Medir expedientes por vía y fecha.",
+          "cost": "El número de expedientes y los cambios de procedimiento condicionan la carga administrativa.",
+          "source": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf#page=15"
+        },
+        {
+          "topic": "Infraestructuras",
+          "title": "Auditar el ferrocarril y priorizar Cercanías y Media Distancia",
+          "reference": "Medida 113",
+          "evidence": "Da prioridad a la seguridad y al mantenimiento de la red existente.",
+          "feasibility": "Comprobar publicación de la auditoría, actuaciones ejecutadas y evolución de incidencias por tren-kilómetro.",
+          "cost": "Diferenciar coste de auditoría, conservación ordinaria y renovación de activos.",
+          "source": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf#page=61"
+        },
+        {
+          "topic": "Energía y clima",
+          "title": "Desarrollar conexiones entre cuencas hidrográficas",
+          "reference": "Medida 115",
+          "evidence": "La propuesta forma parte de un plan nacional del agua.",
+          "feasibility": "Evaluar proyecto por proyecto disponibilidad de recursos, permisos, efectos ambientales y energía de bombeo.",
+          "cost": "Coste de construcción y operación de cada conducción con escenarios de caudal y precio energético.",
+          "source": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf#page=61"
+        },
+        {
+          "topic": "Pensiones",
+          "title": "Sostener las pensiones con más empleo y mejores salarios",
+          "reference": "Medida 7",
+          "evidence": "El programa relaciona sostenibilidad con crecimiento y productividad.",
+          "feasibility": "Contrastar cotizantes, bases y transferencias. Para atribuir resultados hacen falta instrumentos y un escenario de referencia.",
+          "cost": "La formulación no permite deducir un ahorro presupuestario con independencia del escenario macroeconómico.",
+          "source": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf#page=10"
+        },
+        {
+          "topic": "Economía",
+          "title": "Crear un fondo compensatorio para el sector primario",
+          "reference": "Medida 50",
+          "evidence": "Se aplicaría a impactos regulatorios, desastres naturales y otras circunstancias adversas.",
+          "feasibility": "Comprobar reglas de acceso y relación con seguros agrarios u otras ayudas.",
+          "cost": "Se necesitan límite anual, cuantía indemnizable y número de expedientes elegibles.",
+          "source": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf#page=33"
+        },
+        {
+          "topic": "Fiscalidad",
+          "title": "Diferenciar impuestos en zonas en riesgo de despoblación",
+          "reference": "Medida 6",
+          "evidence": "Propone mayores bonificaciones y deducciones vinculadas a la residencia.",
+          "feasibility": "Verificar mapa de zonas, normas fiscales afectadas y evolución de residencia efectiva.",
+          "cost": "Calcular con bases imponibles y contribuyentes de cada zona y comprobar desplazamientos de la base fiscal.",
+          "source": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf#page=10"
+        },
+        {
+          "topic": "Sanidad",
+          "title": "Aprobar un plan nacional para reducir las listas de espera",
+          "reference": "Medida 62",
+          "evidence": "Incluye cambios de circuitos asistenciales y derivaciones entre centros.",
+          "feasibility": "Seguir pacientes pendientes y distribución de esperas por especialidad y territorio.",
+          "cost": "Cuantificar horas clínicas, actividad quirúrgica y derivaciones adicionales necesarias.",
+          "source": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf#page=37"
+        }
+      ]
+    },
+    {
+      "party": "Frente Amplio",
+      "actor": "Ada Colau",
+      "url": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf",
+      "document": "Un programa como una casa",
+      "scope": "Elecciones generales del 29 de noviembre de 2026. Muestra de dieciséis compromisos del programa estatal.",
+      "proposals": [
+        {
+          "topic": "Vivienda",
+          "title": "Incorporar 1,5 millones de viviendas públicas en 12 años",
+          "reference": "Apartado 1.1, PDF p. 10",
+          "evidence": "Ritmo de 125.000 incorporaciones anuales mediante diversas vías de adquisición y promoción.",
+          "feasibility": "Seguir el cambio neto del parque y distinguir construcción, compra y movilización. Revisar anualmente necesidad de suelo y disponibilidad presupuestaria.",
+          "cost": "El programa asigna el 1 % del PIB anual, que aproxima a 17.000 M€. Es una dotación propuesta y su ejecución debe verificarse.",
+          "source": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf#page=10"
+        },
+        {
+          "topic": "Familia y bienestar",
+          "title": "Abonar 200 € mensuales por menor mediante un crédito fiscal",
+          "reference": "Apartado 2.1, PDF p. 21",
+          "evidence": "Despliegue en tres fases por edad a lo largo de la legislatura.",
+          "feasibility": "Contrastar autorización, pago efectivo automático y cobertura de menores sin declaración familiar previa.",
+          "cost": "2.400 € brutos por año completo y menor. La cifra neta exige ajustar altas, fases y beneficios sustituidos.",
+          "source": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf#page=21"
+        },
+        {
+          "topic": "Fiscalidad",
+          "title": "Establecer un tipo efectivo mínimo del 20 % para grandes grupos",
+          "reference": "Apartado 3.1, PDF p. 51",
+          "evidence": "Se aplicaría sobre resultado contable ajustado.",
+          "feasibility": "Estimar la parte ya satisfecha, las bases armonizadas y el efecto de deducciones con datos tributarios.",
+          "cost": "El ingreso incremental depende de cuánto separa a los grupos afectados del mínimo propuesto.",
+          "source": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf#page=51"
+        },
+        {
+          "topic": "Sanidad",
+          "title": "Fijar un suelo de gasto sanitario del 8 % del PIB",
+          "reference": "Introducción, PDF p. 7 y apartado 2.4",
+          "evidence": "Incluye reforzar la cartera de prestaciones sanitarias.",
+          "feasibility": "Comparar gasto público consolidado y cartera efectivamente accesible por comunidad.",
+          "cost": "El 8 % expresa gasto total objetivo. El esfuerzo adicional resulta de restar el gasto de partida comparable.",
+          "source": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf#page=7"
+        },
+        {
+          "topic": "Educación",
+          "title": "Alcanzar un suelo legal de inversión educativa del 7 % del PIB en 2030",
+          "reference": "Apartado 2.5, PDF p. 31",
+          "evidence": "Prevé una ley de financiación y ampliación de plazas públicas.",
+          "feasibility": "Seguir la aprobación de la norma y el gasto consolidado anual de todas las administraciones.",
+          "cost": "La partida adicional depende del PIB y del gasto educativo proyectado en cada ejercicio.",
+          "source": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf#page=31"
+        },
+        {
+          "topic": "Familia y bienestar",
+          "title": "Elevar el gasto público en dependencia al 1,7 % del PIB en 2030",
+          "reference": "Apartado 2.2, PDF p. 23",
+          "evidence": "El programa toma como punto de partida un 0,8 % del PIB.",
+          "feasibility": "Comparar con el gasto efectivo y con personas atendidas, cobertura y tiempo de espera.",
+          "cost": "La diferencia propuesta es de 0,9 puntos del PIB. Antes de estimarla en euros, validar perímetro y año base.",
+          "source": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf#page=23"
+        },
+        {
+          "topic": "Infraestructuras",
+          "title": "Bonificar el autobús estatal y los servicios públicos de bicicleta",
+          "reference": "Apartado 5.2, PDF p. 72",
+          "evidence": "Para bicicleta pública plantea hasta el 50 % con participación local.",
+          "feasibility": "Contabilizar implantación por municipio, viajes bonificados y aportaciones de las administraciones.",
+          "cost": "Para bicicleta propone 30 puntos de financiación estatal y 20 local. El coste depende del uso y de las tarifas.",
+          "source": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf#page=72"
+        },
+        {
+          "topic": "Fiscalidad",
+          "title": "Duplicar en cuatro años la plantilla de la Agencia Tributaria",
+          "reference": "Apartado 3.6",
+          "evidence": "Aumentar personal y atribuciones de los técnicos de Hacienda.",
+          "feasibility": "Comparar la plantilla inicial con equivalentes a tiempo completo, altas y bajas anuales.",
+          "cost": "El refuerzo exige nóminas y formación. El retorno por control fiscal requiere una medición independiente.",
+          "source": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf#page=55"
+        },
+        {
+          "topic": "Empleo",
+          "title": "Reducir progresivamente la jornada hasta las 32 horas semanales",
+          "reference": "Apartado 4.1 · PDF p. 63",
+          "evidence": "Sitúa la jornada de 37,5 horas como paso inicial y señala 35 para el sector público.",
+          "feasibility": "Medir jornada pactada y efectiva por rama, salarios por hora y uso de horas extraordinarias.",
+          "cost": "Simular por sector los ajustes en turnos, contratación y productividad. Distinguir empleadores públicos y privados.",
+          "source": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf#page=63"
+        },
+        {
+          "topic": "Inmigración",
+          "title": "Crear un procedimiento permanente y reglado de regularización",
+          "reference": "Apartado 16.2 · PDF p. 133",
+          "evidence": "Incluye completar los expedientes de la regularización extraordinaria de 2026.",
+          "feasibility": "Seguir reforma, expedientes, concesiones y demoras separando la vía extraordinaria de la ordinaria.",
+          "cost": "Se necesitan solicitudes esperadas, trámites por expediente y recursos de las oficinas.",
+          "source": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf#page=133"
+        },
+        {
+          "topic": "Exterior y defensa",
+          "title": "Elevar la ayuda al desarrollo hasta el 0,7 % de la renta nacional bruta",
+          "reference": "Apartado 17.2 · PDF p. 140",
+          "evidence": "El documento parte del 0,27 % de la RNB.",
+          "feasibility": "Separar dotaciones y desembolsos y comprobar qué computa como ayuda según la metodología internacional.",
+          "cost": "La brecha indicada es de 0,43 puntos de RNB. La magnitud en euros depende del ejercicio.",
+          "source": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf#page=140"
+        },
+        {
+          "topic": "Vivienda",
+          "title": "Crear un registro estatal previo de contratos de alquiler",
+          "reference": "Apartado 1.2 · PDF p. 12",
+          "evidence": "Abarca el alquiler habitual y de temporada antes de su anuncio o firma.",
+          "feasibility": "Comprobar aprobación, inscripción, interoperabilidad y cobertura de contratos efectivos.",
+          "cost": "Estimar desarrollo informático, verificación y atención a usuarios frente a registros ya disponibles.",
+          "source": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf#page=12"
+        },
+        {
+          "topic": "Familia y bienestar",
+          "title": "Impedir cortes de suministros básicos a hogares vulnerables",
+          "reference": "Apartado 2.1 · PDF p. 21",
+          "evidence": "El compromiso incluye agua, energía eléctrica y gas.",
+          "feasibility": "Verificar norma, acreditación de hogares y cortes evitados por suministro.",
+          "cost": "Estimar impagos cubiertos y determinar qué parte asumen las empresas y las administraciones.",
+          "source": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf#page=21"
+        },
+        {
+          "topic": "Infraestructuras",
+          "title": "Acreditar oficialmente los retrasos del transporte público",
+          "reference": "Apartado 5.2 · PDF p. 73",
+          "evidence": "El sistema ofrecería constancia del retraso para proteger a quienes utilizan el transporte para ir a trabajar.",
+          "feasibility": "Probar cobertura de líneas, facilidad de acceso al justificante y disponibilidad efectiva.",
+          "cost": "Requiere integrar datos de operadores y emitir certificados verificables.",
+          "source": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf#page=73"
+        },
+        {
+          "topic": "Educación",
+          "title": "Hacer gratuito el comedor de infantil y primaria en la red pública",
+          "reference": "Apartado 2.1 · PDF p. 22",
+          "evidence": "Se dirige al alumnado matriculado en centros públicos de todas las comunidades.",
+          "feasibility": "Medir cobertura, acceso efectivo y capacidad de cocina y comedor en centros que hoy carezcan de servicio.",
+          "cost": "Usar días lectivos, comensales, coste por menú y gasto actual en becas de comedor.",
+          "source": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf#page=22"
+        },
+        {
+          "topic": "Pensiones",
+          "title": "Aumentar la financiación de la Seguridad Social elevando bases máximas",
+          "reference": "Apartado 3.3 · PDF p. 54",
+          "evidence": "El planteamiento se recoge junto a las medidas para incrementar los ingresos contributivos.",
+          "feasibility": "Contrastar topes legales, remuneraciones sujetas a cotización y recaudación adicional por ejercicio.",
+          "cost": "Estimar con salarios que exceden el tope, tipos efectivos y derechos futuros de pensión.",
+          "source": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf#page=54"
+        }
+      ]
+    }
+  ]
+}

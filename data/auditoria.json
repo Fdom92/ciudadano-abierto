@@ -1,0 +1,350 @@
+[
+  {
+    "id": "26N-001",
+    "party": "PSOE",
+    "topic": "Vivienda",
+    "minute": "42:29",
+    "claim": "Se terminaron unas 726.000 viviendas bajo su presidencia.",
+    "status": "Mayormente verdadera",
+    "detail": "La serie publicada para 2018 T3–2026 T2 arroja 719.602, un 0,9 % menos que la cifra redondeada. Son viviendas de todos los promotores.",
+    "refs": [
+      "rtve",
+      "maldita",
+      "bol25",
+      "bol26"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-002",
+    "party": "PSOE",
+    "topic": "Vivienda",
+    "minute": "42:29",
+    "claim": "El ritmo de construcción duplicó al del mandato de Rajoy.",
+    "status": "Incorrecta",
+    "detail": "En los intervalos usados por los verificadores, 719.602 en 32 trimestres frente a 422.893 en 26. Normalizados por duración, 89.950 frente a 65.060 al año: aproximadamente un 38 % más. La suma acumulada aumenta un 70 %. La comparación depende de dónde se corte cada mandato.",
+    "refs": [
+      "rtve",
+      "maldita",
+      "bol25",
+      "bol26"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-003",
+    "party": "PP",
+    "topic": "Vivienda",
+    "minute": "39:26",
+    "claim": "Comprar se ha encarecido un 76 % en la legislatura.",
+    "status": "Necesita contexto",
+    "detail": "Ese orden de magnitud se encuentra en precios anunciados desde 2018. El IPV de transacciones registra +34,4 % desde 2023 T4 hasta 2026 T2. Cambian tanto los años como el objeto medido.",
+    "refs": [
+      "maldita",
+      "rtve",
+      "ipv"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-004",
+    "party": "PP",
+    "topic": "Vivienda",
+    "minute": "39:26",
+    "claim": "Alquilar se ha encarecido un 45 % en la legislatura.",
+    "status": "Necesita contexto",
+    "detail": "Idealista registra +45,2 % entre junio de 2018 y octubre de 2026, y +24,8 % desde noviembre de 2023. Es precio de oferta por m², con distinta composición de anuncios en cada corte.",
+    "refs": [
+      "ideal",
+      "maldita"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-005",
+    "party": "Vox",
+    "topic": "Vivienda",
+    "minute": "54:04",
+    "claim": "Las regulaciones hicieron desaparecer unos 400.000 anuncios de alquiler.",
+    "status": "Necesita contexto",
+    "detail": "La caída registrada por el portal es cercana a esa cifra. Compara 902.664 y 510.091 en 2018 y 2025. El cambio de rotación y de canales de comercialización también afecta a los anuncios. La atribución causal no está identificada en esta comparación.",
+    "refs": [
+      "ideal",
+      "pais",
+      "rtve",
+      "fianzas"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-006",
+    "party": "Frente Amplio",
+    "topic": "Seguridad",
+    "minute": "56:25",
+    "claim": "La ocupación afecta aproximadamente al 0,057 % de las viviendas.",
+    "status": "Necesita contexto",
+    "detail": "14.875 hechos conocidos en 2025 divididos entre 26.623.708 viviendas censadas en 2023 dan 0,056 %. El numerador cuenta hechos registrados durante un año; para medir prevalencia se necesita el número de viviendas que siguen ocupadas en una fecha.",
+    "refs": [
+      "interior",
+      "maldita",
+      "rtve"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-007",
+    "party": "PSOE",
+    "topic": "Economía",
+    "minute": "1:04:04",
+    "claim": "España es la economía que más crece de Europa.",
+    "status": "Incorrecta",
+    "detail": "El PIB real español creció un 2,6 % en 2025. Irlanda, Chipre y Malta, entre otros, crecieron más. Restringir la comparación a las cuatro economías de mayor tamaño cambia el resultado.",
+    "refs": [
+      "europa",
+      "rtve"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-008",
+    "party": "Vox",
+    "topic": "Empleo",
+    "minute": "45:42",
+    "claim": "Hay más personas buscando empleo.",
+    "status": "Necesita contexto",
+    "detail": "La frase carece de periodo explícito. Bajo la interpretación de comparar con el inicio del mandato, la EPA cuenta unos 3,33 millones de parados en 2018 T3 y 2,59 en 2026 T3. Frente al trimestre anterior sí se registraron 95.900 parados más. Quien busca cambiar de empleo puede estar ocupado.",
+    "refs": [
+      "epa",
+      "rtve"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-009",
+    "party": "PSOE",
+    "topic": "Pensiones",
+    "minute": "1:09:54",
+    "claim": "El PP y Vox votaron contra la revalorización con el IPC.",
+    "status": "Necesita contexto",
+    "detail": "Hay que identificar la votación. El PP rechazó paquetes que contenían otras medidas y respaldó decretos separados en 2025 y en febrero de 2026. Vox rechazó también los decretos separados.",
+    "refs": [
+      "rtve",
+      "voto"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-010",
+    "party": "PP",
+    "topic": "Vivienda",
+    "minute": "39:42",
+    "claim": "Se produjeron unos 90 desahucios diarios de media.",
+    "status": "Mayormente verdadera",
+    "detail": "El contraste publicado suma 276.897 lanzamientos en el intervalo examinado desde 2018 hasta 2026 T2. La media redondeada es cercana a 94 al día; los lanzamientos judiciales comprenden distintos supuestos y no equivalen a hogares distintos.",
+    "refs": [
+      "rtve"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-011",
+    "party": "Frente Amplio",
+    "topic": "Vivienda",
+    "minute": "53:00",
+    "claim": "En sus últimos cuatro años en Galicia, Feijóo hizo 16 viviendas protegidas.",
+    "status": "Incorrecta",
+    "detail": "La serie del IGE sitúa 16 viviendas iniciadas por la Xunta entre 2015 y 2018. En 2019–2021, sus tres últimos años naturales completos, figuran 590. La fecha de inicio y la calificación final son hitos diferentes.",
+    "refs": [
+      "efecheck",
+      "IGE"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-012",
+    "party": "Frente Amplio",
+    "topic": "Vivienda",
+    "minute": "46:35",
+    "claim": "Grandes propietarios y fondos acumulan unas 600.000 viviendas.",
+    "status": "Necesita contexto",
+    "detail": "El estudio de Consumo y CSIC cuenta 625.883 inmuebles en manos de grandes tenedores de más de diez en 2022. Incluye personas y empresas de diversas nacionalidades. Civio documenta otra población mediante solicitudes a once comunidades: empresas con al menos 50 viviendas arrendadas.",
+    "refs": [
+      "efecheck",
+      "maldita",
+      "civio",
+      "csic"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-013",
+    "party": "PP",
+    "topic": "Vivienda",
+    "minute": "57:22",
+    "claim": "Las viviendas turísticas suponen alrededor del 1 %.",
+    "status": "Necesita contexto",
+    "detail": "La estadística experimental del INE se sitúa en el 1,28 % del parque en el corte de mayo de 2026 citado. Una media nacional no permite concluir que el peso sea igual en barrios y destinos turísticos.",
+    "refs": [
+      "maldita",
+      "efecheck",
+      "tur"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-014",
+    "party": "Vox",
+    "topic": "Seguridad",
+    "minute": "45:17",
+    "claim": "Las agresiones sexuales registradas se han triplicado.",
+    "status": "Incorrecta",
+    "detail": "El cambio legal de 2022 integró categorías antes distintas. En la serie comparable de hechos con penetración, Interior registró 2.744 en 2018 y 5.370 en 2025, +95,7 %. El total de agresiones comparables que recoge RTVE tampoco se triplica. Delitos registrados y victimización tienen coberturas diferentes.",
+    "refs": [
+      "interior",
+      "maldita",
+      "rtve",
+      "sex"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-015",
+    "party": "Frente Amplio",
+    "topic": "Empleo",
+    "minute": "1:07:50",
+    "claim": "El PP votó hasta cuatro veces contra subidas del SMI.",
+    "status": "Necesita contexto",
+    "detail": "El artículo 27 del Estatuto atribuye la fijación anual al Gobierno previa consulta. Los reales decretos de SMI se aprueban en el Consejo de Ministros. Para sostener que hubo cuatro votaciones sobre otras iniciativas relacionadas habría que identificar sus expedientes.",
+    "refs": [
+      "directiva",
+      "smi",
+      "rtve"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-016",
+    "party": "PP",
+    "topic": "Fiscalidad",
+    "minute": "1:07:09",
+    "claim": "La presión fiscal subió 2,9 en España y cayó 0,9 en la UE.",
+    "status": "Necesita contexto",
+    "detail": "El contraste con la Comisión encuentra +2,9 puntos en España al comparar medias de 2015–2019 y 2020–2024, y −0,2 puntos en la UE. Un porcentaje de variación y una diferencia en puntos porcentuales son magnitudes distintas.",
+    "refs": [
+      "maldita",
+      "fisc25"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-017",
+    "party": "PP",
+    "topic": "Familia y bienestar",
+    "minute": "1:07:34",
+    "claim": "Del 3 % al 20 % de los españoles se consideran de clase baja o pobre.",
+    "status": "Necesita contexto",
+    "detail": "Los barómetros consultados preguntan por clase percibida. La pregunta comenzó en 2019 y la ponderación cambió en 2023. Las respuestas difieren de pobreza monetaria o AROPE y el salto entre extremos no permite medir por sí solo un deterioro equivalente.",
+    "refs": [
+      "maldita",
+      "ecv",
+      "foessa"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-018",
+    "party": "PSOE",
+    "topic": "Pensiones",
+    "minute": "1:32:46",
+    "claim": "Alcanzar 50.000 millones en el Fondo de Reserva en 2030.",
+    "status": "Promesa",
+    "detail": "Registrar el valor del fondo al cierre de 2030, sus aportaciones, rendimientos y disposiciones. El indicador es un saldo patrimonial; la sostenibilidad requiere también proyectar ingresos y gasto.",
+    "refs": [
+      "debate",
+      "pens"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-019",
+    "party": "PP",
+    "topic": "Instituciones",
+    "minute": "1:35:04",
+    "claim": "En los gobiernos de Sánchez no hubo dimisiones.",
+    "status": "Incorrecta",
+    "detail": "Interpretado como afirmación general, hay contraejemplos comprobables, entre ellos las dimisiones de los ministros Màxim Huerta y Carmen Montón en 2018. Las causas y la relación con el caso discutido deben examinarse por separado.",
+    "refs": [
+      "rtve"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-020",
+    "party": "Vox",
+    "topic": "Inmigración",
+    "minute": "59:56",
+    "claim": "Desde 2011 se han marchado 1,2 millones de españoles.",
+    "status": "Necesita contexto",
+    "detail": "EFE cuenta 758.587 emigraciones de nacionales españoles entre 2011 y 2020 y 561.277 en 2021–2025 con la nueva estadística del INE. La suma aritmética supera 1,2 millones. Hay ruptura de fuente y se cuentan movimientos; las causas requieren evidencia adicional.",
+    "refs": [
+      "efecheck",
+      "mig",
+      "emig"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-021",
+    "party": "PP",
+    "topic": "Inmigración",
+    "minute": "2:08:35",
+    "claim": "La inmigración irregular ha aumentado un 40 %.",
+    "status": "Mayormente verdadera",
+    "detail": "Para las llegadas documentadas por vía marítima y terrestre hasta el 15 de noviembre, el incremento interanual publicado es del 39,4 %. El registro cubre entradas detectadas en frontera, con un corte de año parcial.",
+    "refs": [
+      "rtve"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-022",
+    "party": "PP",
+    "topic": "Inmigración",
+    "minute": "2:19:20",
+    "claim": "En Ceuta permanecen 15.000 migrantes.",
+    "status": "No verificable",
+    "detail": "Las estimaciones de los gobiernos ceutí y central recogidas por RTVE difieren. Para fijar el stock se requieren entradas, salidas y derivaciones conciliadas a la misma fecha.",
+    "refs": [
+      "rtve"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-023",
+    "party": "Frente Amplio",
+    "topic": "Inmigración",
+    "minute": "2:13:19",
+    "claim": "Las personas migrantes aportan un 10 % de recursos y gastan un 1 %.",
+    "status": "Sin evidencia suficiente",
+    "detail": "Faltan el año, el perímetro de ingresos y el de gasto. Una proporción de cotizaciones o de pensiones de jubilación no mide todos los impuestos ni el uso total de servicios públicos. Requiere estimación fiscal por edad y composición del hogar. La réplica inmediata del comentarista tampoco acredita el saldo contrario.",
+    "refs": [
+      "debate",
+      "mig"
+    ],
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "26N-024",
+    "party": "PP",
+    "topic": "Instituciones",
+    "minute": "2:30:50",
+    "claim": "Al final de cada legislatura gallega aumentaba el número de personas que le votaban.",
+    "status": "Incorrecta",
+    "detail": "En los comicios gallegos de 2009 y 2012 el PP pasó de 789.427 a 661.281 votos. Entre 2016 y 2020 también cayó el total. Los escaños y el número de votos tienen trayectorias diferentes.",
+    "refs": [
+      "rtve",
+      "galicia"
+    ],
+    "checked": "2026-11-27"
+  }
+]

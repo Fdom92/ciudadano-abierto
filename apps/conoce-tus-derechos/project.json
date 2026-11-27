@@ -1,0 +1,90 @@
+{
+  "name": "conoce-tus-derechos",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "ca",
+  "sourceRoot": "apps/conoce-tus-derechos/src",
+  "tags": [
+    "type:app"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/conoce-tus-derechos",
+        "browser": "apps/conoce-tus-derechos/src/main.ts",
+        "tsConfig": "apps/conoce-tus-derechos/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/conoce-tus-derechos/public"
+          }
+        ],
+        "styles": [
+          "apps/conoce-tus-derechos/src/styles.css"
+        ]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4213
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "conoce-tus-derechos:build:production"
+        },
+        "development": {
+          "buildTarget": "conoce-tus-derechos:build:development"
+        }
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": [
+        "build"
+      ],
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "conoce-tus-derechos:build",
+        "port": 4213,
+        "staticFilePath": "dist/apps/conoce-tus-derechos/browser",
+        "spa": true
+      }
+    }
+  }
+}

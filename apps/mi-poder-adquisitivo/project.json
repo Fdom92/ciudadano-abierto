@@ -1,0 +1,90 @@
+{
+  "name": "mi-poder-adquisitivo",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "ca",
+  "sourceRoot": "apps/mi-poder-adquisitivo/src",
+  "tags": [
+    "type:app"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/mi-poder-adquisitivo",
+        "browser": "apps/mi-poder-adquisitivo/src/main.ts",
+        "tsConfig": "apps/mi-poder-adquisitivo/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/mi-poder-adquisitivo/public"
+          }
+        ],
+        "styles": [
+          "apps/mi-poder-adquisitivo/src/styles.css"
+        ]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4205
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "mi-poder-adquisitivo:build:production"
+        },
+        "development": {
+          "buildTarget": "mi-poder-adquisitivo:build:development"
+        }
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": [
+        "build"
+      ],
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "mi-poder-adquisitivo:build",
+        "port": 4205,
+        "staticFilePath": "dist/apps/mi-poder-adquisitivo/browser",
+        "spa": true
+      }
+    }
+  }
+}

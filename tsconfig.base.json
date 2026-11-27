@@ -1,0 +1,27 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2022",
+    "module": "esnext",
+    "lib": ["es2022", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "paths": {
+      "@ca/ui": ["./libs/ui/src/index.ts"],
+      "@ca/calculators": ["./libs/calculators/src/index.ts"],
+      "@ca/search": ["./libs/search/src/index.ts"],
+      "@ca/data-access": ["./libs/data-access/src/index.ts"],
+      "@ca/storage": ["./libs/storage/src/index.ts"],
+      "@ca/utilities": ["./libs/utilities/src/index.ts"]
+    },
+    "strict": true
+  },
+  "exclude": ["node_modules", "tmp"]
+}
