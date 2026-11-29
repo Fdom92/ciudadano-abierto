@@ -3,6 +3,7 @@
 ## Decisiones de la persona responsable
 - Nx + Angular para todo.
 - Observatorio España se migra **completo** a Angular en V0.1, sin perder funcionalidades.
+- Los nuevos tipos de gráfica (barras pareadas, descomposición, escalones…) se construyen cuando haya series oficiales que los usen; no con datos de ejemplo.
 
 ## Hecho
 - Librerías con tests: `utilities`, `storage`, `data-access`, `calculators` (60 tests), `ui` (tema claro/oscuro, estructura común,
