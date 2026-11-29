@@ -33,7 +33,7 @@ preguntas concretas, sin orientar políticamente.
 
 ### Visualizaciones (componentes reutilizables en `libs/ui`)
 Líneas comparativas, barras simples y agrupadas, barras apiladas, distribución, antes/después, índice base 100,
-pirámide demográfica, brecha acumulada y tarjetas de cifra destacada. Responsive, accesibles (tabla equivalente y texto alternativo)
+pirámide demográfica, brecha acumulada y tarjetas de cifra destacada, más los diecinueve tipos del catálogo de la §4. Responsive, accesibles (tabla equivalente y texto alternativo)
 y exportables como imagen (SVG → PNG en el navegador, sin servicios externos).
 
 ### Arquitectura
@@ -74,37 +74,44 @@ Revisión de `data/historico.json`, `data/vivienda.json` y `data/cuentas.json` (
 Esta sesión en la nube no tiene acceso de red a Eurostat, INE, BOE, AEAT ni Seguridad Social (comprobado el 29/11/2026).
 Los análisis pendientes necesitan que `scripts/data/` incorpore esas series desde una máquina o un workflow de GitHub Actions con acceso.
 
-## 4. Material de referencia aportado
+## 4. Catálogo de tipos de gráfica (ejemplos aportados)
 
-La persona responsable aportó unos veinte gráficos de referencia (galería filtrable por etiquetas e infografías sobre pensiones,
-salarios, vivienda, fiscalidad e inmigración). Sirven como **referencia de formato**. Sus cifras (muchas son estimaciones,
-extrapolaciones o simulaciones para 2027–2050, o proceden de fuentes secundarias) **no** son datos verificados del proyecto y no se copian.
+La persona responsable aportó unos veinte gráficos como ejemplos del **tipo de gráfica útil para los usuarios**.
+Todos los tipos se incorporan al catálogo de componentes de `libs/ui`. Sus cifras (muchas son estimaciones, extrapolaciones
+o simulaciones para 2027–2050, o proceden de fuentes secundarias) **no** son datos del proyecto y no se copian;
+las imágenes tampoco se guardan en el repositorio, porque son de terceros.
 
-### Patrones que se adoptan (componente de `libs/ui` → análisis del catálogo)
+| # | Tipo de gráfica | Ejemplo aportado | Uso en el catálogo | Cómo se aplica el rigor |
+|---|-----------------|------------------|--------------------|-------------------------|
+| 1 | Galería de análisis con miniaturas y filtro por etiquetas | Galería de gráficos | Galería de Situación de España | Filtros por temática, fecha y tipo de valor |
+| 2 | Tarjeta de cifra destacada con titular y frase | Titulares «95,1 %», «6,10 millones», «10.147 M€» | Nivel 1 de todos los análisis | Cifra y frase generadas con plantilla a partir de los datos |
+| 3 | Barras «paso a paso» que muestran cómo cambia una comparación al acotar colectivos | Pensiones y salarios en 2027 | Pensión media frente a salario; salario medio frente a mediano | Cada paso declara su criterio y su fuente |
+| 4 | Tabla con barras de progreso y columnas antes/después/variación | Pensiones 2027 por clase | Pensiones por tipo y cuantía; revalorización | La columna simulada se rotula como tal |
+| 5 | Barras pareadas (% del número frente a % del coste) por tramo | ¿A dónde van los 10.147 M€? | Coste de la revalorización por tramo | Tramos y fuentes declarados |
+| 6 | Barras verticales con los últimos periodos en otro estilo | Inmigraciones brutas 2022–2026 | Cualquier serie con estimación o proyección final | El estilo distinto corresponde a la clase de valor |
+| 7 | Anillo de proporción | Residentes llegados 2022–2026 | Composición de un total en dos o tres partes | Si la parte es estimada, se marca |
+| 8 | Línea con área y valores rotulados | Variación del número de hogares | Series de nivel con pocos puntos | Si el eje no empieza en cero, se indica en la gráfica |
+| 9 | Panel de cifra «antes → después» + barra apilada de descomposición + tabla | Pensiones 2027: radiografía del incremento | Variación del gasto en pensiones (revalorización, número, efecto sustitución) | Solo con descomposición publicada o fórmula documentada |
+| 10 | Tarjetas de equivalencias de magnitud | Pensiones 2027: 10.000 M€ | Poner una cifra grande en relación con otras partidas | Se compara con partidas oficiales del presupuesto o de la serie de gasto, sin proponer alternativas («equivale al X % de…») |
+| 11 | Barras apiladas positivas y negativas con líneas de saldo | Activos netos y transferencias de la Seguridad Social | Fondo de reserva frente a deuda de la Seguridad Social | Fuente y método de cada componente; estimaciones marcadas |
+| 12 | Perfil por edad: barras apiladas por encima y por debajo de cero y línea del saldo neto | Gasto y impuestos por edad en 2050 | Proyección del gasto hasta 2050; ciclo vital | Proyección con método publicado |
+| 13 | Barras divergentes horizontales (variación en puntos) | Variación de la recaudación 2018–2025 | Evolución de la recaudación por impuesto (Eurostat `gov_10a_taxag`) | Colores neutros para el signo |
+| 14 | Línea de diferencia por nivel de renta | Incremento de la presión fiscal 2019 → 2026 | IRPF a igual salario real en distintos años | Parámetros verificados de cada año; euros constantes |
+| 15 | Curvas comparativas con punto seleccionable y calculadora | A igual salario real: más IRPF que en 2019 | IRPF y nómina por salario, conectado con `@ca/calculators` | Ídem; previsiones «por verificar» no se usan |
+| 16 | Paneles de índice base 100 con brecha sombreada y marcas de hechos | Salario frente a productividad, pensión, componentes y vivienda | Salarios e inflación, productividad, pensiones, vivienda | Mismo deflactor o explicado; marcas de hechos fechados con fuente |
+| 17 | Tarjetas de variación acumulada + líneas | El coste laboral sube, el neto real cae | Coste laboral, bruto y neto real | Titular descriptivo con periodo explícito |
+| 18 | Escalones de dos magnitudes con brecha anotada (meses pendientes) | Ahorras, pero cada vez estás más lejos | Ahorro acumulado frente a entrada necesaria | Simulación con supuestos editables y visibles |
+| 19 | Combinado: líneas de índice + barras acumuladas en segundo eje, con tramo simulado rayado y periodos sombreados | Vivienda y salarios en España | Hogares frente a viviendas, precio frente a salario | Ambas escalas rotuladas; la simulación, rayada y separada de los datos |
 
-| Patrón visto | Componente | Dónde encaja | Cautela |
-|--------------|------------|--------------|---------|
-| Titular con cifra grande + gráfica sencilla + fuentes y matices al pie | Tarjeta de cifra destacada + gráfica | Nivel 1 de todos los análisis | El titular se genera con plantilla a partir de los datos, nunca se escribe a mano |
-| Varias series en índice base 100 (p. ej., salario frente a productividad, pensión, vivienda) con la variación final rotulada | Líneas comparativas base 100 | Salarios e inflación, vivienda y salarios, pensiones y salarios, productividad | Mismo deflactor en las series que se comparan, o explicar si es distinto |
-| Zona sombreada entre dos series | Brecha acumulada | Hogares frente a viviendas; ahorro frente a entrada | La brecha es un cálculo propio: se rotula así |
-| Barras pareadas «% del número» frente a «% del coste» por tramo | Barras agrupadas | Coste de la revalorización por tramo de pensión | Tramos y fuentes declarados |
-| Barra apilada «¿de dónde viene el aumento?» con tabla | Barras apiladas / descomposición | Variación del gasto en pensiones (revalorización, número, efecto sustitución) | Solo con descomposición publicada o fórmula documentada |
-| Barras divergentes de variación en puntos de PIB | Barras simples con signo | Evolución de la recaudación por impuestos (Eurostat `gov_10a_taxag`, aún no está en `data/`) | Colores neutros para el signo: no se pinta la subida como buena o mala |
-| Anillo de proporción | Distribución | Composición de un total | Solo para dos o tres partes; si hay estimación, se marca |
-| Escalones de ahorro acumulado frente a capital exigido, con meses pendientes | Antes/después y brecha | Ahorro acumulado frente a entrada necesaria (con `@ca/calculators`) | Es una **simulación**: los supuestos (m², tasa de ahorro, entrada) son editables y visibles |
-| Curva de tipo efectivo de IRPF por salario en dos años, con punto seleccionable | Líneas comparativas interactivas | IRPF a igual salario real en distintos años | Necesita parámetros verificados de cada año; hoy solo los de 2026 |
-| Proyección rayada o con línea discontinua tras los datos observados | Clase de valor `proyeccion`/`simulacion` en todas las gráficas | Cualquier serie con proyección | La parte simulada nunca se dibuja igual que la observada |
-| Perfil por edad: gasto recibido frente a impuestos pagados | Pirámide / perfil por edad | Fase posterior (proyección del gasto hasta 2050) | Metodología compleja (cuentas de transferencias nacionales): solo con fuente que publique el reparto |
-
-### Lo que no se adopta
-- **Tramos sombreados por legislatura** o períodos con nombre político («1.ª legislatura de…»): sugieren atribución al gobierno.
-  Se pueden marcar hechos fechados y neutrales (entrada en vigor de una norma, inicio de la pandemia) desde una lista con fuente,
-  con la nota «marcar un hecho no implica que cause el cambio».
-- **Coste de oportunidad** («¿qué otras políticas podrían financiarse?»): elegir las alternativas es una opinión política.
-- **Titulares valorativos** («El coste laboral sube. El salario neto real cae.»): se prefiere la forma descriptiva y con periodo explícito.
-- **Ejes que no empiezan en cero** en barras; en líneas se permiten si se indica en la propia gráfica («escala desde…»).
-- **Doble eje vertical**: solo si no hay alternativa, y con ambas escalas rotuladas; preferible índice base 100 o dos paneles.
-- Proyecciones o extrapolaciones propias presentadas junto a datos oficiales sin distinguir la clase de valor.
+### Reglas transversales para todos los tipos
+- **Clase de valor siempre visible**: oficial, cálculo propio, estimación, proyección y simulación se dibujan distinto
+  (sólido, contorno, rayado y discontinuo) y se explican en la leyenda.
+- **Periodos y hechos marcados** (crisis, entrada en vigor de normas, mandatos o legislaturas): se permiten como contexto,
+  desde una lista fechada y con fuente, con la nota fija «marcar un periodo no implica que cause el cambio».
+  El sombreado es neutro, nunca en colores de partido.
+- **Titulares**: se generan desde los datos y con periodo explícito. Pueden ser directos, nunca atribuir causas.
+- **Ejes**: barras desde cero; en líneas, si el eje no empieza en cero, se indica. El doble eje lleva ambas escalas rotuladas.
+- **Exportación**: cada gráfica se descarga como imagen con título, fuentes, clase de valor y fecha incluidos.
 
 ### Series que piden estos ejemplos (no están en `data/`)
 INE ETCL (salario y coste laboral trimestral), IPC general, ECH/ECP y proyecciones de hogares, EPA, Contabilidad Nacional

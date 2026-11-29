@@ -14,7 +14,7 @@
 
 ## Pendiente, en este orden
 1. `libs/analysis`: motor declarativo de análisis interpretativos (ver `docs/OBSERVATORIO-ANALISIS.md`), con tests.
-2. `libs/ui`: cabecera, navegación, pie, tema claro/oscuro, gráficas (las nueve visualizaciones del encargo de análisis), tablas, estados y fuentes. Referencia visual: CSS de `legacy/`.
+2. `libs/ui`: cabecera, navegación, pie, tema claro/oscuro, gráficas (las visualizaciones del encargo y los 19 tipos de `docs/OBSERVATORIO-ANALISIS.md`, §4), tablas, estados y fuentes. Referencia visual: CSS de `legacy/`.
 3. `libs/search`: catálogo de herramientas y análisis, y búsqueda tolerante; portar `buscador.js` e `intenciones.js` con sus 27 consultas como tests.
 4. Migrar las 12 rutas de Observatorio: inicio, cuentas, politicas, electoral, contraste, datos, debate, programas,
    pactos, territorios, metodo, cuaderno. El cuaderno usa la clave local `oe-records`: hay que conservarla.
