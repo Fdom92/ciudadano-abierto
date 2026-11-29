@@ -1,0 +1,20 @@
+# Comprobación de cada cambio: tests, build y lint de todos los proyectos, y las 27 consultas del buscador original.
+name: Comprobación
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx nx run-many -t test build lint typecheck --output-style=static
+      - run: node legacy/observatorio-v10/scripts/test-search.mjs

@@ -1,0 +1,45 @@
+# Actualización de las series de Eurostat (data/historico.json). Se lanza a mano y propone los cambios en una pull request
+# para revisarlos antes de publicarlos; nunca sobrescribe la rama principal directamente.
+# Las demás colecciones necesitan ficheros de entrada descargados a mano (ver scripts/data/).
+name: Actualizar datos de Eurostat
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  eurostat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Descargar en una ruta temporal
+        run: python scripts/data/actualizar-series.py "$RUNNER_TEMP/historico.json"
+      - name: Validar antes de sustituir
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          nuevo = json.load(open(os.path.join(os.environ['RUNNER_TEMP'], 'historico.json')))
+          viejo = json.load(open('data/historico.json'))
+          ids_n = {s['id'] for s in nuevo['series']}
+          ids_v = {s['id'] for s in viejo['series']}
+          faltan = ids_v - ids_n
+          if faltan:
+              sys.exit('Faltan series en la descarga: ' + ', '.join(sorted(faltan)))
+          print('Series:', len(ids_n), '· no disponibles:', len(nuevo.get('unavailable', [])))
+          PY
+          cp "$RUNNER_TEMP/historico.json" data/historico.json
+      - name: Proponer los cambios
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet data/historico.json; then echo "Sin cambios"; exit 0; fi
+          rama="datos/eurostat-$(date +%Y%m%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$rama"
+          git commit -am "datos: actualizar series de Eurostat"
+          git push origin "$rama"
+          gh pr create --title "Actualizar series de Eurostat" --body "Actualización automática de data/historico.json. Revisa las revisiones de valores y las marcas de la fuente antes de fusionar." --head "$rama"
