@@ -1,20 +1,15 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
-import { NxWelcome } from './nx-welcome';
+import { appRoutes } from './app.routes';
 
-describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App, NxWelcome],
-    }).compileComponents();
-  });
-
-  it('should render title', async () => {
+describe('Mi Autónomo', () => {
+  it('muestra la estructura común con el nombre de la herramienta', async () => {
+    await TestBed.configureTestingModule({ imports: [App], providers: [provideRouter(appRoutes)] }).compileComponents();
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Welcome mi-autonomo'
-    );
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.ca-brand')?.textContent).toContain('Mi Autónomo');
+    expect(el.querySelector('main')).toBeTruthy();
   });
 });

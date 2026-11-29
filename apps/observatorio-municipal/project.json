@@ -22,9 +22,15 @@
           {
             "glob": "**/*",
             "input": "apps/observatorio-municipal/public"
+          },
+          {
+            "glob": "*.json",
+            "input": "data",
+            "output": "datos"
           }
         ],
         "styles": [
+          "libs/ui/src/styles/theme.css",
           "apps/observatorio-municipal/src/styles.css"
         ]
       },

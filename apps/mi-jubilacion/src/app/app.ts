@@ -1,13 +1,13 @@
-import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { CaShell, NavLink } from '@ca/ui';
 
 @Component({
-  imports: [NxWelcome, RouterModule],
   selector: 'ca-root',
-  templateUrl: './app.html',
-  styleUrl: './app.css',
+  imports: [RouterOutlet, CaShell],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<ca-shell appName="Mi Jubilación" tagline="Simulador de ahorro a largo plazo" [links]="links"><router-outlet /></ca-shell>`,
 })
 export class App {
-  protected title = 'mi-jubilacion';
+  protected readonly links: NavLink[] = [];
 }

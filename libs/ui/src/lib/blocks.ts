@@ -64,7 +64,7 @@ export class CaStat {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="ca-muted" aria-label="Fuentes">
-      <strong>Fuentes:</strong>
+      <strong>Fuentes:</strong>{{ ' ' }}
       @for (s of sources(); track s.label; let last = $last) {
         @if (s.url) {
           <a [href]="s.url" rel="noopener" target="_blank">{{ s.label }}</a>

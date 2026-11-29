@@ -184,3 +184,9 @@ export const AGUA_EMERGENCIA = {
   /** Objetivo de autosuficiencia de la UE: 72 horas. */
   diasAutosuficienciaUE: 3,
 } as const;
+
+/** Referencia para mostrar una fuente de parámetros, con su estado de verificación en el texto. */
+export function referenciaFuente(f: FuenteParametros): { label: string; url?: string } {
+  const estado = f.estado === 'pendiente-recomprobar' ? ' (pendiente de recomprobar)' : '';
+  return { label: f.titulo + estado, url: f.url };
+}

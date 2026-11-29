@@ -88,7 +88,7 @@ a.ca-card:hover { border-color: var(--ca-accent); }
 .ca-table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
 .ca-table th, .ca-table td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--ca-border); }
 .ca-table th { color: var(--ca-muted); background: var(--ca-surface-2); font-weight: 650; }
-.ca-table td.num, .ca-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.ca-table td.num, .ca-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ca-scroll { overflow-x: auto; }
 .ca-metric { font-size: 2rem; font-weight: 750; letter-spacing: -0.04em; line-height: 1.1; margin: 0.2rem 0; font-variant-numeric: tabular-nums; }
 details > summary { cursor: pointer; color: var(--ca-accent); font-weight: 600; }
