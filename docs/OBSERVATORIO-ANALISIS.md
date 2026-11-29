@@ -76,6 +76,37 @@ Los análisis pendientes necesitan que `scripts/data/` incorpore esas series des
 
 ## 4. Material de referencia aportado
 
-Las imágenes que aportó la persona responsable (galería filtrable por etiquetas, infografías de pensiones y salarios, inmigración)
-sirven como **referencia de formato**: pregunta o titular, cifra destacada, gráfica sencilla, nota de fuentes y matices.
-Sus cifras (incluidas simulaciones para 2027) **no** son datos verificados del proyecto y no se copian.
+La persona responsable aportó unos veinte gráficos de referencia (galería filtrable por etiquetas e infografías sobre pensiones,
+salarios, vivienda, fiscalidad e inmigración). Sirven como **referencia de formato**. Sus cifras (muchas son estimaciones,
+extrapolaciones o simulaciones para 2027–2050, o proceden de fuentes secundarias) **no** son datos verificados del proyecto y no se copian.
+
+### Patrones que se adoptan (componente de `libs/ui` → análisis del catálogo)
+
+| Patrón visto | Componente | Dónde encaja | Cautela |
+|--------------|------------|--------------|---------|
+| Titular con cifra grande + gráfica sencilla + fuentes y matices al pie | Tarjeta de cifra destacada + gráfica | Nivel 1 de todos los análisis | El titular se genera con plantilla a partir de los datos, nunca se escribe a mano |
+| Varias series en índice base 100 (p. ej., salario frente a productividad, pensión, vivienda) con la variación final rotulada | Líneas comparativas base 100 | Salarios e inflación, vivienda y salarios, pensiones y salarios, productividad | Mismo deflactor en las series que se comparan, o explicar si es distinto |
+| Zona sombreada entre dos series | Brecha acumulada | Hogares frente a viviendas; ahorro frente a entrada | La brecha es un cálculo propio: se rotula así |
+| Barras pareadas «% del número» frente a «% del coste» por tramo | Barras agrupadas | Coste de la revalorización por tramo de pensión | Tramos y fuentes declarados |
+| Barra apilada «¿de dónde viene el aumento?» con tabla | Barras apiladas / descomposición | Variación del gasto en pensiones (revalorización, número, efecto sustitución) | Solo con descomposición publicada o fórmula documentada |
+| Barras divergentes de variación en puntos de PIB | Barras simples con signo | Evolución de la recaudación por impuestos (Eurostat `gov_10a_taxag`, aún no está en `data/`) | Colores neutros para el signo: no se pinta la subida como buena o mala |
+| Anillo de proporción | Distribución | Composición de un total | Solo para dos o tres partes; si hay estimación, se marca |
+| Escalones de ahorro acumulado frente a capital exigido, con meses pendientes | Antes/después y brecha | Ahorro acumulado frente a entrada necesaria (con `@ca/calculators`) | Es una **simulación**: los supuestos (m², tasa de ahorro, entrada) son editables y visibles |
+| Curva de tipo efectivo de IRPF por salario en dos años, con punto seleccionable | Líneas comparativas interactivas | IRPF a igual salario real en distintos años | Necesita parámetros verificados de cada año; hoy solo los de 2026 |
+| Proyección rayada o con línea discontinua tras los datos observados | Clase de valor `proyeccion`/`simulacion` en todas las gráficas | Cualquier serie con proyección | La parte simulada nunca se dibuja igual que la observada |
+| Perfil por edad: gasto recibido frente a impuestos pagados | Pirámide / perfil por edad | Fase posterior (proyección del gasto hasta 2050) | Metodología compleja (cuentas de transferencias nacionales): solo con fuente que publique el reparto |
+
+### Lo que no se adopta
+- **Tramos sombreados por legislatura** o períodos con nombre político («1.ª legislatura de…»): sugieren atribución al gobierno.
+  Se pueden marcar hechos fechados y neutrales (entrada en vigor de una norma, inicio de la pandemia) desde una lista con fuente,
+  con la nota «marcar un hecho no implica que cause el cambio».
+- **Coste de oportunidad** («¿qué otras políticas podrían financiarse?»): elegir las alternativas es una opinión política.
+- **Titulares valorativos** («El coste laboral sube. El salario neto real cae.»): se prefiere la forma descriptiva y con periodo explícito.
+- **Ejes que no empiezan en cero** en barras; en líneas se permiten si se indica en la propia gráfica («escala desde…»).
+- **Doble eje vertical**: solo si no hay alternativa, y con ambas escalas rotuladas; preferible índice base 100 o dos paneles.
+- Proyecciones o extrapolaciones propias presentadas junto a datos oficiales sin distinguir la clase de valor.
+
+### Series que piden estos ejemplos (no están en `data/`)
+INE ETCL (salario y coste laboral trimestral), IPC general, ECH/ECP y proyecciones de hogares, EPA, Contabilidad Nacional
+(productividad y horas), pensión media (Seguridad Social), Eurostat `gov_10a_taxag` (recaudación por impuesto) y parámetros
+de IRPF y cotización de años anteriores. Todas necesitan acceso de red a las fuentes oficiales (véase «Bloqueos» en `docs/ESTADO.md`).
