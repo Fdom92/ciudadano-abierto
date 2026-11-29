@@ -30,12 +30,23 @@ export interface AnalysisSeries {
   unit: string;
 }
 
+export interface ChartSpec {
+  type: ChartKind;
+  title: string;
+  unit: string;
+  series?: AnalysisSeries[];
+  bars?: { label: string; value: number; kind?: ValueKind }[];
+  includeZero?: boolean;
+  digits?: number;
+}
+
 export interface AnalysisResult {
   /** Cifra principal del nivel 1. */
   headline: { value: string; label: string; kind: ValueKind };
   /** Interpretación breve generada a partir de los datos. */
   summary: string;
-  chart: { type: ChartKind; title: string; unit: string; series?: AnalysisSeries[]; bars?: { label: string; value: number; kind?: ValueKind }[] };
+  /** Gráficas del nivel 2 (la primera, simplificada, también en el nivel 1). Series de unidades distintas van en gráficas separadas. */
+  charts: ChartSpec[];
   /** Nivel 3: series originales con valores exactos. */
   evidence: AnalysisSeries[];
   /** Último periodo con dato en las series usadas. */
