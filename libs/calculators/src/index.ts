@@ -4,3 +4,7 @@ export * from './lib/nomina';
 export * from './lib/prestamo';
 export * from './lib/ahorro';
 export * from './lib/inflacion';
+export * from './lib/hogar';
+export * from './lib/presupuesto';
+export * from './lib/energia';
+export * from './lib/autonomo';
