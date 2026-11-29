@@ -22,9 +22,15 @@
           {
             "glob": "**/*",
             "input": "apps/observatorio-espana/public"
+          },
+          {
+            "glob": "*.json",
+            "input": "data",
+            "output": "datos"
           }
         ],
         "styles": [
+          "libs/ui/src/styles/theme.css",
           "apps/observatorio-espana/src/styles.css"
         ]
       },
