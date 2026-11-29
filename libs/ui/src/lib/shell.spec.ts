@@ -39,3 +39,33 @@ describe('componentes compartidos', () => {
     expect(localStorage.getItem('ca:tema')).toContain(document.documentElement.dataset['theme']);
   });
 });
+
+import { signal } from '@angular/core';
+import { CaNumber } from './fields';
+
+@Component({
+  imports: [CaNumber],
+  template: `<ca-number label="Importe" [(value)]="v" [min]="0" />`,
+})
+class NumberHost {
+  v = signal(10);
+}
+
+describe('campo numérico', () => {
+  it('acepta coma decimal, separador de miles y respeta el mínimo', async () => {
+    TestBed.configureTestingModule({ imports: [NumberHost] });
+    const f = TestBed.createComponent(NumberHost);
+    await f.whenStable();
+    const input = (f.nativeElement as HTMLElement).querySelector('input') as HTMLInputElement;
+    const set = (s: string) => {
+      input.value = s;
+      input.dispatchEvent(new Event('change'));
+    };
+    set('1.234,5');
+    expect(f.componentInstance.v()).toBe(1234.5);
+    set('-3');
+    expect(f.componentInstance.v()).toBe(0);
+    set('abc');
+    expect(f.componentInstance.v()).toBe(0);
+  });
+});
