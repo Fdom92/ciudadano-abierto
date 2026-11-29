@@ -38,6 +38,20 @@ export interface ChartSpec {
   bars?: { label: string; value: number; kind?: ValueKind }[];
   includeZero?: boolean;
   digits?: number;
+  /** Sombrea la brecha entre las dos primeras series. */
+  gap?: boolean;
+  /** Hechos fechados y neutrales; no implican causalidad. */
+  markers?: { label: string; text: string }[];
+  /** Sufijo de los valores de las barras (« %», « €»). */
+  suffix?: string;
+}
+
+/** Misma pregunta medida por otras fuentes, para contrastar. Cada fila indica su fuente. */
+export interface ContrastTable {
+  title: string;
+  columns: string[];
+  rows: { label: string; values: string[]; source?: SourceRef }[];
+  note?: string;
 }
 
 export interface AnalysisResult {
@@ -47,6 +61,10 @@ export interface AnalysisResult {
   summary: string;
   /** Gráficas del nivel 2 (la primera, simplificada, también en el nivel 1). Series de unidades distintas van en gráficas separadas. */
   charts: ChartSpec[];
+  /** Contraste con otras fuentes (nivel 2). */
+  contrasts?: ContrastTable[];
+  /** Matices para interpretar la comparación sin sacar conclusiones erróneas. */
+  notes?: string[];
   /** Nivel 3: series originales con valores exactos. */
   evidence: AnalysisSeries[];
   /** Último periodo con dato en las series usadas. */

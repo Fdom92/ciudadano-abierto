@@ -66,7 +66,7 @@ export interface LineLayout {
   xTicks: { i: number; label: string }[];
 }
 
-export function lineLayout(series: ChartSeries[], box: Box = DEFAULT_BOX, includeZero = false): LineLayout {
+export function lineLayout(series: ChartSeries[], box: Box = DEFAULT_BOX, includeZero = false, maxXTicks = 8): LineLayout {
   const labels = unionLabels(series);
   const values = series.flatMap((s) => s.points.map((p) => p.value)).filter((v): v is number => v !== null && Number.isFinite(v));
   let lo = values.length ? Math.min(...values) : 0;
@@ -101,8 +101,8 @@ export function lineLayout(series: ChartSeries[], box: Box = DEFAULT_BOX, includ
     }
     return { name: s.name, d, dashed: !!s.kind && s.kind !== 'oficial' && s.kind !== 'calculo', dots };
   });
-  const step = Math.max(1, Math.ceil(labels.length / 8));
-  const xTicks = labels.map((label, i) => ({ i, label })).filter(({ i }) => i % step === 0 || i === labels.length - 1);
+  const step = Math.max(1, Math.ceil(labels.length / maxXTicks));
+  const xTicks = labels.map((label, i) => ({ i, label })).filter(({ i }) => (i % step === 0 && labels.length - 1 - i >= step / 2) || i === labels.length - 1);
   return { labels, ticks, x, y, paths, xTicks };
 }
 
@@ -127,4 +127,63 @@ export function barLayout(items: BarItem[], width = 720, labelWidth = 220, rowHe
     return { ...it, x: a, y: 8 + k * rowHeight, w: Math.max(1, b - a), h: rowHeight - 10, negative: it.value < 0, textX: it.value < 0 ? a - 6 : b + 6 };
   });
   return { bars, zero, height: 16 + items.length * rowHeight };
+}
+
+/** Caja con margen derecho para rotular cada serie al final de su línea (estilo infografía). */
+export const LABELLED_BOX: Box = { width: 680, height: 320, left: 52, right: 150, top: 26, bottom: 32 };
+
+export interface EndLabel {
+  index: number;
+  x: number;
+  y: number;
+  /** Posición vertical tras separar etiquetas que se solapan. */
+  ty: number;
+  value: number;
+}
+
+/** Etiquetas al final de cada serie, separadas al menos `gap` píxeles y dentro de la caja. */
+export function endLabels(layout: LineLayout, box: Box = LABELLED_BOX, gap = 30): EndLabel[] {
+  const out = layout.paths
+    .map((p, index) => {
+      const d = p.dots.at(-1);
+      return d ? { index, x: d.cx, y: d.cy, ty: d.cy, value: d.value } : null;
+    })
+    .filter((l): l is EndLabel => l !== null)
+    .sort((a, b) => a.y - b.y);
+  const top = box.top + 8;
+  const bottom = box.height - box.bottom - 4;
+  for (let i = 0; i < out.length; i++) {
+    out[i].ty = Math.max(out[i].y, top, i ? out[i - 1].ty + gap : -Infinity);
+  }
+  // Si la última se sale por abajo, se suben las etiquetas desde el final.
+  const last = out.at(-1);
+  if (last && last.ty > bottom) {
+    last.ty = bottom;
+    for (let i = out.length - 2; i >= 0; i--) out[i].ty = Math.max(top, Math.min(out[i].ty, out[i + 1].ty - gap));
+  }
+  return out.sort((a, b) => a.index - b.index);
+}
+
+/** Polígono del área entre dos series en los periodos con dato en ambas (brecha). Vacío si no hay al menos dos. */
+export function gapArea(layout: LineLayout, a: ChartSeries, b: ChartSeries): string {
+  const index = new Map(layout.labels.map((l, i) => [l, i]));
+  const vb = new Map(b.points.map((p) => [p.label, p.value]));
+  const both = a.points.filter((p) => p.value !== null && vb.get(p.label) != null);
+  if (both.length < 2) return '';
+  const top = both.map((p) => `${layout.x(index.get(p.label) ?? 0).toFixed(1)},${layout.y(p.value as number).toFixed(1)}`);
+  const bottom = [...both].reverse().map((p) => `${layout.x(index.get(p.label) ?? 0).toFixed(1)},${layout.y(vb.get(p.label) as number).toFixed(1)}`);
+  return 'M' + [...top, ...bottom].join('L') + 'Z';
+}
+
+export interface Marker {
+  /** Periodo del eje X donde se marca el hecho (debe existir en las series). */
+  label: string;
+  /** Hecho fechado y neutral, con su fuente en el texto que lo acompaña. */
+  text: string;
+}
+
+/** Posición X de cada hito presente en el eje. */
+export function markerPositions(layout: LineLayout, markers: Marker[]): { x: number; text: string }[] {
+  const index = new Map(layout.labels.map((l, i) => [l, i]));
+  return markers.filter((m) => index.has(m.label)).map((m) => ({ x: layout.x(index.get(m.label) ?? 0), text: m.text }));
 }

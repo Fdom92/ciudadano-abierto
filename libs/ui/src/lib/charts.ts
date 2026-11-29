@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, input, viewChild } from '@angular/core';
-import { formatNumber } from '@ca/utilities';
-import { BarItem, barLayout, ChartSeries, DEFAULT_BOX, lineLayout } from './chart-geometry';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, input, signal, viewChild } from '@angular/core';
+import { formatNumber, VALUE_KIND_LABEL } from '@ca/utilities';
+import { BarItem, barLayout, Box, ChartSeries, endLabels, gapArea, lineLayout, Marker, markerPositions } from './chart-geometry';
 
 const COLORS = ['var(--ca-s1)', 'var(--ca-s2)', 'var(--ca-s3)', 'var(--ca-s4)', 'var(--ca-s5)'];
 
@@ -50,36 +50,68 @@ export function downloadSvgAsPng(svg: SVGSVGElement, filename: string, title: st
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data);
 }
 
-/** Líneas comparativas. Los huecos no se rellenan y las series no oficiales se dibujan discontinuas. */
+/** Ancho real del contenedor, para que el texto de las gráficas tenga siempre el mismo tamaño en pantalla. */
+function observeWidth(el: HTMLElement, set: (w: number) => void): () => void {
+  if (typeof ResizeObserver === 'undefined') return () => undefined;
+  const ro = new ResizeObserver((entries) => set(Math.round(entries[0].contentRect.width)));
+  ro.observe(el);
+  return () => ro.disconnect();
+}
+
+/**
+ * Líneas comparativas al estilo de una infografía: cada serie se rotula al final de su línea con su último valor,
+ * se puede sombrear la brecha entre las dos primeras y marcar hechos fechados neutrales.
+ * Los huecos no se rellenan y las series no oficiales se dibujan discontinuas.
+ */
 @Component({
   selector: 'ca-line-chart',
+  host: { style: 'display:block' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <figure class="ca-figure" style="margin:0">
-      <ul class="ca-legend">
-        @for (p of layout().paths; track p.name; let i = $index) {
-          <li><i [style.background]="color(i)" [style.opacity]="p.dashed ? 0.6 : 1"></i>{{ p.name }}{{ p.dashed ? ' (no oficial)' : '' }}</li>
-        }
-      </ul>
-      <svg #svg class="ca-chart" [attr.viewBox]="'0 0 ' + box.width + ' ' + box.height" role="img" [attr.aria-label]="title() + '. La tabla siguiente contiene los valores.'">
+      <svg #svg class="ca-chart" [attr.viewBox]="'0 0 ' + box().width + ' ' + box().height" [attr.height]="box().height" role="img" [attr.aria-label]="title() + '. ' + resumen()">
         @for (t of layout().ticks; track t) {
-          <line class="grid" [attr.x1]="box.left" [attr.x2]="box.width - box.right" [attr.y1]="layout().y(t)" [attr.y2]="layout().y(t)" [class.zero]="t === 0" />
-          <text [attr.x]="box.left - 6" [attr.y]="layout().y(t) + 4" text-anchor="end">{{ fmt(t) }}</text>
+          <line class="grid" [attr.x1]="box().left" [attr.x2]="box().width - box().right" [attr.y1]="layout().y(t)" [attr.y2]="layout().y(t)" [class.zero]="t === 0" />
+          <text [attr.x]="box().left - 6" [attr.y]="layout().y(t) + 4" text-anchor="end">{{ fmt(t) }}</text>
         }
         @for (xt of layout().xTicks; track xt.i) {
-          <text [attr.x]="layout().x(xt.i)" [attr.y]="box.height - 12" text-anchor="middle">{{ xt.label }}</text>
+          <text [attr.x]="layout().x(xt.i)" [attr.y]="box().height - 10" text-anchor="middle">{{ xt.label }}</text>
+        }
+        @for (m of hitos(); track m.x) {
+          <line [attr.x1]="m.x" [attr.x2]="m.x" [attr.y1]="box().top - 4" [attr.y2]="box().height - box().bottom" stroke="var(--ca-muted)" stroke-dasharray="3 3" />
+          <text [attr.x]="m.x + 4" [attr.y]="box().top + 6" class="ca-marker">{{ m.text }}</text>
+        }
+        @if (area()) {
+          <path [attr.d]="area()" fill="var(--ca-s1)" fill-opacity="0.12" stroke="none" />
         }
         @for (p of layout().paths; track p.name; let i = $index) {
-          <path [attr.d]="p.d" fill="none" [attr.stroke]="color(i)" stroke-width="2.5" [attr.stroke-dasharray]="p.dashed ? '6 4' : null" />
+          <path [attr.d]="p.d" fill="none" [attr.stroke]="color(i)" stroke-width="3" stroke-linejoin="round" [attr.stroke-dasharray]="p.dashed ? '7 5' : null" />
           @for (d of p.dots; track d.label) {
-            <circle [attr.cx]="d.cx" [attr.cy]="d.cy" r="2.6" [attr.fill]="color(i)"><title>{{ p.name }} · {{ d.label }}: {{ fmt(d.value) }} {{ unit() }}</title></circle>
+            <circle [attr.cx]="d.cx" [attr.cy]="d.cy" [attr.r]="p.dots.length > 40 ? 0 : 3" [attr.fill]="color(i)"><title>{{ p.name }} · {{ d.label }}: {{ fmt(d.value) }} {{ unit() }}</title></circle>
           }
         }
+        @for (e of etiquetas(); track e.index) {
+          <circle [attr.cx]="e.x" [attr.cy]="e.y" r="5" [attr.fill]="color(e.index)" stroke="var(--ca-surface)" stroke-width="2" />
+          <text [attr.x]="e.x + 10" [attr.y]="e.ty - 2" class="ca-end-value" [attr.fill]="color(e.index)">{{ fmt(e.value) }}</text>
+          <text [attr.x]="e.x + 10" [attr.y]="e.ty + 12" class="ca-end-name">{{ corto(series()[e.index].name) }}</text>
+        }
       </svg>
-      <figcaption class="ca-muted">{{ unit() }}{{ ejeSinCero() ? ' · El eje vertical no empieza en cero.' : '' }}</figcaption>
+      <figcaption class="ca-muted">
+        <ul class="ca-legend" aria-hidden="true">
+          @for (p of layout().paths; track p.name; let i = $index) {
+            <li><i [style.background]="color(i)" [style.opacity]="p.dashed ? 0.6 : 1"></i>{{ p.name }}{{ p.dashed ? ' (' + kindText(i) + ')' : '' }}</li>
+          }
+        </ul>
+        {{ unit() }}{{ ejeSinCero() ? ' · El eje vertical no empieza en cero.' : '' }}
+      </figcaption>
     </figure>
-    <p><button type="button" class="ca-button secondary" (click)="download()">Descargar imagen</button></p>
-    <details>
+    @if (!compact()) {
+    <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+      <button type="button" class="ca-button secondary" (click)="download()">Descargar imagen</button>
+      <button type="button" class="ca-button secondary" (click)="csv()">Descargar datos (CSV)</button>
+    </p>
+    }
+    <details [class.ca-sr]="compact()">
       <summary>Ver los valores en una tabla</summary>
       <div class="ca-scroll">
         <table class="ca-table">
@@ -100,10 +132,27 @@ export class CaLineChart {
   readonly unit = input('');
   readonly includeZero = input(false);
   readonly digits = input(1);
+  /** Sombrea la diferencia entre las dos primeras series. */
+  readonly gap = input(false);
+  /** Hechos fechados y neutrales (no implican causalidad). */
+  readonly markers = input<Marker[]>([]);
+  /** Rotula cada serie al final de su línea. */
+  readonly labelEnds = input(true);
   /** Texto de pie para la imagen exportada (fuentes y fecha). */
   readonly footer = input('');
-  protected readonly box = DEFAULT_BOX;
-  protected readonly layout = computed(() => lineLayout(this.series(), this.box, this.includeZero()));
+  /** Versión de resumen: sin botones; la tabla queda solo para lectores de pantalla. */
+  readonly compact = input(false);
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly width = signal(680);
+  protected readonly box = computed<Box>(() => {
+    const w = Math.max(300, this.width());
+    const narrow = w < 520;
+    return { width: w, height: narrow ? 260 : 320, left: narrow ? 40 : 52, right: this.labelEnds() ? (narrow ? 96 : 150) : 16, top: this.markers().length ? 30 : 16, bottom: 30 };
+  });
+  protected readonly layout = computed(() => lineLayout(this.series(), this.box(), this.includeZero(), this.box().width < 520 ? 4 : 8));
+  protected readonly etiquetas = computed(() => (this.labelEnds() ? endLabels(this.layout(), this.box(), 30) : []));
+  protected readonly area = computed(() => (this.gap() && this.series().length > 1 ? gapArea(this.layout(), this.series()[0], this.series()[1]) : ''));
+  protected readonly hitos = computed(() => markerPositions(this.layout(), this.markers()));
   protected readonly ejeSinCero = computed(() => (this.layout().ticks[0] ?? 0) > 0);
   protected readonly rows = computed(() =>
     this.layout().labels.map((label) => ({
@@ -111,31 +160,69 @@ export class CaLineChart {
       values: this.series().map((s) => s.points.find((p) => p.label === label)?.value ?? null),
     })),
   );
+  /** Texto alternativo: último valor de cada serie. */
+  protected readonly resumen = computed(() =>
+    this.layout()
+      .paths.map((p) => {
+        const d = p.dots.at(-1);
+        return d ? `${p.name}: ${this.fmt(d.value)} en ${d.label}` : '';
+      })
+      .filter(Boolean)
+      .join('; ') + '. La tabla siguiente contiene todos los valores.',
+  );
   private readonly svg = viewChild.required<ElementRef<SVGSVGElement>>('svg');
+  private readonly destroyRef = inject(DestroyRef);
+  constructor() {
+    afterNextRender(() => {
+      const stop = observeWidth(this.host.nativeElement, (w) => w > 0 && this.width.set(w));
+      this.destroyRef.onDestroy(stop);
+    });
+  }
   protected color = (i: number) => COLORS[i % COLORS.length];
   protected fmt = (v: number) => formatNumber(v, this.digits());
+  protected corto = (s: string) => {
+    const max = this.box().width < 520 ? 13 : 22;
+    return s.length > max ? s.slice(0, max - 1) + '…' : s;
+  };
+  protected kindText = (i: number) => {
+    const k = this.series()[i]?.kind;
+    return k ? VALUE_KIND_LABEL[k].toLowerCase() : '';
+  };
   protected download(): void {
     downloadSvgAsPng(this.svg().nativeElement, slug(this.title()) + '.png', this.title(), this.footer() || 'Ciudadano Abierto');
+  }
+  protected csv(): void {
+    const head = ['periodo', ...this.series().map((s) => s.name)];
+    const lines = [head, ...this.rows().map((r) => [r.label, ...r.values.map((v) => (v === null ? '' : String(v).replace('.', ',')))])];
+    const text = '\ufeff' + lines.map((l) => l.map((c) => '"' + String(c).replaceAll('"', '""') + '"').join(';')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+    a.download = slug(this.title()) + '.csv';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 500);
   }
 }
 
 /** Barras horizontales con signo (variaciones, repartos). Colores neutros para positivo y negativo. */
 @Component({
   selector: 'ca-bar-chart',
+  host: { style: 'display:block' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <svg #svg class="ca-chart" [attr.viewBox]="'0 0 720 ' + layout().height" role="img" [attr.aria-label]="title() + '. La tabla siguiente contiene los valores.'">
+    <svg #svg class="ca-chart" [attr.viewBox]="'0 0 ' + ancho() + ' ' + layout().height" [attr.height]="layout().height" role="img" [attr.aria-label]="title() + '. La tabla siguiente contiene los valores.'">
       @for (b of layout().bars; track b.label) {
-        <text x="0" [attr.y]="b.y + b.h / 2 + 4">{{ b.label }}</text>
+        <text x="0" [attr.y]="b.y + b.h / 2 + 4" class="ca-bar-label">{{ corto(b.label) }}<title>{{ b.label }}</title></text>
         <rect [attr.x]="b.x" [attr.y]="b.y" [attr.width]="b.w" [attr.height]="b.h" rx="3"
           [attr.fill]="b.negative ? 'var(--ca-s2)' : 'var(--ca-s1)'" [attr.fill-opacity]="b.kind && b.kind !== 'oficial' && b.kind !== 'calculo' ? 0.45 : 1" />
-        <text [attr.x]="b.textX" [attr.y]="b.y + b.h / 2 + 4" [attr.text-anchor]="b.negative ? 'end' : 'start'">{{ fmt(b.value) }}</text>
+        <text [attr.x]="b.textX" [attr.y]="b.y + b.h / 2 + 5" [attr.text-anchor]="b.negative ? 'end' : 'start'" class="ca-bar-value">{{ fmt(b.value) }}{{ suffix() }}</text>
       }
       <line class="zero" [attr.x1]="layout().zero" [attr.x2]="layout().zero" y1="0" [attr.y2]="layout().height" />
     </svg>
     <p class="ca-muted">{{ unit() }}</p>
-    <p><button type="button" class="ca-button secondary" (click)="download()">Descargar imagen</button></p>
-    <details>
+    @if (!compact()) {
+      <p><button type="button" class="ca-button secondary" (click)="download()">Descargar imagen</button></p>
+    }
+    <details [class.ca-sr]="compact()">
       <summary>Ver los valores en una tabla</summary>
       <table class="ca-table">
         <thead><tr><th>Concepto</th><th class="num">Valor</th></tr></thead>
@@ -154,8 +241,25 @@ export class CaBarChart {
   readonly unit = input('');
   readonly digits = input(1);
   readonly footer = input('');
-  protected readonly layout = computed(() => barLayout(this.items()));
+  /** Texto tras cada valor, p. ej. « %» o « €». */
+  readonly suffix = input('');
+  readonly compact = input(false);
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly destroyRef = inject(DestroyRef);
+  protected readonly ancho = signal(720);
+  private readonly etiqueta = computed(() => (this.ancho() < 520 ? 120 : 230));
+  protected readonly layout = computed(() => barLayout(this.items(), this.ancho(), this.etiqueta(), 34));
   private readonly svg = viewChild.required<ElementRef<SVGSVGElement>>('svg');
+  constructor() {
+    afterNextRender(() => {
+      const stop = observeWidth(this.host.nativeElement, (w) => w > 0 && this.ancho.set(Math.max(300, w)));
+      this.destroyRef.onDestroy(stop);
+    });
+  }
+  protected corto = (t: string) => {
+    const max = Math.floor(this.etiqueta() / 7.2);
+    return t.length > max ? t.slice(0, max - 1) + '…' : t;
+  };
   protected fmt = (v: number) => formatNumber(v, this.digits());
   protected download(): void {
     downloadSvgAsPng(this.svg().nativeElement, slug(this.title()) + '.png', this.title(), this.footer() || 'Ciudadano Abierto');

@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { AnalysisCategory } from '@ca/analysis';
 import { CaNotice, CaPageHeader } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
-import { ANALYSES } from '../core/analyses';
+import { ANALYSES, sourcesFor } from '../core/analyses';
 import { AnalysisCard } from '../core/analysis-view';
 import { Serie } from '../core/data';
 import { useData } from '../core/use-data';
@@ -26,7 +26,7 @@ const KPI = ['crecimiento-real', 'paro-trimestral', 'sueldo-mediano', 'viv-termi
         <h2>{{ g.categoria }}</h2>
         <div class="ca-grid" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
           @for (a of g.destacados; track a.id) {
-            <ca-analysis-card [id]="a.id" [question]="a.question" [category]="a.title" [result]="a.result" />
+            <ca-analysis-card [id]="a.id" [question]="a.question" [category]="a.category" [result]="a.result" [sources]="a.fuentes" />
           }
         </div>
         @if (g.resto.length) {
@@ -69,7 +69,7 @@ export class InicioPage {
   protected readonly data = useData(['cuentas']);
   private readonly resultados = computed(() => {
     const d = this.data.value();
-    return d ? ANALYSES.map((a) => ({ ...a, result: a.status === 'publicado' ? (a.compute?.(d) ?? null) : null })) : [];
+    return d ? ANALYSES.map((a) => ({ ...a, result: a.status === 'publicado' ? (a.compute?.(d) ?? null) : null, fuentes: sourcesFor(a, d).map((f) => f.label).join(' · ') })) : [];
   });
   protected readonly grupos = computed(() => {
     const cats = [...new Set(this.resultados().map((a) => a.category))] as AnalysisCategory[];

@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CaLineChart, CaNotice, CaPageHeader, CaSources, CaStat } from '@ca/ui';
+import { CaLineChart, CaNotice, CaPageHeader, CaSources } from '@ca/ui';
 import { formatDate, VALUE_KIND_LABEL } from '@ca/utilities';
 import { ANALYSES, sourcesFor } from '../core/analyses';
-import { AnalysisChart } from '../core/analysis-view';
+import { AnalysisChart, AnalysisHero, ContrastView, NotesView } from '../core/analysis-view';
 import { useData } from '../core/use-data';
 
 @Component({
   selector: 'ca-analisis',
-  imports: [CaPageHeader, CaNotice, CaStat, CaSources, CaLineChart, RouterLink, AnalysisChart],
+  imports: [CaPageHeader, CaNotice, CaSources, CaLineChart, RouterLink, AnalysisChart, AnalysisHero, ContrastView, NotesView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (def(); as a) {
@@ -21,7 +21,7 @@ import { useData } from '../core/use-data';
       } @else if (resultado(); as r) {
         <section aria-labelledby="n1">
           <h2 id="n1" class="ca-sr">Resumen</h2>
-          <div class="ca-grid"><ca-stat [label]="r.headline.label" [value]="r.headline.value" [kind]="r.headline.kind" /></div>
+          <ca-analysis-hero [r]="r" />
           <p style="font-size:1.1rem">{{ r.summary }}</p>
         </section>
         <section aria-labelledby="n2">
@@ -29,18 +29,27 @@ import { useData } from '../core/use-data';
           @for (c of r.charts; track c.title) {
             <div class="ca-card" style="margin-bottom:1rem"><h3>{{ c.title }}</h3><ca-analysis-chart [chart]="c" [footer]="pie()" /></div>
           }
-          <h3>Cómo se calcula</h3>
-          <p>{{ a.method }}</p>
-          <h3>Limitaciones</h3>
-          <ul>
-            @for (l of a.limitations; track l) {
-              <li>{{ l }}</li>
-            }
-          </ul>
-          <p class="ca-muted">Mostrar dos indicadores juntos no implica que uno cause el otro. Los cambios de un indicador no se atribuyen automáticamente al gobierno de cada momento.</p>
+          @for (t of r.contrasts ?? []; track t.title) {
+            <ca-contrast [table]="t" />
+          }
+          @if (r.notes?.length) {
+            <ca-notes [notes]="r.notes!" />
+          }
+          <details class="ca-card" style="margin-top:1rem">
+            <summary>Cómo se calcula y limitaciones</summary>
+            <h3 style="margin-top:.8rem">Cómo se calcula</h3>
+            <p>{{ a.method }}</p>
+            <h3>Limitaciones</h3>
+            <ul>
+              @for (l of a.limitations; track l) {
+                <li>{{ l }}</li>
+              }
+            </ul>
+            <p class="ca-muted">Mostrar dos indicadores juntos no implica que uno cause el otro. Los cambios de un indicador no se atribuyen automáticamente al gobierno de cada momento.</p>
+          </details>
         </section>
         <section aria-labelledby="n3">
-          <h2 id="n3">Evidencias</h2>
+          <h2 id="n3">Datos de origen</h2>
           @if (r.evidence.length) {
             @for (e of r.evidence; track e.name) {
               <details class="ca-card" style="margin-bottom:.6rem">

@@ -32,3 +32,26 @@ describe('geometría de gráficas', () => {
     expect(b.bars[0].x).toBeCloseTo(b.zero, 6);
   });
 });
+
+import { endLabels, gapArea, LABELLED_BOX, markerPositions } from './chart-geometry';
+
+describe('rotulación estilo infografía', () => {
+  const series = [
+    { name: 'A', points: [{ label: '2020', value: 100 }, { label: '2021', value: 120 }] },
+    { name: 'B', points: [{ label: '2020', value: 100 }, { label: '2021', value: 119 }] },
+  ];
+  const l = lineLayout(series, LABELLED_BOX);
+  it('separa las etiquetas finales que se solapan', () => {
+    const e = endLabels(l, LABELLED_BOX, 30);
+    expect(e).toHaveLength(2);
+    expect(Math.abs(e[0].ty - e[1].ty)).toBeGreaterThanOrEqual(30);
+    expect(e[0].value).toBe(120);
+  });
+  it('dibuja el área de brecha solo con periodos comunes', () => {
+    expect(gapArea(l, series[0], series[1])).toMatch(/^M.*Z$/);
+    expect(gapArea(l, series[0], { name: 'C', points: [{ label: '2020', value: 1 }] })).toBe('');
+  });
+  it('sitúa solo los hitos que existen en el eje', () => {
+    expect(markerPositions(l, [{ label: '2021', text: 'x' }, { label: '1999', text: 'y' }])).toHaveLength(1);
+  });
+});

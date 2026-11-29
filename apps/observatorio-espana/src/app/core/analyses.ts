@@ -3,6 +3,7 @@ import { calcularNomina, COTIZACION_GENERAL_2026, IRPF_RETENCIONES_2026, referen
 import type { ObservatorioData } from '@ca/search';
 import { formatEur, formatNumber, formatPct } from '@ca/utilities';
 import { Serie } from './data';
+import { HITOS, OCDE, PENSIONES_LARGO_PLAZO, RECAUDACION } from './editorial';
 
 /**
  * Catálogo inicial de análisis (MVP, docs/OBSERVATORIO-ANALISIS.md §3).
@@ -13,6 +14,25 @@ const serie = (d: D, id: string): Serie | undefined => (d['all'] as Serie[] | un
 const pts = (s: Serie | undefined) => (s ? toPoints(s.labels, s.values) : []);
 const ref = (s: Serie | undefined) => (s ? [{ label: s.sourceLabel, url: s.sourceUrl }] : []);
 const n1 = (v: number) => formatNumber(v, 1);
+/** Último valor con dato de una serie (España o UE-27) con su periodo. */
+function ultimo(s: Serie | undefined, ue = false): { label: string; value: number } | null {
+  if (!s) return null;
+  const vals = ue ? (s.euValues ?? []) : s.values;
+  for (let i = s.labels.length - 1; i >= 0; i--) {
+    const v = vals[i];
+    if (typeof v === 'number' && Number.isFinite(v)) return { label: s.labels[i], value: v };
+  }
+  return null;
+}
+const fila = (label: string, s: Serie | undefined, digits = 1) => {
+  const es = ultimo(s);
+  const ue = ultimo(s, true);
+  return {
+    label,
+    values: [es ? formatNumber(es.value, digits) + ' (' + es.label + ')' : 'Sin dato', ue ? formatNumber(ue.value, digits) + ' (' + ue.label + ')' : '—', s?.unit ?? ''],
+    source: s ? { label: s.sourceLabel, url: s.sourceUrl } : undefined,
+  };
+};
 
 export const ANALYSES: AnalysisDefinition<D>[] = [
   {
@@ -51,7 +71,19 @@ export const ANALYSES: AnalysisDefinition<D>[] = [
       return {
         headline: { value: signedPct(b), label: `PIB real por habitante entre 2000 y ${last}`, kind: 'calculo' },
         summary: compareSentence('el PIB real', a, 'el PIB real por habitante', b, '2000', last),
-        charts: [{ type: 'indice-base-100', title: 'PIB real y PIB real por habitante', unit: 'Índice 2000 = 100 · cálculo propio con datos de Eurostat', series }],
+        charts: [{ type: 'indice-base-100', title: 'PIB real y PIB real por habitante', unit: 'Índice 2000 = 100 · cálculo propio con datos de Eurostat', series, gap: true, markers: HITOS }],
+        contrasts: [
+          {
+            title: 'España frente a la UE-27',
+            columns: ['Indicador', 'España', 'UE-27', 'Unidad'],
+            rows: [fila('Crecimiento real del PIB', serie(d, 'crecimiento-real')), fila('PIB real por habitante', serie(d, 'pib-real-habitante'), 0)],
+            note: 'Misma fuente y definición (Eurostat) para ambos territorios.',
+          },
+        ],
+        notes: [
+          'La zona sombreada es la distancia entre el crecimiento de la economía y el de la riqueza media por persona: se ensancha cuando la población crece.',
+          'Las caídas de 2009 y 2020 coinciden con la crisis financiera y la pandemia; marcar un hecho no implica que explique toda la variación.',
+        ],
         evidence: [
           { name: 'Crecimiento real del PIB', points: pts(serie(d, 'crecimiento-real')), kind: 'oficial', unit: '% anual' },
           { name: 'PIB real por habitante', points: pts(serie(d, 'pib-real-habitante')), kind: 'oficial', unit: '€ de 2020 por persona' },
@@ -94,7 +126,23 @@ export const ANALYSES: AnalysisDefinition<D>[] = [
       return {
         headline: { value: formatNumber(top.value, 1) + ' €', label: `de cada 100 € de gasto público fueron a ${top.label} en ${year}`, kind: 'calculo' },
         summary: `En ${year}, de cada 100 euros de gasto de las administraciones públicas, ${n1(bars[0].value)} se destinaron a ${bars[0].label}, ${n1(bars[1].value)} a ${bars[1].label} y ${n1(bars[2].value)} a ${bars[2].label}.`,
-        charts: [{ type: 'barras', title: `Cada 100 euros de gasto público en ${year}`, unit: `Euros de cada 100 · cálculo propio con Eurostat (${year})`, bars }],
+        charts: [{ type: 'barras', title: `Cada 100 euros de gasto público en ${year}`, unit: `Euros de cada 100 · cálculo propio con Eurostat (${year})`, bars, suffix: ' €' }],
+        contrasts: [
+          {
+            title: 'De dónde sale el dinero: recaudación tributaria de la AEAT',
+            columns: ['Impuesto', '2024', '2025', 'Variación'],
+            rows: RECAUDACION.rows.map(([n, a, b]) => ({
+              label: n,
+              values: [formatNumber(a, 0) + ' M€', formatNumber(b, 0) + ' M€', signedPct((b / a - 1) * 100)],
+              source: { label: 'AEAT · informe de recaudación, cuadro 1.2', url: RECAUDACION.source },
+            })),
+            note: RECAUDACION.note,
+          },
+        ],
+        notes: [
+          'El gasto de Eurostat incluye a todas las administraciones; la recaudación de la AEAT es solo una parte de los ingresos (faltan cotizaciones y tributos autonómicos y locales). No deben restarse entre sí.',
+          'Una partida mayor no significa por sí sola un servicio mejor o peor: depende de la población atendida y de los precios.',
+        ],
         evidence: funcs.map((s) => ({ name: s.name, points: toPoints(c.labels, s.values), kind: 'oficial', unit: 'millones € corrientes' })),
         period: year,
       };
@@ -137,8 +185,27 @@ export const ANALYSES: AnalysisDefinition<D>[] = [
               { name: 'Precio de la vivienda', points: only(precio, labels), kind: 'oficial', unit: 'Índice 2015 = 100' },
               { name: 'Renta neta media por hogar (índice)', points: only(renta, labels), kind: 'calculo', unit: 'Índice 2015 = 100' },
             ],
+            gap: true,
           },
           { type: 'lineas', title: 'Años de renta bruta para comprar una vivienda tipo', unit: 'Años de renta · Banco de España', series: [{ name: 'Años de renta', points: pts(anos), kind: 'oficial', unit: 'años' }] },
+        ],
+        contrasts: [
+          {
+            title: 'Otras mediciones del acceso a la vivienda',
+            columns: ['Indicador', 'España', 'UE-27', 'Unidad'],
+            rows: [
+              fila('Años de renta bruta para comprar una vivienda tipo', anos),
+              fila('Cuota teórica del primer año sobre la renta del hogar', serie(d, 'bde-esfuerzo'), 0),
+              fila('Variación anual del precio de compra (INE)', serie(d, 'ipv-nacional')),
+              fila('Inquilinos a precio de mercado con sobrecarga por el coste de la vivienda', serie(d, 'sobrecarga-alquiler-mercado')),
+            ],
+            note: 'Banco de España, INE y Eurostat miden cosas distintas (precio, esfuerzo financiero, sobrecarga). Coinciden en la dirección, no en la cifra.',
+          },
+        ],
+        notes: [
+          'La zona sombreada es la brecha acumulada entre precio y renta desde 2015.',
+          'Ambas series están en euros corrientes: la comparación no necesita descontar la inflación porque afecta a las dos.',
+          'La renta es por hogar, no por persona ni por salario: si los hogares son más pequeños, la renta por hogar crece menos.',
         ],
         evidence: [
           { name: 'Precios de compraventa de vivienda', points: pts(serie(d, 'precio-vivienda')), kind: 'oficial', unit: 'índice 2015 = 100' },
@@ -185,6 +252,20 @@ export const ANALYSES: AnalysisDefinition<D>[] = [
             ],
           },
         ],
+        contrasts: [
+          {
+            title: 'Qué dicen otras instituciones',
+            columns: ['Fuente', 'Medida', 'Valor', 'Tipo'],
+            rows: [
+              { label: 'Esta web', values: ['Cotizaciones / pensiones contributivas', v === null ? '—' : formatPct(v, 1) + ' (' + last + ')', 'Cálculo propio'], source: { label: cot.sourceLabel, url: cot.sourceUrl } },
+              { label: 'FEDEA', values: ['Cotizaciones / todo el gasto contributivo', 'Menos de 3/4', 'Estimación'], source: { label: 'FEDEA, noviembre de 2026', url: PENSIONES_LARGO_PLAZO.fedea } },
+              { label: 'AIReF', values: ['Gasto bruto en pensiones', PENSIONES_LARGO_PLAZO.gasto2025 + ' % del PIB (2025)', 'Dato'], source: { label: 'AIReF, mayo de 2026', url: PENSIONES_LARGO_PLAZO.airef } },
+              { label: 'AIReF', values: ['Gasto bruto en pensiones', formatNumber(PENSIONES_LARGO_PLAZO.gasto2050, 1) + ' % del PIB (2050)', 'Proyección'], source: { label: 'AIReF, mayo de 2026', url: PENSIONES_LARGO_PLAZO.airef } },
+            ],
+            note: 'Las cifras no se contradicen: cada una divide magnitudes distintas. La proyección de AIReF depende de sus supuestos.',
+          },
+        ],
+        notes: [PENSIONES_LARGO_PLAZO.fedeaTexto, 'El sistema recibe además transferencias del Estado; que las cotizaciones no cubran todo el gasto no implica impago de pensiones.'],
         evidence: [{ name: 'Cotizaciones respecto del gasto en pensiones', points: pts(cob), kind: 'calculo', unit: '%' }],
         period: last,
       };
@@ -221,7 +302,7 @@ export const ANALYSES: AnalysisDefinition<D>[] = [
         headline: { value: formatPct(ve, 1), label: `de la población de 16 años o más declaró necesidad médica sin cubrir por lista de espera (${le})`, kind: 'oficial' },
         summary: `El gasto público en salud fue del ${formatPct(vg, 1)} del PIB en ${lg}. En ${le}, el ${formatPct(ve, 1)} de la población declaró una necesidad de atención médica no cubierta por la lista de espera.`,
         charts: [
-          { type: 'lineas', title: 'Gasto público en salud', unit: '% del PIB', series: [{ name: 'Gasto público en salud', points: pts(g), kind: 'oficial', unit: '% del PIB' }] },
+          { type: 'lineas', title: 'Gasto público en salud', unit: '% del PIB', markers: HITOS, series: [{ name: 'España', points: pts(g), kind: 'oficial', unit: '% del PIB' }, { name: 'UE-27', points: toPoints(g.labels, g.euValues ?? []), kind: 'oficial', unit: '% del PIB' }] },
           {
             type: 'lineas', title: 'Necesidad de atención médica sin cubrir', unit: '% de la población de 16 años o más', includeZero: true,
             series: [
@@ -229,6 +310,18 @@ export const ANALYSES: AnalysisDefinition<D>[] = [
               ...(c ? [{ name: 'Por coste, distancia o espera', points: pts(c), kind: 'oficial' as const, unit: '%' }] : []),
             ],
           },
+        ],
+        contrasts: [
+          {
+            title: OCDE['Sanidad'].title + ' · España frente a la OCDE',
+            columns: ['Indicador', 'España', 'Media OCDE', 'Unidad'],
+            rows: OCDE['Sanidad'].rows.map(([l, es, oc, u]) => ({ label: l, values: [formatNumber(es, 1), formatNumber(oc, 1), u], source: { label: OCDE['Sanidad'].date, url: OCDE['Sanidad'].source } })),
+            note: OCDE['Sanidad'].note,
+          },
+        ],
+        notes: [
+          'España gasta menos por persona que la media de la OCDE y declara menos necesidades sin atender. Comparar gasto y resultados entre países no permite concluir qué causa qué.',
+          'La espera para una consulta concreta depende de cada comunidad autónoma; esta encuesta es una media nacional.',
         ],
         evidence: [],
         period: le,
@@ -271,6 +364,18 @@ export const ANALYSES: AnalysisDefinition<D>[] = [
               { name: 'Cotizaciones del trabajador', points: pct((x) => x.cotizacionAnual), kind: 'simulacion', unit: '%' },
             ],
           },
+        ],
+        contrasts: [
+          {
+            title: 'Otra forma de medirlo: la cuña fiscal de la OCDE',
+            columns: ['Indicador', 'España', 'Media OCDE', 'Unidad'],
+            rows: OCDE['Fiscalidad'].rows.map(([l, es, oc, u]) => ({ label: l, values: [formatNumber(es, 1), formatNumber(oc, 1), u], source: { label: OCDE['Fiscalidad'].date, url: OCDE['Fiscalidad'].source } })),
+            note: OCDE['Fiscalidad'].note,
+          },
+        ],
+        notes: [
+          'La simulación mide lo que se descuenta de la nómina del trabajador. La OCDE incluye también las cotizaciones de la empresa, por eso su porcentaje es mayor.',
+          'La retención es un pago a cuenta: la declaración de la renta puede salir a pagar o a devolver.',
         ],
         evidence: [],
         period: '2026',
