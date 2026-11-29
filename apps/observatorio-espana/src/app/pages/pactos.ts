@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { CaNotice, CaPageHeader, CaSelect, Option } from '@ca/ui';
 import { statusClass } from '../core/refs';
 import { useData } from '../core/use-data';
@@ -29,6 +29,7 @@ interface Compromiso {
       <div class="ca-grid">
         <ca-select label="Ámbito" [options]="territorios()" [(value)]="territorio" />
         <ca-select label="Estado" [options]="estados()" [(value)]="estado" />
+        <ca-select label="Tema" [options]="temas()" [value]="temaActual()" (valueChange)="temaSel.set($event)" />
       </div>
       <p class="ca-muted">{{ lista().length }} de {{ todos().length }} compromisos. La auditoría de compromisos es parcial.</p>
       @for (c of lista(); track c.title) {
@@ -58,6 +59,10 @@ interface Compromiso {
   `,
 })
 export class PactosPage {
+  readonly tema = input<string>();
+  protected readonly temaSel = signal<string | null>(null);
+  protected readonly temaActual = computed(() => this.temaSel() ?? this.tema() ?? 'todos');
+  protected readonly temas = computed(() => this.opts(this.todos().map((c) => c.topic), 'Todos los temas'));
   protected readonly data = useData();
   protected readonly todos = computed(() => (this.data.value()?.['compromisos']?.records as Compromiso[] | undefined) ?? []);
   protected readonly territorio = signal('todos');
@@ -65,6 +70,6 @@ export class PactosPage {
   private opts = (vals: string[], todos: string): Option<string>[] => [{ value: 'todos', label: todos }, ...[...new Set(vals)].map((v) => ({ value: v, label: v }))];
   protected readonly territorios = computed(() => this.opts(this.todos().map((c) => c.territory), 'Todos los ámbitos'));
   protected readonly estados = computed(() => this.opts(this.todos().map((c) => c.status), 'Todos los estados'));
-  protected readonly lista = computed(() => this.todos().filter((c) => (this.territorio() === 'todos' || c.territory === this.territorio()) && (this.estado() === 'todos' || c.status === this.estado())));
+  protected readonly lista = computed(() => this.todos().filter((c) => (this.territorio() === 'todos' || c.territory === this.territorio()) && (this.estado() === 'todos' || c.status === this.estado()) && (this.temaActual() === 'todos' || c.topic === this.temaActual())));
   protected cls = statusClass;
 }

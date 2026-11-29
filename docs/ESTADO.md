@@ -20,16 +20,19 @@
   de series oficiales), galería con filtros, niveles 1–3 en cada análisis, y el cuaderno con la clave `oe-records` de la V10.
 - Datasets en `data/` (idénticos a la v10); scripts de actualización en `scripts/data/` **aún no ejecutados** desde su nueva ubicación.
 
-### Funciones de la V10 que faltan por portar al Observatorio
-- Dinero público: detalle de gasto (ejecución, personal, contratos, cooperación, subvenciones) y «Tu bolsillo».
-- Resultados por tema: panel de resultados (`evaluacion.js`) y laboratorio fiscal.
-- Indicadores: selección de intervalo, marcas de acontecimientos, descarga CSV.
-- Programas: simulador del escenario presupuestario. Debate: búsqueda en la transcripción del pódcast.
-- Territorios: mapa de provincias, indicadores de la Comunidad de Madrid y fichas con paro, renta y deuda (hoy enlaza al Observatorio Municipal).
-- Preguntas sugeridas por sección (`ciudadano.js`). Metadatos de los 10 ficheros de `data/` que no están en `DATASETS`.
+### Observatorio: migración completada
+- Portadas todas las funciones de la V10: Dinero público (recaudación, ejecución, presupuestos, contratos, subvenciones,
+  altos cargos, cooperación, deuda, pensiones y Tu bolsillo), Indicadores (periodo, índice, UE, hitos, CSV, presidencias),
+  Resultados por tema (indicadores del ámbito y comparativa OCDE), Programas (búsqueda en los PDF y simulador presupuestario),
+  Debate (cobertura y transcripción), Territorios (mapa, jerarquía, renta, deuda, paro, indicadores de Madrid y compromisos),
+  preguntas guiadas por sección, panel de indicadores y Fuentes (cobertura, descargas e inventario de lecturas).
+- **No portado a propósito**: el laboratorio de la deducción del IRPF de 2026 (`calculator` en observatorio.js). Sus umbrales
+  (590,89 €, 20.048,45 €, 6.500 €) no están en `docs/PARAMETROS-VERIFICADOS.md`; se incorporará cuando se verifiquen en el BOE.
+- Gráficas al estilo infografía: etiquetas al final de cada línea, brecha sombreada, hitos fechados neutrales, CSV, ancho adaptable;
+  análisis con cifra destacada, contraste entre fuentes y matices para interpretar.
 
 ## Pendiente, en este orden
-1. Completar la migración del Observatorio (lista anterior) y ampliar el catálogo de análisis cuando haya series.
+1. Revisión de las gráficas con la persona responsable; ampliar el catálogo de análisis cuando haya series (nuevos tipos de gráfica de `docs/OBSERVATORIO-ANALISIS.md` §4 según se necesiten).
 2. Contenido verificado de Ayudas y Trámites; derechos del consumidor y del alquiler (requieren lectura del BOE).
 3. README y ROADMAP por app; prueba visual en móvil de todas las apps.
 4. Build conjunto, GitHub Pages, workflow de datos y PWA (service worker y manifiesto).
