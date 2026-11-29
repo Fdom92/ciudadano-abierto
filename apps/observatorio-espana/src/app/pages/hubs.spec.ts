@@ -59,3 +59,17 @@ describe('transcripción del debate', () => {
     expect(buscarFragmentos(p, 'a')).toEqual([]);
   });
 });
+
+import { buscarTerritorios } from './territorios';
+
+describe('buscador de territorios', () => {
+  const t = [
+    { key: 'ES', name: 'España', parent: '', level: 'Estado', population: {} },
+    { key: 'MU-28148', name: 'Torrejón de Ardoz', parent: 'PR-28', level: 'Municipio', population: {} },
+  ];
+  it('busca por nombre sin tildes o por código INE y propone ejemplos sin texto', () => {
+    expect(buscarTerritorios(t, 'torrejon').map((x) => x.key)).toEqual(['MU-28148']);
+    expect(buscarTerritorios(t, '28148')).toHaveLength(1);
+    expect(buscarTerritorios(t, '').map((x) => x.key)).toEqual(['ES', 'MU-28148']);
+  });
+});

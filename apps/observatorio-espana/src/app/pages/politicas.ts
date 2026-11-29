@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { ObsQuestions } from '../core/questions';
 import { CaCheckbox, CaNotice, CaPageHeader, CaSelect, Option } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
 import { Serie } from '../core/data';
@@ -9,10 +10,11 @@ import { useData } from '../core/use-data';
 
 @Component({
   selector: 'ca-politicas',
-  imports: [CaPageHeader, CaNotice, CaSelect, CaCheckbox, RouterLink],
+  imports: [ObsQuestions, CaPageHeader, CaNotice, CaSelect, CaCheckbox, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-page-header eyebrow="Gestión de gobiernos" title="Medidas y resultados" intro="Consulta qué medidas se adoptaron y qué resultados están documentados. Los indicadores de cada periodo son contexto: no miden efectos causales." />
+    <ca-obs-questions section="politicas" [all]="todasSeries()" />
     <div class="ca-grid">
       <a class="ca-card" routerLink="/contraste"><strong>Resultados por tema</strong><p class="ca-muted">Vivienda, empleo, sanidad, fiscalidad y los demás ámbitos.</p></a>
       <a class="ca-card" routerLink="/pactos"><strong>Promesas y pactos</strong><p class="ca-muted">Estado, plazos y resultados documentados de cada compromiso.</p></a>
@@ -87,6 +89,7 @@ export class PoliticasPage {
     const rec = (this.data.value()?.['compromisos']?.records ?? []) as { title: string; status: string; topic: string }[];
     return (COMPROMISOS_POR_GOBIERNO[this.actual()[0]] ?? []).map((i) => rec[i]).filter((r) => r && (this.tema() === 'Todos' || r.topic === this.tema()));
   });
+  protected readonly todasSeries = computed(() => (this.data.value()?.['all'] as Serie[]) ?? []);
   protected cls = statusClass;
   protected elegir(g: string): void {
     this.router.navigate([], { queryParams: { gobierno: g } });

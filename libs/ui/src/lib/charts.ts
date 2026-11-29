@@ -147,7 +147,10 @@ export class CaLineChart {
   protected readonly box = computed<Box>(() => {
     const w = Math.max(300, this.width());
     const narrow = w < 520;
-    return { width: w, height: narrow ? 260 : 320, left: narrow ? 40 : 52, right: this.labelEnds() ? (narrow ? 96 : 150) : 16, top: this.markers().length ? 30 : 16, bottom: 30 };
+    // Margen izquierdo según la etiqueta más larga del eje vertical (12 px ≈ 7 px por carácter).
+    const ticks = lineLayout(this.series(), { width: w, height: 320, left: 0, right: 0, top: 0, bottom: 0 }, this.includeZero()).ticks;
+    const largo = Math.max(...ticks.map((t) => this.fmt(t).length), 1);
+    return { width: w, height: narrow ? 260 : 320, left: Math.max(36, 12 + largo * 7), right: this.labelEnds() ? (narrow ? 96 : 150) : 16, top: this.markers().length ? 30 : 16, bottom: 30 };
   });
   protected readonly layout = computed(() => lineLayout(this.series(), this.box(), this.includeZero(), this.box().width < 520 ? 4 : 8));
   protected readonly etiquetas = computed(() => (this.labelEnds() ? endLabels(this.layout(), this.box(), 30) : []));
