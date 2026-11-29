@@ -76,7 +76,7 @@ export function downloadSvgAsPng(svg: SVGSVGElement, filename: string, title: st
           }
         }
       </svg>
-      <figcaption class="ca-muted">{{ unit() }}</figcaption>
+      <figcaption class="ca-muted">{{ unit() }}{{ ejeSinCero() ? ' · El eje vertical no empieza en cero.' : '' }}</figcaption>
     </figure>
     <p><button type="button" class="ca-button secondary" (click)="download()">Descargar imagen</button></p>
     <details>
@@ -104,6 +104,7 @@ export class CaLineChart {
   readonly footer = input('');
   protected readonly box = DEFAULT_BOX;
   protected readonly layout = computed(() => lineLayout(this.series(), this.box, this.includeZero()));
+  protected readonly ejeSinCero = computed(() => (this.layout().ticks[0] ?? 0) > 0);
   protected readonly rows = computed(() =>
     this.layout().labels.map((label) => ({
       label,

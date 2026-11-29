@@ -1,0 +1,125 @@
+import { ChangeDetectionStrategy, Component, computed, inject, input, resource, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { dataBaseUrl, DATASETS, fetchDataset } from '@ca/data-access';
+import { CaLineChart, CaNotice, CaPageHeader, CaSources, CaStat } from '@ca/ui';
+import { formatEur, formatNumber } from '@ca/utilities';
+import { buscarMunicipios, DeudaMunicipal, ParoMunicipal, puntos, RentaMunicipal, Territorio, ultimo } from './municipios';
+
+@Component({
+  selector: 'ca-home',
+  imports: [CaPageHeader, CaNotice, CaStat, CaLineChart, CaSources],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ca-page-header eyebrow="Municipios de España" title="¿Cómo está mi municipio?"
+      intro="Busca cualquier municipio y consulta su población, el paro registrado, la renta media y la deuda del ayuntamiento, con datos oficiales." />
+    @if (territorios.error()) {
+      <ca-notice kind="aviso"><p>No se pudieron cargar los datos de municipios. Comprueba la conexión y recarga la página.</p></ca-notice>
+    }
+    <label class="ca-field" style="max-width:32rem">
+      <span>Nombre del municipio</span>
+      <input type="search" autocomplete="off" placeholder="Ej.: Talavera de la Reina" [value]="q()" (input)="q.set($any($event.target).value)" [disabled]="!territorios.hasValue()" />
+    </label>
+    @if (!territorios.hasValue() && !territorios.error()) {
+      <p role="status">Cargando el directorio de municipios…</p>
+    }
+    @if (resultados().length) {
+      <ul class="ca-grid" style="list-style:none;padding:0;margin-top:.8rem" aria-label="Resultados">
+        @for (r of resultados(); track r.t.key) {
+          <li><button type="button" class="ca-card" style="width:100%;text-align:left;cursor:pointer" (click)="elegir(r.t.key)">
+            <strong>{{ r.t.name }}</strong><br /><span class="ca-muted">{{ r.provincia }}</span></button></li>
+        }
+      </ul>
+    } @else if (q().trim().length > 1 && territorios.hasValue()) {
+      <p class="ca-muted">No hay municipios con ese nombre.</p>
+    }
+
+    @if (municipio(); as m) {
+      <section aria-live="polite" style="margin-top:1.5rem">
+        <h2>{{ m.name }} <span class="ca-muted" style="font-weight:400">· {{ provincia() }}, {{ comunidad() }}</span></h2>
+        <div class="ca-grid">
+          <ca-stat [label]="'Población a 1 de enero de ' + (pob()?.[0] ?? '')" [value]="num(pob()?.[1])" kind="oficial" />
+          <ca-stat [label]="'Paro registrado · octubre de ' + (paroUlt()?.[0] ?? '')" [value]="paroTexto()" kind="oficial" />
+          <ca-stat [label]="'Renta neta media por habitante · ' + (rentaUlt()?.[0] ?? '')" [value]="eurOr(rentaUlt()?.[1])" kind="oficial" />
+          <ca-stat [label]="'Deuda viva del ayuntamiento · 31/12/' + (deudaUlt()?.[0] ?? '')" [value]="eurOr(deudaUlt()?.[1])"
+            [note]="notaDeuda()" kind="oficial" />
+        </div>
+        @if (!otros.hasValue() && !otros.error()) {
+          <p role="status">Cargando paro, renta y deuda…</p>
+        }
+        <div class="ca-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+          <div class="ca-card"><h3>Población</h3><ca-line-chart [title]="'Población de ' + m.name" unit="Personas a 1 de enero" [digits]="0" [series]="[{ name: 'Población', kind: 'oficial', points: puntosPob() }]" /></div>
+          @if (puntosParo().length) {
+            <div class="ca-card"><h3>Paro registrado (octubre)</h3><ca-line-chart [title]="'Paro registrado en ' + m.name" unit="Personas inscritas en octubre · los huecos son recuentos menores de 5" [digits]="0" [includeZero]="true" [series]="[{ name: 'Paro registrado', kind: 'oficial', points: puntosParo() }]" /></div>
+          }
+          @if (puntosDeuda().length) {
+            <div class="ca-card"><h3>Deuda viva del ayuntamiento</h3><ca-line-chart [title]="'Deuda viva del ayuntamiento de ' + m.name" unit="Euros a 31 de diciembre" [digits]="0" [includeZero]="true" [series]="[{ name: 'Deuda viva', kind: 'oficial', points: puntosDeuda() }]" /></div>
+          }
+        </div>
+        <h3>Qué significan estos datos</h3>
+        <ul class="ca-muted">
+          <li>{{ ds['paro-municipal'].limitations }}</li>
+          <li>{{ ds['renta-municipal'].limitations }}</li>
+          <li>{{ ds['deuda-municipal'].limitations }} La deuda por habitante divide la deuda a 31 de diciembre entre la población a 1 de enero del año siguiente.</li>
+        </ul>
+      </section>
+    }
+    <ca-sources [sources]="fuentes" updated="2026-11-27" updatedLabel="Datos incorporados" />
+  `,
+})
+export class HomePage {
+  /** Código del municipio en la URL (`?m=MU-28079`) para poder compartir la ficha. */
+  readonly m = input<string>();
+  private readonly router = inject(Router);
+  protected readonly ds = DATASETS;
+  protected readonly q = signal('');
+  protected readonly territorios = resource({ loader: () => fetchDataset<Territorio[]>('territorios', dataBaseUrl()) });
+  protected readonly otros = resource({
+    params: () => (this.m() ? true : undefined),
+    loader: async () => {
+      const [paro, deuda, renta] = await Promise.all([
+        fetchDataset<ParoMunicipal>('paro-municipal', dataBaseUrl()),
+        fetchDataset<DeudaMunicipal>('deuda-municipal', dataBaseUrl()),
+        fetchDataset<RentaMunicipal>('renta-municipal', dataBaseUrl()),
+      ]);
+      return { paro, deuda, renta };
+    },
+  });
+  private readonly porClave = computed(() => new Map((this.territorios.value() ?? []).map((t) => [t.key, t])));
+  protected readonly resultados = computed(() => buscarMunicipios(this.territorios.value() ?? [], this.q()));
+  protected readonly municipio = computed(() => {
+    const k = this.m();
+    return k ? this.porClave().get(k) : undefined;
+  });
+  private readonly prov = computed(() => this.porClave().get(this.municipio()?.parent ?? ''));
+  protected readonly provincia = computed(() => this.prov()?.name ?? '');
+  protected readonly comunidad = computed(() => this.porClave().get(this.prov()?.parent ?? '')?.name ?? '');
+  protected readonly pob = computed(() => ultimo(this.municipio()?.population));
+  protected readonly puntosPob = computed(() => puntos(this.municipio()?.population));
+  private readonly paro = computed(() => this.otros.value()?.paro.values[this.m() ?? '']);
+  protected readonly paroUlt = computed(() => ultimo(this.paro()));
+  protected readonly paroTexto = computed(() => {
+    const v = this.paroUlt()?.[1];
+    return v === undefined ? 'Sin dato' : typeof v === 'number' ? formatNumber(v, 0) : 'Menos de 5';
+  });
+  protected readonly puntosParo = computed(() => puntos(this.paro()));
+  private readonly deuda = computed(() => this.otros.value()?.deuda.values[this.m() ?? '']);
+  protected readonly deudaUlt = computed(() => ultimo(this.deuda()));
+  protected readonly puntosDeuda = computed(() => puntos(this.deuda()));
+  protected readonly deudaHab = computed(() => {
+    const d = this.deudaUlt();
+    const p = d ? this.municipio()?.population[String(Number(d[0]) + 1)] : undefined;
+    return d && p ? d[1] / p : null;
+  });
+  protected readonly rentaUlt = computed(() => ultimo(this.otros.value()?.renta[(this.m() ?? '').replace(/^MU-/, '')]));
+  protected readonly fuentes = (['territorios', 'paro-municipal', 'renta-municipal', 'deuda-municipal'] as const).flatMap((id) => DATASETS[id].sources);
+  protected elegir(key: string): void {
+    this.q.set('');
+    this.router.navigate([], { queryParams: { m: key } });
+  }
+  protected num = (v: number | undefined) => formatNumber(v, 0);
+  protected readonly notaDeuda = computed(() => {
+    const h = this.deudaHab();
+    return h === null ? '' : formatEur(h, 0) + ' por habitante (cálculo propio)';
+  });
+  protected eurOr = (v: number | undefined) => (v === undefined ? 'Sin dato' : formatEur(v, 0));
+}
