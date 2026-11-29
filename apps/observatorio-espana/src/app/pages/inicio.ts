@@ -1,22 +1,24 @@
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AnalysisCategory } from '@ca/analysis';
-import { CaNotice, CaPageHeader } from '@ca/ui';
+import { CaNotice, CaPageHeader, CaSparkCard } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
 import { ANALYSES, sourcesFor } from '../core/analyses';
 import { AnalysisCard } from '../core/analysis-view';
-import { Serie } from '../core/data';
+import { Serie, ultimoIndice } from '../core/data';
+import { GRUPOS } from '../core/preguntas';
+import { ObsQuestions } from '../core/questions';
 import { useData } from '../core/use-data';
 
-const KPI = ['crecimiento-real', 'paro-trimestral', 'sueldo-mediano', 'viv-terminadas', 'inflacion-armonizada', 'deuda-pib'];
 
 @Component({
   selector: 'ca-inicio',
-  imports: [CaPageHeader, CaNotice, RouterLink, AnalysisCard],
+  imports: [CaPageHeader, CaNotice, RouterLink, AnalysisCard, CaSparkCard, ObsQuestions],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-page-header eyebrow="Panorama nacional" title="Situación de España"
       intro="Análisis que relacionan varios indicadores oficiales para responder preguntas concretas. Cada uno muestra su método, sus limitaciones y los datos originales." />
+    <ca-obs-questions section="inicio" [all]="todas()" />
     @if (data.error()) {
       <ca-notice kind="aviso"><p>No se pudieron cargar los datos. Comprueba la conexión y recarga la página.</p></ca-notice>
     } @else if (!data.hasValue()) {
@@ -42,19 +44,29 @@ const KPI = ['crecimiento-real', 'paro-trimestral', 'sueldo-mediano', 'viv-termi
       }
       <p><a class="ca-button" routerLink="/analisis">Galería de todos los análisis</a></p>
 
-      <details class="ca-card" style="margin-top:1.5rem">
-        <summary>Indicadores individuales · último dato de cada serie</summary>
-        <div class="ca-grid" style="margin-top:1rem">
-          @for (s of kpis(); track s.id) {
-            <a class="ca-card" routerLink="/datos" [queryParams]="{ id: s.id }">
-              <span class="ca-muted">{{ s.name }}</span>
-              <div class="ca-metric">{{ ultimo(s) }}</div>
-              <small class="ca-muted">{{ s.unit }} · {{ s.labels.at(-1) }}</small>
-            </a>
+      <h2>Indicadores individuales</h2>
+      <p class="ca-muted">Último dato de cada serie oficial. Pulsa una cifra para ver su evolución, su fuente y compararla con la UE.</p>
+      @for (g of panel(); track g.titulo) {
+        <details class="ca-card" style="margin-bottom:.6rem">
+          <summary>{{ g.titulo }} ({{ g.destacados.length + g.resto.length }} indicadores)</summary>
+          <div class="ca-grid" style="margin-top:.8rem">
+            @for (s of g.destacados; track s.id) {
+              <a class="ca-card" routerLink="/datos" [queryParams]="{ id: s.id }"><ca-spark-card [label]="s.name" [value]="ultimo(s)" [note]="s.unit + ' · ' + periodo(s)" [values]="s.values" /></a>
+            }
+          </div>
+          @if (g.resto.length) {
+            <details>
+              <summary>Ver más ({{ g.resto.length }} indicadores)</summary>
+              <div class="ca-grid" style="margin-top:.8rem">
+                @for (s of g.resto; track s.id) {
+                  <a class="ca-card" routerLink="/datos" [queryParams]="{ id: s.id }"><ca-spark-card [label]="s.name" [value]="ultimo(s)" [note]="s.unit + ' · ' + periodo(s)" [values]="s.values" /></a>
+                }
+              </div>
+            </details>
           }
-        </div>
-        <p><a routerLink="/datos">Ver los {{ total() }} indicadores históricos</a></p>
-      </details>
+        </details>
+      }
+      <p><a routerLink="/datos">Todos los indicadores históricos ({{ total() }})</a></p>
 
       <h2>Explorar por tema</h2>
       <div class="ca-grid">
@@ -79,8 +91,26 @@ export class InicioPage {
       return { categoria, destacados, resto: todos.filter((a) => !destacados.includes(a)) };
     });
   });
-  protected readonly kpis = computed(() => KPI.map((id) => (this.data.value()?.['all'] as Serie[] | undefined)?.find((s) => s.id === id)).filter((s): s is Serie => !!s));
-  protected readonly total = computed(() => (this.data.value()?.['all'] as Serie[] | undefined)?.length ?? 0);
+  protected readonly todas = computed(() => (this.data.value()?.['all'] as Serie[] | undefined) ?? []);
+  protected readonly total = computed(() => this.todas().length);
+  /** Panel de indicadores de la V10: destacados y «ver más» por grupo, sin repetir series. */
+  protected readonly panel = computed(() => {
+    const all = this.todas();
+    const byId = (ids: string[]) => ids.map((id) => all.find((s) => s.id === id)).filter((s): s is Serie => !!s);
+    const asignadas = new Set(GRUPOS.flatMap(([, ids, , extra]) => [...ids, ...(extra ?? [])]));
+    return GRUPOS.map(([titulo, ids, temas, extra]) => ({
+      titulo,
+      destacados: byId(ids),
+      resto: [...byId(extra ?? []), ...all.filter((s) => temas.includes(s.topic) && !asignadas.has(s.id))],
+    }));
+  });
+  protected periodo(s: Serie): string {
+    const i = ultimoIndice(s.values);
+    return i < 0 ? '' : s.labels[i];
+  }
   protected readonly temas = computed(() => (this.data.value()?.['topics'] as string[] | undefined) ?? []);
-  protected ultimo = (s: Serie) => formatNumber(s.values.at(-1) ?? NaN, 1);
+  protected ultimo(s: Serie): string {
+    const i = ultimoIndice(s.values);
+    return i < 0 ? 'Sin dato' : formatNumber(s.values[i] as number, 2);
+  }
 }

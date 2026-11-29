@@ -147,3 +147,6 @@ details > summary { cursor: pointer; color: var(--ca-accent); font-weight: 600; 
 .ca-notes h3 { text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
 .ca-notes ol { margin: 0; padding-left: 1.2rem; }
 @media (max-width: 520px) { .ca-hero { flex-direction: column; align-items: flex-start; } .ca-hero-value { font-size: 2.1rem; } }
+.ca-questions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0 0 1.2rem; }
+.ca-questions .ca-eyebrow { width: 100%; }
+.ca-questions .ca-button[aria-expanded='true'] { background: var(--ca-accent); color: var(--ca-accent-text); }

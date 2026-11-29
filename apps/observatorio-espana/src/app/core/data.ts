@@ -48,3 +48,9 @@ export function legacyLink(href: string): { path: string; query: Record<string, 
   const path = !page || page === 'inicio' ? '/' : '/' + page;
   return { path, query: Object.fromEntries(new URLSearchParams(q ?? '')) };
 }
+
+/** Índice del último valor con dato (−1 si no hay ninguno). */
+export function ultimoIndice(values: (number | null | undefined)[]): number {
+  for (let i = values.length - 1; i >= 0; i--) if (typeof values[i] === 'number') return i;
+  return -1;
+}

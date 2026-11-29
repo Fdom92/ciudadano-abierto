@@ -84,3 +84,33 @@ export class CaSources {
   readonly updatedLabel = input('Revisado');
   protected readonly date = formatDate;
 }
+
+/** Tarjeta de indicador con minigráfica de los últimos datos (V10, `card`). */
+@Component({
+  selector: 'ca-spark-card',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <span class="ca-muted">{{ label() }}</span>
+    <div class="ca-metric">{{ value() }}</div>
+    <small class="ca-muted">{{ note() }}</small>
+    @if (path()) {
+      <svg viewBox="0 0 180 42" preserveAspectRatio="none" aria-hidden="true" style="width:100%;height:42px;display:block;margin-top:.4rem">
+        <polyline fill="none" stroke="var(--ca-s1)" stroke-width="2.4" stroke-linejoin="round" [attr.points]="path()" />
+      </svg>
+    }
+  `,
+})
+export class CaSparkCard {
+  readonly label = input.required<string>();
+  readonly value = input.required<string>();
+  readonly note = input('');
+  /** Valores recientes (se usan los 12 últimos con dato). */
+  readonly values = input<(number | null)[]>([]);
+  protected path(): string {
+    const v = this.values().filter((x): x is number => typeof x === 'number' && Number.isFinite(x)).slice(-12);
+    if (v.length < 2) return '';
+    const lo = Math.min(...v);
+    const hi = Math.max(...v);
+    return v.map((n, j) => `${(3 + (j * 174) / (v.length - 1)).toFixed(1)},${(38 - ((n - lo) / (hi - lo || 1)) * 32).toFixed(1)}`).join(' ');
+  }
+}
