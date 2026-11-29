@@ -44,8 +44,7 @@
 ## Pendiente, en este orden
 1. Datos: acceso a INE, Eurostat, Seguridad Social, BOE y AEAT para las series pendientes, recomprobar parámetros y contenido de Ayudas y Trámites.
 2. Revisión con la persona responsable de la interfaz por pilares y de las herramientas.
-3. Documentación de la sección 12 de la especificación.
-4. Decidir licencia y visibilidad del repositorio; activar Pages.
+3. Decidir licencia (falta `LICENSE`; el resto de la documentación de la sección 12 está escrita) y visibilidad del repositorio; activar Pages.
 
 ## Despliegue
 - Cada app se publica en `<sitio>/<app>/` con base relativa (`./`) y rutas con «#», así que funciona en cualquier subcarpeta.
