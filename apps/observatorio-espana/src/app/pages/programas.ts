@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, resource, signal } from '@angular/core';
 import { CaCheckbox, CaNotice, CaPageHeader, CaSelect, Option } from '@ca/ui';
-import { fold } from '@ca/utilities';
+import { fold, formatNumber } from '@ca/utilities';
 import { ObservatorioStore } from '../core/data';
+import { ESCENARIO_CE } from '../core/editorial';
 import { useData } from '../core/use-data';
 
 interface Propuesta {
@@ -26,6 +27,13 @@ const ALTERNATE: Record<string, string> = {
   PSOE: 'https://ep01.epimg.net/estaticos/arc/2026/11/elecciones/20261129_01_comparador_programas/documents/programa_psoe_29n.pdf',
   PP: 'https://ep01.epimg.net/estaticos/arc/2026/11/elecciones/20261129_01_comparador_programas/documents/programa_pp_29n.pdf',
 };
+
+/** Coste neto a cuatro años de una medida (V10): inicial + 4 × (gasto − ingreso − ahorro). */
+export function costeCuatroAnios(r: (number | null)[]): string {
+  if (r.length < 4 || r.some((v) => v === null || !Number.isFinite(v))) return 'Sin estimar';
+  const [ini, gasto, ingreso, ahorro] = r as number[];
+  return formatNumber(ini + 4 * (gasto - ingreso - ahorro), 0) + ' M€';
+}
 
 /** Páginas de un programa que contienen todos los términos (igual que la V10: término exacto o prefijo). */
 export function paginasCon(pages: string[][], query: string): number[] {
@@ -59,7 +67,7 @@ export function paginasCon(pages: string[][], query: string): number[] {
       </div>
       <h2>Comparar propuestas</h2>
       <div class="ca-grid">
-        <ca-select label="Tema" [options]="temas()" [(value)]="tema" />
+        <ca-select label="Tema" [options]="temas()" [value]="temaActual()" (valueChange)="temaSel.set($event)" />
         <fieldset class="ca-card" style="margin:0"><legend>Candidaturas</legend>
           @for (p of programas(); track p.party) {
             <ca-checkbox [label]="p.party" [value]="!ocultas().includes(p.party)" (valueChange)="alternar(p.party)" />
@@ -100,25 +108,57 @@ export function paginasCon(pages: string[][], query: string): number[] {
           <p role="status">Cargando el texto de los programas…</p>
         }
       }
+      <details class="ca-card" style="margin-top:1.2rem">
+        <summary>Escenario presupuestario común y simulador a cuatro años</summary>
+        <p>Comisión Europea, otoño de 2026. El cierre de 2025 y las previsiones se presentan por separado. Ingresos, gastos y saldo corresponden al conjunto de administraciones.</p>
+        <table class="ca-table"><thead><tr><th>Indicador</th><th class="num">2025 · observado</th><th class="num">2026 · previsión</th><th class="num">2027 · previsión</th></tr></thead>
+          <tbody>@for (r of ce.rows; track r[0]) {<tr><td>{{ r[0] }}</td><td class="num">{{ r[1] }}</td><td class="num">{{ r[2] }}</td><td class="num">{{ r[3] }}</td></tr>}</tbody></table>
+        <p>Introduce supuestos propios, en millones de euros. El coste inicial se aplica una vez; los otros tres importes se repiten cuatro años. Los extremos representan sensibilidades del lector. Para medidas sin memoria económica, deja el escenario sin estimar.</p>
+        <div class="ca-scroll"><table class="ca-table">
+          <thead><tr><th>Hipótesis</th><th>Inicial</th><th>Gasto anual</th><th>Ingreso adicional anual</th><th>Ahorro anual</th><th class="num">Coste neto 4 años</th></tr></thead>
+          <tbody>
+            @for (h of hipotesis; track h; let i = $index) {
+              <tr><th scope="row">{{ h }}</th>
+                @for (c of columnas; track c; let j = $index) {
+                  <td><input type="text" inputmode="decimal" style="width:6.5rem" [attr.aria-label]="h + ': ' + c" (change)="setEsc(i, j, $any($event.target).value)" /></td>
+                }
+                <td class="num">{{ costeNeto(escenarios()[i]) }}</td></tr>
+            }
+          </tbody>
+        </table></div>
+        <p class="ca-muted">Coste neto = inicial + 4 × (gasto − ingreso − ahorro). Una rebaja fiscal se introduce como ingreso negativo. Es una sensibilidad aritmética a precios constantes: no incorpora intereses, respuesta de los hogares ni cambios del PIB. Un préstamo movilizado y un gasto ejecutado requieren un tratamiento distinto.</p>
+        <p><a [href]="ce.source" target="_blank" rel="noopener">Comisión Europea · tablas 9.2 y 9.3</a></p>
+      </details>
     } @else {
       <p role="status">Cargando…</p>
     }
   `,
 })
 export class ProgramasPage {
+  protected readonly hipotesis = ['Conservadora', 'Central', 'Optimista'];
+  protected readonly columnas = ['inicial', 'gasto anual', 'ingreso anual', 'ahorro anual'];
   readonly partido = input<string>();
+  readonly tema = input<string>();
   private readonly store = inject(ObservatorioStore);
   protected readonly data = useData();
   protected readonly alternate = ALTERNATE;
   protected readonly programas = computed(() => (this.data.value()?.['programas']?.parties as Programa[] | undefined) ?? []);
-  protected readonly tema = signal('todos');
+  protected readonly temaSel = signal<string | null>(null);
+  protected readonly temaActual = computed(() => this.temaSel() ?? this.tema() ?? 'todos');
+  protected readonly ce = ESCENARIO_CE;
+  protected readonly escenarios = signal<(number | null)[][]>([[null, null, null, null], [null, null, null, null], [null, null, null, null]]);
+  protected setEsc(i: number, j: number, raw: string): void {
+    const v = raw.trim() === '' ? null : Number(raw.replace(',', '.'));
+    this.escenarios.update((e) => e.map((r, k) => (k === i ? r.map((x, l) => (l === j ? (Number.isFinite(v) ? v : null) : x)) : r)));
+  }
+  protected costeNeto = (r: (number | null)[]) => costeCuatroAnios(r);
   protected readonly ocultasSel = signal<string[] | null>(null);
   protected readonly ocultas = computed(() => this.ocultasSel() ?? (this.partido() ? this.programas().map((p) => p.party).filter((p) => p !== this.partido()) : []));
   protected readonly temas = computed<Option<string>[]>(() => [{ value: 'todos', label: 'Todos' }, ...[...new Set(this.programas().flatMap((p) => p.proposals.map((x) => x.topic)))].map((t) => ({ value: t, label: t }))]);
   protected readonly propuestas = computed(() =>
     this.programas()
       .filter((p) => !this.ocultas().includes(p.party))
-      .flatMap((p) => p.proposals.filter((x) => this.tema() === 'todos' || x.topic === this.tema()).map((x) => ({ party: p.party, url: p.url, p: x }))),
+      .flatMap((p) => p.proposals.filter((x) => this.temaActual() === 'todos' || x.topic === this.temaActual()).map((x) => ({ party: p.party, url: p.url, p: x }))),
   );
   protected readonly palabras = signal('');
   protected readonly paginas = resource({

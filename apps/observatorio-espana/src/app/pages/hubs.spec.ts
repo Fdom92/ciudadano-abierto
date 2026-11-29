@@ -38,3 +38,24 @@ describe('gasto por habitante y en euros constantes', () => {
     expect(r[2]).toBeNull();
   });
 });
+
+import { costeCuatroAnios } from './programas';
+
+describe('simulador presupuestario', () => {
+  it('aplica la fórmula de la V10 y exige los cuatro importes', () => {
+    expect(costeCuatroAnios([100, 50, 10, 5])).toBe('240 M€');
+    expect(costeCuatroAnios([100, null, 10, 5])).toBe('Sin estimar');
+  });
+});
+
+import { buscarFragmentos } from './debate';
+
+describe('transcripción del debate', () => {
+  it('localiza fragmentos con todos los términos como prefijo', () => {
+    const p: [string, string[]][] = [['0:10', ['pensiones', 'cotizaciones']], ['0:20', ['pensiones']]];
+    expect(buscarFragmentos(p, 'Pensión cotiza')).toEqual(['0:10']);
+    expect(buscarFragmentos(p, 'pension cotiza')).toEqual(['0:10']);
+    expect(buscarFragmentos(p, 'pensi')).toEqual(['0:10', '0:20']);
+    expect(buscarFragmentos(p, 'a')).toEqual([]);
+  });
+});
