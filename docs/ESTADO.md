@@ -32,16 +32,24 @@
 - Gráficas al estilo infografía: etiquetas al final de cada línea, brecha sombreada, hitos fechados neutrales, CSV, ancho adaptable;
   análisis con cifra destacada, contraste entre fuentes y matices para interpretar.
 
-## Pendiente, en este orden
-1. Revisión de las gráficas con la persona responsable; ampliar el catálogo de análisis cuando haya series (nuevos tipos de gráfica de `docs/OBSERVATORIO-ANALISIS.md` §4 según se necesiten).
-2. Contenido verificado de Ayudas y Trámites; derechos del consumidor y del alquiler (requieren lectura del BOE).
-3. README y ROADMAP por app; prueba visual en móvil de todas las apps.
-4. Build conjunto, GitHub Pages, workflow de datos y PWA (service worker y manifiesto).
-5. Documentación de la sección 12 de la especificación.
+## Hecho también (29/11/2026, tarde)
+- Observatorio reorganizado en 8 pilares (`docs/OBSERVATORIO-REVISION.md`); análisis publicados: 10 (paro y educación frente a
+  Europa, salarios frente a inflación y ocupación frente a horas incluidos); pendientes: pensiones frente a salarios y hogares frente a viviendas.
+- Formularios más sencillos en las calculadoras («Más opciones») y resultado primero en móvil.
+- Build conjunto (`npm run build:pages`) con datos una sola vez, PWA por app (manifiesto, service worker y funcionamiento sin conexión
+  probado) y servidor local (`npm run serve:pages`).
+- Workflows: comprobación en cada cambio, publicación manual en Pages y actualización manual de Eurostat por pull request.
+- README del proyecto y README y ROADMAP de cada app.
 
-## Diseño previsto para el despliegue
-- Cada app se compila con `baseHref` `/<repo>/<app>/` y rutas hash, para que las recargas funcionen en Pages.
-- Datos una sola vez en `/<repo>/datos/`; las apps los leen en `../datos/` (en desarrollo, `data/` como asset en `datos/`).
+## Pendiente, en este orden
+1. Datos: acceso a INE, Eurostat, Seguridad Social, BOE y AEAT para las series pendientes, recomprobar parámetros y contenido de Ayudas y Trámites.
+2. Revisión con la persona responsable de la interfaz por pilares y de las herramientas.
+3. Documentación de la sección 12 de la especificación.
+4. Decidir licencia y visibilidad del repositorio; activar Pages.
+
+## Despliegue
+- Cada app se publica en `<sitio>/<app>/` con base relativa (`./`) y rutas con «#», así que funciona en cualquier subcarpeta.
+- Datos una sola vez en `<sitio>/datos/`; el build añade `<meta name="ca-datos" content="../datos/">` (en desarrollo, `datos/` de la app).
 
 ## Bloqueos
 - La red de la sesión en la nube no llega a Eurostat, INE, BOE, AEAT ni Seguridad Social (29/11/2026):
