@@ -61,11 +61,11 @@ Revisión de `data/historico.json`, `data/vivienda.json` y `data/cuentas.json` (
 | # | Análisis | Series disponibles | Estado |
 |---|----------|--------------------|--------|
 | 1 | PIB frente a PIB real por habitante | `crecimiento-real` (Eurostat, 2000–2025), `pib-real-habitante` (€ de 2020) | **Viable**: índice base 100 de ambos; 2024–2025 provisionales (`p`) |
-| 2 | Salarios frente a inflación | Solo `inflacion-armonizada` | **Pendiente**: falta serie salarial oficial (INE, ETCL o EES) |
+| 2 | Salarios frente a inflación | `sueldo-mediano`, `sueldo-medio`, `mediana-real` (INE, EPA 2020–2025), `inflacion-armonizada` | **Publicado** (29/11/2026). Corrección: las series salariales estaban en `calidad.json` |
 | 3 | Precio de vivienda frente a salarios | `precio-vivienda` (índice), `bde-anos-renta`, `ecv-renta-hogar` | **Viable con otro título**: hay renta del hogar, no salario. «Precio de la vivienda frente a la renta de los hogares» |
 | 4 | Nuevos hogares frente a viviendas terminadas | `viv-terminadas` | **Pendiente**: falta serie de hogares (INE, Encuesta Continua de Hogares) |
 | 5 | Salario bruto frente a neto | `@ca/calculators` (parámetros 2026) | **Viable como simulación 2026**; la serie histórica necesita parámetros de otros años, sin verificar |
-| 6 | Ocupación frente a horas trabajadas | — | **Pendiente**: faltan ocupados y horas efectivas (INE EPA o Contabilidad Nacional) |
+| 6 | Ocupación frente a horas trabajadas | `ocupacion-trimestral`, `horas-efectivas` (INE, EPA 2002–2026) | **Publicado** (29/11/2026), tercer trimestre de cada año |
 | 7 | Pensiones frente a salarios | — | **Pendiente**: faltan pensión media (Seguridad Social) y salario medio y mediano (INE) |
 | 8 | Cotizaciones frente a gasto en pensiones | `ss-cotizaciones`, `ss-contributivas`, `ss-cobertura` | **Viable con reserva**: la recopilación procede de una fuente secundaria (todoloquepagas.com); conviene sustituirla por liquidaciones oficiales |
 | 9 | Cada 100 € de gasto público | `cuentas.json` (Eurostat COFOG `gov_10a_exp`, 2000–2025) | **Viable** |

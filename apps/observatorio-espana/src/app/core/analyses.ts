@@ -383,10 +383,71 @@ export const ANALYSES: AnalysisDefinition<D>[] = [
     },
   },
   {
-    id: 'salarios-inflacion', title: 'Salarios frente a inflación', question: '¿Han subido los salarios más que los precios?',
-    description: 'Comparará el salario medio y mediano en euros constantes con la inflación.', category: 'Economía y poder adquisitivo', datasets: [],
-    keywords: ['salarios', 'inflacion', 'sueldo real', 'poder adquisitivo'], method: '', limitations: [], sources: [], updated: '2026-11-27',
-    status: 'pendiente', dependency: 'Serie oficial de salarios (INE, Encuesta Trimestral de Coste Laboral o Encuesta de Estructura Salarial).',
+    id: 'salarios-inflacion',
+    title: 'Salarios frente a inflación',
+    question: '¿Han subido los salarios más que los precios?',
+    description: 'Compara la subida del salario mediano bruto con la de los precios (IPCA), ambas en índice 2020 = 100, y el salario mediano en euros constantes.',
+    category: 'Economía y poder adquisitivo',
+    featured: true,
+    datasets: ['historico', 'calidad'],
+    keywords: ['salarios', 'inflacion', 'sueldo real', 'poder adquisitivo', 'cobro mas', 'precios'],
+    method: 'Salario mediano y medio mensual bruto del empleo principal (INE, EPA). El nivel de precios se obtiene encadenando la inflación media anual armonizada de Eurostat desde 2020. El salario en euros de 2025 es la serie publicada en el proyecto (salario × inflación acumulada hasta 2025).',
+    limitations: [
+      'Son salarios brutos: no descuentan IRPF ni cotizaciones.',
+      'El IPCA es la inflación de una cesta media; la de cada hogar depende de en qué gasta.',
+      'La serie salarial de la EPA empieza en 2020 en el proyecto; no permite comparar con años anteriores.',
+    ],
+    sources: [],
+    updated: '2026-11-27',
+    status: 'publicado',
+    compute: (d) => {
+      const med = serie(d, 'sueldo-mediano');
+      const real = serie(d, 'mediana-real');
+      const precios = chainIndex(pts(serie(d, 'inflacion-armonizada')), '2020');
+      if (!med || !real) return null;
+      const sal = indexBase100(pts(med), '2020');
+      const labels = commonLabels(sal, precios);
+      const last = labels.at(-1);
+      if (!last) return null;
+      const cReal = change(pts(real), '2020', last) ?? 0;
+      const fila2 = (label: string, s: Serie | undefined, d0 = 0) => {
+        const a = s ? pts(s).find((p) => p.value !== null) : undefined;
+        const b = ultimo(s);
+        return { label, values: [a ? formatNumber(a.value as number, d0) + ' (' + a.label + ')' : '—', b ? formatNumber(b.value, d0) + ' (' + b.label + ')' : '—', s?.unit ?? ''], source: s ? { label: s.sourceLabel, url: s.sourceUrl } : undefined };
+      };
+      return {
+        headline: { value: signedPct(cReal), label: `salario mediano descontada la inflación entre 2020 y ${last}`, kind: 'calculo' },
+        summary: compareSentence('el salario mediano bruto', change(sal, '2020', last) ?? 0, 'los precios', change(precios, '2020', last) ?? 0, '2020', last),
+        charts: [
+          {
+            type: 'indice-base-100', title: 'Salario mediano y precios', unit: 'Índice 2020 = 100 · cálculo propio con INE y Eurostat', gap: true,
+            series: [
+              { name: 'Salario mediano bruto', points: only(sal, labels), kind: 'calculo', unit: 'Índice 2020 = 100' },
+              { name: 'Precios (IPCA)', points: only(precios, labels), kind: 'calculo', unit: 'Índice 2020 = 100' },
+            ],
+          },
+          { type: 'lineas', title: 'Salario mediano en euros de 2025', unit: 'Euros brutos al mes, a precios de 2025', series: [{ name: 'Salario mediano real', points: pts(real), kind: 'calculo', unit: '€ de 2025' }] },
+        ],
+        contrasts: [
+          {
+            title: 'Salario medio, mediano y mínimo',
+            columns: ['Indicador', 'Primer dato', 'Último dato', 'Unidad'],
+            rows: [fila2('Salario mediano mensual', med), fila2('Salario medio mensual', serie(d, 'sueldo-medio')), fila2('Salario mediano en euros de 2025', real), fila2('SMI bruto anual a jornada completa', serie(d, 'smi-anual'))],
+            note: 'El salario medio es mayor que el mediano porque los sueldos más altos elevan la media. La mediana divide a los asalariados en dos mitades.',
+          },
+        ],
+        notes: [
+          'La zona sombreada es la distancia entre salarios y precios: cuando la línea del salario va por debajo, el sueldo compra menos que en 2020.',
+          'La mitad de los asalariados cobra menos que el salario mediano: refleja mejor el sueldo típico que la media.',
+          'Que el salario real suba o baje no se debe atribuir por sí solo a una medida concreta: influyen convenios, composición del empleo y precios internacionales.',
+        ],
+        evidence: [
+          { name: 'Salario mediano mensual', points: pts(med), kind: 'oficial', unit: med.unit },
+          { name: 'Inflación armonizada', points: pts(serie(d, 'inflacion-armonizada')), kind: 'oficial', unit: '% anual' },
+        ],
+        period: last,
+      };
+    },
   },
   {
     id: 'hogares-viviendas', title: 'Nuevos hogares frente a viviendas terminadas', question: '¿Se construyen tantas viviendas como hogares se forman?',
@@ -395,10 +456,76 @@ export const ANALYSES: AnalysisDefinition<D>[] = [
     status: 'pendiente', dependency: 'Número de hogares (INE, Encuesta Continua de Hogares). Las viviendas terminadas ya están disponibles.',
   },
   {
-    id: 'ocupacion-horas', title: 'Ocupación frente a horas trabajadas', question: '¿Trabaja más gente o se trabajan más horas?',
-    description: 'Comparará el número de ocupados con las horas efectivas trabajadas.', category: 'Empleo', datasets: [],
-    keywords: ['empleo', 'ocupados', 'horas trabajadas', 'afiliados'], method: '', limitations: [], sources: [], updated: '2026-11-27',
-    status: 'pendiente', dependency: 'Ocupados y horas efectivas (INE, EPA o Contabilidad Nacional Trimestral).',
+    id: 'ocupacion-horas',
+    title: 'Ocupación frente a horas trabajadas',
+    question: '¿Trabaja más gente o se trabajan más horas?',
+    description: 'Compara el número de ocupados con el total de horas efectivas trabajadas, en el tercer trimestre de cada año, en índice 2002 = 100.',
+    category: 'Empleo',
+    featured: true,
+    datasets: ['calidad'],
+    keywords: ['empleo', 'ocupados', 'horas trabajadas', 'trabajo', 'jornada', 'afiliados'],
+    method: 'Ocupados y horas efectivas semanales por ocupado de la EPA (INE), tercer trimestre de cada año para comparar la misma estación. Horas totales = ocupados × horas por ocupado (cálculo propio). Ambas series en índice 2002 = 100.',
+    limitations: [
+      'Las horas efectivas incluyen a los ocupados que no trabajaron esa semana (vacaciones, bajas): no son las horas pagadas.',
+      'Los cambios de base poblacional y la metodología de 2021 afectan a la comparación de largo plazo.',
+      'Una persona con dos empleos cuenta una vez como ocupada.',
+    ],
+    sources: [],
+    updated: '2026-11-27',
+    status: 'publicado',
+    compute: (d) => {
+      const oc = serie(d, 'ocupacion-trimestral');
+      const hr = serie(d, 'horas-efectivas');
+      if (!oc || !hr) return null;
+      const t3 = (s: Serie) => pts(s).filter((p) => p.label.endsWith('T3')).map((p) => ({ label: p.label.slice(0, 4), value: p.value }));
+      const o = t3(oc);
+      const h = t3(hr);
+      const horasTot = o.map((p) => {
+        const x = h.find((q) => q.label === p.label)?.value;
+        return { label: p.label, value: p.value !== null && x != null ? p.value * x : null };
+      });
+      const io = indexBase100(o, '2002');
+      const ih = indexBase100(horasTot, '2002');
+      const labels = commonLabels(io, ih);
+      const last = labels.at(-1);
+      if (!last) return null;
+      const co = change(io, '2002', last) ?? 0;
+      const ch = change(ih, '2002', last) ?? 0;
+      const hIni = h.find((p) => p.label === '2002')?.value;
+      const hFin = h.find((p) => p.label === last)?.value;
+      return {
+        headline: { value: signedPct(co), label: `ocupados entre 2002 y ${last} (tercer trimestre)`, kind: 'calculo' },
+        summary: compareSentence('el número de ocupados', co, 'el total de horas trabajadas', ch, '2002', last) + (hIni && hFin ? ` Las horas por ocupado pasaron de ${n1(hIni)} a ${n1(hFin)} a la semana.` : ''),
+        charts: [
+          {
+            type: 'indice-base-100', title: 'Ocupados y horas trabajadas', unit: 'Índice 2002 = 100 · tercer trimestre · cálculo propio con la EPA', gap: true, markers: HITOS,
+            series: [
+              { name: 'Ocupados', points: only(io, labels), kind: 'calculo', unit: 'Índice 2002 = 100' },
+              { name: 'Horas trabajadas totales', points: only(ih, labels), kind: 'calculo', unit: 'Índice 2002 = 100' },
+            ],
+          },
+          { type: 'lineas', title: 'Horas efectivas semanales por ocupado', unit: 'Horas a la semana · tercer trimestre', markers: HITOS, series: [{ name: 'Horas por ocupado', points: h, kind: 'oficial', unit: 'horas' }] },
+        ],
+        contrasts: [
+          {
+            title: 'Otras medidas del empleo',
+            columns: ['Indicador', 'España', 'UE-27', 'Unidad'],
+            rows: [fila('Tasa de paro (EPA)', serie(d, 'paro-trimestral'), 2), fila('Tasa de empleo de 20 a 64 años', serie(d, 'empleo-2064')), fila('Asalariados con contrato temporal', serie(d, 'temporalidad-asalariada')), fila('Parcialidad no deseada', serie(d, 'parcialidad-involuntaria'))],
+            note: 'Más ocupados no implica más horas por persona: el empleo a tiempo parcial y las vacaciones cambian el total de horas.',
+          },
+        ],
+        notes: [
+          'La zona sombreada es la diferencia entre el crecimiento del número de personas ocupadas y el de las horas que trabajan en total.',
+          'Se compara siempre el tercer trimestre porque las vacaciones de verano cambian mucho las horas de un trimestre a otro.',
+          'La caída de horas en 2020 coincide con la pandemia; marcar un hecho no implica que explique toda la variación.',
+        ],
+        evidence: [
+          { name: 'Ocupación trimestral', points: pts(oc), kind: 'oficial', unit: oc.unit },
+          { name: 'Horas efectivas semanales por ocupado', points: pts(hr), kind: 'oficial', unit: hr.unit },
+        ],
+        period: last,
+      };
+    },
   },
   {
     id: 'pensiones-salarios', title: 'Pensiones frente a salarios', question: '¿Cómo se compara la pensión media con el salario medio?',
@@ -414,6 +541,8 @@ export function sourcesFor(a: AnalysisDefinition<D>, d: D): { label: string; url
   const ids: Record<string, string[]> = {
     'vivienda-renta': ['precio-vivienda', 'ecv-renta-hogar', 'bde-anos-renta'],
     'cotizaciones-pensiones': ['ss-cotizaciones', 'ss-contributivas'],
+    'salarios-inflacion': ['sueldo-mediano', 'mediana-real', 'inflacion-armonizada'],
+    'ocupacion-horas': ['ocupacion-trimestral', 'horas-efectivas'],
     'sanidad-resultados': ['gasto-sanidad', 'espera-medica', 'consulta-no-atendida'],
   };
   const seen = new Set<string>();
