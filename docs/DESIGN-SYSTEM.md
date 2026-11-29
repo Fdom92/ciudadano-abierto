@@ -7,7 +7,7 @@ Fuente única: `libs/ui/src/styles/theme.css` y los componentes de `@ca/ui`. Ref
 - **Lo imprescindible a la vista**: en formularios, el resto en «Más opciones»; en móvil, el resultado primero.
 - **Origen siempre visible**: fuentes al pie y clase de cifra (dato oficial, cálculo propio, estimación, proyección, simulación).
 - **Neutralidad visual**: paleta categórica sin asociación partidista; el signo de un valor no se pinta como bueno o malo.
-- **Accesible**: contraste AA, foco visible, tablas equivalentes a cada gráfica, `aria-live` en resultados, movimiento reducido.
+- **Accesible**: objetivo de contraste WCAG AA (pendiente de auditoría), foco visible, tablas equivalentes a cada gráfica, `aria-live` en resultados, movimiento reducido.
 
 ## Tokens
 Colores (`--ca-bg`, `--ca-surface`, `--ca-text`, `--ca-muted`, `--ca-accent`, `--ca-brand`, estados `ok`/`warn`/`bad`),
