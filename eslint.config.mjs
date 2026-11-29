@@ -9,7 +9,8 @@ export default [
         "**/dist",
         "**/vite.config.*.timestamp*",
         "**/vitest.config.*.timestamp*",
-        "apps/observatorio-espana-legacy/**"
+        "apps/observatorio-espana-legacy/**",
+        "legacy/**"
       ]
   },
   {
