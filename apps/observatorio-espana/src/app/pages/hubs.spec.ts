@@ -22,3 +22,19 @@ describe('cuaderno (compatibilidad con la V10)', () => {
     expect(leerCuaderno(st('{"claims":3}'))).toBeNull();
   });
 });
+
+import { escalarGasto } from './cuentas';
+
+describe('gasto por habitante y en euros constantes', () => {
+  const pob = new Map<string, number | null>([['2020', 1_000_000], ['2021', 2_000_000]]);
+  const inf = new Map<string, number | null>([['2021', 10]]);
+  it('convierte millones en euros por habitante', () => {
+    expect(escalarGasto(['2020', '2021'], [10, 20], 'habitante', pob, inf, '2021')).toEqual([10, 10]);
+  });
+  it('lleva a precios del último año y no rellena huecos', () => {
+    const r = escalarGasto(['2019', '2020', '2021'], [5, 10, null], 'real', pob, inf, '2021');
+    expect(r[0]).toBeNull();
+    expect(r[1]).toBeCloseTo(11, 10);
+    expect(r[2]).toBeNull();
+  });
+});

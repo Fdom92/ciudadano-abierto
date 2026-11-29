@@ -97,3 +97,38 @@ export const ESCENARIO_CE = {
     ['Inflación armonizada', '2,7 %', '3,9 %', '3,3 %'],
   ],
 };
+
+/** Cifras de ejecución y contratación de la V10 (cuentas.js), redondeadas por la fuente indicada en cada bloque. */
+export const DINERO = {
+  recaudacion2025: 325356,
+  recaudacionVariacion: 10.4,
+  creditoDefinitivo: 272500,
+  obligaciones: 263400,
+  pagado: 257000,
+  aumentoCredito: 23200,
+  contratosAdjudicados4T: 108835,
+  licitado3T: 35629,
+  licitado3TVar: 25.86,
+  adjudicado3T: 20163,
+  adjudicado3TVar: -6.48,
+  licitadores3T: 2.68,
+  licitadores2T: 2.81,
+  eventualesMinisterios: 987,
+  altosCargos2025: 90.69,
+  eventuales2025: 79.64,
+  bdns: 'https://www.infosubvenciones.es/bdnstrans/GE/es/concesiones',
+  contratacion: 'https://contrataciondelestado.es/',
+  retribucionesIndividuales: 'https://transparencia.gob.es/publicidad-activa/por-materias/altos-cargos/retribuciones',
+  prorroga2025: 'https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/Presupuestos/PGE/PresupuestosEjerciciosAnteriores/Paginas/Ejercicio2025.aspx',
+  retribuciones: {
+    source:
+      'https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%C3%91O%202025/Cuant%C3%ADas%20retributivas%20a%C3%B1o%202025.%20Real%20Decreto-ley%2014%202025%2C%20de%202%20de%20diciembre.pdf',
+    rows: [
+      ['Presidente del Gobierno', 95489.52],
+      ['Vicepresidente del Gobierno', 89750.76],
+      ['Ministro del Gobierno', 84249.6],
+      ['Presidente del Consejo de Estado', 95885.4],
+      ['Presidente del Consejo Económico y Social', 104752.32],
+    ] as [string, number][],
+  },
+};

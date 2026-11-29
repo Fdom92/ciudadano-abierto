@@ -150,3 +150,13 @@ details > summary { cursor: pointer; color: var(--ca-accent); font-weight: 600; 
 .ca-questions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0 0 1.2rem; }
 .ca-questions .ca-eyebrow { width: 100%; }
 .ca-questions .ca-button[aria-expanded='true'] { background: var(--ca-accent); color: var(--ca-accent-text); }
+.ca-detail { margin-bottom: .6rem; }
+.ca-detail > summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; list-style: none; color: var(--ca-text); }
+.ca-detail > summary::-webkit-details-marker { display: none; }
+.ca-detail > summary span { display: grid; gap: .15rem; }
+.ca-detail > summary small { color: var(--ca-muted); font-weight: 400; }
+.ca-detail > summary b { color: var(--ca-accent); text-align: right; white-space: nowrap; }
+.ca-detail[open] > summary { border-bottom: 1px solid var(--ca-border); padding-bottom: .6rem; margin-bottom: .6rem; }
+.ca-sources-row { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .88rem; }
+.ca-link { background: none; border: 0; padding: 0; color: var(--ca-accent); text-decoration: underline; cursor: pointer; text-align: left; }
+@media (max-width: 520px) { .ca-detail > summary { flex-direction: column; align-items: flex-start; } .ca-detail > summary b { text-align: left; white-space: normal; } }
