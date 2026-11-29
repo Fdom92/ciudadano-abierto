@@ -23,9 +23,13 @@ export interface Historico {
   unavailable: unknown[];
 }
 
-/** URL base de los datos publicados junto a la app (`<app>/datos/`). */
+/**
+ * URL base de los datos. En el sitio publicado (scripts/build-pages.mjs), la etiqueta
+ * `<meta name="ca-datos">` apunta a la carpeta compartida (`../datos/`); en desarrollo, `datos/` de la propia app.
+ */
 export function dataBaseUrl(): string {
-  return new URL('datos/', document.baseURI).href;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="ca-datos"]')?.content;
+  return new URL(meta || 'datos/', document.baseURI).href;
 }
 
 /** Serie como objeto año → valor, sin rellenar huecos. */
