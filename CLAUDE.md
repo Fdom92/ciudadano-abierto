@@ -1,23 +1,12 @@
-<!-- nx configuration start-->
-<!-- Leave the start & end comments to automatically receive updates. -->
+# Ciudadano Abierto
 
-# General Guidelines for working with Nx
+Monorepo Nx + Angular (zoneless, signals). Todo el contenido y la interfaz, en español.
 
-- For navigating/exploring the workspace, invoke the `nx-workspace` skill first - it has patterns for querying projects, targets, and dependencies
-- When running tasks (for example build, lint, test, e2e, etc.), always prefer running the task through `nx` (i.e. `nx run`, `nx run-many`, `nx affected`) instead of using the underlying tooling directly
-- Prefix nx commands with the workspace's package manager (e.g., `pnpm nx build`, `npm exec nx test`) - avoids using globally installed CLI
-- You have access to the Nx MCP server and its tools, use them to help the user
-- For Nx plugin best practices, check `node_modules/@nx/<plugin>/PLUGIN.md`. Not all plugins have this file - proceed without it if unavailable.
-- NEVER guess CLI flags - always check nx_docs or `--help` first when unsure
-
-## Scaffolding & Generators
-
-- For scaffolding tasks (creating apps, libs, project structure, setup), ALWAYS invoke the `nx-generate` skill FIRST before exploring or calling MCP tools
-
-## When to use nx_docs
-
-- USE for: advanced config options, unfamiliar flags, migration guides, plugin configuration, edge cases
-- DON'T USE for: basic generator syntax (`nx g @nx/react:app`), standard commands, things you already know
-- The `nx-generate` skill handles generator discovery internally - don't call nx_docs just to look up generator syntax
-
-<!-- nx configuration end-->
+- Especificación: `docs/ESPECIFICACION-V0.1.md`. Qué está hecho y qué falta: `docs/ESTADO.md`.
+- Cifras normativas: solo las de `docs/PARAMETROS-VERIFICADOS.md`. Nunca inventar datos, URLs ni requisitos legales.
+- Arranque en una máquina limpia: `npm ci`. Comprobación: `npx nx run-many -t test build`.
+- Ejecutar tareas con `npx nx ...`; consultar `--help` antes de usar una opción desconocida.
+- Datasets compartidos: `data/`. Librerías: `libs/` (`@ca/*`). Las apps no dependen entre sí.
+- `legacy/observatorio-v10/` es el original de Observatorio España, solo como referencia para la migración.
+  Su buscador se prueba con `node legacy/observatorio-v10/scripts/test-search.mjs` (27 consultas).
+- Commits pequeños; el repositorio debe compilar después de cada uno.

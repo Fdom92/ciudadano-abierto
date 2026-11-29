@@ -3,9 +3,8 @@
   "compilerOptions": {
     "isolatedModules": true,
     "noImplicitOverride": true,
-    "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
+    "noFallthroughCasesInSwitch": true
     "emitDecoratorMetadata": false,
     "module": "preserve"
   },
