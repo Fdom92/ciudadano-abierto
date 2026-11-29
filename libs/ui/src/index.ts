@@ -1,1 +1,4 @@
-export * from './lib/ui/ui';
+export * from './lib/shell';
+export * from './lib/blocks';
+export * from './lib/chart-geometry';
+export * from './lib/charts';
