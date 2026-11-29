@@ -165,3 +165,9 @@ details > summary { cursor: pointer; color: var(--ca-accent); font-weight: 600; 
 .ca-map path.activa { fill: var(--ca-accent); }
 .ca-map a:hover path, .ca-map a:focus path { fill: var(--ca-brand); }
 .ca-map text { font-size: 12px; fill: var(--ca-muted); }
+.ca-stack { display: grid; gap: 1.2rem; margin-bottom: 1.2rem; }
+.ca-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+a.ca-card.ca-pillar, .ca-pillar { display: grid; gap: .35rem; align-content: start; }
+.ca-pillar-q { font-size: 1.15rem; line-height: 1.25; }
+.ca-pillar-value { font-size: 2.1rem; font-weight: 800; color: var(--ca-accent); letter-spacing: -0.03em; line-height: 1.1; margin-top: .3rem; }
+.ca-pillar-go { margin-top: .4rem; color: var(--ca-accent); font-weight: 600; }

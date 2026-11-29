@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, input, resource, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, input, linkedSignal, resource } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CaLineChart, CaNotice, CaPageHeader, CaSelect, Option } from '@ca/ui';
 import { fold, formatNumber } from '@ca/utilities';
@@ -70,7 +70,7 @@ const puntos = (o: Record<string, number | string> | undefined) =>
   imports: [CaPageHeader, CaNotice, CaSelect, CaLineChart, RouterLink, ObsQuestions],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Territorios" title="Tu comunidad y tu municipio" intro="Población, deuda municipal, paro registrado, renta e indicadores autonómicos de cualquier territorio, con su fuente." />
+    <ca-page-header eyebrow="Tu territorio" title="¿Cómo está mi comunidad o mi municipio?" intro="Población, deuda municipal, paro registrado, renta e indicadores autonómicos de cualquier territorio, con su fuente." />
     <ca-obs-questions section="territorios" />
     @if (datos.error()) {
       <ca-notice kind="aviso"><p>No se pudieron cargar los datos territoriales.</p></ca-notice>
@@ -93,9 +93,9 @@ const puntos = (o: Record<string, number | string> | undefined) =>
               <ca-select label="Provincia" [options]="provincias()" [value]="provincia()?.key ?? ''" (valueChange)="ir($event || ca()?.key || 'ES')" />
               <ca-select label="Municipio" [options]="municipios()" [value]="it.key.startsWith('MU-') ? it.key : ''" (valueChange)="ir($event || provincia()?.key || 'ES')" />
               <label class="ca-field"><span>O busca por nombre o código INE</span>
-                <input type="search" placeholder="Ej.: Torrejón, Barcelona o 28148" (input)="q.set($any($event.target).value)" /></label>
+                <input type="search" placeholder="Ej.: Torrejón, Barcelona o 28148" [value]="consulta()" (input)="consulta.set($any($event.target).value)" /></label>
               <p class="ca-sources-row">@for (t of encontrados().slice(0, 30); track t.key) {<a [routerLink]="[]" [queryParams]="{ id: t.key }">{{ t.name }} · {{ t.level }}</a>}</p>
-              @if (q().trim()) {
+              @if (consulta().trim()) {
                 <p class="ca-muted">{{ encontrados().length }} coincidencias. Se muestran hasta 30.</p>
               }
             </div>
@@ -239,8 +239,10 @@ export class TerritoriosPage {
     { value: '', label: 'Seleccionar municipio' },
     ...(this.provincia() ? this.todos().filter((t) => t.parent === this.provincia()?.key && t.key.startsWith('MU-')).map((t) => ({ value: t.key, label: t.name })) : []),
   ]);
-  protected readonly q = signal('');
-  protected readonly encontrados = computed(() => buscarTerritorios(this.todos(), this.q()));
+  /** Texto de búsqueda; puede venir de la portada (`?q=`). */
+  readonly q = input<string>();
+  protected readonly consulta = linkedSignal(() => this.q() ?? '');
+  protected readonly encontrados = computed(() => buscarTerritorios(this.todos(), this.consulta()));
   protected readonly provinciasMapa = computed(() =>
     Object.entries(this.datos.value()?.mapa ?? {}).flatMap(([code, f]) => {
       const key = 'PR-' + code;

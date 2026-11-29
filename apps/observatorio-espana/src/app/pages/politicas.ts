@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ObsQuestions } from '../core/questions';
-import { CaCheckbox, CaNotice, CaPageHeader, CaSelect, Option } from '@ca/ui';
+import { CaBarChart, CaCheckbox, CaNotice, CaPageHeader, CaSelect, Option } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
 import { Serie } from '../core/data';
 import { COMPROMISOS_POR_GOBIERNO, corte, GOBIERNOS, ventana } from '../core/gobiernos';
@@ -10,20 +10,34 @@ import { useData } from '../core/use-data';
 
 @Component({
   selector: 'ca-politicas',
-  imports: [ObsQuestions, CaPageHeader, CaNotice, CaSelect, CaCheckbox, RouterLink],
+  imports: [CaBarChart, ObsQuestions, CaPageHeader, CaNotice, CaSelect, CaCheckbox, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Gestión de gobiernos" title="Medidas y resultados" intro="Consulta qué medidas se adoptaron y qué resultados están documentados. Los indicadores de cada periodo son contexto: no miden efectos causales." />
-    <ca-obs-questions section="politicas" [all]="todasSeries()" />
-    <div class="ca-grid">
-      <a class="ca-card" routerLink="/contraste"><strong>Resultados por tema</strong><p class="ca-muted">Vivienda, empleo, sanidad, fiscalidad y los demás ámbitos.</p></a>
-      <a class="ca-card" routerLink="/pactos"><strong>Promesas y pactos</strong><p class="ca-muted">Estado, plazos y resultados documentados de cada compromiso.</p></a>
-    </div>
+    <ca-page-header eyebrow="Gobierno y elecciones" title="¿Qué se prometió y qué se ha cumplido?"
+      intro="Promesas y pactos documentados, programas del 29-N y verificaciones del debate. No orientamos el voto ni comparamos partidos por recuentos." />
     @if (data.error()) {
       <ca-notice kind="aviso"><p>No se pudieron cargar los datos.</p></ca-notice>
     } @else if (data.hasValue()) {
-      <section class="ca-card">
-        <h2 style="margin-top:0">Explorar por presidencia</h2>
+      <section class="ca-card ca-infographic">
+        <header class="ca-infographic-head"><span class="ca-eyebrow">Promesas y pactos</span><span class="ca-eyebrow">Muestra documentada</span></header>
+        <h3 class="ca-infographic-title">¿En qué estado están los compromisos documentados?</h3>
+        <div class="ca-hero"><div class="ca-hero-value">{{ cumplidos() }} de {{ totalCompromisos() }}</div><div><p class="ca-hero-label">compromisos de la muestra constan como cumplidos</p><span class="ca-tag ca-kind">Cálculo propio reproducible</span></div></div>
+        <ca-bar-chart title="Compromisos documentados por estado" unit="Número de compromisos de la muestra" [digits]="0" [items]="porEstado()" [compact]="true" />
+        <div class="ca-notes"><h3>Matices para interpretarlo</h3><ol>
+          <li>Es una muestra de compromisos auditados de distintas administraciones y partidos, no el total de lo prometido.</li>
+          <li>El recuento no sirve para clasificar partidos: cada compromiso tiene alcance, plazo y competencias distintas.</li>
+        </ol></div>
+        <footer class="ca-infographic-foot"><span class="ca-muted">Cada estado se apoya en documentos fechados.</span><a routerLink="/pactos">Ver los compromisos y sus pruebas →</a></footer>
+      </section>
+      <div class="ca-grid" style="margin-top:1rem">
+        <a class="ca-card" routerLink="/programas"><strong>Programas del 29-N</strong><p class="ca-muted">Compara propuestas de las cuatro candidaturas, su coste y su ejecución, y busca en los programas completos.</p></a>
+        <a class="ca-card" routerLink="/debate"><strong>Verificaciones del debate</strong><p class="ca-muted">Afirmaciones contrastadas con datos y fuentes.</p></a>
+        <a class="ca-card" routerLink="/pactos"><strong>Promesas y pactos</strong><p class="ca-muted">Origen, plazo, hitos y resultado de cada compromiso.</p></a>
+        <a class="ca-card" routerLink="/cuaderno"><strong>Mi cuaderno</strong><p class="ca-muted">Guarda afirmaciones o compromisos que quieras seguir.</p></a>
+      </div>
+      <h2>Detalle y origen de los datos</h2>
+      <details class="ca-card">
+        <summary>Indicadores por presidencia</summary>
         <div role="group" aria-label="Presidencia" style="display:flex;gap:.5rem;flex-wrap:wrap">
           @for (g of gobiernos; track g[0]) {
             <button type="button" class="ca-button" [class.secondary]="g[0] !== actual()[0]" [attr.aria-pressed]="g[0] === actual()[0]" (click)="elegir(g[0])">{{ g[0] }}</button>
@@ -60,7 +74,8 @@ import { useData } from '../core/use-data';
         } @else {
           <p class="ca-muted">No hay compromisos estatales auditados para esta selección en la colección actual. No significa que no existieran medidas.</p>
         }
-      </section>
+      </details>
+      <p class="ca-muted" style="margin-top:1rem">A fecha de corte quedan por documentar las proclamaciones definitivas, la investidura y los pactos posteriores al 29-N.</p>
     } @else {
       <p role="status">Cargando…</p>
     }
@@ -90,6 +105,14 @@ export class PoliticasPage {
     return (COMPROMISOS_POR_GOBIERNO[this.actual()[0]] ?? []).map((i) => rec[i]).filter((r) => r && (this.tema() === 'Todos' || r.topic === this.tema()));
   });
   protected readonly todasSeries = computed(() => (this.data.value()?.['all'] as Serie[]) ?? []);
+  private readonly registros = computed(() => (this.data.value()?.['compromisos']?.records ?? []) as { status: string }[]);
+  protected readonly totalCompromisos = computed(() => this.registros().length);
+  protected readonly cumplidos = computed(() => this.registros().filter((r) => r.status === 'Cumplido').length);
+  protected readonly porEstado = computed(() => {
+    const c: Record<string, number> = {};
+    for (const r of this.registros()) c[r.status] = (c[r.status] ?? 0) + 1;
+    return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([label, value]) => ({ label, value, kind: 'calculo' as const }));
+  });
   protected cls = statusClass;
   protected elegir(g: string): void {
     this.router.navigate([], { queryParams: { gobierno: g } });

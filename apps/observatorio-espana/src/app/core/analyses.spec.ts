@@ -9,9 +9,9 @@ for (const n of ['historico', 'vivienda', 'calidad', 'cuentas']) d[n] = JSON.par
 d['all'] = ['historico', 'vivienda', 'calidad'].flatMap((n) => d[n].series);
 
 describe('catálogo de análisis', () => {
-  it('tiene los diez análisis del MVP con identificadores únicos', () => {
-    expect(ANALYSES).toHaveLength(10);
-    expect(new Set(ANALYSES.map((a) => a.id)).size).toBe(10);
+  it('incluye los diez análisis del MVP con identificadores únicos', () => {
+    expect(ANALYSES.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(ANALYSES.map((a) => a.id)).size).toBe(ANALYSES.length);
   });
   it.each(ANALYSES.map((a) => [a.id, a] as const))('%s cumple las reglas de publicación', (_, a) => {
     expect(validateDefinition({ ...a, sources: sourcesFor(a, d) } as never)).toEqual([]);

@@ -2,9 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, resource, 
 import { per100 } from '@ca/analysis';
 import { CaBarChart, CaLineChart, CaNotice, CaPageHeader, CaSelect, CaSources, Option } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
-import { Bolsillo } from '../core/bolsillo';
+import { ANALYSES, sourcesFor } from '../core/analyses';
+import { AnalysisCard } from '../core/analysis-view';
 import { ObservatorioStore, Serie, ultimoIndice } from '../core/data';
-import { DINERO, PENSIONES_LARGO_PLAZO, RECAUDACION } from '../core/editorial';
+import { DINERO, RECAUDACION } from '../core/editorial';
 import { GOBIERNOS } from '../core/gobiernos';
 import { ObsQuestions } from '../core/questions';
 import { useData } from '../core/use-data';
@@ -50,27 +51,26 @@ export function escalarGasto(labels: string[], values: (number | null)[], modo: 
 
 @Component({
   selector: 'ca-cuentas',
-  imports: [CaPageHeader, CaNotice, CaBarChart, CaLineChart, CaSelect, CaSources, Bolsillo, ObsQuestions, CuentasDetalle],
+  imports: [CaPageHeader, CaNotice, CaBarChart, CaLineChart, CaSelect, CaSources, ObsQuestions, CuentasDetalle, AnalysisCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Dinero público" title="¿Dónde va el dinero público?" intro="Ingresos, gasto consolidado y pagos del Estado, con la fuente de cada cifra." />
-    <ca-obs-questions section="cuentas" [all]="todas()" />
-    <nav class="ca-questions" aria-label="Secciones de dinero público">
-      @for (s of secciones; track s[0]) {
-        <a class="ca-button secondary" [href]="'#' + s[0]" (click)="$event.preventDefault(); ir(s[0])">{{ s[1] }}</a>
-      }
-    </nav>
+    <ca-page-header eyebrow="Dinero público" title="¿De dónde sale y a dónde va el dinero público?" intro="Impuestos, gasto por funciones y deuda; el detalle de contratos, subvenciones y altos cargos queda más abajo, con sus fuentes." />
     @if (data.error()) {
       <ca-notice kind="aviso"><p>No se pudieron cargar los datos.</p></ca-notice>
     } @else if (cuentas(); as c) {
-      <section id="ingresos">
-        <h2>Ingresos y gastos</h2>
-        <p class="ca-muted">Recaudación y distribución del gasto consolidado.</p>
+      @if (analisis(); as a) {
+        <ca-analysis-card [id]="a.id" [question]="a.question" category="Dinero público" [result]="a.result" [sources]="a.fuentes" />
+      }
+      <section id="ingresos" style="margin-top:1.2rem">
         <div class="ca-grid">
           <div class="ca-card"><span class="ca-muted">Recaudación de la AEAT · 2025</span><div class="ca-metric">{{ m(din.recaudacion2025) }}</div><small>+{{ n(din.recaudacionVariacion) }} % nominal interanual · <a [href]="rec.summary" target="_blank" rel="noopener">AEAT</a></small></div>
           <div class="ca-card"><span class="ca-muted">Gasto total · {{ anioValido() }}</span><div class="ca-metric">{{ m(total()) }}</div><small>Todas las administraciones</small></div>
-          <div class="ca-card"><span class="ca-muted">Pensiones contributivas · 2025</span><div class="ca-metric">{{ m(pen.pensionesContributivas2025) }}</div><small><a href="#pensiones" (click)="$event.preventDefault(); ir('pensiones')">Consultar financiación</a></small></div>
+          @for (s of finanzas('deuda').slice(0, 1); track s.s.id) {
+            <div class="ca-card"><span class="ca-muted">{{ s.label }} · {{ s.periodo }}</span><div class="ca-metric">{{ s.valor }} %</div><small>{{ s.s.sourceLabel }}</small></div>
+          }
         </div>
+        <ca-obs-questions section="cuentas" [all]="todas()" />
+        <h2>Detalle y origen de los datos</h2>
         <details class="ca-card ca-detail">
           <summary><span><strong>Recaudación por impuestos</strong><small>AEAT · ingresos tributarios 2025</small></span><b>{{ m(din.recaudacion2025) }}</b></summary>
           <p>Recaudación neta de devoluciones, millones de euros. No equivale a todos los ingresos de todas las administraciones.</p>
@@ -79,8 +79,8 @@ export function escalarGasto(labels: string[], values: (number | null)[], modo: 
           <p>{{ rec.note }}</p>
           <p><a [href]="rec.source" target="_blank" rel="noopener">Cuadro 1.2 · AEAT</a></p>
         </details>
-        <section class="ca-card" style="margin-top:1rem">
-          <h3>En qué se gasta</h3>
+        <details class="ca-card ca-detail">
+          <summary><span><strong>Explorar el gasto por año y partida</strong><small>Eurostat · gasto de todas las administraciones por funciones</small></span><b>{{ m(total()) }}</b></summary>
           <ca-select label="Año" [options]="anios()" [value]="anioValido()" (valueChange)="anio.set($event)" />
           <ca-bar-chart [title]="'Cada 100 euros de gasto público en ' + anioValido()" [unit]="'Euros de cada 100 · total ' + m(total())" [items]="reparto()" suffix=" €"
             [footer]="'Eurostat gov_10a_exp · Observatorio España'" />
@@ -104,12 +104,10 @@ export function escalarGasto(labels: string[], values: (number | null)[], modo: 
             <p class="ca-muted">Comparación descriptiva de ejercicios completos; los cambios no identifican efectos causales.</p>
           </details>
           <ca-sources [sources]="[{ label: 'Eurostat · gasto de las administraciones públicas por funciones (COFOG)', url: c.sourceUrl }]" />
-        </section>
+        </details>
       </section>
 
       <section id="destino">
-        <h2>Destino del dinero</h2>
-        <p class="ca-muted">Partidas, ejecución, contratos, subvenciones, altos cargos y cooperación.</p>
         @if (detalleGasto.value(); as d) {
           <ca-cuentas-detalle [d]="d" [abierto]="detalle()" />
         } @else {
@@ -118,8 +116,6 @@ export function escalarGasto(labels: string[], values: (number | null)[], modo: 
       </section>
 
       <section id="deuda">
-        <h2>Deuda y sostenibilidad</h2>
-        <p class="ca-muted">Indicadores financieros y su evolución histórica.</p>
         @for (s of finanzas('deuda'); track s.s.id) {
           <details class="ca-card ca-detail">
             <summary><span><strong>{{ s.label }}</strong><small>{{ primeraFrase(s.s.note) }}</small></span><b>{{ s.valor }} <small>{{ s.s.unit }} · {{ s.periodo }}</small></b></summary>
@@ -130,29 +126,6 @@ export function escalarGasto(labels: string[], values: (number | null)[], modo: 
         }
       </section>
 
-      <section id="pensiones">
-        <h2>Pensiones</h2>
-        <p class="ca-muted">Cotizaciones, prestaciones y perspectivas de financiación.</p>
-        @for (s of finanzas('pensiones'); track s.s.id) {
-          <details class="ca-card ca-detail" [open]="s.s.id === 'ss-cobertura' && abrirCobertura()">
-            <summary><span><strong>{{ s.label }}</strong><small>{{ primeraFrase(s.s.note) }}</small></span><b>{{ s.valor }} <small>{{ s.s.unit }} · {{ s.periodo }}</small></b></summary>
-            <ca-line-chart [title]="s.s.name" [unit]="s.s.unit" [digits]="1" [series]="[{ name: 'España', kind: s.s.id === 'ss-cobertura' ? 'calculo' : 'oficial', points: puntos(s.s) }]" />
-            <p>{{ s.s.note }}</p>
-            <ca-sources [sources]="[{ label: s.s.sourceLabel, url: s.s.sourceUrl }]" [updated]="s.s.updated" updatedLabel="Fecha de origen" />
-          </details>
-        }
-        <details class="ca-card ca-detail">
-          <summary><span><strong>Perspectiva de las pensiones y deuda a largo plazo</strong><small>AIReF y FEDEA · proyecciones</small></span><b>{{ n(pen.gasto2050) }} % PIB en 2050</b></summary>
-          <p>{{ pen.texto }}</p>
-          <div class="ca-grid">
-            <div class="ca-card"><span class="ca-muted">Gasto bruto en pensiones 2050</span><div class="ca-metric">{{ n(pen.gasto2050) }} % PIB</div><span class="ca-tag warn ca-kind">Proyección</span></div>
-            <div class="ca-card"><span class="ca-muted">Deuda 2050</span><div class="ca-metric">{{ pen.deuda2050 }} % PIB</div><span class="ca-tag warn ca-kind">Proyección</span></div>
-            <div class="ca-card"><span class="ca-muted">Transferencias implícitas 2050</span><div class="ca-metric">{{ pen.transferencias2050 }} % PIB</div><span class="ca-tag warn ca-kind">Proyección</span></div>
-          </div>
-          <p>{{ pen.fedeaTexto }}</p>
-          <p class="ca-sources-row"><a [href]="pen.airef" target="_blank" rel="noopener">Informe AIReF, mayo de 2026</a> <a [href]="pen.fedea" target="_blank" rel="noopener">Contraste FEDEA, noviembre de 2026</a></p>
-        </details>
-      </section>
 
       <section id="presion" style="margin-top:1rem">
         @for (s of finanzas('ingresos'); track s.s.id) {
@@ -165,10 +138,6 @@ export function escalarGasto(labels: string[], values: (number | null)[], modo: 
         }
       </section>
 
-      <section id="bolsillo-seccion">
-        <h2>Tu bolsillo</h2>
-        <ca-bolsillo [ipca]="serie('inflacion-armonizada')" />
-      </section>
     } @else {
       <p role="status">Cargando cuentas públicas…</p>
     }
@@ -183,14 +152,6 @@ export class CuentasPage {
   protected readonly detalleGasto = resource({ loader: () => this.store.load<DetalleGasto>('detalle-gasto') });
   protected readonly din = DINERO;
   protected readonly rec = RECAUDACION;
-  protected readonly pen = PENSIONES_LARGO_PLAZO;
-  protected readonly secciones = [
-    ['ingresos', 'Ingresos y gastos'],
-    ['destino', 'Destino del dinero'],
-    ['deuda', 'Deuda y sostenibilidad'],
-    ['pensiones', 'Pensiones'],
-    ['bolsillo-seccion', 'Tu bolsillo'],
-  ];
   protected readonly modos: Option<string>[] = [
     { value: 'nominal', label: 'Euros corrientes' },
     { value: 'habitante', label: 'Por habitante' },
@@ -243,7 +204,12 @@ export class CuentasPage {
       return { n, a: p[0] ? `${p[0].label} · ${formatNumber(p[0].value, 1)}` : 'Sin dato', b: p.at(-1) ? `${p.at(-1)?.label} · ${formatNumber(p.at(-1)?.value, 1)}` : 'Sin dato' };
     }),
   );
-  protected readonly abrirCobertura = signal(false);
+  protected readonly analisis = computed(() => {
+    const d = this.data.value();
+    const a = ANALYSES.find((x) => x.id === 'cada-100-euros');
+    const result = d && a?.compute ? a.compute(d) : null;
+    return a && d && result ? { ...a, result, fuentes: sourcesFor(a, d).map((f) => f.label).join(' · ') } : null;
+  });
   protected serie = (id: string) => this.todas().find((s) => s.id === id);
   protected finanzas(grupo: 'deuda' | 'pensiones' | 'ingresos') {
     const ids = grupo === 'pensiones' ? ['ss-cotizaciones', 'ss-contributivas', 'ss-cobertura'] : grupo === 'ingresos' ? ['presion-fiscal'] : ['deuda-pib', 'deuda-euros', 'saldo-publico'];
@@ -261,8 +227,5 @@ export class CuentasPage {
   protected primeraFrase = (t: string | undefined) => (t ? t.split('. ')[0].replace(/\.$/, '') + '.' : '');
   protected m = (v: number | null | undefined) => (v === null || v === undefined ? 'Sin dato' : formatNumber(v, 0) + ' M€');
   protected n = (v: number, d = 1) => formatNumber(v, d);
-  protected ir(id: string): void {
-    if (id === 'pensiones') this.abrirCobertura.set(true);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+
 }

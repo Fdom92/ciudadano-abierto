@@ -20,10 +20,9 @@ export const PREGUNTAS: Pregunta[] = [
 ];
 
 /** Preguntas por sección y enlaces contextuales (ciudadano.js, `suggestions`). */
-export const PREGUNTAS_POR_SECCION: Record<string, number[]> = { inicio: [0, 2, 3, 5], cuentas: [1, 7, 4, 6, 0], politicas: [2, 3, 4], electoral: [], territorios: [] };
+export const PREGUNTAS_POR_SECCION: Record<string, number[]> = { bolsillo: [0, 5], trabajo: [2], vivienda: [3], pensiones: [4], servicios: [], cuentas: [1, 7, 6], politicas: [], territorios: [] };
 export const ENLACES_POR_SECCION: Record<string, [string, string, Record<string, string>?][]> = {
-  politicas: [['¿Qué compromisos se han cumplido?', '/pactos'], ['¿Cómo evolucionaron los indicadores por gobierno?', '/politicas']],
-  electoral: [['¿Qué propone cada candidatura?', '/programas'], ['¿Qué se dijo en el debate?', '/debate']],
+  politicas: [['¿Qué compromisos se han cumplido?', '/pactos'], ['¿Qué propone cada candidatura?', '/programas'], ['¿Qué se dijo en el debate?', '/debate']],
   territorios: [['¿Cuánto debe mi ayuntamiento?', '/territorios', { ver: 'deuda' }], ['¿Cómo ha cambiado el paro en mi municipio?', '/territorios', { ver: 'paro' }], ['¿Cómo ha evolucionado la renta?', '/territorios', { ver: 'renta' }], ['¿Qué compromisos municipales se han cumplido?', '/territorios', { ver: 'compromisos' }]],
 };
 

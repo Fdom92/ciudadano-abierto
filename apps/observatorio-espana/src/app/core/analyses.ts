@@ -450,6 +450,117 @@ export const ANALYSES: AnalysisDefinition<D>[] = [
     },
   },
   {
+    id: 'paro-europa',
+    title: 'Paro en España frente a la UE',
+    question: '¿Cuánta gente busca trabajo y no lo encuentra?',
+    description: 'Compara la tasa de paro y la de paro juvenil de España con la media de la UE-27, con la misma definición de Eurostat.',
+    category: 'Empleo',
+    featured: true,
+    datasets: ['historico', 'calidad'],
+    keywords: ['paro', 'desempleo', 'sin trabajo', 'paro juvenil', 'parados'],
+    method: 'Tasas de paro anuales de Eurostat (une_rt_a) para España y la UE-27, misma definición de la OIT. La cifra destacada es la tasa de paro de la EPA del último trimestre publicado (INE).',
+    limitations: [
+      'La tasa de paro de la EPA es una encuesta; el paro registrado del SEPE cuenta inscripciones y da cifras distintas.',
+      'La tasa trimestral no está desestacionalizada: compara el mismo trimestre de cada año.',
+      'Las tasas de paro juvenil se calculan sobre los jóvenes activos, no sobre todos los jóvenes.',
+    ],
+    sources: [],
+    updated: '2026-11-27',
+    status: 'publicado',
+    compute: (d) => {
+      const pa = serie(d, 'paro-anual');
+      const pj = serie(d, 'paro-joven');
+      const pt = ultimo(serie(d, 'paro-trimestral'));
+      const es = ultimo(pa);
+      const ue = ultimo(pa, true);
+      if (!pa || !es || !ue) return null;
+      const doble = (s: Serie) => [
+        { name: 'España', points: pts(s), kind: 'oficial' as const, unit: s.unit },
+        { name: 'UE-27', points: toPoints(s.labels, s.euValues ?? []), kind: 'oficial' as const, unit: s.unit },
+      ];
+      return {
+        headline: pt ? { value: formatPct(pt.value, 2), label: `de la población activa está en paro según la EPA (${pt.label})`, kind: 'oficial' } : { value: formatPct(es.value, 1), label: `tasa de paro (${es.label})`, kind: 'oficial' },
+        summary: `En ${es.label}, la tasa de paro anual fue del ${formatPct(es.value, 1)} en España y del ${formatPct(ue.value, 1)} en la UE-27.` + (pj ? ` Entre los menores de 25 años activos, ${formatPct(ultimo(pj)?.value ?? NaN, 1)} frente a ${formatPct(ultimo(pj, true)?.value ?? NaN, 1)}.` : ''),
+        charts: [
+          { type: 'lineas', title: 'Tasa de paro: España y UE-27', unit: '% de la población activa · Eurostat', series: doble(pa), gap: true, markers: HITOS, includeZero: true },
+          ...(pj ? [{ type: 'lineas' as const, title: 'Paro juvenil (menores de 25 años): España y UE-27', unit: '% de los jóvenes activos · Eurostat', series: doble(pj), gap: true, includeZero: true }] : []),
+        ],
+        contrasts: [
+          {
+            title: 'El paro medido de distintas formas',
+            columns: ['Indicador', 'España', 'UE-27', 'Unidad'],
+            rows: [fila('Tasa de paro trimestral (EPA)', serie(d, 'paro-trimestral'), 2), fila('Tasa de paro anual (Eurostat)', pa), fila('Paro juvenil', pj), fila('Paro de larga duración', serie(d, 'paro-larga-duracion'))],
+            note: 'La EPA (INE) y Eurostat usan la misma definición; la diferencia entre la cifra trimestral y la anual se debe al periodo. El paro registrado del SEPE es otra medida y está en «Tu territorio».',
+          },
+        ],
+        notes: [
+          'La zona sombreada es la diferencia entre la tasa de España y la media europea.',
+          'Una tasa de paro más baja puede deberse a más empleo o a menos personas buscando trabajo: conviene mirarla junto a la ocupación.',
+        ],
+        evidence: [],
+        period: es.label,
+      };
+    },
+  },
+  {
+    id: 'educacion-europa',
+    title: 'Educación en España frente a Europa y la OCDE',
+    question: '¿Cuántos jóvenes dejan los estudios antes de tiempo?',
+    description: 'Compara el abandono educativo temprano de España con la UE-27 y la formación de la población con la media de la OCDE.',
+    category: 'Servicios públicos y bienestar',
+    featured: true,
+    datasets: ['historico'],
+    keywords: ['educacion', 'abandono escolar', 'estudios', 'universidad', 'fracaso escolar'],
+    method: 'Abandono educativo temprano (Eurostat, edat_lfse_14): jóvenes de 18 a 24 años que no han terminado la segunda etapa de secundaria y no siguen formándose. Comparativa con la OCDE de Panorama de la educación 2026.',
+    limitations: [
+      'Reducir el abandono no equivale a igualar el nivel de aprendizaje.',
+      'Las cohortes y definiciones de Eurostat y la OCDE son distintas: no se restan entre sí.',
+    ],
+    sources: [],
+    updated: '2026-11-27',
+    status: 'publicado',
+    compute: (d) => {
+      const ab = serie(d, 'abandono-educativo');
+      const es = ultimo(ab);
+      const ue = ultimo(ab, true);
+      if (!ab || !es) return null;
+      const ini = pts(ab).find((p) => p.value !== null);
+      const o = OCDE['Educación'];
+      return {
+        headline: { value: formatPct(es.value, 1), label: `de los jóvenes de 18 a 24 años dejó los estudios sin terminar la secundaria postobligatoria (${es.label})`, kind: 'oficial' },
+        summary: `El abandono educativo temprano pasó del ${formatPct(ini?.value ?? NaN, 1)} en ${ini?.label} al ${formatPct(es.value, 1)} en ${es.label}` + (ue ? `; la media de la UE-27 es del ${formatPct(ue.value, 1)}.` : '.'),
+        charts: [
+          {
+            type: 'lineas', title: 'Abandono educativo temprano: España y UE-27', unit: '% de los jóvenes de 18 a 24 años · Eurostat', includeZero: true, gap: true, markers: HITOS,
+            series: [
+              { name: 'España', points: pts(ab), kind: 'oficial', unit: '%' },
+              { name: 'UE-27', points: toPoints(ab.labels, ab.euValues ?? []), kind: 'oficial', unit: '%' },
+            ],
+          },
+        ],
+        contrasts: [
+          {
+            title: o.title + ' · España frente a la OCDE',
+            columns: ['Indicador', 'España', 'Media OCDE', 'Unidad'],
+            rows: o.rows.map(([l, a, b, u]) => ({ label: l, values: [formatNumber(a, 1), formatNumber(b, 1), u], source: { label: o.date, url: o.source } })),
+            note: o.note,
+          },
+          {
+            title: 'Otros indicadores de formación',
+            columns: ['Indicador', 'España', 'UE-27', 'Unidad'],
+            rows: [fila('Población de 25 a 34 años con educación superior', serie(d, 'educacion-superior-joven')), fila('Jóvenes sin empleo ni estudios', serie(d, 'sin-empleo-formacion')), fila('Gasto público en educación', serie(d, 'gasto-educacion'))],
+          },
+        ],
+        notes: [
+          'España tiene a la vez más jóvenes con estudios superiores y más jóvenes sin secundaria postobligatoria que la media: la formación está más polarizada.',
+          'Las competencias educativas son principalmente autonómicas; la media nacional oculta diferencias entre comunidades.',
+        ],
+        evidence: [],
+        period: es.label,
+      };
+    },
+  },
+  {
     id: 'hogares-viviendas', title: 'Nuevos hogares frente a viviendas terminadas', question: '¿Se construyen tantas viviendas como hogares se forman?',
     description: 'Comparará la creación neta de hogares con las viviendas terminadas.', category: 'Vivienda', datasets: [],
     keywords: ['hogares', 'viviendas terminadas', 'construccion', 'deficit de vivienda'], method: '', limitations: [], sources: [], updated: '2026-11-27',
@@ -543,6 +654,8 @@ export function sourcesFor(a: AnalysisDefinition<D>, d: D): { label: string; url
     'cotizaciones-pensiones': ['ss-cotizaciones', 'ss-contributivas'],
     'salarios-inflacion': ['sueldo-mediano', 'mediana-real', 'inflacion-armonizada'],
     'ocupacion-horas': ['ocupacion-trimestral', 'horas-efectivas'],
+    'paro-europa': ['paro-anual', 'paro-trimestral', 'paro-joven'],
+    'educacion-europa': ['abandono-educativo'],
     'sanidad-resultados': ['gasto-sanidad', 'espera-medica', 'consulta-no-atendida'],
   };
   const seen = new Set<string>();

@@ -1,0 +1,92 @@
+/**
+ * Pilares del Observatorio (docs/OBSERVATORIO-REVISION.md): cada pestaña responde a una preocupación ciudadana.
+ * Primero, las gráficas clave (análisis); después, como detalle, los indicadores y los contrastes de donde proceden.
+ */
+export interface Pilar {
+  id: string;
+  /** Ruta de la pestaña. */
+  ruta: string;
+  nombre: string;
+  pregunta: string;
+  intro: string;
+  /** Análisis, en orden de importancia. */
+  analisis: string[];
+  /** Series de detalle, en orden de importancia. */
+  series: string[];
+  /** Temas de los contrastes (`contrastes.json`) y de las comparativas OCDE que pertenecen al pilar. */
+  temas: string[];
+}
+
+export const PILARES: Pilar[] = [
+  {
+    id: 'bolsillo', ruta: '/bolsillo', nombre: 'Tu bolsillo',
+    pregunta: '¿Llego mejor o peor a fin de mes?',
+    intro: 'Salarios, precios y lo que queda de la nómina: cómo ha cambiado el poder de compra de los hogares.',
+    analisis: ['salarios-inflacion', 'bruto-neto', 'pib-por-habitante'],
+    series: ['mediana-real', 'sueldo-mediano', 'sueldo-medio', 'smi-anual', 'inflacion-armonizada', 'precios-alimentos', 'pib-real-habitante', 'crecimiento-real', 'riesgo-pobreza', 'temperatura-vivienda'],
+    temas: ['Economía'],
+  },
+  {
+    id: 'trabajo', ruta: '/trabajo', nombre: 'Trabajo',
+    pregunta: '¿Hay más y mejor empleo?',
+    intro: 'Cuánta gente trabaja, cuántas horas, con qué contratos y cuánta busca empleo sin encontrarlo.',
+    analisis: ['paro-europa', 'ocupacion-horas'],
+    series: ['paro-trimestral', 'ocupacion-trimestral', 'horas-efectivas', 'paro-anual', 'paro-joven', 'paro-larga-duracion', 'empleo-2064', 'temporalidad-asalariada', 'temporalidad', 'parcialidad', 'parcialidad-involuntaria', 'parcial-invol', 'fd-actividad', 'fd-inactividad', 'sin-empleo-formacion'],
+    temas: ['Empleo'],
+  },
+  {
+    id: 'vivienda', ruta: '/vivienda', nombre: 'Vivienda',
+    pregunta: '¿Puedo comprar o alquilar una vivienda?',
+    intro: 'Precios de compra y alquiler frente a los ingresos, esfuerzo para pagar y viviendas que se construyen.',
+    analisis: ['vivienda-renta', 'hogares-viviendas'],
+    series: ['bde-anos-renta', 'bde-esfuerzo', 'precio-vivienda', 'ipv-nacional', 'ipv-nueva', 'ipv-usada', 'alquileres-ipca', 'ine-ipva-tasa', 'sobrecarga-alquiler-mercado', 'sobrecarga-vivienda', 'atrasos-vivienda', 'hacinamiento', 'viv-terminadas', 'viv-terminadas-trim', 'viv-iniciadas', 'viv-libres-fin', 'viv-protegidas-fin', 'viv-libres-ini', 'viv-protegidas-ini', 'bde-tipo', 'bde-plazo', 'ecv-renta-hogar', 'serpavi-madrid', 'serpavi-cataluna', 'serpavi-extremadura'],
+    temas: ['Vivienda'],
+  },
+  {
+    id: 'pensiones', ruta: '/pensiones', nombre: 'Pensiones',
+    pregunta: '¿Están aseguradas las pensiones?',
+    intro: 'Lo que se ingresa por cotizaciones, lo que se gasta en pensiones y lo que proyectan las instituciones.',
+    analisis: ['cotizaciones-pensiones', 'pensiones-salarios'],
+    series: ['ss-cobertura', 'ss-cotizaciones', 'ss-contributivas', 'gasto-vejez', 'deuda-pib'],
+    temas: ['Pensiones'],
+  },
+  {
+    id: 'servicios', ruta: '/servicios', nombre: 'Servicios públicos',
+    pregunta: '¿Cómo funcionan la sanidad, la educación y la protección social?',
+    intro: 'Recursos y resultados de los servicios públicos, comparados con Europa y la OCDE.',
+    analisis: ['sanidad-resultados', 'educacion-europa'],
+    series: ['espera-medica', 'consulta-no-atendida', 'gasto-sanidad', 'camas-hospitalarias', 'esperanza-vida', 'gasto-bolsillo', 'abandono-educativo', 'gasto-educacion', 'educacion-superior-joven', 'formacion-adultos', 'gasto-familia', 'fecundidad', 'poblacion-residente', 'saldo-migratorio', 'homicidio', 'muertos-carretera', 'gasto-transporte', 'renovables', 'dependencia-energetica'],
+    temas: ['Sanidad', 'Educación', 'Familia y bienestar', 'Inmigración', 'Seguridad', 'Infraestructuras', 'Energía y clima'],
+  },
+  {
+    id: 'dinero', ruta: '/cuentas', nombre: 'Dinero público',
+    pregunta: '¿De dónde sale y a dónde va el dinero público?',
+    intro: 'Impuestos, gasto por funciones, deuda y el detalle de contratos, subvenciones y altos cargos.',
+    analisis: ['cada-100-euros'],
+    series: ['presion-fiscal', 'iva', 'gasto-publico', 'deuda-pib', 'deuda-euros', 'saldo-publico', 'gasto-defensa', 'gasto-tribunales'],
+    temas: ['Fiscalidad', 'Deuda y gasto', 'Exterior y defensa'],
+  },
+  {
+    id: 'gobierno', ruta: '/politicas', nombre: 'Gobierno y elecciones',
+    pregunta: '¿Qué se prometió y qué se ha cumplido?',
+    intro: 'Promesas y pactos documentados, programas electorales, verificaciones del debate e indicadores por presidencia.',
+    analisis: [],
+    series: ['percepcion-corrupcion', 'gasto-tribunales'],
+    temas: ['Instituciones'],
+  },
+  {
+    id: 'territorio', ruta: '/territorios', nombre: 'Tu territorio',
+    pregunta: '¿Cómo está mi comunidad o mi municipio?',
+    intro: 'Población, renta, paro, deuda municipal y compromisos de cualquier territorio.',
+    analisis: [],
+    series: [],
+    temas: [],
+  },
+];
+
+/** Pilar al que pertenece un tema de los contrastes (para redirigir `contraste?tema=`). */
+export function pilarDeTema(tema: string | undefined): Pilar {
+  return PILARES.find((p) => tema && p.temas.includes(tema)) ?? PILARES[0];
+}
+
+export const pilar = (id: string): Pilar | undefined => PILARES.find((p) => p.id === id);

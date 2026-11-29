@@ -26,7 +26,7 @@ y que deje los indicadores y los datos de origen como detalle o contexto. Claro,
   los análisis «Salarios frente a inflación» y «Ocupación frente a horas». Quedan pendientes «Pensiones frente a salarios»
   (falta la pensión media) y «Hogares frente a viviendas» (falta la serie de hogares).
 
-## 2. Propuesta: pestañas por pilares
+## 2. Pestañas por pilares (aprobado e implementado el 29/11/2026)
 
 | Pilar | Pregunta que responde | Gráficas principales (nivel 1) | Detalle y contexto |
 |-------|----------------------|--------------------------------|--------------------|
@@ -54,3 +54,10 @@ Todas las rutas de la V10 se mantienen y redirigen a su pilar (por ejemplo, `con
 - Formularios con **lo imprescindible a la vista** y el resto en «Más opciones» (Mi Nómina pasa de 10 a 3 campos visibles).
 - En móvil, **el resultado primero** y el formulario debajo, o resultado fijo al pie.
 - Una sola cifra protagonista por herramienta y el desglose plegado.
+
+## 4. Implementado
+- Navegación por los 8 pilares; portada con una cifra por pilar; el buscador solo en la portada.
+- Plantilla común en Tu bolsillo, Trabajo, Vivienda, Pensiones y Servicios públicos; Dinero público y Gobierno y elecciones
+  empiezan por su gráfica clave y dejan el resto como detalle; Elecciones se integra en Gobierno y elecciones.
+- Nuevos análisis con datos ya disponibles: paro frente a la UE y abandono escolar frente a la UE y la OCDE.
+- Las rutas de la V10 se conservan (`electoral` redirige a `politicas`; `contraste`, `datos`, `pactos`, `programas` y `debate` siguen accesibles).
