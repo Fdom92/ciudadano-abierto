@@ -5,25 +5,35 @@
 - Observatorio España se migra **completo** a Angular en V0.1, sin perder funcionalidades.
 
 ## Hecho
-- Workspace, portal y 15 apps generadas: **siguen siendo la plantilla vacía de Nx**.
-- `libs/utilities`, `libs/storage` y `libs/data-access`, con tests.
-- `libs/calculators` (60 tests): parámetros 2026 con fuente y estado de verificación, retención IRPF (algoritmo AEAT),
-  nómina, préstamos, ahorro y jubilación, inflación, agua, presupuesto, energía y factura, y autónomo. Límites en su README.
-- Datasets en `data/` (idénticos a la v10) y scripts de actualización en `scripts/data/`
-  (rutas cambiadas a `data/`, **aún no ejecutados** desde su nueva ubicación).
+- Librerías con tests: `utilities`, `storage`, `data-access`, `calculators` (60 tests), `ui` (tema claro/oscuro, estructura común,
+  avisos, cifras con clase de valor, fuentes, campos de formulario, gráficas de líneas y barras accesibles y exportables como PNG),
+  `search` (catálogo de 15 herramientas, buscador tolerante y buscador de la V10 portado con sus 27 consultas como tests),
+  `analysis` (motor declarativo: índice base 100, tasas encadenadas, reparto por cada 100, validación de rigor).
+- **Portal**: presentación, buscador, catálogo por categorías con versión y estado, acerca, privacidad, principios y borrado de datos.
+- **Apps con cálculo funcional**: Mi Nómina (y comparación), Mi Hipoteca (amortización anticipada y comparación),
+  Mi Poder Adquisitivo (serie de Eurostat), Mi Jubilación, Mi Autónomo, Mi Energía, Mi Factura (y comparación),
+  Aprende Finanzas (interés compuesto, fondo de emergencia, endeudamiento), Hogar Preparado (agua, kit verificado, revisión, plan familiar),
+  Economía Familiar (registro, balance, categorías, objetivo, exportar, importar y borrar), Observatorio Municipal (buscador y ficha).
+- **Conoce tus Derechos**: solo artículos del Estatuto leídos en el BOE (37.3, 48.4, 53, 56), con buscador por necesidad.
+- **Ayudas a mi Alcance y Trámites Fácil**: páginas base sin requisitos ni pasos, hasta verificarlos en la fuente oficial.
+- **Observatorio España en Angular**: las 12 rutas de la V10, el buscador ciudadano, 10 análisis del MVP (6 publicados, 4 pendientes
+  de series oficiales), galería con filtros, niveles 1–3 en cada análisis, y el cuaderno con la clave `oe-records` de la V10.
+- Datasets en `data/` (idénticos a la v10); scripts de actualización en `scripts/data/` **aún no ejecutados** desde su nueva ubicación.
+
+### Funciones de la V10 que faltan por portar al Observatorio
+- Dinero público: detalle de gasto (ejecución, personal, contratos, cooperación, subvenciones) y «Tu bolsillo».
+- Resultados por tema: panel de resultados (`evaluacion.js`) y laboratorio fiscal.
+- Indicadores: selección de intervalo, marcas de acontecimientos, descarga CSV.
+- Programas: simulador del escenario presupuestario. Debate: búsqueda en la transcripción del pódcast.
+- Territorios: mapa de provincias, indicadores de la Comunidad de Madrid y fichas con paro, renta y deuda (hoy enlaza al Observatorio Municipal).
+- Preguntas sugeridas por sección (`ciudadano.js`). Metadatos de los 10 ficheros de `data/` que no están en `DATASETS`.
 
 ## Pendiente, en este orden
-1. `libs/analysis`: motor declarativo de análisis interpretativos (ver `docs/OBSERVATORIO-ANALISIS.md`), con tests.
-2. `libs/ui`: cabecera, navegación, pie, tema claro/oscuro, gráficas (las visualizaciones del encargo y los 19 tipos de `docs/OBSERVATORIO-ANALISIS.md`, §4), tablas, estados y fuentes. Referencia visual: CSS de `legacy/`.
-3. `libs/search`: catálogo de herramientas y análisis, y búsqueda tolerante; portar `buscador.js` e `intenciones.js` con sus 27 consultas como tests.
-4. Migrar las 12 rutas de Observatorio: inicio, cuentas, politicas, electoral, contraste, datos, debate, programas,
-   pactos, territorios, metodo, cuaderno. El cuaderno usa la clave local `oe-records`: hay que conservarla.
-   El panel «actual» ya estaba desactivado en la v10 (`livePanel` devuelve vacío).
-   Situación de España se reorganiza en torno a los análisis visuales; MVP de diez análisis, seis viables hoy
-   y cuatro pendientes de series oficiales (`docs/OBSERVATORIO-ANALISIS.md`, §3).
-5. Portal y las 14 apps restantes; README y ROADMAP por app.
-6. Build conjunto, GitHub Pages, workflow de datos y PWA.
-7. Documentación de la sección 12 de la especificación.
+1. Completar la migración del Observatorio (lista anterior) y ampliar el catálogo de análisis cuando haya series.
+2. Contenido verificado de Ayudas y Trámites; derechos del consumidor y del alquiler (requieren lectura del BOE).
+3. README y ROADMAP por app; prueba visual en móvil de todas las apps.
+4. Build conjunto, GitHub Pages, workflow de datos y PWA (service worker y manifiesto).
+5. Documentación de la sección 12 de la especificación.
 
 ## Diseño previsto para el despliegue
 - Cada app se compila con `baseHref` `/<repo>/<app>/` y rutas hash, para que las recargas funcionen en Pages.
