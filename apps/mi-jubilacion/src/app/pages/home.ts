@@ -12,17 +12,20 @@ import { formatEur } from '@ca/utilities';
       intro="Simula tu ahorro a largo plazo con tres escenarios de rentabilidad que eliges tú. No es una previsión: es un «qué pasaría si»." />
     <ca-notice kind="aviso"><p><strong>Ninguna rentabilidad futura está garantizada.</strong> Los valores por defecto son solo ejemplos para empezar; cámbialos.
       Esta herramienta no calcula la pensión pública ni recomienda productos financieros.</p></ca-notice>
-    <div class="ca-split">
+    <div class="ca-split ca-result-first">
       <section class="ca-card ca-form" aria-label="Datos">
         <ca-number label="Edad actual" unit="años" [min]="16" [max]="90" [(value)]="edad" />
         <ca-number label="Edad objetivo" unit="años" [min]="17" [max]="100" [(value)]="edadObjetivo" />
         <ca-number label="Ahorro inicial" unit="€" [min]="0" [(value)]="inicial" />
         <ca-number label="Aportación mensual" unit="€" [min]="0" [(value)]="mensual" />
+        <details class="ca-more">
+        <summary>Supuestos: inflación y rentabilidades ({{ r1() }} %, {{ r2() }} % y {{ r3() }} %)</summary>
         <ca-number label="Inflación anual supuesta" unit="%" [min]="-5" [max]="30" [(value)]="inflacion" help="Para expresar el resultado en euros de hoy." />
         <ca-number label="Rentabilidad anual · escenario prudente" unit="%" [min]="-20" [max]="30" [(value)]="r1" />
         <ca-number label="Rentabilidad anual · escenario intermedio" unit="%" [min]="-20" [max]="30" [(value)]="r2" />
         <ca-number label="Rentabilidad anual · escenario optimista" unit="%" [min]="-20" [max]="30" [(value)]="r3" />
         <p class="ca-muted">Rentabilidad neta de comisiones e impuestos, capitalizada mensualmente.</p>
+        </details>
       </section>
       <section aria-live="polite">
         <div class="ca-scroll">

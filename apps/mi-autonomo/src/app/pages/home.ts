@@ -12,15 +12,18 @@ import { formatEur, formatNumber } from '@ca/utilities';
       intro="Separa lo que facturas de lo que es tuyo: el IVA no es ingreso, la cuota depende de tu rendimiento y conviene reservar para el IRPF." />
     <ca-notice kind="estimacion"><p><strong>Orientativo.</strong> No aplica tarifa plana, bonificaciones ni gastos de difícil justificación (pendientes de verificar).
       La reserva para IRPF es un porcentaje que eliges tú; el impuesto real depende de tu declaración. Los tramos del RETA están pendientes de recomprobar.</p></ca-notice>
-    <div class="ca-split">
+    <div class="ca-split ca-result-first">
       <section class="ca-card ca-form" aria-label="Datos">
         <ca-number label="Facturación mensual sin IVA" unit="€" [min]="0" [(value)]="facturacion" />
         <ca-number label="Gastos deducibles mensuales sin IVA" unit="€" [min]="0" [(value)]="gastos" />
-        <ca-number label="IVA soportado deducible al mes" unit="€" [min]="0" [(value)]="ivaSoportado" />
-        <ca-number label="Tipo de IVA que repercutes" unit="%" [min]="0" [max]="21" [(value)]="iva" help="21 % es el tipo general. Pon 0 si tu actividad está exenta." />
         <ca-number label="Reserva para IRPF sobre el beneficio" unit="%" [min]="0" [max]="60" [(value)]="provision"
           [help]="'Referencia: la retención en facturas profesionales es del ' + retGeneral + ' % (' + retInicio + ' % en el inicio de actividad), pero es un pago a cuenta, no el impuesto final.'" />
-        <ca-number label="Horas facturables al mes" [min]="1" [max]="400" [(value)]="horas" />
+        <details class="ca-more">
+          <summary>Más opciones: IVA y horas facturables</summary>
+          <ca-number label="IVA soportado deducible al mes" unit="€" [min]="0" [(value)]="ivaSoportado" />
+          <ca-number label="Tipo de IVA que repercutes" unit="%" [min]="0" [max]="21" [(value)]="iva" help="21 % es el tipo general. Pon 0 si tu actividad está exenta." />
+          <ca-number label="Horas facturables al mes" [min]="1" [max]="400" [(value)]="horas" />
+        </details>
       </section>
       <section aria-live="polite">
         <div class="ca-grid">

@@ -42,11 +42,14 @@ export function aFactura(t: Tarifa): EntradaFactura {
       }
       <ca-number label="Precio de la energía" unit="€/kWh" [min]="0" [value]="t().precioKwh" (valueChange)="set('precioKwh', $event)" />
       <ca-number label="Precio de la potencia" unit="€/kW y día" [min]="0" [value]="t().precioKwDia" (valueChange)="set('precioKwDia', $event)" />
+      <details class="ca-more">
+      <summary>Más opciones: impuesto eléctrico, contador e IVA</summary>
       <ca-number label="Impuesto eléctrico" unit="%" [min]="0" [max]="100" [value]="t().impuestoElectricoPct" (valueChange)="set('impuestoElectricoPct', $event)"
         help="Copia el porcentaje que figura en tu factura. No lo rellenamos porque su tipo aún no está verificado." />
       <ca-number label="Alquiler del contador y otros conceptos" unit="€" [value]="t().alquilerContador" (valueChange)="set('alquilerContador', $event)" />
       <ca-number label="IVA" unit="%" [min]="0" [max]="21" [value]="t().ivaPct" (valueChange)="set('ivaPct', $event)"
         help="En 2026: 21 % con carácter general; 10 % del 22/03 al 31/05 con potencia de hasta 10 kW (AEAT)." />
+      </details>
     </div>
   `,
 })

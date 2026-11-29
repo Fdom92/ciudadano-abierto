@@ -14,7 +14,7 @@ import { formatEur, formatPct } from '@ca/utilities';
     @if (datos.error()) {
       <ca-notice kind="aviso"><p>No se pudieron cargar los datos de inflación. Comprueba la conexión y recarga la página.</p></ca-notice>
     } @else if (serie(); as serie) {
-      <div class="ca-split">
+      <div class="ca-split ca-result-first">
         <section class="ca-card ca-form" aria-label="Datos">
           <ca-number label="Importe o salario en el año inicial" unit="€" [min]="0" [(value)]="importe" />
           <ca-number label="Año inicial" [min]="primerAnio()" [max]="ultimoAnio()" [(value)]="desde" [help]="'Datos disponibles de ' + primerAnio() + ' a ' + ultimoAnio()" />

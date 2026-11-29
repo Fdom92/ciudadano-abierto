@@ -10,7 +10,7 @@ import { formatEur, formatPct } from '@ca/utilities';
   template: `
     <ca-page-header eyebrow="Aprende" title="Endeudamiento: cuánto cuesta de verdad un préstamo"
       intro="Comprueba qué parte de tus ingresos se va en cuotas y cuánto pagas en total por un préstamo personal o una compra a plazos." />
-    <div class="ca-split">
+    <div class="ca-split ca-result-first">
       <section class="ca-card ca-form">
         <ca-number label="Ingresos netos mensuales" unit="€" [min]="0" [(value)]="ingresos" />
         <ca-number label="Cuotas de deudas que ya pagas al mes" unit="€" [min]="0" [(value)]="cuotas" />

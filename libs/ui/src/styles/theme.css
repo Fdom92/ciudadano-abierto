@@ -171,3 +171,8 @@ a.ca-card.ca-pillar, .ca-pillar { display: grid; gap: .35rem; align-content: sta
 .ca-pillar-q { font-size: 1.15rem; line-height: 1.25; }
 .ca-pillar-value { font-size: 2.1rem; font-weight: 800; color: var(--ca-accent); letter-spacing: -0.03em; line-height: 1.1; margin-top: .3rem; }
 .ca-pillar-go { margin-top: .4rem; color: var(--ca-accent); font-weight: 600; }
+/* Formularios sencillos: lo imprescindible a la vista y el resto en «Más opciones» */
+.ca-more { border-top: 1px solid var(--ca-border); padding-top: .6rem; }
+.ca-more > summary { margin-bottom: .6rem; }
+.ca-more[open] { display: grid; gap: .8rem; }
+@media (max-width: 820px) { .ca-result-first > :last-child { order: -1; } }

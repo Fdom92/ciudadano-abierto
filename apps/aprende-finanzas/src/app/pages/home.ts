@@ -11,7 +11,7 @@ import { formatEur } from '@ca/utilities';
     <ca-page-header eyebrow="Aprende" title="Interés compuesto: los intereses también generan intereses"
       intro="Si reinviertes lo que ganas, cada año ganas sobre una cantidad mayor. Por eso el tiempo pesa tanto como la rentabilidad." />
     <ca-notice><p>Ejemplo educativo con rentabilidades supuestas. No recomendamos ningún producto financiero: ahorrar en una cuenta e invertir tienen riesgos y costes distintos.</p></ca-notice>
-    <div class="ca-split">
+    <div class="ca-split ca-result-first">
       <section class="ca-card ca-form">
         <ca-number label="Cantidad inicial" unit="€" [min]="0" [(value)]="inicial" />
         <ca-number label="Aportación mensual" unit="€" [min]="0" [(value)]="mensual" />

@@ -10,7 +10,7 @@ import { formatEur } from '@ca/utilities';
   template: `
     <ca-page-header eyebrow="Aprende" title="Fondo de emergencia"
       intro="Un colchón de dinero disponible para imprevistos (una avería, una baja, perder el empleo) evita endeudarse en el peor momento. Tú decides cuántos meses quieres cubrir." />
-    <div class="ca-split">
+    <div class="ca-split ca-result-first">
       <section class="ca-card ca-form">
         <ca-number label="Gastos esenciales al mes" unit="€" [min]="0" [(value)]="gastos" help="Vivienda, suministros, comida, transporte y deudas." />
         <ca-number label="Meses que quieres cubrir" [min]="1" [max]="24" [(value)]="meses" />

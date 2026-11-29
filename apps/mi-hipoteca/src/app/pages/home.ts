@@ -11,7 +11,7 @@ import { formatEur } from '@ca/utilities';
     <ca-page-header eyebrow="Préstamo de cuota constante" title="¿Cuánto me costará la hipoteca?"
       intro="Calcula la cuota mensual, los intereses totales y cómo se amortiza el préstamo mes a mes. Puedes simular una amortización anticipada." />
     <ca-notice kind="estimacion"><p>Simulación con tipo fijo durante todo el plazo. No incluye comisiones, seguros, gastos de compraventa ni revisiones de un tipo variable.</p></ca-notice>
-    <div class="ca-split">
+    <div class="ca-split ca-result-first">
       <section class="ca-card ca-form" aria-label="Datos del préstamo">
         <ca-number label="Importe del préstamo" unit="€" [min]="0" [(value)]="capital" />
         <ca-number label="Tipo de interés nominal anual" unit="%" [min]="0" [max]="30" [(value)]="tipo" />

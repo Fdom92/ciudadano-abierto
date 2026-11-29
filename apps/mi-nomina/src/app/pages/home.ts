@@ -24,7 +24,7 @@ export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string 
       <p><strong>Es una estimación.</strong> La retención es un pago a cuenta del IRPF, no el impuesto final: la declaración de la renta puede salir a pagar o a devolver.
       Las cotizaciones de 2026 están pendientes de recomprobar en el BOE.</p>
     </ca-notice>
-    <div class="ca-split">
+    <div class="ca-split ca-result-first">
       <section class="ca-card" aria-label="Tus datos"><ca-person-form [(p)]="persona" /></section>
       <section aria-live="polite">
         @if (resultado(); as r) {
