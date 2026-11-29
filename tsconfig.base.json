@@ -19,7 +19,8 @@
       "@ca/search": ["./libs/search/src/index.ts"],
       "@ca/data-access": ["./libs/data-access/src/index.ts"],
       "@ca/storage": ["./libs/storage/src/index.ts"],
-      "@ca/utilities": ["./libs/utilities/src/index.ts"]
+      "@ca/utilities": ["./libs/utilities/src/index.ts"],
+      "@ca/analysis": ["./libs/analysis/src/index.ts"]
     },
     "strict": true
   },
