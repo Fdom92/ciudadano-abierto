@@ -1,7 +1,11 @@
-# Publicación en GitHub Pages. Se lanza a mano (Actions → Publicar en GitHub Pages → Run workflow).
-# Requisito: Settings → Pages → Source: GitHub Actions. Con repositorio privado, Pages exige un plan de pago.
+# Publicación en GitHub Pages: automática en cada cambio de `main` y también a mano.
+# INTERRUPTOR: no publica nada hasta que la variable del repositorio PUBLICAR_PAGES valga «true»
+# (Settings → Secrets and variables → Actions → Variables). Requisito: Settings → Pages → Source: GitHub Actions.
+# Con repositorio privado, Pages exige un plan de pago.
 name: Publicar en GitHub Pages
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,6 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: vars.PUBLICAR_PAGES == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

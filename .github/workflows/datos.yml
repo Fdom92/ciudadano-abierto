@@ -1,14 +1,19 @@
-# Actualización de las series de Eurostat (data/historico.json). Se lanza a mano y propone los cambios en una pull request
-# para revisarlos antes de publicarlos; nunca sobrescribe la rama principal directamente.
-# Las demás colecciones necesitan ficheros de entrada descargados a mano (ver scripts/data/).
-name: Actualizar datos de Eurostat
+# Actualización semanal de las fuentes con API: Eurostat (data/historico.json) e INE (EPA en data/calidad.json).
+# Propone los cambios en una pull request para revisarlos; al fusionarla, «Publicar en GitHub Pages» publica la web.
+# Nunca sobrescribe la rama principal directamente.
+# INTERRUPTOR: la ejecución programada solo actúa si la variable del repositorio DATOS_AUTOMATICOS vale «true».
+# A mano (Run workflow) funciona siempre. Las colecciones anuales y editoriales se actualizan a mano (docs/DEPLOYMENT.md).
+name: Actualizar datos
 on:
+  schedule:
+    - cron: '17 6 * * 1'
   workflow_dispatch:
 permissions:
   contents: write
   pull-requests: write
 jobs:
-  eurostat:
+  actualizar:
+    if: github.event_name == 'workflow_dispatch' || vars.DATOS_AUTOMATICOS == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,15 +36,17 @@ jobs:
           print('Series:', len(ids_n), '· no disponibles:', len(nuevo.get('unavailable', [])))
           PY
           cp "$RUNNER_TEMP/historico.json" data/historico.json
+      - name: INE (EPA)
+        run: python scripts/data/actualizar-ine.py data/calidad.json
       - name: Proponer los cambios
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet data/historico.json; then echo "Sin cambios"; exit 0; fi
-          rama="datos/eurostat-$(date +%Y%m%d)"
+          if git diff --quiet data/; then echo "Sin cambios"; exit 0; fi
+          rama="datos/$(date +%Y%m%d)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$rama"
-          git commit -am "datos: actualizar series de Eurostat"
+          git commit -am "datos: actualizar series de Eurostat e INE"
           git push origin "$rama"
-          gh pr create --title "Actualizar series de Eurostat" --body "Actualización automática de data/historico.json. Revisa las revisiones de valores y las marcas de la fuente antes de fusionar." --head "$rama"
+          gh pr create --title "Actualizar datos de Eurostat e INE" --body "Actualización automática de data/historico.json y de las series de la EPA en data/calidad.json. Revisa las revisiones de valores y las marcas de la fuente antes de fusionar." --head "$rama"
