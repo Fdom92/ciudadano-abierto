@@ -835,3 +835,41 @@ a.ca-card.ca-pillar,
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Ayudas a mi Alcance: tarjetas de una línea con el porqué plegado. */
+.ca-ayudas-menores {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.ca-ayudas-menores legend {
+  font-weight: 650;
+  margin-bottom: 0.4rem;
+}
+.ca-ayuda {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: start;
+}
+.ca-ayuda h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.ca-ayuda-cuantia {
+  margin: 0;
+  font-weight: 650;
+}
+.ca-ayuda-no h3 {
+  color: var(--ca-muted);
+}
+.ca-ayuda details {
+  width: 100%;
+}
+.ca-ayuda summary {
+  cursor: pointer;
+  color: var(--ca-accent);
+  font-size: 0.93rem;
+}
