@@ -1,102 +1,87 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { costeConsumo, simularAutoconsumo } from '@ca/calculators';
-import { CaMethod, CaNotice, CaNumber, CaPageHeader, CaResultHero, CaStat } from '@ca/ui';
+import { CaEspera, CaNumber, CaResultHero, CaSiguiente, CaSources, CaStat, CaTool, Paso } from '@ca/ui';
 import { formatEur, formatNumber, formatPct } from '@ca/utilities';
 
 @Component({
   selector: 'ca-home',
-  imports: [CaPageHeader, CaNotice, CaNumber, CaStat, CaResultHero, CaMethod],
+  imports: [CaTool, CaEspera, CaSiguiente, CaSources, CaNumber, CaStat, CaResultHero],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header
-      eyebrow="Electricidad"
-      title="¿Cuánto gasto en luz y me compensan las placas solares?"
-      intro="Estima el coste de tu consumo y simula una instalación de autoconsumo. Todos los supuestos son tuyos y se pueden cambiar."
-    />
-    <h2>Mi consumo</h2>
-    <div class="ca-split ca-result-first">
-      <section class="ca-card ca-form" aria-label="Consumo">
-        <ca-number label="Consumo mensual" unit="kWh" [min]="0" [(value)]="kwhMes" help="Lo encontrarás en tu factura." />
+    <ca-tool
+      titulo="¿Cuánto gasto en luz y me compensan las placas solares?"
+      intro="Escribe tu consumo de un mes: viene en tu factura, en kWh."
+      afinar="Afinar: tu instalación de placas"
+      detalle="Más datos y cómo se calcula"
+      [nota]="listo() ? 'Simulación: pide la producción de tu tejado a un instalador.' : ''"
+    >
+      <ng-container caCampos>
+        <ca-number label="Consumo de un mes" unit="kWh" [min]="0" [vacio]="true" placeholder="Por ejemplo, 270" [(value)]="kwhMes" />
         <ca-number
-          label="Precio medio de la energía"
+          label="Precio medio de la luz"
           unit="€/kWh"
           [min]="0"
           [(value)]="precio"
-          help="Coste total de la factura dividido entre los kWh consumidos. Mi Factura lo calcula a partir de tu factura."
+          help="El total de tu factura dividido entre los kWh. Mi Factura te lo calcula."
         />
-      </section>
-      <div aria-live="polite">
-        <ca-result-hero
-          [value]="eur(costeConsumo(kwhMes(), precio()))"
-          label="al mes por la energía que consumes"
-          [note]="'Al año: ' + eur(costeConsumo(kwhMes() * 12, precio())) + ' por ' + num(kwhMes() * 12) + ' kWh.'"
-          kind="calculo"
-        />
-        <p class="ca-muted">¿No sabes tu precio por kWh? <a href="../mi-factura/">Calcúlalo con Mi Factura</a>.</p>
-      </div>
-    </div>
-    <h2>Simulador básico de autoconsumo</h2>
-    <ca-notice kind="estimacion"
-      ><p>
-        Simulación sin degradación de paneles, cambios de precio ni subvenciones. Pide la producción estimada para tu tejado a un instalador o a una herramienta
-        oficial de irradiación.
-      </p></ca-notice
-    >
-    <div class="ca-split ca-result-first">
-      <section class="ca-card ca-form" aria-label="Instalación">
+      </ng-container>
+      <ng-container caAfinar>
         <ca-number label="Potencia de la instalación" unit="kWp" [min]="0" [(value)]="kwp" help="Viene en el presupuesto del instalador." />
+        <ca-number label="Producción al año por kWp" unit="kWh/kWp" [min]="0" [(value)]="produccion" help="Depende de dónde vives y de la orientación." />
         <ca-number
-          label="Producción anual por kWp"
-          unit="kWh/kWp"
-          [min]="0"
-          [(value)]="produccion"
-          help="Depende de la ubicación, la orientación y la inclinación."
-        />
-        <ca-number
-          label="Parte de la producción que consumes en el momento"
+          label="Parte de la producción que gastas en el momento"
           unit="%"
           [min]="0"
           [max]="100"
           [(value)]="autoconsumo"
-          help="Es mayor si consumes de día (teletrabajo, electrodomésticos programados) y menor si casi no hay nadie en casa con sol."
+          help="Más alta si hay gente en casa de día."
         />
-        <ca-number
-          label="Compensación por excedentes"
-          unit="€/kWh"
-          [min]="0"
-          [(value)]="excedente"
-          help="Lo que te descuenta tu comercializadora por cada kWh que viertes a la red."
-        />
-        <ca-number label="Inversión" unit="€" [min]="0" [(value)]="inversion" help="Precio final de la instalación, descontadas las ayudas si las tienes." />
-        <ca-number label="Mantenimiento anual" unit="€" [min]="0" [(value)]="mantenimiento" />
-      </section>
-      <div aria-live="polite">
-        <ca-result-hero
-          [value]="s().amortizacionAnios === null ? 'No' : num(s().amortizacionAnios ?? 0, 1) + ' años'"
-          [label]="s().amortizacionAnios === null ? 'se recupera la inversión con estos supuestos' : 'para recuperar la inversión con estos supuestos'"
-          [note]="'Ahorro estimado: ' + eur(s().ahorroAnual) + ' al año.'"
-          kind="simulacion"
-        />
-        <div class="ca-grid">
-          <ca-stat label="Producción anual" [value]="num(s().produccionAnual) + ' kWh'" kind="simulacion" />
-          <ca-stat label="Consumo cubierto" [value]="pct(s().cobertura)" kind="simulacion" />
-          <ca-stat label="Ahorro anual estimado" [value]="eur(s().ahorroAnual)" kind="simulacion" />
-        </div>
+        <ca-number label="Lo que te pagan por cada kWh que sobra" unit="€/kWh" [min]="0" [(value)]="excedente" />
+        <ca-number label="Precio de la instalación" unit="€" [min]="0" [(value)]="inversion" help="Descontadas las ayudas si las tienes." />
+        <ca-number label="Mantenimiento al año" unit="€" [min]="0" [(value)]="mantenimiento" />
+      </ng-container>
+      <ng-container caResultado>
+        @if (!listo()) {
+          <ca-espera><p>Escribe tu consumo de un mes y aquí verás lo que pagas por la energía y si te compensan las placas.</p></ca-espera>
+        } @else {
+          <ca-result-hero
+            [value]="eur(costeConsumo(kwhMes(), precio()))"
+            label="al mes por la energía que consumes"
+            [note]="'Al año: ' + eur(costeConsumo(kwhMes() * 12, precio())) + '.'"
+            kind="calculo"
+          />
+          <p style="margin:0">
+            @if (s().amortizacionAnios === null) {
+              Con unas placas de {{ num(kwp(), 1) }} kWp y {{ eur(inversion()) }} <strong>no recuperarías la inversión</strong> con estos supuestos.
+            } @else {
+              Con unas placas de {{ num(kwp(), 1) }} kWp y {{ eur(inversion()) }} ahorrarías unos {{ eur(s().ahorroAnual) }} al año y
+              <strong>recuperarías la inversión en {{ num(s().amortizacionAnios ?? 0, 1) }} años</strong>.
+            }
+          </p>
+        }
+      </ng-container>
+      <div caDetalle>
+        @if (listo()) {
+          <div class="ca-grid">
+            <ca-stat label="Producción de las placas al año" [value]="num(s().produccionAnual) + ' kWh'" kind="simulacion" />
+            <ca-stat label="Consumo que cubrirían" [value]="pct(s().cobertura)" kind="simulacion" />
+          </div>
+        }
+        <ul class="ca-muted">
+          <li>Coste = kWh × precio medio. No separa potencia, impuestos ni contador: para eso, Mi Factura.</li>
+          <li>Ahorro = lo que gastas al momento × precio + lo que sobra × compensación − mantenimiento.</li>
+          <li>Años para recuperarla = precio ÷ ahorro anual. Sin degradación de paneles, cambios de precio ni subvenciones.</li>
+        </ul>
+        <ca-sources [sources]="fuentes" />
       </div>
-    </div>
-    <ca-method [sources]="fuentes">
-      <ul>
-        <li>Coste de la energía = kWh × precio medio por kWh. No separa potencia, impuestos ni alquiler del contador: para eso, usa Mi Factura.</li>
-        <li>Producción anual = potencia (kWp) × producción por kWp.</li>
-        <li>Energía autoconsumida = producción × parte que consumes en el momento, sin superar tu consumo anual. El resto son excedentes.</li>
-        <li>Ahorro anual = autoconsumida × precio de compra + excedentes × compensación − mantenimiento.</li>
-        <li>Años para recuperar la inversión = inversión ÷ ahorro anual (sin descontar el valor del dinero en el tiempo).</li>
-      </ul>
-    </ca-method>
+      <ca-siguiente caSiguiente [pasos]="siguiente" />
+    </ca-tool>
   `,
 })
 export class HomePage {
-  protected readonly kwhMes = signal(270);
+  protected readonly kwhMes = signal(0);
+  protected readonly listo = computed(() => this.kwhMes() > 0);
+  protected readonly siguiente: Paso[] = [{ texto: 'Entender tu factura de la luz', href: '../mi-factura/' }];
   protected readonly precio = signal(0.15);
   protected readonly kwp = signal(3);
   protected readonly produccion = signal(1400);
