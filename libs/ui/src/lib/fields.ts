@@ -14,6 +14,7 @@ let uid = 0;
         type="text"
         inputmode="decimal"
         [value]="shown()"
+        [attr.placeholder]="placeholder() || null"
         (change)="parse($any($event.target).value)"
         [attr.aria-describedby]="help() ? id + '-h' : null"
       />
@@ -30,9 +31,17 @@ export class CaNumber {
   readonly help = input('');
   readonly min = input<number | null>(null);
   readonly max = input<number | null>(null);
+  /** Texto de ejemplo dentro del campo vacío. */
+  readonly placeholder = input('');
+  /** El 0 se muestra como campo vacío y vaciar el campo vuelve a 0: para datos que la persona aún no ha escrito. */
+  readonly vacio = input(false);
   protected readonly id = `ca-n-${++uid}`;
-  protected shown = () => String(this.value()).replace('.', ',');
+  protected shown = () => (this.vacio() && this.value() === 0 ? '' : String(this.value()).replace('.', ','));
   protected parse(raw: string): void {
+    if (this.vacio() && raw.trim() === '') {
+      this.value.set(0);
+      return;
+    }
     const v = Number(
       raw
         .replace(/\./g, '')
