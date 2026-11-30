@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CaNotice, CaPageHeader } from '@ca/ui';
 import { VALUE_KIND_LABEL, ValueKind } from '@ca/utilities';
 import { ANALYSES } from '@ca/observatorio';
@@ -47,15 +47,12 @@ interface Resumen {
             <span class="ca-pillar-go">Ver {{ r.nombre.toLowerCase() }} →</span>
           </a>
         }
-        <form class="ca-card ca-pillar" (submit)="$event.preventDefault(); buscarTerritorio()">
-          <span class="ca-eyebrow">Tu territorio</span>
-          <strong class="ca-pillar-q">¿Cómo está mi comunidad o mi municipio?</strong>
-          <label class="ca-field"
-            ><span>Municipio, provincia o comunidad</span
-            ><input type="search" placeholder="Ej.: Talavera de la Reina" [value]="lugar()" (input)="lugar.set($any($event.target).value)"
-          /></label>
-          <button class="ca-button" style="justify-self:start">Buscar</button>
-        </form>
+        <a class="ca-card ca-pillar" href="../observatorio-municipal/">
+          <span class="ca-eyebrow">Tu municipio</span>
+          <strong class="ca-pillar-q">¿Cómo está mi municipio?</strong>
+          <span class="ca-muted">Población, paro, renta y deuda del ayuntamiento de cualquier municipio, en el Observatorio Municipal.</span>
+          <span class="ca-pillar-go">Abrir el Observatorio Municipal →</span>
+        </a>
       </div>
       <p class="ca-sources-row" style="margin-top:1.2rem">
         <a routerLink="/analisis">Galería de todos los análisis</a> <a routerLink="/datos">Todos los indicadores</a>
@@ -65,14 +62,12 @@ interface Resumen {
   `,
 })
 export class InicioPage {
-  private readonly router = inject(Router);
   protected readonly data = useData(['cuentas']);
   protected readonly kindLabel = VALUE_KIND_LABEL;
-  protected readonly lugar = signal('');
   protected readonly resumen = computed<Resumen[]>(() => {
     const d = this.data.value();
     if (!d) return [];
-    return PILARES.filter((p) => p.id !== 'territorio').map((p) => {
+    return PILARES.map((p) => {
       const base = { id: p.id, ruta: p.ruta, nombre: p.nombre, pregunta: p.pregunta };
       for (const id of p.analisis) {
         const a = ANALYSES.find((x) => x.id === id);
@@ -93,7 +88,4 @@ export class InicioPage {
       return { ...base, valor: '', etiqueta: p.intro, frase: '' };
     });
   });
-  protected buscarTerritorio(): void {
-    this.router.navigate(['/territorios'], { queryParams: { q: this.lugar() || null } });
-  }
 }

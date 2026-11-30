@@ -112,8 +112,6 @@ export class MetodoPage {
     'renta-municipal',
     'deuda-municipal',
     'paro-municipal',
-    'indicadores-madrid',
-    'mapa-provincias',
     'cuentas',
     'detalle-gasto',
     'paginas',

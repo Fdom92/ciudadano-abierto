@@ -1,17 +1,15 @@
-"""Regenera las series locales desde las hojas de Hacienda y las tablas madrileñas.
+"""Regenera la deuda viva de los ayuntamientos (Hacienda) y el paro registrado de octubre por municipio (SEPE).
 
-python scripts/finanzas-territoriales.py [directorio de caché]
-Dependencias: openpyxl y lxml. Los importes monetarios se guardan en euros.
+python scripts/data/finanzas-territoriales.py [directorio de caché]
+Dependencia: openpyxl. Los importes monetarios se guardan en euros.
 """
 import csv
 import json
-import re
 import sys
 from collections import defaultdict
 from pathlib import Path
 from urllib.request import urlopen
 
-from lxml import html
 from openpyxl import load_workbook
 
 
@@ -73,40 +71,6 @@ def municipal_debt(territories):
     return {"years": list(urls), "sources": urls, "values": dict(amounts)}
 
 
-def regional_indicators():
-    definitions = [
-        ("paro", "1902280", "Paro registrado", "personas por 100 habitantes",
-         "Personas inscritas como paradas a 31 de marzo por cada 100 residentes a 1 de enero. La EPA utiliza la población activa como denominador."),
-        ("salud", "1905546", "Centros de salud", "centros por 10.000 habitantes",
-         "Centros de atención primaria por cada 10.000 habitantes. La densidad de centros se interpreta junto con las plantillas, la accesibilidad y las listas de espera."),
-    ]
-    data = []
-    for key, source_id, label, unit, note in definitions:
-        url = MADRID + source_id
-        doc = html.parse(str(retrieve(f"oe-{key}-madrid.html", url)))
-        data_table = next(t for t in doc.xpath("//table") if len(t.xpath("./tr")) > 180)
-        rows = data_table.xpath("./tr")
-        years = [cell.text_content().strip() for cell in list(rows[0])[1:]]
-        assert all(re.fullmatch(r"\d{4}", y) for y in years)
-        values = {}
-        for row in rows[1:]:
-            code = row.xpath("./td/a/@name")
-            if not code or not re.fullmatch(r"\d{4}", code[0]):
-                continue
-            territory = "CA-13" if code[0] == "0000" else "MU-28" + code[0][:3]
-            record = {}
-            for year, cell in zip(years, list(row)[1:], strict=True):
-                text = cell.text_content().strip()
-                if re.fullmatch(r"\d+(?:,\d+)?", text):
-                    record[year] = float(text.replace(",", "."))
-            if record:
-                values[territory] = record
-        assert len(values) >= 100 and "MU-28148" in values and "CA-13" in values
-        values["PR-28"] = values["CA-13"]
-        data.append(dict(key=key, name=label, unit=unit, note=note, source=url, values=values))
-    return data
-
-
 def october_unemployment(territories):
     values = defaultdict(dict)
     sources = {}
@@ -138,5 +102,4 @@ if __name__ == "__main__":
     CACHE.mkdir(parents=True, exist_ok=True)
     directory = {item["key"]: item for item in json.loads((DATA / "territorios.json").read_text())}
     output("deuda-municipal", municipal_debt(directory))
-    output("indicadores-madrid", regional_indicators())
     output("paro-municipal", october_unemployment(directory))

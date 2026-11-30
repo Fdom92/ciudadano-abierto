@@ -203,16 +203,6 @@ export const PILARES: Pilar[] = [
     series: ['percepcion-corrupcion', 'gasto-tribunales'],
     temas: ['Instituciones'],
   },
-  {
-    id: 'territorio',
-    ruta: '/territorios',
-    nombre: 'Tu territorio',
-    pregunta: '¿Cómo está mi comunidad o mi municipio?',
-    intro: 'Población, renta, paro, deuda municipal y compromisos de cualquier territorio.',
-    analisis: [],
-    series: [],
-    temas: [],
-  },
 ];
 
 /** Pilar al que pertenece un tema de los contrastes (para redirigir `contraste?tema=`). */

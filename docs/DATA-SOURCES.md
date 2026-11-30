@@ -130,8 +130,6 @@ Clases de fuente: **oficial** (organismo productor), **secundaria** (recopilaci�
 | `renta-municipal.json` | Renta neta media por habitante | INE · Atlas de distribución de renta |
 | `deuda-municipal.json` | Deuda viva de los ayuntamientos | Ministerio de Hacienda |
 | `paro-municipal.json` | Paro registrado por municipio (octubre) | SEPE |
-| `indicadores-madrid.json` | Paro registrado y centros de salud por municipio | Instituto de Estadística de la Comunidad de Madrid |
-| `mapa-provincias.json` | Geometría simplificada de provincias | EGRN / SIU (Ministerio de Transportes) |
 | `contrastes.json` | Análisis de contraste por tema y catálogo de fuentes citadas | Editorial, con fuentes enlazadas |
 | `auditoria.json` | Verificaciones del debate del 26-N | Editorial, con fuentes enlazadas |
 | `compromisos.json` | Promesas y pactos con hitos documentados | Editorial, con documentos enlazados |
