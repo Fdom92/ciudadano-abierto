@@ -4,7 +4,7 @@ import angular from '@analogjs/vite-plugin-angular';
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
-  cacheDir: '../../node_modules/.vite/apps/aprende-finanzas',
+  cacheDir: '../../node_modules/.vite/apps/ahorrar-con-cabeza',
   resolve: {
     tsconfigPaths: true,
   },
@@ -14,7 +14,7 @@ export default defineConfig(() => ({
   //  plugins: [],
   // },
   test: {
-    name: 'aprende-finanzas',
+    name: 'ahorrar-con-cabeza',
     watch: false,
     globals: true,
     environment: 'jsdom',
@@ -22,7 +22,7 @@ export default defineConfig(() => ({
     setupFiles: ['src/test-setup.ts'],
     reporters: ['default'],
     coverage: {
-      reportsDirectory: '../../coverage/apps/aprende-finanzas',
+      reportsDirectory: '../../coverage/apps/ahorrar-con-cabeza',
       provider: 'v8' as const,
     },
   },

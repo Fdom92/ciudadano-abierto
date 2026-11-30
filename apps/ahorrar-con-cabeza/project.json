@@ -1,9 +1,9 @@
 {
-  "name": "mi-jubilacion",
+  "name": "ahorrar-con-cabeza",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "prefix": "ca",
-  "sourceRoot": "apps/mi-jubilacion/src",
+  "sourceRoot": "apps/ahorrar-con-cabeza/src",
   "tags": [
     "type:app"
   ],
@@ -15,18 +15,18 @@
       ],
       "defaultConfiguration": "production",
       "options": {
-        "outputPath": "dist/apps/mi-jubilacion",
-        "browser": "apps/mi-jubilacion/src/main.ts",
-        "tsConfig": "apps/mi-jubilacion/tsconfig.app.json",
+        "outputPath": "dist/apps/ahorrar-con-cabeza",
+        "browser": "apps/ahorrar-con-cabeza/src/main.ts",
+        "tsConfig": "apps/ahorrar-con-cabeza/tsconfig.app.json",
         "assets": [
           {
             "glob": "**/*",
-            "input": "apps/mi-jubilacion/public"
+            "input": "apps/ahorrar-con-cabeza/public"
           }
         ],
         "styles": [
           "libs/ui/src/styles/theme.css",
-          "apps/mi-jubilacion/src/styles.css"
+          "apps/ahorrar-con-cabeza/src/styles.css"
         ]
       },
       "configurations": {
@@ -60,14 +60,14 @@
       "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
       "options": {
-        "port": 4206
+        "port": 4215
       },
       "configurations": {
         "production": {
-          "buildTarget": "mi-jubilacion:build:production"
+          "buildTarget": "ahorrar-con-cabeza:build:production"
         },
         "development": {
-          "buildTarget": "mi-jubilacion:build:development"
+          "buildTarget": "ahorrar-con-cabeza:build:development"
         }
       }
     },
@@ -81,9 +81,9 @@
       ],
       "executor": "@nx/web:file-server",
       "options": {
-        "buildTarget": "mi-jubilacion:build",
-        "port": 4206,
-        "staticFilePath": "dist/apps/mi-jubilacion/browser",
+        "buildTarget": "ahorrar-con-cabeza:build",
+        "port": 4215,
+        "staticFilePath": "dist/apps/ahorrar-con-cabeza/browser",
         "spa": true
       }
     }

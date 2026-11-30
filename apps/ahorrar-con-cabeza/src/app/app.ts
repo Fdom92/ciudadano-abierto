@@ -6,12 +6,13 @@ import { CaShell, NavLink } from '@ca/ui';
   selector: 'ca-root',
   imports: [RouterOutlet, CaShell],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ca-shell appName="Aprende Finanzas" tagline="Educación financiera práctica" [links]="links"><router-outlet /></ca-shell>`,
+  template: `<ca-shell appName="Ahorrar con cabeza" [links]="links"><router-outlet /></ca-shell>`,
 })
 export class App {
   protected readonly links: NavLink[] = [
-    { path: '/', label: 'Interés compuesto', exact: true },
-    { path: '/fondo-emergencia', label: 'Fondo de emergencia' },
-    { path: '/endeudamiento', label: 'Endeudamiento' },
+    { path: '/', label: 'Fondo de emergencia', exact: true },
+    { path: '/jubilacion', label: 'Jubilación' },
+    { path: '/deudas', label: 'Deudas' },
+    { path: '/interes-compuesto', label: 'Interés compuesto' },
   ];
 }

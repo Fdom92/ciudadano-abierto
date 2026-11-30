@@ -47,8 +47,8 @@ import { formatEur } from '@ca/utilities';
 export class HomePage {
   protected readonly fuentes = [{ label: 'Cálculo propio con fórmulas financieras estándar (código abierto en libs/calculators)' }];
   protected readonly siguiente: Paso[] = [
-    { texto: 'Mi fondo de emergencia', href: '#/fondo-emergencia' },
-    { texto: 'Ahorrar para la jubilación', href: '../mi-jubilacion/' },
+    { texto: 'Mi fondo de emergencia', href: '#/' },
+    { texto: 'Ahorrar para la jubilación', href: '#/jubilacion' },
   ];
   protected readonly inicial = signal(1000);
   protected readonly mensual = signal(100);

@@ -136,7 +136,12 @@ const redir = (to) =>
 writeFileSync(join(SITE, 'index.html'), redir('portal/'));
 writeFileSync(join(SITE, '404.html'), redir('/'));
 // Herramientas fusionadas (0.3): sus direcciones antiguas llevan a la nueva, para no romper enlaces compartidos.
-const REDIRECCIONES = { 'mi-factura': '../mi-luz/', 'mi-energia': '../mi-luz/#/placas' };
+const REDIRECCIONES = {
+  'mi-factura': '../mi-luz/',
+  'mi-energia': '../mi-luz/#/placas',
+  'aprende-finanzas': '../ahorrar-con-cabeza/#/interes-compuesto',
+  'mi-jubilacion': '../ahorrar-con-cabeza/#/jubilacion',
+};
 for (const [antigua, nueva] of Object.entries(REDIRECCIONES)) {
   mkdirSync(join(SITE, antigua), { recursive: true });
   writeFileSync(join(SITE, antigua, 'index.html'), redir(nueva));

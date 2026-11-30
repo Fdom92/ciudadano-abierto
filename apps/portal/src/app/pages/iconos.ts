@@ -14,14 +14,13 @@ export const ICONOS: Record<string, string> = {
     '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 17l4-4"/><circle cx="10" cy="13.2" r=".6"/><circle cx="14" cy="16.8" r=".6"/>',
   // Cesta de la compra.
   'mi-poder-adquisitivo': '<path d="M4 9h16l-1.6 10H5.6z"/><path d="M8 9l3-5M16 9l-3-5"/><path d="M9 13v3M12 13v3M15 13v3"/>',
-  // Reloj de arena.
-  'mi-jubilacion': '<path d="M7 3h10M7 21h10"/><path d="M8 3c0 5 8 5 8 9s-8 4-8 9"/><path d="M16 3c0 5-8 5-8 9s8 4 8 9"/>',
   // Cartera.
   'economia-familiar': '<path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4z"/><path d="M4 7l11-3v3"/><path d="M15 12h5v4h-5a2 2 0 0 1 0-4z"/>',
   // Maletín.
   'mi-autonomo': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/><path d="M3 12h18"/><path d="M11 12v2h2v-2"/>',
-  // Libro abierto.
-  'aprende-finanzas': '<path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5"/><path d="M12 6c2-1.5 5-2 8-1.5V19c-3-.5-6 0-8 1.5"/><path d="M12 6v14.5"/>',
+  // Hucha.
+  'ahorrar-con-cabeza':
+    '<path d="M5 11a7 6 0 0 1 13-3h1.5v3l1.5 1v3l-2 .5-1.5 3.5H15v-2h-5v2H7.5L6 16a6 6 0 0 1-1-5z"/><path d="M10 7.5h3.5"/><circle cx="15.5" cy="11" r=".5"/>',
   // Botiquín.
   'hogar-preparado': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/><path d="M12 10.5v6M9 13.5h6"/>',
   // Rayo.

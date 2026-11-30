@@ -4,7 +4,7 @@ import { CaEspera, CaLineChart, CaNumber, CaResultHero, CaSiguiente, CaSources, 
 import { formatEur } from '@ca/utilities';
 
 @Component({
-  selector: 'ca-home',
+  selector: 'ca-jubilacion',
   imports: [CaTool, CaEspera, CaSiguiente, CaSources, CaNumber, CaLineChart, CaResultHero],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -91,7 +91,7 @@ import { formatEur } from '@ca/utilities';
     </ca-tool>
   `,
 })
-export class HomePage {
+export class JubilacionPage {
   protected readonly edad = signal(35);
   protected readonly edadObjetivo = signal(67);
   protected readonly inicial = signal(0);
