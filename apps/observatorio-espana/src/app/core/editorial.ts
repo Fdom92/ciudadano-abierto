@@ -58,7 +58,8 @@ export const PRIORIDAD: Record<string, string[]> = {
 
 /** Recaudación tributaria de la AEAT, millones de euros (cuentas.js). [impuesto, 2024, 2025]. */
 export const RECAUDACION = {
-  source: 'https://www3.agenciatributaria.gob.es/static_files/AEAT/Estudios/Estadisticas/Informes_Estadisticos/Informes_mensuales_recaudacion_tributaria/2025/IMR_25_12_es_es.pdf',
+  source:
+    'https://www3.agenciatributaria.gob.es/static_files/AEAT/Estudios/Estadisticas/Informes_Estadisticos/Informes_mensuales_recaudacion_tributaria/2025/IMR_25_12_es_es.pdf',
   summary: 'https://www3.agenciatributaria.gob.es/Sede/estadisticas/recaudacion-tributaria/informe-anual/ejercicio-2025/resumen.html',
   rows: [
     ['IRPF', 129408, 142466],

@@ -10,14 +10,24 @@ import { buscarMunicipios, DeudaMunicipal, ParoMunicipal, puntos, RentaMunicipal
   imports: [CaPageHeader, CaNotice, CaStat, CaLineChart, CaSources],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Municipios de España" title="¿Cómo está mi municipio?"
-      intro="Busca cualquier municipio y consulta su población, el paro registrado, la renta media y la deuda del ayuntamiento, con datos oficiales." />
+    <ca-page-header
+      eyebrow="Municipios de España"
+      title="¿Cómo está mi municipio?"
+      intro="Busca cualquier municipio y consulta su población, el paro registrado, la renta media y la deuda del ayuntamiento, con datos oficiales."
+    />
     @if (territorios.error()) {
       <ca-notice kind="aviso"><p>No se pudieron cargar los datos de municipios. Comprueba la conexión y recarga la página.</p></ca-notice>
     }
     <label class="ca-field" style="max-width:32rem">
       <span>Nombre del municipio</span>
-      <input type="search" autocomplete="off" placeholder="Ej.: Talavera de la Reina" [value]="q()" (input)="q.set($any($event.target).value)" [disabled]="!territorios.hasValue()" />
+      <input
+        type="search"
+        autocomplete="off"
+        placeholder="Ej.: Talavera de la Reina"
+        [value]="q()"
+        (input)="q.set($any($event.target).value)"
+        [disabled]="!territorios.hasValue()"
+      />
     </label>
     @if (!territorios.hasValue() && !territorios.error()) {
       <p role="status">Cargando el directorio de municipios…</p>
@@ -25,8 +35,11 @@ import { buscarMunicipios, DeudaMunicipal, ParoMunicipal, puntos, RentaMunicipal
     @if (resultados().length) {
       <ul class="ca-grid" style="list-style:none;padding:0;margin-top:.8rem" aria-label="Resultados">
         @for (r of resultados(); track r.t.key) {
-          <li><button type="button" class="ca-card" style="width:100%;text-align:left;cursor:pointer" (click)="elegir(r.t.key)">
-            <strong>{{ r.t.name }}</strong><br /><span class="ca-muted">{{ r.provincia }}</span></button></li>
+          <li>
+            <button type="button" class="ca-card" style="width:100%;text-align:left;cursor:pointer" (click)="elegir(r.t.key)">
+              <strong>{{ r.t.name }}</strong><br /><span class="ca-muted">{{ r.provincia }}</span>
+            </button>
+          </li>
         }
       </ul>
     } @else if (q().trim().length > 1 && territorios.hasValue()) {
@@ -35,31 +48,65 @@ import { buscarMunicipios, DeudaMunicipal, ParoMunicipal, puntos, RentaMunicipal
 
     @if (municipio(); as m) {
       <section aria-live="polite" style="margin-top:1.5rem">
-        <h2>{{ m.name }} <span class="ca-muted" style="font-weight:400">· {{ provincia() }}, {{ comunidad() }}</span></h2>
+        <h2>
+          {{ m.name }} <span class="ca-muted" style="font-weight:400">· {{ provincia() }}, {{ comunidad() }}</span>
+        </h2>
         <div class="ca-grid">
           <ca-stat [label]="'Población a 1 de enero de ' + (pob()?.[0] ?? '')" [value]="num(pob()?.[1])" kind="oficial" />
           <ca-stat [label]="'Paro registrado · octubre de ' + (paroUlt()?.[0] ?? '')" [value]="paroTexto()" kind="oficial" />
           <ca-stat [label]="'Renta neta media por habitante · ' + (rentaUlt()?.[0] ?? '')" [value]="eurOr(rentaUlt()?.[1])" kind="oficial" />
-          <ca-stat [label]="'Deuda viva del ayuntamiento · 31/12/' + (deudaUlt()?.[0] ?? '')" [value]="eurOr(deudaUlt()?.[1])"
-            [note]="notaDeuda()" kind="oficial" />
+          <ca-stat
+            [label]="'Deuda viva del ayuntamiento · 31/12/' + (deudaUlt()?.[0] ?? '')"
+            [value]="eurOr(deudaUlt()?.[1])"
+            [note]="notaDeuda()"
+            kind="oficial"
+          />
         </div>
         @if (!otros.hasValue() && !otros.error()) {
           <p role="status">Cargando paro, renta y deuda…</p>
         }
         <div class="ca-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
-          <div class="ca-card"><h3>Población</h3><ca-line-chart [title]="'Población de ' + m.name" unit="Personas a 1 de enero" [digits]="0" [series]="[{ name: 'Población', kind: 'oficial', points: puntosPob() }]" /></div>
+          <div class="ca-card">
+            <h3>Población</h3>
+            <ca-line-chart
+              [title]="'Población de ' + m.name"
+              unit="Personas a 1 de enero"
+              [digits]="0"
+              [series]="[{ name: 'Población', kind: 'oficial', points: puntosPob() }]"
+            />
+          </div>
           @if (puntosParo().length) {
-            <div class="ca-card"><h3>Paro registrado (octubre)</h3><ca-line-chart [title]="'Paro registrado en ' + m.name" unit="Personas inscritas en octubre · los huecos son recuentos menores de 5" [digits]="0" [includeZero]="true" [series]="[{ name: 'Paro registrado', kind: 'oficial', points: puntosParo() }]" /></div>
+            <div class="ca-card">
+              <h3>Paro registrado (octubre)</h3>
+              <ca-line-chart
+                [title]="'Paro registrado en ' + m.name"
+                unit="Personas inscritas en octubre · los huecos son recuentos menores de 5"
+                [digits]="0"
+                [includeZero]="true"
+                [series]="[{ name: 'Paro registrado', kind: 'oficial', points: puntosParo() }]"
+              />
+            </div>
           }
           @if (puntosDeuda().length) {
-            <div class="ca-card"><h3>Deuda viva del ayuntamiento</h3><ca-line-chart [title]="'Deuda viva del ayuntamiento de ' + m.name" unit="Euros a 31 de diciembre" [digits]="0" [includeZero]="true" [series]="[{ name: 'Deuda viva', kind: 'oficial', points: puntosDeuda() }]" /></div>
+            <div class="ca-card">
+              <h3>Deuda viva del ayuntamiento</h3>
+              <ca-line-chart
+                [title]="'Deuda viva del ayuntamiento de ' + m.name"
+                unit="Euros a 31 de diciembre"
+                [digits]="0"
+                [includeZero]="true"
+                [series]="[{ name: 'Deuda viva', kind: 'oficial', points: puntosDeuda() }]"
+              />
+            </div>
           }
         </div>
         <h3>Qué significan estos datos</h3>
         <ul class="ca-muted">
           <li>{{ ds['paro-municipal'].limitations }}</li>
           <li>{{ ds['renta-municipal'].limitations }}</li>
-          <li>{{ ds['deuda-municipal'].limitations }} La deuda por habitante divide la deuda a 31 de diciembre entre la población a 1 de enero del año siguiente.</li>
+          <li>
+            {{ ds['deuda-municipal'].limitations }} La deuda por habitante divide la deuda a 31 de diciembre entre la población a 1 de enero del año siguiente.
+          </li>
         </ul>
       </section>
     }

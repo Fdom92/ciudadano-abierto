@@ -12,10 +12,27 @@ import { VALUE_KIND_LABEL, ValueKind } from '@ca/utilities';
   template: `
     @let c = chart();
     @if (c.bars) {
-      <ca-bar-chart [title]="c.title" [unit]="c.unit" [items]="c.bars" [digits]="c.digits ?? 1" [suffix]="c.suffix ?? ''" [footer]="footer()" [compact]="simple()" />
+      <ca-bar-chart
+        [title]="c.title"
+        [unit]="c.unit"
+        [items]="c.bars"
+        [digits]="c.digits ?? 1"
+        [suffix]="c.suffix ?? ''"
+        [footer]="footer()"
+        [compact]="simple()"
+      />
     } @else if (c.series) {
-      <ca-line-chart [title]="c.title" [unit]="c.unit" [series]="c.series" [includeZero]="c.includeZero ?? false" [digits]="c.digits ?? 1"
-        [gap]="c.gap ?? false" [markers]="simple() ? [] : (c.markers ?? [])" [footer]="footer()" [compact]="simple()" />
+      <ca-line-chart
+        [title]="c.title"
+        [unit]="c.unit"
+        [series]="c.series"
+        [includeZero]="c.includeZero ?? false"
+        [digits]="c.digits ?? 1"
+        [gap]="c.gap ?? false"
+        [markers]="simple() ? [] : (c.markers ?? [])"
+        [footer]="footer()"
+        [compact]="simple()"
+      />
     }
   `,
 })
@@ -45,7 +62,10 @@ export class KindTag {
   template: `
     <div class="ca-hero">
       <div class="ca-hero-value">{{ r().headline.value }}</div>
-      <div><p class="ca-hero-label">{{ r().headline.label }}</p><ca-kind [kind]="r().headline.kind" /></div>
+      <div>
+        <p class="ca-hero-label">{{ r().headline.label }}</p>
+        <ca-kind [kind]="r().headline.kind" />
+      </div>
     </div>
   `,
 })
@@ -63,13 +83,26 @@ export class AnalysisHero {
       <h3>{{ t.title }}</h3>
       <div class="ca-scroll">
         <table class="ca-table">
-          <thead><tr>@for (c of t.columns; track $index) {<th [class.num]="$index > 0">{{ c }}</th>}<th>Fuente</th></tr></thead>
+          <thead>
+            <tr>
+              @for (c of t.columns; track $index) {
+                <th [class.num]="$index > 0">{{ c }}</th>
+              }
+              <th>Fuente</th>
+            </tr>
+          </thead>
           <tbody>
             @for (r of t.rows; track $index) {
               <tr>
                 <th scope="row" style="background:none">{{ r.label }}</th>
-                @for (v of r.values; track $index) {<td class="num">{{ v }}</td>}
-                <td>@if (r.source) {<a [href]="r.source.url" target="_blank" rel="noopener">{{ r.source.label }}</a>}</td>
+                @for (v of r.values; track $index) {
+                  <td class="num">{{ v }}</td>
+                }
+                <td>
+                  @if (r.source) {
+                    <a [href]="r.source.url" target="_blank" rel="noopener">{{ r.source.label }}</a>
+                  }
+                </td>
               </tr>
             }
           </tbody>
@@ -111,7 +144,12 @@ export class NotesView {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <article class="ca-card ca-infographic">
-      <header class="ca-infographic-head"><span class="ca-eyebrow">{{ category() }}</span>@if (result(); as r) {<span class="ca-eyebrow">{{ r.period }}</span>}</header>
+      <header class="ca-infographic-head">
+        <span class="ca-eyebrow">{{ category() }}</span>
+        @if (result(); as r) {
+          <span class="ca-eyebrow">{{ r.period }}</span>
+        }
+      </header>
       <h3 class="ca-infographic-title">{{ question() }}</h3>
       @if (result(); as r) {
         <ca-analysis-hero [r]="r" />

@@ -8,9 +8,17 @@ import { formatEur } from '@ca/utilities';
   imports: [CaPageHeader, CaNotice, CaNumber, CaStat, CaLineChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Aprende" title="Interés compuesto: los intereses también generan intereses"
-      intro="Si reinviertes lo que ganas, cada año ganas sobre una cantidad mayor. Por eso el tiempo pesa tanto como la rentabilidad." />
-    <ca-notice><p>Ejemplo educativo con rentabilidades supuestas. No recomendamos ningún producto financiero: ahorrar en una cuenta e invertir tienen riesgos y costes distintos.</p></ca-notice>
+    <ca-page-header
+      eyebrow="Aprende"
+      title="Interés compuesto: los intereses también generan intereses"
+      intro="Si reinviertes lo que ganas, cada año ganas sobre una cantidad mayor. Por eso el tiempo pesa tanto como la rentabilidad."
+    />
+    <ca-notice
+      ><p>
+        Ejemplo educativo con rentabilidades supuestas. No recomendamos ningún producto financiero: ahorrar en una cuenta e invertir tienen riesgos y costes
+        distintos.
+      </p></ca-notice
+    >
     <div class="ca-split ca-result-first">
       <section class="ca-card ca-form">
         <ca-number label="Cantidad inicial" unit="€" [min]="0" [(value)]="inicial" />
@@ -29,8 +37,10 @@ import { formatEur } from '@ca/utilities';
       </section>
     </div>
     <h2>Cómo se calcula</h2>
-    <p>Cada mes, el capital crece en la rentabilidad anual dividida entre 12 y se suma la aportación. Con una rentabilidad <em>r</em> constante,
-      un capital <em>C</em> se convierte en <em>C</em> × (1 + <em>r</em>/12)<sup>12·años</sup>.</p>
+    <p>
+      Cada mes, el capital crece en la rentabilidad anual dividida entre 12 y se suma la aportación. Con una rentabilidad <em>r</em> constante, un capital
+      <em>C</em> se convierte en <em>C</em> × (1 + <em>r</em>/12)<sup>12·años</sup>.
+    </p>
   `,
 })
 export class HomePage {
@@ -47,7 +57,11 @@ export class HomePage {
   );
   protected readonly series = computed(() => [
     { name: 'Aportado', kind: 'calculo' as const, points: this.res()[0].evolucion.map((p) => ({ label: String(p.anio), value: p.aportado })) },
-    ...this.res().map((r) => ({ name: 'Rentabilidad ' + r.nombre + ' (' + r.rentabilidadAnual + ' %)', kind: 'simulacion' as const, points: r.evolucion.map((p) => ({ label: String(p.anio), value: p.capital })) })),
+    ...this.res().map((r) => ({
+      name: 'Rentabilidad ' + r.nombre + ' (' + r.rentabilidadAnual + ' %)',
+      kind: 'simulacion' as const,
+      points: r.evolucion.map((p) => ({ label: String(p.anio), value: p.capital })),
+    })),
   ]);
   protected eur = (v: number) => formatEur(v, 0);
 }

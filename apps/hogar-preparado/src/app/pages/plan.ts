@@ -22,8 +22,11 @@ const isPlan = (v: unknown): v is Plan =>
   imports: [CaPageHeader, CaNotice],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Preparación" title="Plan familiar de contacto"
-      intro="Acordad cómo localizaros si no hay cobertura o no podéis volver a casa. Imprímelo y guárdalo con el kit." />
+    <ca-page-header
+      eyebrow="Preparación"
+      title="Plan familiar de contacto"
+      intro="Acordad cómo localizaros si no hay cobertura o no podéis volver a casa. Imprímelo y guárdalo con el kit."
+    />
     <ca-notice><p>Se guarda solo en este navegador. Nadie más puede verlo. Puedes borrarlo cuando quieras.</p></ca-notice>
     <section class="ca-card ca-form">
       <h2 style="margin:0">Contactos</h2>
@@ -31,14 +34,25 @@ const isPlan = (v: unknown): v is Plan =>
         <div class="ca-grid" style="margin:0">
           <label class="ca-field"><span>Nombre</span><input [value]="c.nombre" (change)="editar(i, 'nombre', $any($event.target).value)" /></label>
           <label class="ca-field"><span>Relación</span><input [value]="c.relacion" (change)="editar(i, 'relacion', $any($event.target).value)" /></label>
-          <label class="ca-field"><span>Teléfono</span><input type="tel" [value]="c.telefono" (change)="editar(i, 'telefono', $any($event.target).value)" /></label>
+          <label class="ca-field"
+            ><span>Teléfono</span><input type="tel" [value]="c.telefono" (change)="editar(i, 'telefono', $any($event.target).value)"
+          /></label>
           <button type="button" class="ca-button secondary" (click)="quitar(i)" [attr.aria-label]="'Quitar a ' + (c.nombre || 'este contacto')">Quitar</button>
         </div>
       }
       <p><button type="button" class="ca-button secondary" (click)="anadir()">Añadir contacto</button></p>
-      <label class="ca-field"><span>Punto de encuentro si no podéis volver a casa</span><input [value]="plan().puntoEncuentro" (change)="campo('puntoEncuentro', $any($event.target).value)" /></label>
-      <label class="ca-field"><span>Contacto fuera de la zona (para avisar de que estáis bien)</span><input [value]="plan().contactoFuera" (change)="campo('contactoFuera', $any($event.target).value)" /></label>
-      <label class="ca-field"><span>Notas (medicación, mascotas, quién recoge a los menores…)</span><textarea rows="4" [value]="plan().notas" (change)="campo('notas', $any($event.target).value)"></textarea></label>
+      <label class="ca-field"
+        ><span>Punto de encuentro si no podéis volver a casa</span
+        ><input [value]="plan().puntoEncuentro" (change)="campo('puntoEncuentro', $any($event.target).value)"
+      /></label>
+      <label class="ca-field"
+        ><span>Contacto fuera de la zona (para avisar de que estáis bien)</span
+        ><input [value]="plan().contactoFuera" (change)="campo('contactoFuera', $any($event.target).value)"
+      /></label>
+      <label class="ca-field"
+        ><span>Notas (medicación, mascotas, quién recoge a los menores…)</span
+        ><textarea rows="4" [value]="plan().notas" (change)="campo('notas', $any($event.target).value)"></textarea>
+      </label>
       <p style="display:flex;gap:.5rem;flex-wrap:wrap">
         <button type="button" class="ca-button" (click)="imprimir()">Imprimir</button>
         <button type="button" class="ca-button danger" (click)="borrar()">Borrar el plan</button>

@@ -33,13 +33,7 @@ export interface ResultadoPoderAdquisitivo {
   subidaNecesaria: number;
 }
 
-export function poderAdquisitivo(
-  tasas: SerieAnual,
-  importe: number,
-  desde: number,
-  hasta: number,
-  importeFinal?: number,
-): ResultadoPoderAdquisitivo | null {
+export function poderAdquisitivo(tasas: SerieAnual, importe: number, desde: number, hasta: number, importeFinal?: number): ResultadoPoderAdquisitivo | null {
   const f = factorPrecios(tasas, desde, hasta);
   if (f === null) return null;
   return {

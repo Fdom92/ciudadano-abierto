@@ -8,20 +8,33 @@ import { CaPageHeader } from '@ca/ui';
   imports: [CaPageHeader, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Ciudadano Abierto" title="Herramientas públicas para entender tu dinero, tus derechos y tu país"
-      intro="Quince herramientas gratuitas y de código abierto. Sin cuentas, sin publicidad y sin seguimiento: los cálculos se hacen en tu navegador y los datos proceden de fuentes oficiales." />
+    <ca-page-header
+      eyebrow="Ciudadano Abierto"
+      title="Herramientas públicas para entender tu dinero, tus derechos y tu país"
+      intro="Quince herramientas gratuitas y de código abierto. Sin cuentas, sin publicidad y sin seguimiento: los cálculos se hacen en tu navegador y los datos proceden de fuentes oficiales."
+    />
     <section class="ca-card" style="margin-bottom:1.5rem">
       <label class="ca-field">
         <span>¿Qué necesitas?</span>
-        <input type="search" autocomplete="off" placeholder="Ej.: cuánto voy a cobrar al mes, quiero comprar una casa, qué necesito si hay un apagón"
-          [value]="q()" (input)="q.set($any($event.target).value)" />
+        <input
+          type="search"
+          autocomplete="off"
+          placeholder="Ej.: cuánto voy a cobrar al mes, quiero comprar una casa, qué necesito si hay un apagón"
+          [value]="q()"
+          (input)="q.set($any($event.target).value)"
+        />
       </label>
       @if (q().trim()) {
         <div aria-live="polite" style="margin-top:.8rem">
           @if (hits().length) {
             <ul class="ca-grid" style="list-style:none;padding:0;margin:0">
               @for (h of hits(); track h.item.id) {
-                <li><a class="ca-card" [href]="href(h.item.tool)"><strong>{{ h.item.tool.name }}</strong><br /><span class="ca-muted">{{ h.item.tool.problem }}</span></a></li>
+                <li>
+                  <a class="ca-card" [href]="href(h.item.tool)"
+                    ><strong>{{ h.item.tool.name }}</strong
+                    ><br /><span class="ca-muted">{{ h.item.tool.problem }}</span></a
+                  >
+                </li>
               }
             </ul>
           } @else {
@@ -38,14 +51,19 @@ import { CaPageHeader } from '@ca/ui';
             <a class="ca-card" [href]="href(t)" style="height:100%">
               <strong>{{ t.name }}</strong>
               <p class="ca-muted" style="margin:.4rem 0">{{ t.problem }}</p>
-              <span class="ca-tag" [class.ok]="t.status === 'disponible'" [class.warn]="t.status !== 'disponible'">{{ t.status === 'disponible' ? 'Disponible' : 'En construcción' }}</span>
+              <span class="ca-tag" [class.ok]="t.status === 'disponible'" [class.warn]="t.status !== 'disponible'">{{
+                t.status === 'disponible' ? 'Disponible' : 'En construcción'
+              }}</span>
               <span class="ca-muted"> · v{{ t.version }}</span>
             </a>
           </li>
         }
       </ul>
     }
-    <p><a routerLink="/acerca">Acerca del proyecto, privacidad y principios</a> · <a href="https://github.com/Fdom92/ciudadano-abierto" rel="noopener" target="_blank">Código en GitHub</a></p>
+    <p>
+      <a routerLink="/acerca">Acerca del proyecto, privacidad y principios</a> ·
+      <a href="https://github.com/Fdom92/ciudadano-abierto" rel="noopener" target="_blank">Código en GitHub</a>
+    </p>
   `,
 })
 export class HomePage {

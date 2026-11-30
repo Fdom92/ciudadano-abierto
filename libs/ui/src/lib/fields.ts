@@ -9,7 +9,14 @@ let uid = 0;
   template: `
     <label class="ca-field" [for]="id">
       <span>{{ label() }}{{ unit() ? ' (' + unit() + ')' : '' }}</span>
-      <input [id]="id" type="text" inputmode="decimal" [value]="shown()" (change)="parse($any($event.target).value)" [attr.aria-describedby]="help() ? id + '-h' : null" />
+      <input
+        [id]="id"
+        type="text"
+        inputmode="decimal"
+        [value]="shown()"
+        (change)="parse($any($event.target).value)"
+        [attr.aria-describedby]="help() ? id + '-h' : null"
+      />
       @if (help()) {
         <small [id]="id + '-h'">{{ help() }}</small>
       }
@@ -26,7 +33,12 @@ export class CaNumber {
   protected readonly id = `ca-n-${++uid}`;
   protected shown = () => String(this.value()).replace('.', ',');
   protected parse(raw: string): void {
-    const v = Number(raw.replace(/\./g, '').replace(',', '.').replace(/[^\d.-]/g, ''));
+    const v = Number(
+      raw
+        .replace(/\./g, '')
+        .replace(',', '.')
+        .replace(/[^\d.-]/g, ''),
+    );
     if (!Number.isFinite(v) || raw.trim() === '') return;
     const lo = this.min();
     const hi = this.max();
@@ -74,7 +86,9 @@ export class CaSelect<T extends string | number> {
   selector: 'ca-checkbox',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <label class="ca-check"><input type="checkbox" [checked]="value()" (change)="value.set($any($event.target).checked)" /> <span>{{ label() }}</span></label>
+    <label class="ca-check"
+      ><input type="checkbox" [checked]="value()" (change)="value.set($any($event.target).checked)" /> <span>{{ label() }}</span></label
+    >
   `,
 })
 export class CaCheckbox {

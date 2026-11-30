@@ -3,7 +3,5 @@ import { appConfig } from './app/app.config';
 import { App } from './app/app';
 import { registerServiceWorker } from '@ca/ui';
 
-bootstrapApplication(App, appConfig).catch((err) =>
-  console.error(err)
-);
+bootstrapApplication(App, appConfig).catch((err) => console.error(err));
 registerServiceWorker();

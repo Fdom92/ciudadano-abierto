@@ -17,17 +17,36 @@ const EN_REVISION = [
   imports: [CaPageHeader, CaNotice],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="En construcción" title="¿Qué ayudas públicas podrían corresponderme?"
-      intro="Un cuestionario breve te mostrará las ayudas estatales que encajan con tu situación laboral, familiar y económica, con sus requisitos y el enlace oficial para pedirlas." />
-    <ca-notice kind="estimacion"><p><strong>Todavía no mostramos requisitos ni cuantías.</strong> Solo publicaremos cada ayuda cuando sus requisitos estén comprobados en la fuente oficial,
-      con la fecha de revisión. Mientras tanto, consulta directamente al organismo responsable.</p></ca-notice>
+    <ca-page-header
+      eyebrow="En construcción"
+      title="¿Qué ayudas públicas podrían corresponderme?"
+      intro="Un cuestionario breve te mostrará las ayudas estatales que encajan con tu situación laboral, familiar y económica, con sus requisitos y el enlace oficial para pedirlas."
+    />
+    <ca-notice kind="estimacion"
+      ><p>
+        <strong>Todavía no mostramos requisitos ni cuantías.</strong> Solo publicaremos cada ayuda cuando sus requisitos estén comprobados en la fuente oficial,
+        con la fecha de revisión. Mientras tanto, consulta directamente al organismo responsable.
+      </p></ca-notice
+    >
     <h2>Ayudas en revisión</h2>
     <div class="ca-scroll">
       <table class="ca-table">
-        <thead><tr><th>Ayuda</th><th>Organismo</th><th>Categoría</th><th>Estado</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Ayuda</th>
+            <th>Organismo</th>
+            <th>Categoría</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
         <tbody>
           @for (a of ayudas; track a.nombre) {
-            <tr><td>{{ a.nombre }}</td><td>{{ a.organismo }}</td><td>{{ a.categoria }}</td><td><span class="ca-tag warn">Verificando requisitos</span></td></tr>
+            <tr>
+              <td>{{ a.nombre }}</td>
+              <td>{{ a.organismo }}</td>
+              <td>{{ a.categoria }}</td>
+              <td><span class="ca-tag warn">Verificando requisitos</span></td>
+            </tr>
           }
         </tbody>
       </table>

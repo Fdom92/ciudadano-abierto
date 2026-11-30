@@ -18,13 +18,21 @@ const ET_URL = 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430';
 
 export const DERECHOS: Derecho[] = [
   {
-    id: 'matrimonio', tema: 'Permisos', norma: ET, articulo: 'Artículo 37.3', url: ET_URL,
+    id: 'matrimonio',
+    tema: 'Permisos',
+    norma: ET,
+    articulo: 'Artículo 37.3',
+    url: ET_URL,
     pregunta: '¿Cuántos días de permiso tengo si me caso o me registro como pareja de hecho?',
     respuesta: ['15 días naturales de permiso retribuido.'],
     palabras: ['boda', 'casarme', 'matrimonio', 'pareja de hecho', 'permiso'],
   },
   {
-    id: 'enfermedad', tema: 'Permisos', norma: ET, articulo: 'Artículo 37.3', url: ET_URL,
+    id: 'enfermedad',
+    tema: 'Permisos',
+    norma: ET,
+    articulo: 'Artículo 37.3',
+    url: ET_URL,
     pregunta: '¿Y si un familiar tiene un accidente, una enfermedad grave o lo hospitalizan?',
     respuesta: [
       '5 días de permiso retribuido por accidente o enfermedad graves, hospitalización o intervención que requiera reposo.',
@@ -33,7 +41,11 @@ export const DERECHOS: Derecho[] = [
     palabras: ['hospital', 'enfermedad', 'accidente', 'operacion', 'familiar', 'permiso'],
   },
   {
-    id: 'fallecimiento', tema: 'Permisos', norma: ET, articulo: 'Artículo 37.3', url: ET_URL,
+    id: 'fallecimiento',
+    tema: 'Permisos',
+    norma: ET,
+    articulo: 'Artículo 37.3',
+    url: ET_URL,
     pregunta: '¿Cuántos días tengo por el fallecimiento de un familiar?',
     respuesta: [
       '10 días laborables si fallece tu cónyuge, tu pareja de hecho o un pariente de primer grado de sangre (madre, padre, hija o hijo).',
@@ -42,13 +54,21 @@ export const DERECHOS: Derecho[] = [
     palabras: ['muerte', 'fallecimiento', 'defuncion', 'duelo', 'permiso'],
   },
   {
-    id: 'mudanza', tema: 'Permisos', norma: ET, articulo: 'Artículo 37.3', url: ET_URL,
+    id: 'mudanza',
+    tema: 'Permisos',
+    norma: ET,
+    articulo: 'Artículo 37.3',
+    url: ET_URL,
     pregunta: '¿Tengo un día libre por mudanza?',
     respuesta: ['Sí: 1 día de permiso retribuido por traslado del domicilio habitual.'],
     palabras: ['mudanza', 'traslado', 'cambio de casa', 'permiso'],
   },
   {
-    id: 'nacimiento', tema: 'Nacimiento y cuidado', norma: ET, articulo: 'Artículo 48.4', url: ET_URL,
+    id: 'nacimiento',
+    tema: 'Nacimiento y cuidado',
+    norma: ET,
+    articulo: 'Artículo 48.4',
+    url: ET_URL,
     pregunta: '¿Cuánto dura el permiso por nacimiento y cuidado de un menor?',
     respuesta: [
       '20 semanas para cada progenitor. Las 6 primeras son obligatorias.',
@@ -58,16 +78,21 @@ export const DERECHOS: Derecho[] = [
     palabras: ['nacimiento', 'bebe', 'maternidad', 'paternidad', 'parto', 'baja', 'monoparental'],
   },
   {
-    id: 'objetivo', tema: 'Despido', norma: ET, articulo: 'Artículo 53', url: ET_URL,
+    id: 'objetivo',
+    tema: 'Despido',
+    norma: ET,
+    articulo: 'Artículo 53',
+    url: ET_URL,
     pregunta: '¿Qué indemnización me corresponde por un despido objetivo?',
-    respuesta: [
-      '20 días de salario por año trabajado, con un máximo de 12 mensualidades.',
-      'La empresa debe darte un preaviso de 15 días.',
-    ],
+    respuesta: ['20 días de salario por año trabajado, con un máximo de 12 mensualidades.', 'La empresa debe darte un preaviso de 15 días.'],
     palabras: ['despido', 'objetivo', 'indemnizacion', 'causas economicas', 'preaviso', 'echar'],
   },
   {
-    id: 'improcedente', tema: 'Despido', norma: ET, articulo: 'Artículo 56', url: ET_URL,
+    id: 'improcedente',
+    tema: 'Despido',
+    norma: ET,
+    articulo: 'Artículo 56',
+    url: ET_URL,
     pregunta: '¿Y si el despido se declara improcedente?',
     respuesta: [
       'La indemnización es de 33 días de salario por año trabajado, con un máximo de 24 mensualidades.',

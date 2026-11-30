@@ -9,9 +9,16 @@ import { aFactura, Tarifa, TARIFA_INICIAL, TarifaForm } from './tarifa';
   imports: [CaPageHeader, CaNotice, CaStat, CaBarChart, CaSources, TarifaForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Factura eléctrica" title="¿Qué pago exactamente en mi factura de la luz?"
-      intro="Copia los datos de tu factura y verás cada concepto por separado. Nada sale de tu navegador." />
-    <ca-notice><p>Los precios cambian según la comercializadora y el contrato. Esta herramienta no consulta tarifas comerciales: usa los importes de tu propia factura.</p></ca-notice>
+    <ca-page-header
+      eyebrow="Factura eléctrica"
+      title="¿Qué pago exactamente en mi factura de la luz?"
+      intro="Copia los datos de tu factura y verás cada concepto por separado. Nada sale de tu navegador."
+    />
+    <ca-notice
+      ><p>
+        Los precios cambian según la comercializadora y el contrato. Esta herramienta no consulta tarifas comerciales: usa los importes de tu propia factura.
+      </p></ca-notice
+    >
     <div class="ca-split ca-result-first">
       <section class="ca-card" aria-label="Datos de la factura"><ca-tarifa-form [(t)]="tarifa" /></section>
       <section aria-live="polite">

@@ -14,8 +14,13 @@ interface Oferta {
   imports: [CaPageHeader, CaNotice, CaNumber, CaStat],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header title="Comparar dos hipotecas" intro="Pon dos ofertas lado a lado: un plazo más largo baja la cuota, pero suele subir el total de intereses." />
-    <ca-notice kind="estimacion"><p>Compara solo cuota e intereses con tipo fijo. Revisa también comisiones, vinculaciones y seguros de cada oferta.</p></ca-notice>
+    <ca-page-header
+      title="Comparar dos hipotecas"
+      intro="Pon dos ofertas lado a lado: un plazo más largo baja la cuota, pero suele subir el total de intereses."
+    />
+    <ca-notice kind="estimacion"
+      ><p>Compara solo cuota e intereses con tipo fijo. Revisa también comisiones, vinculaciones y seguros de cada oferta.</p></ca-notice
+    >
     <div class="ca-grid">
       @for (o of [a, b]; track $index; let i = $index) {
         <section class="ca-card ca-form">
@@ -23,7 +28,10 @@ interface Oferta {
           <ca-number label="Importe" unit="€" [min]="0" [value]="o().capital" (valueChange)="upd(o, 'capital', $event)" />
           <ca-number label="Tipo nominal anual" unit="%" [min]="0" [max]="30" [value]="o().tipo" (valueChange)="upd(o, 'tipo', $event)" />
           <ca-number label="Plazo" unit="años" [min]="1" [max]="50" [value]="o().anios" (valueChange)="upd(o, 'anios', $event)" />
-          <p><strong>Cuota: {{ eur(res()[i].cuota) }}</strong><br />Intereses: {{ eur(res()[i].totalIntereses) }}</p>
+          <p>
+            <strong>Cuota: {{ eur(res()[i].cuota) }}</strong
+            ><br />Intereses: {{ eur(res()[i].totalIntereses) }}
+          </p>
         </section>
       }
     </div>
@@ -36,7 +44,9 @@ interface Oferta {
 export class ComparePage {
   protected readonly a = signal<Oferta>({ capital: 150000, tipo: 3, anios: 25 });
   protected readonly b = signal<Oferta>({ capital: 150000, tipo: 2.8, anios: 30 });
-  protected readonly res = computed(() => [this.a(), this.b()].map((o) => amortizar({ capital: o.capital, tipoAnual: o.tipo, plazoMeses: Math.round(o.anios * 12) })));
+  protected readonly res = computed(() =>
+    [this.a(), this.b()].map((o) => amortizar({ capital: o.capital, tipoAnual: o.tipo, plazoMeses: Math.round(o.anios * 12) })),
+  );
   protected upd(s: ReturnType<typeof signal<Oferta>>, k: keyof Oferta, v: number): void {
     s.update((o) => ({ ...o, [k]: v }));
   }

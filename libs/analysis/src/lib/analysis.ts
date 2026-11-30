@@ -118,7 +118,9 @@ export function chainIndex(rates: Point[], base: string): Point[] {
 /** Reparto de un total en partes por cada 100 unidades. Ignora partes sin dato. */
 export function per100(parts: { label: string; value: number | null }[], total: number): { label: string; value: number }[] {
   if (!(total > 0)) return [];
-  return parts.filter((p): p is { label: string; value: number } => p.value !== null && Number.isFinite(p.value)).map((p) => ({ label: p.label, value: (p.value / total) * 100 }));
+  return parts
+    .filter((p): p is { label: string; value: number } => p.value !== null && Number.isFinite(p.value))
+    .map((p) => ({ label: p.label, value: (p.value / total) * 100 }));
 }
 
 /** Variación porcentual entre dos periodos de una serie; `null` si falta alguno. */

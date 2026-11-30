@@ -18,14 +18,24 @@ const TRAMITES = [
   imports: [CaPageHeader, CaNotice],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="En construcción" title="¿Cómo hago este trámite?"
-      intro="Guías paso a paso para los trámites más habituales: qué es, quién puede pedirlo, qué documentación necesitas, los pasos, el organismo y el enlace oficial." />
-    <ca-notice kind="estimacion"><p><strong>Estamos comprobando cada guía en la sede oficial correspondiente.</strong> Para no darte pasos o documentos equivocados,
-      solo publicaremos cada trámite cuando esté verificado, con su fecha de revisión.</p></ca-notice>
+    <ca-page-header
+      eyebrow="En construcción"
+      title="¿Cómo hago este trámite?"
+      intro="Guías paso a paso para los trámites más habituales: qué es, quién puede pedirlo, qué documentación necesitas, los pasos, el organismo y el enlace oficial."
+    />
+    <ca-notice kind="estimacion"
+      ><p>
+        <strong>Estamos comprobando cada guía en la sede oficial correspondiente.</strong> Para no darte pasos o documentos equivocados, solo publicaremos cada
+        trámite cuando esté verificado, con su fecha de revisión.
+      </p></ca-notice
+    >
     <h2>Trámites previstos</h2>
     <div class="ca-grid">
       @for (t of tramites; track t) {
-        <div class="ca-card"><h3>{{ t }}</h3><span class="ca-tag warn">Verificando pasos</span></div>
+        <div class="ca-card">
+          <h3>{{ t }}</h3>
+          <span class="ca-tag warn">Verificando pasos</span>
+        </div>
       }
     </div>
     <h2>Qué tendrá cada guía</h2>

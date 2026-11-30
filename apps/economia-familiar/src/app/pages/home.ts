@@ -11,8 +11,11 @@ const hoy = () => new Date().toISOString().slice(0, 10);
   imports: [CaPageHeader, CaNotice, CaNumber, CaSelect, CaStat, CaBarChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Tus cuentas" title="¿Llego a fin de mes? ¿Cuánto puedo ahorrar?"
-      intro="Apunta ingresos y gastos. Verás el balance de cada mes y en qué se va el dinero." />
+    <ca-page-header
+      eyebrow="Tus cuentas"
+      title="¿Llego a fin de mes? ¿Cuánto puedo ahorrar?"
+      intro="Apunta ingresos y gastos. Verás el balance de cada mes y en qué se va el dinero."
+    />
     <ca-notice><p>Tus datos se guardan solo en este navegador: no hay cuentas ni servidor. Haz copias en «Mis datos».</p></ca-notice>
     <div class="ca-split">
       <section class="ca-card ca-form" aria-label="Nuevo movimiento">
@@ -24,7 +27,9 @@ const hoy = () => new Date().toISOString().slice(0, 10);
         <button type="button" class="ca-button" (click)="anadir()" [disabled]="importe() <= 0">Añadir</button>
       </section>
       <section aria-live="polite">
-        <label class="ca-field" style="max-width:16rem"><span>Mes</span><input type="month" [value]="mes()" (change)="mes.set($any($event.target).value)" /></label>
+        <label class="ca-field" style="max-width:16rem"
+          ><span>Mes</span><input type="month" [value]="mes()" (change)="mes.set($any($event.target).value)"
+        /></label>
         <div class="ca-grid" style="margin-top:.8rem">
           <ca-stat label="Ingresos del mes" [value]="eur(resumen()?.ingresos ?? 0)" />
           <ca-stat label="Gastos del mes" [value]="eur(resumen()?.gastos ?? 0)" />
@@ -41,11 +46,24 @@ const hoy = () => new Date().toISOString().slice(0, 10);
     @if (delMes().length) {
       <div class="ca-scroll">
         <table class="ca-table">
-          <thead><tr><th>Fecha</th><th>Tipo</th><th>Categoría</th><th class="num">Importe</th><th><span class="ca-sr">Acciones</span></th></tr></thead>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Categoría</th>
+              <th class="num">Importe</th>
+              <th><span class="ca-sr">Acciones</span></th>
+            </tr>
+          </thead>
           <tbody>
             @for (m of delMes(); track m.i) {
-              <tr><td>{{ m.fecha }}</td><td>{{ m.tipo === 'ingreso' ? 'Ingreso' : 'Gasto' }}</td><td>{{ m.categoria }}</td><td class="num">{{ eur(m.importe) }}</td>
-                <td><button type="button" class="ca-button secondary" (click)="quitar(m.i)">Quitar</button></td></tr>
+              <tr>
+                <td>{{ m.fecha }}</td>
+                <td>{{ m.tipo === 'ingreso' ? 'Ingreso' : 'Gasto' }}</td>
+                <td>{{ m.categoria }}</td>
+                <td class="num">{{ eur(m.importe) }}</td>
+                <td><button type="button" class="ca-button secondary" (click)="quitar(m.i)">Quitar</button></td>
+              </tr>
             }
           </tbody>
         </table>
@@ -62,10 +80,18 @@ const hoy = () => new Date().toISOString().slice(0, 10);
         <ca-number label="Ahorro mensual previsto" unit="€" [min]="0" [value]="objetivo().ahorroMensual" (valueChange)="obj('ahorroMensual', $event)" />
       </div>
       <div>
-        <p><strong>{{ objetivo().nombre }}</strong>: {{ pct(progreso().porcentaje) }} conseguido.</p>
+        <p>
+          <strong>{{ objetivo().nombre }}</strong>: {{ pct(progreso().porcentaje) }} conseguido.
+        </p>
         <progress [value]="progreso().porcentaje" max="100" style="width:100%"></progress>
-        <p>Te faltan {{ eur(progreso().falta) }}.
-          {{ progreso().mesesRestantes === null ? 'Indica un ahorro mensual para estimar el plazo.' : 'Al ritmo previsto, unos ' + progreso().mesesRestantes + ' meses.' }}</p>
+        <p>
+          Te faltan {{ eur(progreso().falta) }}.
+          {{
+            progreso().mesesRestantes === null
+              ? 'Indica un ahorro mensual para estimar el plazo.'
+              : 'Al ritmo previsto, unos ' + progreso().mesesRestantes + ' meses.'
+          }}
+        </p>
       </div>
     </section>
   `,
@@ -82,7 +108,9 @@ export class HomePage {
     { value: 'gasto', label: 'Gasto' },
     { value: 'ingreso', label: 'Ingreso' },
   ];
-  protected readonly categorias = computed<Option<string>[]>(() => (this.tipo() === 'gasto' ? CATEGORIAS_GASTO : CATEGORIAS_INGRESO).map((c) => ({ value: c, label: c })));
+  protected readonly categorias = computed<Option<string>[]>(() =>
+    (this.tipo() === 'gasto' ? CATEGORIAS_GASTO : CATEGORIAS_INGRESO).map((c) => ({ value: c, label: c })),
+  );
   protected readonly resumen = computed(() => balancePorMes(this.movimientos()).find((b) => b.mes === this.mes()));
   protected readonly notaAhorro = computed(() => {
     const t = this.resumen()?.tasaAhorro;

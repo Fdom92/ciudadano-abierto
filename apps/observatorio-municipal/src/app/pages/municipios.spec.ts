@@ -16,6 +16,9 @@ describe('municipios', () => {
   it('toma el último año con dato y deja huecos para los recuentos ocultos', () => {
     expect(ultimo({ '2024': 1, '2026': 3, '2025': 2 })).toEqual(['2026', 3]);
     expect(ultimo(undefined)).toBeUndefined();
-    expect(puntos({ '2024': 8, '2025': '<5' })).toEqual([{ label: '2024', value: 8 }, { label: '2025', value: null }]);
+    expect(puntos({ '2024': 8, '2025': '<5' })).toEqual([
+      { label: '2024', value: 8 },
+      { label: '2025', value: null },
+    ]);
   });
 });

@@ -4,7 +4,10 @@ import { DATASETS } from './datasets';
 describe('fetchDataset', () => {
   it('resuelve la URL relativa a la base de datos', async () => {
     const calls: string[] = [];
-    const fake = (async (url: string) => { calls.push(url); return new Response('{"ok":1}'); }) as unknown as typeof fetch;
+    const fake = (async (url: string) => {
+      calls.push(url);
+      return new Response('{"ok":1}');
+    }) as unknown as typeof fetch;
     await expect(fetchDataset('historico', 'https://x.github.io/repo/datos/', fake)).resolves.toEqual({ ok: 1 });
     expect(calls[0]).toBe('https://x.github.io/repo/datos/historico.json');
   });

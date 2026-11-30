@@ -59,7 +59,11 @@ const puntos = (o: Record<string, number | string> | undefined) =>
   imports: [CaPageHeader, CaNotice, CaSelect, CaLineChart, RouterLink, ObsQuestions],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Tu territorio" title="¿Cómo está mi comunidad o mi municipio?" intro="Población, deuda municipal, paro registrado, renta e indicadores autonómicos de cualquier territorio, con su fuente." />
+    <ca-page-header
+      eyebrow="Tu territorio"
+      title="¿Cómo está mi comunidad o mi municipio?"
+      intro="Población, deuda municipal, paro registrado, renta e indicadores autonómicos de cualquier territorio, con su fuente."
+    />
     <ca-obs-questions section="territorios" />
     @if (datos.error()) {
       <ca-notice kind="aviso"><p>No se pudieron cargar los datos territoriales.</p></ca-notice>
@@ -72,24 +76,42 @@ const puntos = (o: Record<string, number | string> | undefined) =>
             <svg viewBox="0 0 650 540" class="ca-map" role="group" aria-label="Mapa de provincias españolas">
               @for (p of provinciasMapa(); track p.key) {
                 <a [routerLink]="[]" [queryParams]="{ id: p.key }" [attr.aria-label]="p.name">
-                  <path [attr.d]="p.path" fill-rule="evenodd" [class.activa]="p.activa"><title>{{ p.name }}</title></path>
+                  <path [attr.d]="p.path" fill-rule="evenodd" [class.activa]="p.activa">
+                    <title>{{ p.name }}</title>
+                  </path>
                 </a>
               }
-              <text x="18" y="525">Canarias</text><text x="268" y="525">Ceuta y Melilla</text>
+              <text x="18" y="525">Canarias</text>
+              <text x="268" y="525">Ceuta y Melilla</text>
             </svg>
             <div class="ca-form">
               <ca-select label="Comunidad autónoma" [options]="comunidades()" [value]="ca()?.key ?? 'ES'" (valueChange)="ir($event)" />
               <ca-select label="Provincia" [options]="provincias()" [value]="provincia()?.key ?? ''" (valueChange)="ir($event || ca()?.key || 'ES')" />
-              <ca-select label="Municipio" [options]="municipios()" [value]="it.key.startsWith('MU-') ? it.key : ''" (valueChange)="ir($event || provincia()?.key || 'ES')" />
-              <label class="ca-field"><span>O busca por nombre o código INE</span>
-                <input type="search" placeholder="Ej.: Torrejón, Barcelona o 28148" [value]="consulta()" (input)="consulta.set($any($event.target).value)" /></label>
-              <p class="ca-sources-row">@for (t of encontrados().slice(0, 30); track t.key) {<a [routerLink]="[]" [queryParams]="{ id: t.key }">{{ t.name }} · {{ t.level }}</a>}</p>
+              <ca-select
+                label="Municipio"
+                [options]="municipios()"
+                [value]="it.key.startsWith('MU-') ? it.key : ''"
+                (valueChange)="ir($event || provincia()?.key || 'ES')"
+              />
+              <label class="ca-field"
+                ><span>O busca por nombre o código INE</span>
+                <input type="search" placeholder="Ej.: Torrejón, Barcelona o 28148" [value]="consulta()" (input)="consulta.set($any($event.target).value)"
+              /></label>
+              <p class="ca-sources-row">
+                @for (t of encontrados().slice(0, 30); track t.key) {
+                  <a [routerLink]="[]" [queryParams]="{ id: t.key }">{{ t.name }} · {{ t.level }}</a>
+                }
+              </p>
               @if (consulta().trim()) {
                 <p class="ca-muted">{{ encontrados().length }} coincidencias. Se muestran hasta 30.</p>
               }
             </div>
           </div>
-          <p class="ca-muted"><a href="https://mapas.fomento.gob.es/arcgis/rest/services/SIU/ENTIDADES_TERRITORIALES_EGRN/MapServer/2" target="_blank" rel="noopener">Fuente cartográfica · EGRN / SIU</a></p>
+          <p class="ca-muted">
+            <a href="https://mapas.fomento.gob.es/arcgis/rest/services/SIU/ENTIDADES_TERRITORIALES_EGRN/MapServer/2" target="_blank" rel="noopener"
+              >Fuente cartográfica · EGRN / SIU</a
+            >
+          </p>
         </section>
 
         <section class="ca-card ca-infographic" style="margin-top:1rem">
@@ -102,11 +124,26 @@ const puntos = (o: Record<string, number | string> | undefined) =>
             <span class="ca-eyebrow">{{ it.level }} · {{ it.key }}</span>
           </header>
           <h2 class="ca-infographic-title">{{ it.name }}</h2>
-          <div class="ca-hero"><div class="ca-hero-value">{{ n(it.population[ultimoAnio()], 0) }}</div><div><p class="ca-hero-label">residentes a 1 de enero de {{ ultimoAnio() }}</p><span class="ca-tag ca-kind">Dato oficial</span></div></div>
-          <details><summary>Ver evolución de la población y fuente</summary>
-            <ca-line-chart [title]="'Población de ' + it.name" unit="Personas a 1 de enero" [digits]="0" [series]="[{ name: 'Población', kind: 'oficial', points: puntos(it.population) }]" />
-            <p class="ca-muted">Faltan observaciones para algunos municipios de creación reciente. Las fronteras administrativas y las competencias de gobierno requieren comprobación por separado.
-              <a href="https://www.ine.es/dynt3/inebase/es/index.htm?padre=11555" target="_blank" rel="noopener">INE · Censo anual por territorio</a></p>
+          <div class="ca-hero">
+            <div class="ca-hero-value">{{ n(it.population[ultimoAnio()], 0) }}</div>
+            <div>
+              <p class="ca-hero-label">residentes a 1 de enero de {{ ultimoAnio() }}</p>
+              <span class="ca-tag ca-kind">Dato oficial</span>
+            </div>
+          </div>
+          <details>
+            <summary>Ver evolución de la población y fuente</summary>
+            <ca-line-chart
+              [title]="'Población de ' + it.name"
+              unit="Personas a 1 de enero"
+              [digits]="0"
+              [series]="[{ name: 'Población', kind: 'oficial', points: puntos(it.population) }]"
+            />
+            <p class="ca-muted">
+              Faltan observaciones para algunos municipios de creación reciente. Las fronteras administrativas y las competencias de gobierno requieren
+              comprobación por separado.
+              <a href="https://www.ine.es/dynt3/inebase/es/index.htm?padre=11555" target="_blank" rel="noopener">INE · Censo anual por territorio</a>
+            </p>
           </details>
         </section>
 
@@ -116,22 +153,50 @@ const puntos = (o: Record<string, number | string> | undefined) =>
               <h3>Renta neta por habitante · {{ r.at(-1)?.label }}</h3>
               <div class="ca-metric">{{ n(r.at(-1)?.value, 0) }} €</div>
               <p class="ca-muted">Media anual municipal, después de impuestos y transferencias según el Atlas del INE.</p>
-              <details [open]="ver() === 'renta'"><summary>Ver evolución y fuente</summary>
-                <ca-line-chart title="Renta neta media por habitante" unit="Euros al año" [digits]="0" [series]="[{ name: it.name, kind: 'oficial', points: r }]" />
+              <details [open]="ver() === 'renta'">
+                <summary>Ver evolución y fuente</summary>
+                <ca-line-chart
+                  title="Renta neta media por habitante"
+                  unit="Euros al año"
+                  [digits]="0"
+                  [series]="[{ name: it.name, kind: 'oficial', points: r }]"
+                />
                 <a href="https://www.ine.es/experimental/atlas/experimental_atlas.htm" target="_blank" rel="noopener">INE · Atlas de distribución de renta</a>
               </details>
             </section>
           }
           @if (deuda(); as de) {
             <section class="ca-card" id="ver-deuda">
-              <h3>{{ it.key.startsWith('MU-') ? 'Deuda viva del ayuntamiento' : 'Deuda viva de los ayuntamientos del territorio' }} · 31/12/{{ de.ultimo.label }}</h3>
+              <h3>
+                {{ it.key.startsWith('MU-') ? 'Deuda viva del ayuntamiento' : 'Deuda viva de los ayuntamientos del territorio' }} · 31/12/{{ de.ultimo.label }}
+              </h3>
               <div class="ca-metric">{{ n(de.ultimo.value / 1e6, 2) }} M€</div>
               <p>{{ de.porHabitante === null ? 'Sin dato por residente' : n(de.porHabitante, 2) + ' € por residente' }}</p>
-              <p class="ca-muted">{{ it.key.startsWith('MU-') ? 'Saldo nominal de deuda financiera municipal a 31 de diciembre.' : 'Suma de las deudas financieras municipales a 31 de diciembre. La deuda propia de las diputaciones y de los gobiernos autonómicos se contabiliza por separado.' }}{{ it.key === 'ES' ? ' El total nacional incorpora las diferencias de conciliación publicadas por Hacienda.' : '' }}</p>
-              <details [open]="ver() === 'deuda'"><summary>Evolución, denominador y fuentes</summary>
-                <ca-line-chart title="Deuda viva" unit="Millones de euros nominales" [digits]="2" [includeZero]="true" [series]="[{ name: it.name, kind: 'oficial', points: de.serie }]" />
-                <p>Para el cálculo por habitante se divide el saldo del 31 de diciembre entre la población censada al 1 de enero siguiente. Los importes son nominales.</p>
-                <p class="ca-sources-row">@for (s of fuentesDeuda(); track s[0]) {<a [href]="s[1]" target="_blank" rel="noopener">Hacienda · {{ s[0] }}</a>}</p>
+              <p class="ca-muted">
+                {{
+                  it.key.startsWith('MU-')
+                    ? 'Saldo nominal de deuda financiera municipal a 31 de diciembre.'
+                    : 'Suma de las deudas financieras municipales a 31 de diciembre. La deuda propia de las diputaciones y de los gobiernos autonómicos se contabiliza por separado.'
+                }}{{ it.key === 'ES' ? ' El total nacional incorpora las diferencias de conciliación publicadas por Hacienda.' : '' }}
+              </p>
+              <details [open]="ver() === 'deuda'">
+                <summary>Evolución, denominador y fuentes</summary>
+                <ca-line-chart
+                  title="Deuda viva"
+                  unit="Millones de euros nominales"
+                  [digits]="2"
+                  [includeZero]="true"
+                  [series]="[{ name: it.name, kind: 'oficial', points: de.serie }]"
+                />
+                <p>
+                  Para el cálculo por habitante se divide el saldo del 31 de diciembre entre la población censada al 1 de enero siguiente. Los importes son
+                  nominales.
+                </p>
+                <p class="ca-sources-row">
+                  @for (s of fuentesDeuda(); track s[0]) {
+                    <a [href]="s[1]" target="_blank" rel="noopener">Hacienda · {{ s[0] }}</a>
+                  }
+                </p>
               </details>
             </section>
           }
@@ -140,10 +205,23 @@ const puntos = (o: Record<string, number | string> | undefined) =>
               <h3>Personas inscritas en el paro · octubre de {{ pa.ultimo[0] }}</h3>
               <div class="ca-metric">{{ paroTexto(pa.ultimo[1]) }}</div>
               <p class="ca-muted">Paro registrado al cierre del mes, según el SEPE.</p>
-              <details [open]="ver() === 'paro'"><summary>Comparar los meses de octubre</summary>
-                <ca-line-chart title="Paro registrado en octubre" unit="Personas · los huecos son recuentos menores de 5" [digits]="0" [includeZero]="true" [series]="[{ name: it.name, kind: 'oficial', points: pa.serie }]" />
-                <p>Comparación interanual del mismo mes. El SEPE agrupa algunos recuentos pequeños bajo «menos de 5»; la gráfica solo muestra cantidades exactas.</p>
-                <p class="ca-sources-row">@for (s of fuentesParo(); track s[0]) {<a [href]="s[1]" target="_blank" rel="noopener">SEPE · {{ s[0] }}</a>}</p>
+              <details [open]="ver() === 'paro'">
+                <summary>Comparar los meses de octubre</summary>
+                <ca-line-chart
+                  title="Paro registrado en octubre"
+                  unit="Personas · los huecos son recuentos menores de 5"
+                  [digits]="0"
+                  [includeZero]="true"
+                  [series]="[{ name: it.name, kind: 'oficial', points: pa.serie }]"
+                />
+                <p>
+                  Comparación interanual del mismo mes. El SEPE agrupa algunos recuentos pequeños bajo «menos de 5»; la gráfica solo muestra cantidades exactas.
+                </p>
+                <p class="ca-sources-row">
+                  @for (s of fuentesParo(); track s[0]) {
+                    <a [href]="s[1]" target="_blank" rel="noopener">SEPE · {{ s[0] }}</a>
+                  }
+                </p>
               </details>
             </section>
           }
@@ -153,9 +231,12 @@ const puntos = (o: Record<string, number | string> | undefined) =>
               <div class="ca-metric">{{ n(m.ultimo?.value, 2) }}</div>
               <p class="ca-muted">{{ m.unit }}</p>
               @if (m.compara) {
-                <p>Comunidad de Madrid, mismo año: <strong>{{ n(m.regionalUltimo, 2) }}</strong></p>
+                <p>
+                  Comunidad de Madrid, mismo año: <strong>{{ n(m.regionalUltimo, 2) }}</strong>
+                </p>
               }
-              <details><summary>Serie histórica y fuente</summary>
+              <details>
+                <summary>Serie histórica y fuente</summary>
                 <p>{{ m.note }}</p>
                 <ca-line-chart [title]="m.name" [unit]="m.unit" [digits]="2" [series]="m.series" [gap]="m.compara" />
                 <a [href]="m.source" target="_blank" rel="noopener">Instituto de Estadística de la Comunidad de Madrid</a>
@@ -167,21 +248,34 @@ const puntos = (o: Record<string, number | string> | undefined) =>
         <h2 id="ver-compromisos">Políticas documentadas en este ámbito</h2>
         @for (c of compromisos(); track c.title) {
           <article class="ca-card" style="margin-bottom:.6rem">
-            <p><span [class]="cls(c.status)">{{ c.status }}</span> <span class="ca-muted">{{ c.territory }} · {{ c.party }}</span></p>
+            <p>
+              <span [class]="cls(c.status)">{{ c.status }}</span> <span class="ca-muted">{{ c.territory }} · {{ c.party }}</span>
+            </p>
             <h3>{{ c.title }}</h3>
             <p>{{ c.result }}</p>
-            <details><summary>Objetivo, plazo y pruebas fechadas</summary>
+            <details>
+              <summary>Objetivo, plazo y pruebas fechadas</summary>
               <p><strong>Origen.</strong> {{ c.origin }}<br /><strong>Objetivo.</strong> {{ c.target }}<br /><strong>Plazo.</strong> {{ c.deadline }}</p>
-              <ol>@for (h of c.milestones; track $index) {<li><time>{{ h.date }}</time> · {{ h.text }} <a [href]="h.url" target="_blank" rel="noopener">Documento</a></li>}</ol>
+              <ol>
+                @for (h of c.milestones; track $index) {
+                  <li>
+                    <time>{{ h.date }}</time> · {{ h.text }} <a [href]="h.url" target="_blank" rel="noopener">Documento</a>
+                  </li>
+                }
+              </ol>
             </details>
           </article>
         } @empty {
           <p class="ca-muted">Hay cobertura censal. Todavía no se han auditado políticas específicas de este territorio.</p>
         }
         @if (ver() && sinDato()) {
-          <ca-notice><p>No hay datos de este indicador para {{ it.name }}. Selecciona otro territorio para consultar la cobertura disponible.</p></ca-notice>
+          <ca-notice
+            ><p>No hay datos de este indicador para {{ it.name }}. Selecciona otro territorio para consultar la cobertura disponible.</p></ca-notice
+          >
         }
-        <p class="ca-muted">Para la ficha municipal completa también puedes usar el <a [href]="'../observatorio-municipal/#/?m=' + it.key">Observatorio Municipal</a>.</p>
+        <p class="ca-muted">
+          Para la ficha municipal completa también puedes usar el <a [href]="'../observatorio-municipal/#/?m=' + it.key">Observatorio Municipal</a>.
+        </p>
       }
     } @else {
       <p role="status">Cargando el directorio territorial…</p>
@@ -219,14 +313,25 @@ export class TerritoriosPage {
   protected readonly ca = computed(() => this.jerarquia().find((x) => x.key.startsWith('CA-')));
   protected readonly provincia = computed(() => this.jerarquia().find((x) => x.key.startsWith('PR-')));
   private readonly todos = computed(() => this.datos.value()?.territorios ?? []);
-  protected readonly comunidades = computed<Option<string>[]>(() => [{ value: 'ES', label: 'Toda España' }, ...this.todos().filter((t) => t.key.startsWith('CA-')).map((t) => ({ value: t.key, label: t.name }))]);
+  protected readonly comunidades = computed<Option<string>[]>(() => [
+    { value: 'ES', label: 'Toda España' },
+    ...this.todos()
+      .filter((t) => t.key.startsWith('CA-'))
+      .map((t) => ({ value: t.key, label: t.name })),
+  ]);
   protected readonly provincias = computed<Option<string>[]>(() => [
     { value: '', label: 'Seleccionar provincia' },
-    ...this.todos().filter((t) => t.key.startsWith('PR-') && (!this.ca() || t.parent === this.ca()?.key)).map((t) => ({ value: t.key, label: t.name })),
+    ...this.todos()
+      .filter((t) => t.key.startsWith('PR-') && (!this.ca() || t.parent === this.ca()?.key))
+      .map((t) => ({ value: t.key, label: t.name })),
   ]);
   protected readonly municipios = computed<Option<string>[]>(() => [
     { value: '', label: 'Seleccionar municipio' },
-    ...(this.provincia() ? this.todos().filter((t) => t.parent === this.provincia()?.key && t.key.startsWith('MU-')).map((t) => ({ value: t.key, label: t.name })) : []),
+    ...(this.provincia()
+      ? this.todos()
+          .filter((t) => t.parent === this.provincia()?.key && t.key.startsWith('MU-'))
+          .map((t) => ({ value: t.key, label: t.name }))
+      : []),
   ]);
   /** Texto de búsqueda; puede venir de la portada (`?q=`). */
   readonly q = input<string>();
@@ -239,7 +344,12 @@ export class TerritoriosPage {
       return region ? [{ key, name: region.name, path: f.path, activa: key === this.provincia()?.key || region.parent === this.ca()?.key }] : [];
     }),
   );
-  protected readonly ultimoAnio = computed(() => Object.keys(this.item()?.population ?? {}).sort().at(-1) ?? '');
+  protected readonly ultimoAnio = computed(
+    () =>
+      Object.keys(this.item()?.population ?? {})
+        .sort()
+        .at(-1) ?? '',
+  );
   protected readonly renta = computed(() => {
     const r = this.datos.value()?.renta[(this.item()?.key ?? '').replace(/^MU-/, '')];
     return r ? puntos(r) : null;
@@ -252,7 +362,11 @@ export class TerritoriosPage {
     const ultimo = serie.filter((p) => p.value !== null).at(-1) as { label: string; value: number } | undefined;
     if (!ultimo) return null;
     const pob = it.population[String(Number(ultimo.label) + 1)];
-    return { serie: serie.map((p) => ({ label: p.label, value: p.value === null ? null : p.value / 1e6 })), ultimo, porHabitante: pob > 0 ? ultimo.value / pob : null };
+    return {
+      serie: serie.map((p) => ({ label: p.label, value: p.value === null ? null : p.value / 1e6 })),
+      ultimo,
+      porHabitante: pob > 0 ? ultimo.value / pob : null,
+    };
   });
   protected readonly fuentesDeuda = computed(() => Object.entries(this.datos.value()?.deuda.sources ?? {}));
   protected readonly paro = computed(() => {
@@ -292,12 +406,18 @@ export class TerritoriosPage {
   });
   protected readonly sinDato = computed(() => {
     const v = this.ver();
-    return (v === 'deuda' && !this.deuda()) || (v === 'paro' && !this.paro()) || (v === 'renta' && !this.renta()) || (v === 'compromisos' && !this.compromisos().length);
+    return (
+      (v === 'deuda' && !this.deuda()) ||
+      (v === 'paro' && !this.paro()) ||
+      (v === 'renta' && !this.renta()) ||
+      (v === 'compromisos' && !this.compromisos().length)
+    );
   });
   constructor() {
     effect(() => {
       const v = this.ver();
-      if (v && this.datos.hasValue()) setTimeout(() => (this.host.nativeElement as HTMLElement).querySelector('#ver-' + v)?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+      if (v && this.datos.hasValue())
+        setTimeout(() => (this.host.nativeElement as HTMLElement).querySelector('#ver-' + v)?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
     });
   }
   protected puntos = puntos;

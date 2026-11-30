@@ -10,7 +10,18 @@ import { CaShell } from './shell';
   template: `
     <ca-shell appName="Mi Prueba" [links]="[{ path: '/', label: 'Inicio', exact: true }]">
       <ca-stat label="Neto" value="1.000 €" kind="simulacion" />
-      <ca-line-chart title="Serie" [series]="[{ name: 'A', points: [{ label: '2020', value: 1 }, { label: '2021', value: null }] }]" />
+      <ca-line-chart
+        title="Serie"
+        [series]="[
+          {
+            name: 'A',
+            points: [
+              { label: '2020', value: 1 },
+              { label: '2021', value: null },
+            ],
+          },
+        ]"
+      />
     </ca-shell>
   `,
 })

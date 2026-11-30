@@ -24,8 +24,11 @@ interface Resumen {
   imports: [CaPageHeader, CaNotice, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Observatorio España" title="España en datos, explicada"
-      intro="Elige lo que te preocupa. Cada pestaña empieza por las gráficas clave y deja el detalle de los indicadores y sus fuentes para quien quiera profundizar." />
+    <ca-page-header
+      eyebrow="Observatorio España"
+      title="España en datos, explicada"
+      intro="Elige lo que te preocupa. Cada pestaña empieza por las gráficas clave y deja el detalle de los indicadores y sus fuentes para quien quiera profundizar."
+    />
     @if (data.error()) {
       <ca-notice kind="aviso"><p>No se pudieron cargar los datos. Comprueba la conexión y recarga la página.</p></ca-notice>
     } @else if (!data.hasValue()) {
@@ -47,11 +50,17 @@ interface Resumen {
         <form class="ca-card ca-pillar" (submit)="$event.preventDefault(); buscarTerritorio()">
           <span class="ca-eyebrow">Tu territorio</span>
           <strong class="ca-pillar-q">¿Cómo está mi comunidad o mi municipio?</strong>
-          <label class="ca-field"><span>Municipio, provincia o comunidad</span><input type="search" placeholder="Ej.: Talavera de la Reina" [value]="lugar()" (input)="lugar.set($any($event.target).value)" /></label>
+          <label class="ca-field"
+            ><span>Municipio, provincia o comunidad</span
+            ><input type="search" placeholder="Ej.: Talavera de la Reina" [value]="lugar()" (input)="lugar.set($any($event.target).value)"
+          /></label>
           <button class="ca-button" style="justify-self:start">Buscar</button>
         </form>
       </div>
-      <p class="ca-sources-row" style="margin-top:1.2rem"><a routerLink="/analisis">Galería de todos los análisis</a> <a routerLink="/datos">Todos los indicadores</a> <a routerLink="/metodo">Fuentes y cobertura</a> <a routerLink="/estado-datos">Estado de los datos</a> <a routerLink="/cuaderno">Mi cuaderno</a></p>
+      <p class="ca-sources-row" style="margin-top:1.2rem">
+        <a routerLink="/analisis">Galería de todos los análisis</a> <a routerLink="/datos">Todos los indicadores</a>
+        <a routerLink="/metodo">Fuentes y cobertura</a> <a routerLink="/estado-datos">Estado de los datos</a> <a routerLink="/cuaderno">Mi cuaderno</a>
+      </p>
     }
   `,
 })
@@ -73,7 +82,13 @@ export class InicioPage {
       if (p.id === 'gobierno') {
         const rec = modelo.compromisos(d);
         const cumplidos = rec.filter((r) => r.status === 'Cumplido').length;
-        return { ...base, valor: `${cumplidos} de ${rec.length}`, etiqueta: 'compromisos documentados constan como cumplidos (muestra parcial)', kind: 'calculo' as ValueKind, frase: '' };
+        return {
+          ...base,
+          valor: `${cumplidos} de ${rec.length}`,
+          etiqueta: 'compromisos documentados constan como cumplidos (muestra parcial)',
+          kind: 'calculo' as ValueKind,
+          frase: '',
+        };
       }
       return { ...base, valor: '', etiqueta: p.intro, frase: '' };
     });

@@ -15,7 +15,14 @@ export interface Tarifa {
 }
 
 export const TARIFA_INICIAL: Tarifa = {
-  dias: 30, kwh: 270, precioKwh: 0.13, potenciaKw: 4.6, precioKwDia: 0.1, impuestoElectricoPct: 0, alquilerContador: 0.8, ivaPct: 21,
+  dias: 30,
+  kwh: 270,
+  precioKwh: 0.13,
+  potenciaKw: 4.6,
+  precioKwDia: 0.1,
+  impuestoElectricoPct: 0,
+  alquilerContador: 0.8,
+  ivaPct: 21,
 };
 
 export function aFactura(t: Tarifa): EntradaFactura {
@@ -43,12 +50,26 @@ export function aFactura(t: Tarifa): EntradaFactura {
       <ca-number label="Precio de la energía" unit="€/kWh" [min]="0" [value]="t().precioKwh" (valueChange)="set('precioKwh', $event)" />
       <ca-number label="Precio de la potencia" unit="€/kW y día" [min]="0" [value]="t().precioKwDia" (valueChange)="set('precioKwDia', $event)" />
       <details class="ca-more">
-      <summary>Más opciones: impuesto eléctrico, contador e IVA</summary>
-      <ca-number label="Impuesto eléctrico" unit="%" [min]="0" [max]="100" [value]="t().impuestoElectricoPct" (valueChange)="set('impuestoElectricoPct', $event)"
-        help="Copia el porcentaje que figura en tu factura. No lo rellenamos porque su tipo aún no está verificado." />
-      <ca-number label="Alquiler del contador y otros conceptos" unit="€" [value]="t().alquilerContador" (valueChange)="set('alquilerContador', $event)" />
-      <ca-number label="IVA" unit="%" [min]="0" [max]="21" [value]="t().ivaPct" (valueChange)="set('ivaPct', $event)"
-        help="En 2026: 21 % con carácter general; 10 % del 22/03 al 31/05 con potencia de hasta 10 kW (AEAT)." />
+        <summary>Más opciones: impuesto eléctrico, contador e IVA</summary>
+        <ca-number
+          label="Impuesto eléctrico"
+          unit="%"
+          [min]="0"
+          [max]="100"
+          [value]="t().impuestoElectricoPct"
+          (valueChange)="set('impuestoElectricoPct', $event)"
+          help="Copia el porcentaje que figura en tu factura. No lo rellenamos porque su tipo aún no está verificado."
+        />
+        <ca-number label="Alquiler del contador y otros conceptos" unit="€" [value]="t().alquilerContador" (valueChange)="set('alquilerContador', $event)" />
+        <ca-number
+          label="IVA"
+          unit="%"
+          [min]="0"
+          [max]="21"
+          [value]="t().ivaPct"
+          (valueChange)="set('ivaPct', $event)"
+          help="En 2026: 21 % con carácter general; 10 % del 22/03 al 31/05 con potencia de hasta 10 kW (AEAT)."
+        />
       </details>
     </div>
   `,

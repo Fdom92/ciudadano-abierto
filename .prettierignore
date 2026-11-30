@@ -1,8 +1,8 @@
-# Add files here to ignore them from prettier formatting
-/dist
-/coverage
-/.nx/cache
-/.nx/workspace-data
-.angular
-
-.nx/self-healing
+dist
+coverage
+node_modules
+legacy
+data
+.nx
+libs/search/src/lib/observatorio/*.js
+*.md

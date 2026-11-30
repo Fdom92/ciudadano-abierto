@@ -10,28 +10,42 @@ import type { Contraste } from '../core/modelos';
 import { useData } from '../core/use-data';
 import { ultimoValor } from '../core/series';
 
-
 @Component({
   selector: 'ca-contraste',
   imports: [CaPageHeader, CaNotice, CaSelect, CaSparkCard, ContrastView, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Gestión de gobiernos" title="Resultados por tema" intro="Qué dicen los datos, con qué otras fuentes se contrastan y cómo comprobar una afirmación." />
+    <ca-page-header
+      eyebrow="Gestión de gobiernos"
+      title="Resultados por tema"
+      intro="Qué dicen los datos, con qué otras fuentes se contrastan y cómo comprobar una afirmación."
+    />
     @if (data.error()) {
       <ca-notice kind="aviso"><p>No se pudieron cargar los datos.</p></ca-notice>
     } @else if (data.hasValue()) {
       <ca-select label="Área de política pública" [options]="temas()" [value]="temaActual()" (valueChange)="ir($event)" />
       <section class="ca-card" style="margin:1rem 0">
         <h2 style="margin-top:0">Cómo va este ámbito</h2>
-        <p class="ca-muted">Indicadores complementarios: cada serie tiene su frecuencia y periodo. No sumamos indicadores ni atribuimos automáticamente variaciones a un gobierno.</p>
+        <p class="ca-muted">
+          Indicadores complementarios: cada serie tiene su frecuencia y periodo. No sumamos indicadores ni atribuimos automáticamente variaciones a un gobierno.
+        </p>
         <div class="ca-grid">
           @for (s of indicadores().slice(0, 4); track s.id) {
-            <a class="ca-card" routerLink="/datos" [queryParams]="{ id: s.id }"><ca-spark-card [label]="s.name" [value]="ult(s)" [note]="s.unit + ' · ' + previo(s)" [values]="s.values" /></a>
+            <a class="ca-card" routerLink="/datos" [queryParams]="{ id: s.id }"
+              ><ca-spark-card [label]="s.name" [value]="ult(s)" [note]="s.unit + ' · ' + previo(s)" [values]="s.values"
+            /></a>
           }
         </div>
         @if (indicadores().length > 4) {
-          <details><summary>Todos los indicadores de {{ temaActual().toLowerCase() }} ({{ indicadores().length }})</summary>
-            <ul>@for (s of indicadores().slice(4); track s.id) {<li><a routerLink="/datos" [queryParams]="{ id: s.id }">{{ s.name }}</a>: {{ ult(s) }} {{ s.unit }}</li>}</ul>
+          <details>
+            <summary>Todos los indicadores de {{ temaActual().toLowerCase() }} ({{ indicadores().length }})</summary>
+            <ul>
+              @for (s of indicadores().slice(4); track s.id) {
+                <li>
+                  <a routerLink="/datos" [queryParams]="{ id: s.id }">{{ s.name }}</a>: {{ ult(s) }} {{ s.unit }}
+                </li>
+              }
+            </ul>
           </details>
         }
         @if (ocde(); as o) {
@@ -46,9 +60,19 @@ import { ultimoValor } from '../core/series';
           <p><strong>Qué dicen los datos.</strong> {{ c.finding }}</p>
           <h3>Qué cambia al contrastarlo</h3>
           <p>{{ c.contrast }}</p>
-          <div class="ca-notes"><h3>Qué falta para atribuir el resultado</h3><p style="margin:0">{{ c.test }}</p></div>
-          <details open><summary>Procedencia de la evidencia</summary>
-            <ul>@for (s of refs(c); track s.url) {<li><a [href]="s.url" target="_blank" rel="noopener">{{ s.label }}</a> <span class="ca-muted">{{ s.origen }}</span></li>}</ul>
+          <div class="ca-notes">
+            <h3>Qué falta para atribuir el resultado</h3>
+            <p style="margin:0">{{ c.test }}</p>
+          </div>
+          <details open>
+            <summary>Procedencia de la evidencia</summary>
+            <ul>
+              @for (s of refs(c); track s.url) {
+                <li>
+                  <a [href]="s.url" target="_blank" rel="noopener">{{ s.label }}</a> <span class="ca-muted">{{ s.origen }}</span>
+                </li>
+              }
+            </ul>
           </details>
         </article>
       }
@@ -80,12 +104,20 @@ export class ContrastePage {
   protected readonly indicadores = computed(() => {
     const pr = PRIORIDAD[this.temaActual()] ?? [];
     const rank = (s: Serie) => (pr.includes(s.id) ? pr.indexOf(s.id) : pr.length);
-    return modelo.series(this.data.value()).filter((s) => s.topic === this.temaActual() && ultimoIndice(s.values) >= 0).sort((a, b) => rank(a) - rank(b));
+    return modelo
+      .series(this.data.value())
+      .filter((s) => s.topic === this.temaActual() && ultimoIndice(s.values) >= 0)
+      .sort((a, b) => rank(a) - rank(b));
   });
   protected readonly ocde = computed(() => {
     const o = OCDE[this.temaActual()];
     return o
-      ? { title: o.title + ' · comparativa OCDE', columns: ['Indicador', 'España', 'Media OCDE', 'Unidad'], rows: o.rows.map(([l, es, oc, u]) => ({ label: l, values: [formatNumber(es, 1), formatNumber(oc, 1), u], source: { label: o.date, url: o.source } })), note: o.note }
+      ? {
+          title: o.title + ' · comparativa OCDE',
+          columns: ['Indicador', 'España', 'Media OCDE', 'Unidad'],
+          rows: o.rows.map(([l, es, oc, u]) => ({ label: l, values: [formatNumber(es, 1), formatNumber(oc, 1), u], source: { label: o.date, url: o.source } })),
+          note: o.note,
+        }
       : null;
   });
   protected refs = (c: Contraste) => {

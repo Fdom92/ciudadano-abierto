@@ -10,7 +10,11 @@ import { useData } from '../core/use-data';
   imports: [CaPageHeader, CaSelect, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Situación de España" title="Galería de análisis" intro="Todos los análisis, con filtros por temática, periodo y tipo de información." />
+    <ca-page-header
+      eyebrow="Situación de España"
+      title="Galería de análisis"
+      intro="Todos los análisis, con filtros por temática, periodo y tipo de información."
+    />
     <div class="ca-grid">
       <ca-select label="Temática" [options]="categorias" [(value)]="categoria" />
       <ca-select label="Tipo de información" [options]="tipos" [(value)]="tipo" />
@@ -42,8 +46,14 @@ export class GaleriaPage {
   protected readonly tipo = signal<'todos' | ValueKind>('todos');
   protected readonly estado = signal<'todos' | 'publicado' | 'pendiente'>('todos');
   protected readonly kindLabel = VALUE_KIND_LABEL;
-  protected readonly categorias: Option<string>[] = [{ value: 'todas', label: 'Todas' }, ...[...new Set(ANALYSES.map((a) => a.category))].map((c) => ({ value: c, label: c }))];
-  protected readonly tipos: Option<'todos' | ValueKind>[] = [{ value: 'todos', label: 'Todos' }, ...(Object.entries(VALUE_KIND_LABEL) as [ValueKind, string][]).map(([value, label]) => ({ value, label }))];
+  protected readonly categorias: Option<string>[] = [
+    { value: 'todas', label: 'Todas' },
+    ...[...new Set(ANALYSES.map((a) => a.category))].map((c) => ({ value: c, label: c })),
+  ];
+  protected readonly tipos: Option<'todos' | ValueKind>[] = [
+    { value: 'todos', label: 'Todos' },
+    ...(Object.entries(VALUE_KIND_LABEL) as [ValueKind, string][]).map(([value, label]) => ({ value, label })),
+  ];
   protected readonly estados: Option<'todos' | 'publicado' | 'pendiente'>[] = [
     { value: 'todos', label: 'Todos' },
     { value: 'publicado', label: 'Publicados' },

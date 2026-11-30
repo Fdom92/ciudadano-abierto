@@ -45,12 +45,22 @@ export function leerCuaderno(storage: Pick<Storage, 'getItem'> | null): Cuaderno
   imports: [CaPageHeader, CaNotice],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Personal" title="Mi cuaderno" intro="Guarda afirmaciones o compromisos que quieras investigar. El cuaderno se conserva solo en este navegador; exporta una copia para guardarla." />
+    <ca-page-header
+      eyebrow="Personal"
+      title="Mi cuaderno"
+      intro="Guarda afirmaciones o compromisos que quieras investigar. El cuaderno se conserva solo en este navegador; exporta una copia para guardarla."
+    />
     @if (cuaderno(); as c) {
       <form class="ca-card ca-form" (submit)="$event.preventDefault(); guardar($any($event.target))">
         <h2 style="margin:0">Registrar una pista</h2>
         <div class="ca-grid" style="margin:0">
-          <label class="ca-field"><span>Tipo</span><select name="type"><option>Afirmación</option><option>Compromiso</option></select></label>
+          <label class="ca-field"
+            ><span>Tipo</span
+            ><select name="type">
+              <option>Afirmación</option>
+              <option>Compromiso</option>
+            </select></label
+          >
           <label class="ca-field"><span>Autor o administración</span><input name="actor" required /></label>
           <label class="ca-field"><span>Partido o ámbito</span><input name="party" /></label>
         </div>
@@ -63,18 +73,37 @@ export function leerCuaderno(storage: Pick<Storage, 'getItem'> | null): Cuaderno
       @if (c.claims.length + c.promises.length) {
         <div class="ca-scroll">
           <table class="ca-table">
-            <thead><tr><th>Registro</th><th>Fuente</th><th>Estado</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Registro</th>
+                <th>Fuente</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
             <tbody>
               @for (a of c.claims; track $index) {
-                <tr><td>{{ a.claim }}<br /><span class="ca-muted">{{ a.actor }}</span></td><td>{{ a.origin }}</td><td>{{ a.status }}</td></tr>
+                <tr>
+                  <td>
+                    {{ a.claim }}<br /><span class="ca-muted">{{ a.actor }}</span>
+                  </td>
+                  <td>{{ a.origin }}</td>
+                  <td>{{ a.status }}</td>
+                </tr>
               }
               @for (p of c.promises; track $index; let i = $index) {
-                <tr><td>{{ p.text }}<br /><span class="ca-muted">{{ p.party }}</span></td><td>{{ p.origin }}</td>
-                  <td><select aria-label="Estado del compromiso" (change)="estado(i, $any($event.target).value)">
-                    @for (e of estados; track e) {
-                      <option [selected]="e === p.status">{{ e }}</option>
-                    }
-                  </select></td></tr>
+                <tr>
+                  <td>
+                    {{ p.text }}<br /><span class="ca-muted">{{ p.party }}</span>
+                  </td>
+                  <td>{{ p.origin }}</td>
+                  <td>
+                    <select aria-label="Estado del compromiso" (change)="estado(i, $any($event.target).value)">
+                      @for (e of estados; track e) {
+                        <option [selected]="e === p.status">{{ e }}</option>
+                      }
+                    </select>
+                  </td>
+                </tr>
               }
             </tbody>
           </table>
@@ -107,8 +136,20 @@ export class CuadernoPage {
     if (!c) return;
     const nuevo: Cuaderno =
       v['type'] === 'Compromiso'
-        ? { ...c, promises: [...c.promises, { type: v['type'], actor: v['actor'], party: v['party'] || v['actor'], text: v['text'], origin: v['origin'], status: 'Pendiente de verificar' }] }
-        : { ...c, claims: [...c.claims, { type: v['type'], actor: v['actor'], party: v['party'], text: v['text'], claim: v['text'], origin: v['origin'], status: 'Pendiente' }] };
+        ? {
+            ...c,
+            promises: [
+              ...c.promises,
+              { type: v['type'], actor: v['actor'], party: v['party'] || v['actor'], text: v['text'], origin: v['origin'], status: 'Pendiente de verificar' },
+            ],
+          }
+        : {
+            ...c,
+            claims: [
+              ...c.claims,
+              { type: v['type'], actor: v['actor'], party: v['party'], text: v['text'], claim: v['text'], origin: v['origin'], status: 'Pendiente' },
+            ],
+          };
     if (this.persistir(nuevo)) this.aviso.set('Registro guardado.');
     this.cuaderno.set(nuevo);
     form.reset();

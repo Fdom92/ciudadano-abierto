@@ -48,22 +48,62 @@ export function cambioReal(a: Paga, b: Paga, inflacion: Record<string, number | 
           @if (typeof x === 'string') {
             <p>{{ x }}</p>
           } @else {
-            <div class="ca-hero"><div class="ca-hero-value">{{ x.real > 0 ? '+' : '' }}{{ n(x.real, 1) }} %</div><div><p class="ca-hero-label">Cambio real de tu salario neto entre {{ a().anio }} y {{ b().anio }}</p><span class="ca-tag ca-kind">Cálculo propio reproducible</span></div></div>
+            <div class="ca-hero">
+              <div class="ca-hero-value">{{ x.real > 0 ? '+' : '' }}{{ n(x.real, 1) }} %</div>
+              <div>
+                <p class="ca-hero-label">Cambio real de tu salario neto entre {{ a().anio }} y {{ b().anio }}</p>
+                <span class="ca-tag ca-kind">Cálculo propio reproducible</span>
+              </div>
+            </div>
             <table class="ca-table">
-              <thead><tr><th>Concepto</th><th class="num">{{ a().anio }}</th><th class="num">{{ b().anio }}</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Concepto</th>
+                  <th class="num">{{ a().anio }}</th>
+                  <th class="num">{{ b().anio }}</th>
+                </tr>
+              </thead>
               <tbody>
-                <tr><td>Bruto</td><td class="num">{{ n(a().bruto) }}</td><td class="num">{{ n(b().bruto) }}</td></tr>
-                <tr><td>IRPF</td><td class="num">{{ n(a().irpf) }}</td><td class="num">{{ n(b().irpf) }}</td></tr>
-                <tr><td>Cotizaciones</td><td class="num">{{ n(a().ss) }}</td><td class="num">{{ n(b().ss) }}</td></tr>
-                <tr><td>Neto</td><td class="num">{{ n(x.netos[0]) }}</td><td class="num">{{ n(x.netos[1]) }}</td></tr>
-                <tr><td>Neto a precios de {{ a().anio }}</td><td class="num">{{ n(x.netos[0]) }}</td><td class="num">{{ n(x.netos[1] / x.factor) }}</td></tr>
+                <tr>
+                  <td>Bruto</td>
+                  <td class="num">{{ n(a().bruto) }}</td>
+                  <td class="num">{{ n(b().bruto) }}</td>
+                </tr>
+                <tr>
+                  <td>IRPF</td>
+                  <td class="num">{{ n(a().irpf) }}</td>
+                  <td class="num">{{ n(b().irpf) }}</td>
+                </tr>
+                <tr>
+                  <td>Cotizaciones</td>
+                  <td class="num">{{ n(a().ss) }}</td>
+                  <td class="num">{{ n(b().ss) }}</td>
+                </tr>
+                <tr>
+                  <td>Neto</td>
+                  <td class="num">{{ n(x.netos[0]) }}</td>
+                  <td class="num">{{ n(x.netos[1]) }}</td>
+                </tr>
+                <tr>
+                  <td>Neto a precios de {{ a().anio }}</td>
+                  <td class="num">{{ n(x.netos[0]) }}</td>
+                  <td class="num">{{ n(x.netos[1] / x.factor) }}</td>
+                </tr>
               </tbody>
             </table>
-            <p>Inflación acumulada: {{ n((x.factor - 1) * 100, 1) }} %. @if (ipca(); as s) {<a [href]="s.sourceUrl" target="_blank" rel="noopener">Eurostat · IPCA</a>}</p>
+            <p>
+              Inflación acumulada: {{ n((x.factor - 1) * 100, 1) }} %.
+              @if (ipca(); as s) {
+                <a [href]="s.sourceUrl" target="_blank" rel="noopener">Eurostat · IPCA</a>
+              }
+            </p>
           }
         }
       </div>
-      <details><summary>Cómo calculamos el resultado</summary><p>Neto = bruto − IRPF − cotizaciones. Ajuste real con el IPCA medio anual acumulado; no incluye IVA, otros impuestos ni transferencias.</p></details>
+      <details>
+        <summary>Cómo calculamos el resultado</summary>
+        <p>Neto = bruto − IRPF − cotizaciones. Ajuste real con el IPCA medio anual acumulado; no incluye IVA, otros impuestos ni transferencias.</p>
+      </details>
     </section>
   `,
 })
@@ -77,7 +117,11 @@ export class Bolsillo {
     const s = this.ipca();
     if (!s) return null;
     if (!this.a().bruto && !this.b().bruto) return 'Introduce tus importes para calcular el cambio real.';
-    return cambioReal({ ...this.a() }, { ...this.b(), anio: this.b().anio || this.ult() }, Object.fromEntries(s.labels.map((l, i) => [l, s.values[i] ?? null])));
+    return cambioReal(
+      { ...this.a() },
+      { ...this.b(), anio: this.b().anio || this.ult() },
+      Object.fromEntries(s.labels.map((l, i) => [l, s.values[i] ?? null])),
+    );
   });
   protected set(p: ReturnType<typeof signal<Paga>>, k: keyof Paga, v: number): void {
     p.update((x) => ({ ...x, [k]: v }));

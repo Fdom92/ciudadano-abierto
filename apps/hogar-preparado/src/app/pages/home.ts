@@ -13,8 +13,11 @@ const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v ==
   imports: [CaPageHeader, CaNotice, CaNumber, CaStat, CaSources],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Preparación" title="¿Qué necesito si hay un apagón o una emergencia?"
-      intro="Calcula el agua que necesitas guardar y revisa el kit básico. Funciona sin conexión una vez abierta." />
+    <ca-page-header
+      eyebrow="Preparación"
+      title="¿Qué necesito si hay un apagón o una emergencia?"
+      intro="Calcula el agua que necesitas guardar y revisa el kit básico. Funciona sin conexión una vez abierta."
+    />
     <h2>Reserva de agua</h2>
     <div class="ca-split">
       <section class="ca-card ca-form">
@@ -24,27 +27,42 @@ const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v ==
         <ca-number label="Capacidad de cada garrafa o botella" unit="litros" [min]="0.25" [max]="50" [(value)]="envase" />
       </section>
       <div class="ca-grid" aria-live="polite">
-        <ca-stat label="Agua para beber" [value]="num(agua().litrosTotales) + ' litros'" [note]="'Mínimo de ' + num(agua().litrosPersonaDia) + ' l por persona y día'" kind="calculo" />
+        <ca-stat
+          label="Agua para beber"
+          [value]="num(agua().litrosTotales) + ' litros'"
+          [note]="'Mínimo de ' + num(agua().litrosPersonaDia) + ' l por persona y día'"
+          kind="calculo"
+        />
         <ca-stat label="Envases necesarios" [value]="'' + (agua().envases ?? '—')" [note]="'De ' + num(envase()) + ' litros'" kind="calculo" />
       </div>
     </div>
     <h2>Kit de emergencia</h2>
-    <ca-notice><p>Lista de Protecció Civil de la Generalitat de Catalunya. Adáptala a tu familia: bebés, personas mayores, mascotas o necesidades médicas.</p></ca-notice>
+    <ca-notice
+      ><p>
+        Lista de Protecció Civil de la Generalitat de Catalunya. Adáptala a tu familia: bebés, personas mayores, mascotas o necesidades médicas.
+      </p></ca-notice
+    >
     <div class="ca-grid">
       <section class="ca-card">
         <h3>Para quedarse en casa</h3>
         @for (i of casa; track i.id) {
-          <label class="ca-check"><input type="checkbox" [checked]="hecho().includes(i.id)" (change)="toggle(i.id)" /> <span>{{ i.texto }}</span></label>
+          <label class="ca-check"
+            ><input type="checkbox" [checked]="hecho().includes(i.id)" (change)="toggle(i.id)" /> <span>{{ i.texto }}</span></label
+          >
         }
       </section>
       <section class="ca-card">
         <h3>Si hay que salir (mochila)</h3>
         @for (i of evacuacion; track i.id) {
-          <label class="ca-check"><input type="checkbox" [checked]="hecho().includes(i.id)" (change)="toggle(i.id)" /> <span>{{ i.texto }}</span></label>
+          <label class="ca-check"
+            ><input type="checkbox" [checked]="hecho().includes(i.id)" (change)="toggle(i.id)" /> <span>{{ i.texto }}</span></label
+          >
         }
       </section>
     </div>
-    <p aria-live="polite"><strong>{{ hecho().length }} de {{ total }}</strong> elementos preparados.</p>
+    <p aria-live="polite">
+      <strong>{{ hecho().length }} de {{ total }}</strong> elementos preparados.
+    </p>
     <section class="ca-card">
       <h3>Recordatorio de revisión</h3>
       <p class="ca-muted">Revisa caducidades, pilas y medicación de vez en cuando. Marca la fecha de tu última revisión; se guarda solo en este navegador.</p>

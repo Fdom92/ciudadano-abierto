@@ -15,7 +15,9 @@ import { useData } from '../core/use-data';
       <p><a routerLink="/analisis">← Galería de análisis</a></p>
       <ca-page-header [eyebrow]="a.category" [title]="a.question" [intro]="a.description" />
       @if (a.status === 'pendiente') {
-        <ca-notice kind="estimacion"><p><strong>Pendiente de datos oficiales.</strong> Falta: {{ a.dependency }} No publicamos el análisis hasta poder verificar esa serie.</p></ca-notice>
+        <ca-notice kind="estimacion"
+          ><p><strong>Pendiente de datos oficiales.</strong> Falta: {{ a.dependency }} No publicamos el análisis hasta poder verificar esa serie.</p></ca-notice
+        >
       } @else if (data.error()) {
         <ca-notice kind="aviso"><p>No se pudieron cargar los datos.</p></ca-notice>
       } @else if (resultado(); as r) {
@@ -27,7 +29,10 @@ import { useData } from '../core/use-data';
         <section aria-labelledby="n2">
           <h2 id="n2">Análisis completo</h2>
           @for (c of r.charts; track c.title) {
-            <div class="ca-card" style="margin-bottom:1rem"><h3>{{ c.title }}</h3><ca-analysis-chart [chart]="c" [footer]="pie()" /></div>
+            <div class="ca-card" style="margin-bottom:1rem">
+              <h3>{{ c.title }}</h3>
+              <ca-analysis-chart [chart]="c" [footer]="pie()" />
+            </div>
           }
           @for (t of r.contrasts ?? []; track t.title) {
             <ca-contrast [table]="t" />
@@ -45,7 +50,10 @@ import { useData } from '../core/use-data';
                 <li>{{ l }}</li>
               }
             </ul>
-            <p class="ca-muted">Mostrar dos indicadores juntos no implica que uno cause el otro. Los cambios de un indicador no se atribuyen automáticamente al gobierno de cada momento.</p>
+            <p class="ca-muted">
+              Mostrar dos indicadores juntos no implica que uno cause el otro. Los cambios de un indicador no se atribuyen automáticamente al gobierno de cada
+              momento.
+            </p>
           </details>
         </section>
         <section aria-labelledby="n3">
@@ -69,7 +77,9 @@ import { useData } from '../core/use-data';
         <p role="status">Cargando…</p>
       }
     } @else {
-      <ca-notice kind="aviso"><p>No existe ese análisis. <a routerLink="/analisis">Ver la galería</a>.</p></ca-notice>
+      <ca-notice kind="aviso"
+        ><p>No existe ese análisis. <a routerLink="/analisis">Ver la galería</a>.</p></ca-notice
+      >
     }
   `,
 })
@@ -87,7 +97,13 @@ export class AnalisisPage {
     const a = this.def();
     return d && a ? sourcesFor(a, d) : [];
   });
-  protected readonly pie = computed(() => 'Observatorio España · Ciudadano Abierto · Fuentes: ' + this.fuentes().map((f) => f.label).join('; '));
+  protected readonly pie = computed(
+    () =>
+      'Observatorio España · Ciudadano Abierto · Fuentes: ' +
+      this.fuentes()
+        .map((f) => f.label)
+        .join('; '),
+  );
   protected readonly kindLabel = VALUE_KIND_LABEL;
   protected fecha = formatDate;
 }

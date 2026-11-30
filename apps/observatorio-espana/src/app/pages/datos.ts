@@ -25,7 +25,11 @@ export function interpretar(nombre: string, unidad: string, puntos: { label: str
   imports: [CaPageHeader, CaNotice, CaSelect, CaCheckbox, CaLineChart, CaSources, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Situación de España" title="Indicadores históricos" intro="Series oficiales de España y, cuando existe, de la UE-27, con su fuente, unidad, notas y marcas de revisión." />
+    <ca-page-header
+      eyebrow="Situación de España"
+      title="Indicadores históricos"
+      intro="Series oficiales de España y, cuando existe, de la UE-27, con su fuente, unidad, notas y marcas de revisión."
+    />
     @if (data.error()) {
       <ca-notice kind="aviso"><p>No se pudieron cargar los datos.</p></ca-notice>
     } @else if (actual(); as s) {
@@ -34,11 +38,16 @@ export function interpretar(nombre: string, unidad: string, puntos: { label: str
         <ca-select label="Indicador" [options]="opciones()" [value]="s.id" (valueChange)="ir({ id: $event, desde: null, hasta: null })" />
       </div>
       <section class="ca-card ca-infographic">
-        <header class="ca-infographic-head"><span class="ca-eyebrow">{{ s.topic }}</span><span class="ca-eyebrow">Último dato · {{ ultimo()?.label }}</span></header>
+        <header class="ca-infographic-head">
+          <span class="ca-eyebrow">{{ s.topic }}</span><span class="ca-eyebrow">Último dato · {{ ultimo()?.label }}</span>
+        </header>
         <h2 class="ca-infographic-title">{{ s.name }}</h2>
         <div class="ca-hero">
           <div class="ca-hero-value">{{ numOr(ultimo()?.value) }}</div>
-          <div><p class="ca-hero-label">{{ s.unit }}</p><span class="ca-tag ca-kind">Dato oficial</span></div>
+          <div>
+            <p class="ca-hero-label">{{ s.unit }}</p>
+            <span class="ca-tag ca-kind">Dato oficial</span>
+          </div>
         </div>
         <div class="ca-grid" style="margin:.4rem 0">
           <ca-select label="Desde" [options]="anios()" [value]="desdeSel()" (valueChange)="ir({ desde: $event })" />
@@ -54,10 +63,20 @@ export function interpretar(nombre: string, unidad: string, puntos: { label: str
         @if (base0()) {
           <ca-notice kind="aviso"><p>Para el índice hace falta un primer valor positivo en el intervalo.</p></ca-notice>
         } @else {
-          <ca-line-chart [title]="s.name" [unit]="unidad()" [series]="series()" [digits]="2" [gap]="ueSel()" [markers]="hitosSel() ? marcadores : []"
-            [footer]="'Fuente: ' + s.sourceLabel + ' · Observatorio España'" />
+          <ca-line-chart
+            [title]="s.name"
+            [unit]="unidad()"
+            [series]="series()"
+            [digits]="2"
+            [gap]="ueSel()"
+            [markers]="hitosSel() ? marcadores : []"
+            [footer]="'Fuente: ' + s.sourceLabel + ' · Observatorio España'"
+          />
         }
-        <div class="ca-notes"><h3>Cómo interpretar la gráfica</h3><p style="margin:0">{{ lectura() }}</p></div>
+        <div class="ca-notes">
+          <h3>Cómo interpretar la gráfica</h3>
+          <p style="margin:0">{{ lectura() }}</p>
+        </div>
         @if (s.note) {
           <p>{{ s.note }}</p>
         }
@@ -68,22 +87,43 @@ export function interpretar(nombre: string, unidad: string, puntos: { label: str
       </section>
       <details class="ca-card" style="margin-top:1rem">
         <summary>Comparar periodos de gobierno</summary>
-        <p>Años naturales completos dentro de cada presidencia y disponibles en esta serie; se excluyen los años de relevo. La primera y la última observación describen el periodo; no estiman el efecto de gobernar.</p>
+        <p>
+          Años naturales completos dentro de cada presidencia y disponibles en esta serie; se excluyen los años de relevo. La primera y la última observación
+          describen el periodo; no estiman el efecto de gobernar.
+        </p>
         <div class="ca-scroll">
           <table class="ca-table">
-            <thead><tr><th>Presidencia</th><th>Observaciones</th><th class="num">Inicio</th><th class="num">Fin</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Presidencia</th>
+                <th>Observaciones</th>
+                <th class="num">Inicio</th>
+                <th class="num">Fin</th>
+              </tr>
+            </thead>
             <tbody>
               @for (g of gobiernos(); track g.n) {
-                <tr><td>{{ g.n }}<br /><small class="ca-muted">{{ g.fechas }}</small></td><td>{{ g.obs }}</td><td class="num">{{ g.a }}</td><td class="num">{{ g.b }}</td></tr>
+                <tr>
+                  <td>
+                    {{ g.n }}<br /><small class="ca-muted">{{ g.fechas }}</small>
+                  </td>
+                  <td>{{ g.obs }}</td>
+                  <td class="num">{{ g.a }}</td>
+                  <td class="num">{{ g.b }}</td>
+                </tr>
               }
             </tbody>
           </table>
         </div>
         @if (cronologia(); as c) {
-          <p><a [href]="c.url" target="_blank" rel="noopener">{{ c.label }}</a></p>
+          <p>
+            <a [href]="c.url" target="_blank" rel="noopener">{{ c.label }}</a>
+          </p>
         }
       </details>
-      <p><a routerLink="/contraste" [queryParams]="{ tema: s.topic }">Contrastar titulares de {{ s.topic.toLowerCase() }}</a></p>
+      <p>
+        <a routerLink="/contraste" [queryParams]="{ tema: s.topic }">Contrastar titulares de {{ s.topic.toLowerCase() }}</a>
+      </p>
       <p class="ca-muted">Datos recuperados el {{ fecha(retrieved()) }}. Las series tienen distintas fechas de cierre, periodos y definiciones.</p>
     } @else {
       <p role="status">Cargando indicadores…</p>
@@ -107,9 +147,17 @@ export class DatosPage {
   ];
   private readonly all = computed(() => modelo.series(this.data.value()));
   protected readonly temas = computed<Option<string>[]>(() => [...new Set(this.all().map((s) => s.topic))].sort().map((t) => ({ value: t, label: t })));
-  protected readonly actual = computed(() => this.all().find((s) => s.id === this.id()) ?? this.all().find((s) => s.topic === (this.tema() ?? 'Empleo')) ?? this.all()[0]);
-  protected readonly opciones = computed<Option<string>[]>(() => this.all().filter((s) => s.topic === this.actual()?.topic).map((s) => ({ value: s.id, label: s.name })));
-  protected readonly anios = computed<Option<string>[]>(() => [...new Set((this.actual()?.labels ?? []).map((l) => l.slice(0, 4)))].sort().map((y) => ({ value: y, label: y })));
+  protected readonly actual = computed(
+    () => this.all().find((s) => s.id === this.id()) ?? this.all().find((s) => s.topic === (this.tema() ?? 'Empleo')) ?? this.all()[0],
+  );
+  protected readonly opciones = computed<Option<string>[]>(() =>
+    this.all()
+      .filter((s) => s.topic === this.actual()?.topic)
+      .map((s) => ({ value: s.id, label: s.name })),
+  );
+  protected readonly anios = computed<Option<string>[]>(() =>
+    [...new Set((this.actual()?.labels ?? []).map((l) => l.slice(0, 4)))].sort().map((y) => ({ value: y, label: y })),
+  );
   protected readonly desdeSel = computed(() => this.desde() ?? this.anios()[0]?.value ?? '');
   protected readonly hastaSel = computed(() => this.hasta() ?? this.anios().at(-1)?.value ?? '');
   protected readonly escalaSel = computed(() => (this.escala() === 'indice' ? 'indice' : 'original'));
@@ -129,7 +177,9 @@ export class DatosPage {
   protected readonly base0 = computed(() => this.escalaSel() === 'indice' && !((this.bruto().es[0]?.value ?? 0) > 0));
   private readonly indexar = (pts: { label: string; value: number | null }[]) => {
     const b = pts[0]?.value;
-    return b && b > 0 ? pts.map((p) => ({ label: p.label, value: p.value === null ? null : (p.value * 100) / b })) : pts.map((p) => ({ label: p.label, value: null }));
+    return b && b > 0
+      ? pts.map((p) => ({ label: p.label, value: p.value === null ? null : (p.value * 100) / b }))
+      : pts.map((p) => ({ label: p.label, value: null }));
   };
   protected readonly unidad = computed(() => (this.escalaSel() === 'indice' ? `Índice ${this.bruto().es[0]?.label ?? ''} = 100` : (this.actual()?.unit ?? '')));
   protected readonly series = computed(() => {
@@ -145,7 +195,17 @@ export class DatosPage {
     return null;
   });
   protected readonly lectura = computed(() => interpretar(this.actual()?.name ?? '', this.actual()?.unit ?? '', this.bruto().es));
-  protected readonly marcas = computed(() => Object.entries(this.actual()?.flags ?? {}).filter(([y]) => this.enRango(y)).map(([y, f]) => `${y}: ${f.split('').map((c) => FLAGS[c] ?? c).join(', ')}`));
+  protected readonly marcas = computed(() =>
+    Object.entries(this.actual()?.flags ?? {})
+      .filter(([y]) => this.enRango(y))
+      .map(
+        ([y, f]) =>
+          `${y}: ${f
+            .split('')
+            .map((c) => FLAGS[c] ?? c)
+            .join(', ')}`,
+      ),
+  );
   protected readonly fuentes = computed(() => {
     const s = this.actual();
     if (!s) return [];

@@ -51,8 +51,13 @@ describe('energía y factura', () => {
   });
   it('simula autoconsumo y amortización', () => {
     const r = simularAutoconsumo({
-      potenciaKwp: 3, produccionKwhPorKwp: 1500, consumoAnualKwh: 4000, porcentajeAutoconsumo: 40,
-      precioCompraKwh: 0.15, precioExcedenteKwh: 0.05, inversion: 4500,
+      potenciaKwp: 3,
+      produccionKwhPorKwp: 1500,
+      consumoAnualKwh: 4000,
+      porcentajeAutoconsumo: 40,
+      precioCompraKwh: 0.15,
+      precioExcedenteKwh: 0.05,
+      inversion: 4500,
     });
     expect(r.produccionAnual).toBe(4500);
     expect(r.autoconsumida).toBe(1800);
@@ -63,8 +68,14 @@ describe('energía y factura', () => {
   });
   it('limita el autoconsumo al consumo y no amortiza sin ahorro', () => {
     const r = simularAutoconsumo({
-      potenciaKwp: 10, produccionKwhPorKwp: 1500, consumoAnualKwh: 1000, porcentajeAutoconsumo: 100,
-      precioCompraKwh: 0.15, precioExcedenteKwh: 0, inversion: 1000, mantenimientoAnual: 1000,
+      potenciaKwp: 10,
+      produccionKwhPorKwp: 1500,
+      consumoAnualKwh: 1000,
+      porcentajeAutoconsumo: 100,
+      precioCompraKwh: 0.15,
+      precioExcedenteKwh: 0,
+      inversion: 1000,
+      mantenimientoAnual: 1000,
     });
     expect(r.autoconsumida).toBe(1000);
     expect(r.amortizacionAnios).toBeNull();

@@ -200,8 +200,7 @@ export function calcularRetencion(e: EntradaRetencion): ResultadoRetencion {
     cuota = Math.min(cuota, (retrib - umbral) * P.limiteCuotaPorcentaje);
   }
 
-  const minoracion =
-    e.prestamoVivienda && retrib < P.prestamoVivienda.limiteRetribucion ? truncar2((P.prestamoVivienda.porcentaje / 100) * retrib) : 0;
+  const minoracion = e.prestamoVivienda && retrib < P.prestamoVivienda.limiteRetribucion ? truncar2((P.prestamoVivienda.porcentaje / 100) * retrib) : 0;
   const diferencia = Math.max(0, (e.ceutaMelillaLaPalma ? cuota * P.ceutaMelillaLaPalma.factorCuota : cuota) - minoracion);
   let tipo = retrib > 0 ? truncar2((diferencia / retrib) * 100) : 0;
   const [minEspecial, minInferior] = e.ceutaMelillaLaPalma

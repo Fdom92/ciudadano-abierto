@@ -7,7 +7,9 @@
     "lint": "nx run-many -t lint",
     "build": "nx run-many -t build",
     "build:pages": "node scripts/build-pages.mjs",
-    "serve:pages": "node scripts/serve-pages.mjs"
+    "serve:pages": "node scripts/serve-pages.mjs",
+    "format": "prettier --write \"apps/**/*.{ts,html,css}\" \"libs/**/*.{ts,html,css}\" \"scripts/*.mjs\"",
+    "format:check": "prettier --check \"apps/**/*.{ts,html,css}\" \"libs/**/*.{ts,html,css}\" \"scripts/*.mjs\""
   },
   "private": true,
   "dependencies": {

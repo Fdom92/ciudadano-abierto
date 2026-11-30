@@ -8,9 +8,14 @@ import { SCOPE, validarCopia } from './store';
   imports: [CaPageHeader, CaNotice],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header title="Mis datos" intro="Tus movimientos y objetivos viven solo en este navegador. Desde aquí puedes copiarlos, restaurarlos o borrarlos." />
+    <ca-page-header
+      title="Mis datos"
+      intro="Tus movimientos y objetivos viven solo en este navegador. Desde aquí puedes copiarlos, restaurarlos o borrarlos."
+    />
     @if (mensaje(); as m) {
-      <ca-notice [kind]="m.error ? 'aviso' : 'info'"><p>{{ m.texto }}</p></ca-notice>
+      <ca-notice [kind]="m.error ? 'aviso' : 'info'"
+        ><p>{{ m.texto }}</p></ca-notice
+      >
     }
     <div class="ca-grid">
       <section class="ca-card">

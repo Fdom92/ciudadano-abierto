@@ -26,7 +26,10 @@ describe('cuaderno (compatibilidad con la V10)', () => {
 import { escalarGasto } from './cuentas';
 
 describe('gasto por habitante y en euros constantes', () => {
-  const pob = new Map<string, number | null>([['2020', 1_000_000], ['2021', 2_000_000]]);
+  const pob = new Map<string, number | null>([
+    ['2020', 1_000_000],
+    ['2021', 2_000_000],
+  ]);
   const inf = new Map<string, number | null>([['2021', 10]]);
   it('convierte millones en euros por habitante', () => {
     expect(escalarGasto(['2020', '2021'], [10, 20], 'habitante', pob, inf, '2021')).toEqual([10, 10]);
@@ -52,7 +55,10 @@ import { buscarFragmentos } from './debate';
 
 describe('transcripción del debate', () => {
   it('localiza fragmentos con todos los términos como prefijo', () => {
-    const p: [string, string[]][] = [['0:10', ['pensiones', 'cotizaciones']], ['0:20', ['pensiones']]];
+    const p: [string, string[]][] = [
+      ['0:10', ['pensiones', 'cotizaciones']],
+      ['0:20', ['pensiones']],
+    ];
     expect(buscarFragmentos(p, 'Pensión cotiza')).toEqual(['0:10']);
     expect(buscarFragmentos(p, 'pension cotiza')).toEqual(['0:10']);
     expect(buscarFragmentos(p, 'pensi')).toEqual(['0:10', '0:20']);

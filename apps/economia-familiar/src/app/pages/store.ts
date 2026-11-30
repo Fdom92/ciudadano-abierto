@@ -17,7 +17,14 @@ export interface Objetivo {
 
 export const isMovimiento = (v: unknown): v is Movimiento => {
   const m = v as Movimiento;
-  return !!m && (m.tipo === 'ingreso' || m.tipo === 'gasto') && typeof m.categoria === 'string' && typeof m.importe === 'number' && Number.isFinite(m.importe) && typeof m.fecha === 'string';
+  return (
+    !!m &&
+    (m.tipo === 'ingreso' || m.tipo === 'gasto') &&
+    typeof m.categoria === 'string' &&
+    typeof m.importe === 'number' &&
+    Number.isFinite(m.importe) &&
+    typeof m.fecha === 'string'
+  );
 };
 export const isMovimientos = (v: unknown): v is Movimiento[] => Array.isArray(v) && v.every(isMovimiento);
 export const isObjetivo = (v: unknown): v is Objetivo => {

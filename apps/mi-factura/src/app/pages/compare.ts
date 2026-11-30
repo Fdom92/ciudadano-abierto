@@ -10,7 +10,9 @@ import { aFactura, Tarifa, TARIFA_INICIAL, TarifaForm } from './tarifa';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-page-header title="Comparar dos tarifas" intro="Con el mismo consumo, ¿cuánto pagarías con cada oferta? Introduce los precios de ambas." />
-    <ca-notice kind="estimacion"><p>El ahorro anual extrapola el periodo indicado a 365 días: si tu consumo varía mucho por estaciones, compara varias facturas.</p></ca-notice>
+    <ca-notice kind="estimacion"
+      ><p>El ahorro anual extrapola el periodo indicado a 365 días: si tu consumo varía mucho por estaciones, compara varias facturas.</p></ca-notice
+    >
     <section class="ca-card ca-grid" aria-label="Consumo común">
       <ca-number label="Días del periodo" [min]="1" [max]="366" [(value)]="dias" />
       <ca-number label="Consumo" unit="kWh" [min]="0" [(value)]="kwh" />
@@ -23,8 +25,14 @@ import { aFactura, Tarifa, TARIFA_INICIAL, TarifaForm } from './tarifa';
       <ca-stat label="Ahorro anual con B" [value]="eur(c().ahorroAnual)" kind="calculo" />
     </div>
     <div class="ca-grid">
-      <section class="ca-card"><h2 style="margin-top:0">Tarifa A</h2><ca-tarifa-form [(t)]="a" [soloPrecios]="true" /></section>
-      <section class="ca-card"><h2 style="margin-top:0">Tarifa B</h2><ca-tarifa-form [(t)]="b" [soloPrecios]="true" /></section>
+      <section class="ca-card">
+        <h2 style="margin-top:0">Tarifa A</h2>
+        <ca-tarifa-form [(t)]="a" [soloPrecios]="true" />
+      </section>
+      <section class="ca-card">
+        <h2 style="margin-top:0">Tarifa B</h2>
+        <ca-tarifa-form [(t)]="b" [soloPrecios]="true" />
+      </section>
     </div>
   `,
 })

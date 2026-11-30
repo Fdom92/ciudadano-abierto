@@ -6,7 +6,9 @@ import { Tool, TOOLS } from './catalog';
  * reconoce frases completas y admite un error de escritura en palabras largas.
  */
 const STOPWORDS = new Set(
-  'a al algo como con cual cuanto cuanta cuantos de del donde el en es esta este hay la las lo los me mi mis mucho para por que quiero se si sobre su sus te tengo tu un una uno y ya yo voy hacer saber puedo necesito'.split(' '),
+  'a al algo como con cual cuanto cuanta cuantos de del donde el en es esta este hay la las lo los me mi mis mucho para por que quiero se si sobre su sus te tengo tu un una uno y ya yo voy hacer saber puedo necesito'.split(
+    ' ',
+  ),
 );
 
 export const tokens = (text: string): string[] =>

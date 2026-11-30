@@ -13,7 +13,10 @@ export function downloadSvgAsPng(svg: SVGSVGElement, filename: string, title: st
   const src = svg.querySelectorAll<SVGElement>('*');
   clone.querySelectorAll<SVGElement>('*').forEach((el, i) => {
     const cs = getComputedStyle(src[i]);
-    el.setAttribute('style', `fill:${cs.fill};stroke:${cs.stroke};stroke-width:${cs.strokeWidth};stroke-dasharray:${cs.strokeDasharray};font:${cs.font};opacity:${cs.opacity}`);
+    el.setAttribute(
+      'style',
+      `fill:${cs.fill};stroke:${cs.stroke};stroke-width:${cs.strokeWidth};stroke-dasharray:${cs.strokeDasharray};font:${cs.font};opacity:${cs.opacity}`,
+    );
   });
   const vb = svg.viewBox.baseVal;
   const w = vb.width || svg.clientWidth;
@@ -69,25 +72,55 @@ function observeWidth(el: HTMLElement, set: (w: number) => void): () => void {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <figure class="ca-figure" style="margin:0">
-      <svg #svg class="ca-chart" [attr.viewBox]="'0 0 ' + box().width + ' ' + box().height" [attr.height]="box().height" role="img" [attr.aria-label]="title() + '. ' + resumen()">
+      <svg
+        #svg
+        class="ca-chart"
+        [attr.viewBox]="'0 0 ' + box().width + ' ' + box().height"
+        [attr.height]="box().height"
+        role="img"
+        [attr.aria-label]="title() + '. ' + resumen()"
+      >
         @for (t of layout().ticks; track t) {
-          <line class="grid" [attr.x1]="box().left" [attr.x2]="box().width - box().right" [attr.y1]="layout().y(t)" [attr.y2]="layout().y(t)" [class.zero]="t === 0" />
+          <line
+            class="grid"
+            [attr.x1]="box().left"
+            [attr.x2]="box().width - box().right"
+            [attr.y1]="layout().y(t)"
+            [attr.y2]="layout().y(t)"
+            [class.zero]="t === 0"
+          />
           <text [attr.x]="box().left - 6" [attr.y]="layout().y(t) + 4" text-anchor="end">{{ fmt(t) }}</text>
         }
         @for (xt of layout().xTicks; track xt.i) {
           <text [attr.x]="layout().x(xt.i)" [attr.y]="box().height - 10" text-anchor="middle">{{ xt.label }}</text>
         }
         @for (m of hitos(); track m.x) {
-          <line [attr.x1]="m.x" [attr.x2]="m.x" [attr.y1]="box().top - 4" [attr.y2]="box().height - box().bottom" stroke="var(--ca-muted)" stroke-dasharray="3 3" />
+          <line
+            [attr.x1]="m.x"
+            [attr.x2]="m.x"
+            [attr.y1]="box().top - 4"
+            [attr.y2]="box().height - box().bottom"
+            stroke="var(--ca-muted)"
+            stroke-dasharray="3 3"
+          />
           <text [attr.x]="m.x + 4" [attr.y]="box().top + 6" class="ca-marker">{{ m.text }}</text>
         }
         @if (area()) {
           <path [attr.d]="area()" fill="var(--ca-s1)" fill-opacity="0.12" stroke="none" />
         }
         @for (p of layout().paths; track p.name; let i = $index) {
-          <path [attr.d]="p.d" fill="none" [attr.stroke]="color(i)" stroke-width="3" stroke-linejoin="round" [attr.stroke-dasharray]="p.dashed ? '7 5' : null" />
+          <path
+            [attr.d]="p.d"
+            fill="none"
+            [attr.stroke]="color(i)"
+            stroke-width="3"
+            stroke-linejoin="round"
+            [attr.stroke-dasharray]="p.dashed ? '7 5' : null"
+          />
           @for (d of p.dots; track d.label) {
-            <circle [attr.cx]="d.cx" [attr.cy]="d.cy" [attr.r]="p.dots.length > 40 ? 0 : 3" [attr.fill]="color(i)"><title>{{ p.name }} · {{ d.label }}: {{ fmt(d.value) }} {{ unit() }}</title></circle>
+            <circle [attr.cx]="d.cx" [attr.cy]="d.cy" [attr.r]="p.dots.length > 40 ? 0 : 3" [attr.fill]="color(i)">
+              <title>{{ p.name }} · {{ d.label }}: {{ fmt(d.value) }} {{ unit() }}</title>
+            </circle>
           }
         }
         @for (e of etiquetas(); track e.index) {
@@ -106,19 +139,31 @@ function observeWidth(el: HTMLElement, set: (w: number) => void): () => void {
       </figcaption>
     </figure>
     @if (!compact()) {
-    <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
-      <button type="button" class="ca-button secondary" (click)="download()">Descargar imagen</button>
-      <button type="button" class="ca-button secondary" (click)="csv()">Descargar datos (CSV)</button>
-    </p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+        <button type="button" class="ca-button secondary" (click)="download()">Descargar imagen</button>
+        <button type="button" class="ca-button secondary" (click)="csv()">Descargar datos (CSV)</button>
+      </p>
     }
     <details [class.ca-sr]="compact()">
       <summary>Ver los valores en una tabla</summary>
       <div class="ca-scroll">
         <table class="ca-table">
-          <thead><tr><th>Periodo</th>@for (s of series(); track s.name) {<th class="num">{{ s.name }}</th>}</tr></thead>
+          <thead>
+            <tr>
+              <th>Periodo</th>
+              @for (s of series(); track s.name) {
+                <th class="num">{{ s.name }}</th>
+              }
+            </tr>
+          </thead>
           <tbody>
             @for (row of rows(); track row.label) {
-              <tr><td>{{ row.label }}</td>@for (v of row.values; track $index) {<td class="num">{{ v === null ? 'Sin dato' : fmt(v) }}</td>}</tr>
+              <tr>
+                <td>{{ row.label }}</td>
+                @for (v of row.values; track $index) {
+                  <td class="num">{{ v === null ? 'Sin dato' : fmt(v) }}</td>
+                }
+              </tr>
             }
           </tbody>
         </table>
@@ -150,7 +195,14 @@ export class CaLineChart {
     // Margen izquierdo según la etiqueta más larga del eje vertical (12 px ≈ 7 px por carácter).
     const ticks = lineLayout(this.series(), { width: w, height: 320, left: 0, right: 0, top: 0, bottom: 0 }, this.includeZero()).ticks;
     const largo = Math.max(...ticks.map((t) => this.fmt(t).length), 1);
-    return { width: w, height: narrow ? 260 : 320, left: Math.max(36, 12 + largo * 7), right: this.labelEnds() ? (narrow ? 96 : 150) : 16, top: this.markers().length ? 30 : 16, bottom: 30 };
+    return {
+      width: w,
+      height: narrow ? 260 : 320,
+      left: Math.max(36, 12 + largo * 7),
+      right: this.labelEnds() ? (narrow ? 96 : 150) : 16,
+      top: this.markers().length ? 30 : 16,
+      bottom: 30,
+    };
   });
   protected readonly layout = computed(() => lineLayout(this.series(), this.box(), this.includeZero(), this.box().width < 520 ? 4 : 8));
   protected readonly etiquetas = computed(() => (this.labelEnds() ? endLabels(this.layout(), this.box(), 30) : []));
@@ -164,14 +216,15 @@ export class CaLineChart {
     })),
   );
   /** Texto alternativo: último valor de cada serie. */
-  protected readonly resumen = computed(() =>
-    this.layout()
-      .paths.map((p) => {
-        const d = p.dots.at(-1);
-        return d ? `${p.name}: ${this.fmt(d.value)} en ${d.label}` : '';
-      })
-      .filter(Boolean)
-      .join('; ') + '. La tabla siguiente contiene todos los valores.',
+  protected readonly resumen = computed(
+    () =>
+      this.layout()
+        .paths.map((p) => {
+          const d = p.dots.at(-1);
+          return d ? `${p.name}: ${this.fmt(d.value)} en ${d.label}` : '';
+        })
+        .filter(Boolean)
+        .join('; ') + '. La tabla siguiente contiene todos los valores.',
   );
   private readonly svg = viewChild.required<ElementRef<SVGSVGElement>>('svg');
   private readonly destroyRef = inject(DestroyRef);
@@ -212,12 +265,31 @@ export class CaLineChart {
   host: { style: 'display:block' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <svg #svg class="ca-chart" [attr.viewBox]="'0 0 ' + ancho() + ' ' + layout().height" [attr.height]="layout().height" role="img" [attr.aria-label]="title() + '. La tabla siguiente contiene los valores.'">
+    <svg
+      #svg
+      class="ca-chart"
+      [attr.viewBox]="'0 0 ' + ancho() + ' ' + layout().height"
+      [attr.height]="layout().height"
+      role="img"
+      [attr.aria-label]="title() + '. La tabla siguiente contiene los valores.'"
+    >
       @for (b of layout().bars; track b.label) {
-        <text x="0" [attr.y]="b.y + b.h / 2 + 4" class="ca-bar-label">{{ corto(b.label) }}<title>{{ b.label }}</title></text>
-        <rect [attr.x]="b.x" [attr.y]="b.y" [attr.width]="b.w" [attr.height]="b.h" rx="3"
-          [attr.fill]="b.negative ? 'var(--ca-s2)' : 'var(--ca-s1)'" [attr.fill-opacity]="b.kind && b.kind !== 'oficial' && b.kind !== 'calculo' ? 0.45 : 1" />
-        <text [attr.x]="b.textX" [attr.y]="b.y + b.h / 2 + 5" [attr.text-anchor]="b.negative ? 'end' : 'start'" class="ca-bar-value">{{ fmt(b.value) }}{{ suffix() }}</text>
+        <text x="0" [attr.y]="b.y + b.h / 2 + 4" class="ca-bar-label">
+          {{ corto(b.label) }}
+          <title>{{ b.label }}</title>
+        </text>
+        <rect
+          [attr.x]="b.x"
+          [attr.y]="b.y"
+          [attr.width]="b.w"
+          [attr.height]="b.h"
+          rx="3"
+          [attr.fill]="b.negative ? 'var(--ca-s2)' : 'var(--ca-s1)'"
+          [attr.fill-opacity]="b.kind && b.kind !== 'oficial' && b.kind !== 'calculo' ? 0.45 : 1"
+        />
+        <text [attr.x]="b.textX" [attr.y]="b.y + b.h / 2 + 5" [attr.text-anchor]="b.negative ? 'end' : 'start'" class="ca-bar-value">
+          {{ fmt(b.value) }}{{ suffix() }}
+        </text>
       }
       <line class="zero" [attr.x1]="layout().zero" [attr.x2]="layout().zero" y1="0" [attr.y2]="layout().height" />
     </svg>
@@ -228,10 +300,18 @@ export class CaLineChart {
     <details [class.ca-sr]="compact()">
       <summary>Ver los valores en una tabla</summary>
       <table class="ca-table">
-        <thead><tr><th>Concepto</th><th class="num">Valor</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th class="num">Valor</th>
+          </tr>
+        </thead>
         <tbody>
           @for (b of items(); track b.label) {
-            <tr><td>{{ b.label }}</td><td class="num">{{ fmt(b.value) }}</td></tr>
+            <tr>
+              <td>{{ b.label }}</td>
+              <td class="num">{{ fmt(b.value) }}</td>
+            </tr>
           }
         </tbody>
       </table>
@@ -270,5 +350,12 @@ export class CaBarChart {
 }
 
 function slug(s: string): string {
-  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'grafica';
+  return (
+    s
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'grafica'
+  );
 }

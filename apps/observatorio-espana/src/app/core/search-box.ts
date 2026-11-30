@@ -12,8 +12,13 @@ import { BASE, legacyLink, ObservatorioStore } from './data';
     <form class="ca-card" role="search" (submit)="$event.preventDefault(); buscar()" style="margin-bottom:1.2rem">
       <label class="ca-field">
         <span>Busca una respuesta</span>
-        <input type="search" autocomplete="off" placeholder="Ej.: ¿Cobro más de verdad? ¿Dónde va el dinero? ¿Cuánto debe mi ayuntamiento de…?"
-          [value]="q()" (input)="escribir($any($event.target).value)" />
+        <input
+          type="search"
+          autocomplete="off"
+          placeholder="Ej.: ¿Cobro más de verdad? ¿Dónde va el dinero? ¿Cuánto debe mi ayuntamiento de…?"
+          [value]="q()"
+          (input)="escribir($any($event.target).value)"
+        />
       </label>
       @if (estado() === 'cargando') {
         <p role="status" class="ca-muted">Buscando en las colecciones…</p>
@@ -31,7 +36,13 @@ import { BASE, legacyLink, ObservatorioStore } from './data';
           <p>
             @for (a of r.actions ?? []; track a.label) {
               @if (a.href) {
-                <a class="ca-button secondary" [routerLink]="link(a.href).path" [queryParams]="link(a.href).query" style="margin:0 .4rem .4rem 0;display:inline-block">{{ a.label }}</a>
+                <a
+                  class="ca-button secondary"
+                  [routerLink]="link(a.href).path"
+                  [queryParams]="link(a.href).query"
+                  style="margin:0 .4rem .4rem 0;display:inline-block"
+                  >{{ a.label }}</a
+                >
               }
             }
             @for (s of r.sources ?? []; track s.url) {

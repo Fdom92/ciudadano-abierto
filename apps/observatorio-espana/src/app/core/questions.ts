@@ -22,7 +22,9 @@ interface DetalleGasto {
       <nav class="ca-questions" aria-label="Preguntas frecuentes">
         <span class="ca-eyebrow">¿Qué quieres saber?</span>
         @for (p of preguntas(); track p.i) {
-          <button type="button" class="ca-button secondary" [attr.aria-expanded]="abierta() === p.i" (click)="abierta.set(abierta() === p.i ? null : p.i)">{{ p.texto }}</button>
+          <button type="button" class="ca-button secondary" [attr.aria-expanded]="abierta() === p.i" (click)="abierta.set(abierta() === p.i ? null : p.i)">
+            {{ p.texto }}
+          </button>
         }
         @for (e of enlaces(); track e[0]) {
           <a class="ca-button secondary" [routerLink]="e[1]" [queryParams]="e[2] ?? {}">{{ e[0] }}</a>
@@ -49,19 +51,55 @@ interface DetalleGasto {
           @if (p.extra === 'cooperacion') {
             <h3>Principales receptores bilaterales · 2024</h3>
             <p class="ca-muted">Desembolsos brutos aproximados en millones de USD; no incluye toda la ayuda multilateral.</p>
-            <table class="ca-table"><thead><tr><th>Destino</th><th class="num">M USD</th></tr></thead>
-              <tbody>@for (r of d.cooperation.rows; track r[0]) {<tr><td>{{ r[0] }}</td><td class="num">{{ n(r[1]) }}</td></tr>}</tbody></table>
+            <table class="ca-table">
+              <thead>
+                <tr>
+                  <th>Destino</th>
+                  <th class="num">M USD</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (r of d.cooperation.rows; track r[0]) {
+                  <tr>
+                    <td>{{ r[0] }}</td>
+                    <td class="num">{{ n(r[1]) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
             <p><a [href]="d.cooperation.source" target="_blank" rel="noopener">OCDE · ficha de España</a></p>
           } @else {
             <h3>Ejecución no financiera del Estado · 2025</h3>
-            <table class="ca-table"><thead><tr><th>Fase</th><th class="num">Millones de euros</th></tr></thead>
+            <table class="ca-table">
+              <thead>
+                <tr>
+                  <th>Fase</th>
+                  <th class="num">Millones de euros</th>
+                </tr>
+              </thead>
               <tbody>
-                <tr><td>Crédito prorrogado</td><td class="num">{{ n(d.execution.initial.values.at(-1) ?? NaN) }}</td></tr>
-                <tr><td>Crédito definitivo</td><td class="num">272.500 aprox.</td></tr>
-                <tr><td>Obligaciones</td><td class="num">263.400 aprox.</td></tr>
-                <tr><td>Pagado</td><td class="num">257.000 aprox.</td></tr>
-              </tbody></table>
-            <p><a [href]="d.execution.initial.source" target="_blank" rel="noopener">Presupuesto · SEPG</a> · <a [href]="d.execution.source" target="_blank" rel="noopener">Ejecución · IGAE</a></p>
+                <tr>
+                  <td>Crédito prorrogado</td>
+                  <td class="num">{{ n(d.execution.initial.values.at(-1) ?? NaN) }}</td>
+                </tr>
+                <tr>
+                  <td>Crédito definitivo</td>
+                  <td class="num">272.500 aprox.</td>
+                </tr>
+                <tr>
+                  <td>Obligaciones</td>
+                  <td class="num">263.400 aprox.</td>
+                </tr>
+                <tr>
+                  <td>Pagado</td>
+                  <td class="num">257.000 aprox.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              <a [href]="d.execution.initial.source" target="_blank" rel="noopener">Presupuesto · SEPG</a> ·
+              <a [href]="d.execution.source" target="_blank" rel="noopener">Ejecución · IGAE</a>
+            </p>
           }
         }
       </section>

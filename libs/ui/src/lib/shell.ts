@@ -31,7 +31,9 @@ export function applySavedTheme(): Theme {
       <div class="ca-header-inner">
         <a class="ca-brand" [attr.href]="isPortal() ? null : portalHref()" [routerLink]="isPortal() ? '/' : null">
           <span class="ca-brand-mark" aria-hidden="true">CA</span>
-          <span>{{ appName() }}<small>{{ tagline() }}</small></span>
+          <span
+            >{{ appName() }}<small>{{ tagline() }}</small></span
+          >
         </a>
         <div class="ca-header-actions">
           @if (!isPortal()) {
@@ -48,7 +50,9 @@ export function applySavedTheme(): Theme {
         <ul>
           @for (l of links(); track l.path) {
             <li>
-              <a [routerLink]="l.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: l.exact ?? false }" ariaCurrentWhenActive="page">{{ l.label }}</a>
+              <a [routerLink]="l.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: l.exact ?? false }" ariaCurrentWhenActive="page">{{
+                l.label
+              }}</a>
             </li>
           }
         </ul>

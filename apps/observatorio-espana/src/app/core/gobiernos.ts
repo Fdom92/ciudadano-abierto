@@ -22,7 +22,10 @@ export interface Ventana {
 export function ventana(labels: string[], values: (number | null)[], desde: number, hasta: number): Ventana {
   const pts = labels
     .map((label, i) => ({ label, value: values[i] }))
-    .filter((p): p is { label: string; value: number } => typeof p.value === 'number' && Number.isFinite(p.value) && +p.label.slice(0, 4) >= desde && +p.label.slice(0, 4) <= hasta);
+    .filter(
+      (p): p is { label: string; value: number } =>
+        typeof p.value === 'number' && Number.isFinite(p.value) && +p.label.slice(0, 4) >= desde && +p.label.slice(0, 4) <= hasta,
+    );
   return { primero: pts[0], ultimo: pts.at(-1) };
 }
 

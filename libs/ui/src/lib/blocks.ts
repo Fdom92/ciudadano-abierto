@@ -70,7 +70,8 @@ export class CaStat {
           <a [href]="s.url" rel="noopener" target="_blank">{{ s.label }}</a>
         } @else {
           <span>{{ s.label }}</span>
-        }{{ last ? '.' : ' · ' }}
+        }
+        {{ last ? '.' : ' · ' }}
       }
       @if (updated()) {
         <span> {{ updatedLabel() }}: {{ date(updated()) }}.</span>
@@ -107,7 +108,9 @@ export class CaSparkCard {
   /** Valores recientes (se usan los 12 últimos con dato). */
   readonly values = input<(number | null)[]>([]);
   protected path(): string {
-    const v = this.values().filter((x): x is number => typeof x === 'number' && Number.isFinite(x)).slice(-12);
+    const v = this.values()
+      .filter((x): x is number => typeof x === 'number' && Number.isFinite(x))
+      .slice(-12);
     if (v.length < 2) return '';
     const lo = Math.min(...v);
     const hi = Math.max(...v);

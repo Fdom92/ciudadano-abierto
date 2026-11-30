@@ -22,8 +22,24 @@ import { PersonForm } from './person-form';
       <ca-notice kind="aviso"><p>Revisa los datos: alguna de las dos situaciones no es válida.</p></ca-notice>
     }
     <div class="ca-split" style="grid-template-columns:1fr 1fr">
-      <section class="ca-card"><h2 style="margin-top:0">Salario A</h2><ca-person-form [(p)]="a" />@if (neto(a()); as n) {<p><strong>Neto anual: {{ n }}</strong></p>}</section>
-      <section class="ca-card"><h2 style="margin-top:0">Salario B</h2><ca-person-form [(p)]="b" />@if (neto(b()); as n) {<p><strong>Neto anual: {{ n }}</strong></p>}</section>
+      <section class="ca-card">
+        <h2 style="margin-top:0">Salario A</h2>
+        <ca-person-form [(p)]="a" />
+        @if (neto(a()); as n) {
+          <p>
+            <strong>Neto anual: {{ n }}</strong>
+          </p>
+        }
+      </section>
+      <section class="ca-card">
+        <h2 style="margin-top:0">Salario B</h2>
+        <ca-person-form [(p)]="b" />
+        @if (neto(b()); as n) {
+          <p>
+            <strong>Neto anual: {{ n }}</strong>
+          </p>
+        }
+      </section>
     </div>
   `,
 })
