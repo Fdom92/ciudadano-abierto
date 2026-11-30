@@ -1,4 +1,4 @@
-# Estado (29 de noviembre de 2026)
+# Estado (30 de noviembre de 2026)
 
 ## Decisiones de la persona responsable
 - Nx + Angular para todo.
@@ -16,10 +16,9 @@
   Aprende Finanzas (interés compuesto, fondo de emergencia, endeudamiento), Hogar Preparado (agua, kit verificado, revisión, plan familiar),
   Economía Familiar (registro, balance, categorías, objetivo, exportar, importar y borrar), Observatorio Municipal (buscador y ficha).
 - **Conoce tus Derechos**: solo artículos del Estatuto leídos en el BOE (37.3, 48.4, 53, 56), con buscador por necesidad.
-- **Ayudas a mi Alcance y Trámites Fácil**: páginas base sin requisitos ni pasos, hasta verificarlos en la fuente oficial.
-- **Observatorio España en Angular**: las 12 rutas de la V10, el buscador ciudadano, 10 análisis del MVP (6 publicados, 4 pendientes
-  de series oficiales), galería con filtros, niveles 1–3 en cada análisis, y el cuaderno con la clave `oe-records` de la V10.
-- Datasets en `data/` (idénticos a la v10); scripts de actualización en `scripts/data/` **aún no ejecutados** desde su nueva ubicación.
+- **Ayudas a mi Alcance y Trámites Fácil**: «Próximamente»; páginas base sin requisitos ni pasos, hasta verificarlos en la fuente oficial.
+- **Observatorio España en Angular**: las 12 rutas de la V10, el buscador ciudadano, análisis interpretativos (30 publicados a 30/11/2026), galería con filtros, niveles 1–3 en cada análisis, y el cuaderno con la clave `oe-records` de la V10.
+- Datasets en `data/`; scripts de actualización en `scripts/data/`, ejecutados el 30/11/2026.
 
 ### Observatorio: migración completada
 - Portadas todas las funciones de la V10: Dinero público (recaudación, ejecución, presupuestos, contratos, subvenciones,
@@ -48,19 +47,25 @@
   Prettier a 160 columnas con comprobación en CI y `CONTRIBUTING.md` con convenciones y recetas.
 - Servidor MCP (`apps/mcp`): 11 herramientas de solo lectura, probado con un cliente MCP real.
 
-## Pendiente, en este orden
-1. Datos: acceso a INE, Eurostat, Seguridad Social, BOE y AEAT para las series pendientes, recomprobar parámetros y contenido de Ayudas y Trámites.
-2. Revisión con la persona responsable de la interfaz por pilares y de las herramientas.
-3. Decidir licencia (falta `LICENSE`; el resto de la documentación de la sección 12 está escrita) y visibilidad del repositorio; activar Pages.
+## Hecho también (30/11/2026, versión 0.1.0)
+- Licencia: código AGPL-3.0-or-later (`LICENSE`) y contenidos CC BY 4.0 (`LICENSE-CONTENIDOS`).
+- Datos descargados de Eurostat (16 series nuevas, 65 en total), INE (EPA) y Seguridad Social (pensiones, `actualizar-pensiones.py`),
+  con inventario regenerable (`scripts/data/inventario-fuentes.mjs`). Entorno de la nube con acceso a Eurostat, INE, BOE, Seguridad Social y SEPE.
+- Cotizaciones 2026, SMI y RETA leídos en el BOE y marcados `fuente-leida`.
+- 30 análisis publicados; uno pendiente (`irpf-salario-real`).
+- Ayudas a mi Alcance y Trámites Fácil, «Próximamente». Cifra principal, método y fuentes en las calculadoras (`docs/EVALUACION-HERRAMIENTAS.md`).
+
+## Para publicar la 0.1 (lo hace la persona responsable)
+Ver la lista de comprobación de `docs/DEPLOYMENT.md`, sección «Publicar una versión».
+
+## Pendiente después de la 0.1
+Ver `docs/ROADMAP.md`.
 
 ## Despliegue
 - Cada app se publica en `<sitio>/<app>/` con base relativa (`./`) y rutas con «#», así que funciona en cualquier subcarpeta.
 - Datos una sola vez en `<sitio>/datos/`; el build añade `<meta name="ca-datos" content="../datos/">` (en desarrollo, `datos/` de la app).
 
-## Bloqueos
-- La red de la sesión en la nube no llega a Eurostat, INE, BOE, AEAT ni Seguridad Social (29/11/2026):
-  no se pueden incorporar series nuevas ni recomprobar parámetros desde aquí.
-
-## Decisiones abiertas
-- Licencia (la especificación pide software libre, sin concretar cuál).
+## Decisiones tomadas
+- Licencia AGPL-3.0-or-later para el código y CC BY 4.0 para los contenidos (30/11/2026).
+- Ayudas y Trámites se muestran como «Próximamente» hasta tener contenido verificado (30/11/2026).
 - GitHub Pages con repositorio privado exige un plan de pago de GitHub; con repositorio público es gratis.

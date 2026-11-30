@@ -40,11 +40,13 @@ jobs:
         run: python scripts/data/actualizar-ine.py data/calidad.json
       - name: Seguridad Social (pensiones)
         run: python scripts/data/actualizar-pensiones.py data/calidad.json
+      - name: Inventario de fuentes
+        run: node scripts/data/inventario-fuentes.mjs
       - name: Proponer los cambios
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet data/; then echo "Sin cambios"; exit 0; fi
+          if git diff --quiet data/ docs/DATA-SOURCES.md; then echo "Sin cambios"; exit 0; fi
           rama="datos/$(date +%Y%m%d)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
