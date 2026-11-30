@@ -54,6 +54,11 @@ describe('geometría de gráficas', () => {
     expect(b.bars[1].x + b.bars[1].w).toBeCloseTo(b.zero, 6);
     expect(b.bars[0].x).toBeCloseTo(b.zero, 6);
   });
+  it('en modo apilado pone el nombre encima de la barra y usa todo el ancho', () => {
+    const b = barLayout([{ label: 'Transferencias de capital', value: 5 }], 360, 120, 34, true);
+    expect(b.bars[0].labelY).toBeLessThan(b.bars[0].y);
+    expect(b.bars[0].x).toBe(0);
+  });
 });
 
 import { endLabels, gapArea, LABELLED_BOX, markerPositions } from './chart-geometry';
@@ -93,5 +98,17 @@ describe('rotulación estilo infografía', () => {
         { label: '1999', text: 'y' },
       ]),
     ).toHaveLength(1);
+  });
+  it('baja una fila los hitos que se pisarían y mete dentro del gráfico los que no caben', () => {
+    const m = markerPositions(
+      l,
+      [
+        { label: '2020', text: 'Un hecho con un texto tan largo que llega hasta el otro extremo del eje' },
+        { label: '2021', text: 'Otro hecho con un texto bastante largo' },
+      ],
+      LABELLED_BOX,
+    );
+    expect(m.map((x) => x.row)).toEqual([0, 1]);
+    expect(m[1].textX + 'Otro hecho con un texto bastante largo'.length * 6).toBeLessThanOrEqual(LABELLED_BOX.width);
   });
 });

@@ -103,7 +103,7 @@ function observeWidth(el: HTMLElement, set: (w: number) => void): () => void {
             stroke="var(--ca-muted)"
             stroke-dasharray="3 3"
           />
-          <text [attr.x]="m.x + 4" [attr.y]="box().top + 6" class="ca-marker">{{ m.text }}</text>
+          <text [attr.x]="m.textX" [attr.y]="12 + m.row * 13" class="ca-marker">{{ m.text }}</text>
         }
         @if (area()) {
           <path [attr.d]="area()" fill="var(--ca-s1)" fill-opacity="0.12" stroke="none" />
@@ -200,14 +200,23 @@ export class CaLineChart {
       height: narrow ? 260 : 320,
       left: Math.max(36, 12 + largo * 7),
       right: this.labelEnds() ? (narrow ? 96 : 150) : 16,
-      top: this.markers().length ? 30 : 16,
+      top: this.markers().length ? 22 + 13 * this.filasHitos() : 16,
       bottom: 30,
     };
   });
   protected readonly layout = computed(() => lineLayout(this.series(), this.box(), this.includeZero(), this.box().width < 520 ? 4 : 8));
   protected readonly etiquetas = computed(() => (this.labelEnds() ? endLabels(this.layout(), this.box(), 30) : []));
   protected readonly area = computed(() => (this.gap() && this.series().length > 1 ? gapArea(this.layout(), this.series()[0], this.series()[1]) : ''));
-  protected readonly hitos = computed(() => markerPositions(this.layout(), this.markers()));
+  /** En pantallas estrechas los textos se apilan: se antepone el año para saber a qué línea corresponde cada uno. */
+  private readonly hitosTexto = computed(() => (this.width() < 520 ? this.markers().map((m) => ({ ...m, text: `${m.label} · ${m.text}` })) : this.markers()));
+  protected readonly hitos = computed(() => markerPositions(this.layout(), this.hitosTexto(), this.box()));
+  /** Filas que ocupan los textos de los hitos (se calcula con el ancho, sin depender del margen superior). */
+  private readonly filasHitos = computed(() => {
+    const w = this.width();
+    const caja = { width: w, height: 320, left: 48, right: this.labelEnds() ? (w < 520 ? 96 : 150) : 16, top: 0, bottom: 0 };
+    const l = lineLayout(this.series(), caja, this.includeZero(), w < 520 ? 4 : 8);
+    return Math.max(1, ...markerPositions(l, this.hitosTexto(), caja).map((m) => m.row + 1));
+  });
   protected readonly ejeSinCero = computed(() => (this.layout().ticks[0] ?? 0) > 0);
   protected readonly rows = computed(() =>
     this.layout().labels.map((label) => ({
@@ -274,7 +283,7 @@ export class CaLineChart {
       [attr.aria-label]="title() + '. La tabla siguiente contiene los valores.'"
     >
       @for (b of layout().bars; track b.label) {
-        <text x="0" [attr.y]="b.y + b.h / 2 + 4" class="ca-bar-label">
+        <text x="0" [attr.y]="b.labelY" class="ca-bar-label">
           {{ corto(b.label) }}
           <title>{{ b.label }}</title>
         </text>
@@ -330,8 +339,14 @@ export class CaBarChart {
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly destroyRef = inject(DestroyRef);
   protected readonly ancho = signal(720);
-  private readonly etiqueta = computed(() => (this.ancho() < 520 ? 120 : 230));
-  protected readonly layout = computed(() => barLayout(this.items(), this.ancho(), this.etiqueta(), 34));
+  /** Ancho de la columna de nombres: el del nombre más largo (≈ 7,2 px por carácter), entre 120 px y el 40 % del gráfico. */
+  private readonly etiqueta = computed(() => {
+    const largo = Math.max(0, ...this.items().map((i) => i.label.length)) * 7.2 + 12;
+    return this.ancho() < 520 ? 120 : Math.round(Math.min(this.ancho() * 0.4, Math.max(120, largo)));
+  });
+  /** En pantallas estrechas, si algún nombre no cabe al lado, los nombres van encima de las barras. */
+  private readonly apilado = computed(() => this.ancho() < 520 && this.items().some((i) => i.label.length > Math.floor(this.etiqueta() / 7.2)));
+  protected readonly layout = computed(() => barLayout(this.items(), this.ancho(), this.etiqueta(), 34, this.apilado()));
   private readonly svg = viewChild.required<ElementRef<SVGSVGElement>>('svg');
   constructor() {
     afterNextRender(() => {
@@ -340,7 +355,7 @@ export class CaBarChart {
     });
   }
   protected corto = (t: string) => {
-    const max = Math.floor(this.etiqueta() / 7.2);
+    const max = Math.floor((this.apilado() ? this.ancho() : this.etiqueta()) / 7.2);
     return t.length > max ? t.slice(0, max - 1) + '…' : t;
   };
   protected fmt = (v: number) => formatNumber(v, this.digits());

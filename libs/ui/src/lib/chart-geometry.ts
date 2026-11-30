@@ -102,7 +102,8 @@ export function lineLayout(series: ChartSeries[], box: Box = DEFAULT_BOX, includ
     return { name: s.name, d, dashed: !!s.kind && s.kind !== 'oficial' && s.kind !== 'calculo', dots };
   });
   const step = Math.max(1, Math.ceil(labels.length / maxXTicks));
-  const xTicks = labels.map((label, i) => ({ i, label })).filter(({ i }) => (i % step === 0 && labels.length - 1 - i >= step / 2) || i === labels.length - 1);
+  // Siempre se rotula el último periodo; se omite la marca anterior si quedaría demasiado cerca (menos del 80 % del paso).
+  const xTicks = labels.map((label, i) => ({ i, label })).filter(({ i }) => (i % step === 0 && labels.length - 1 - i >= step * 0.8) || i === labels.length - 1);
   return { labels, ticks, x, y, paths, xTicks };
 }
 
@@ -112,21 +113,36 @@ export interface BarItem {
   kind?: ValueKind;
 }
 
-/** Barras horizontales con signo: el cero queda donde corresponde y el eje siempre lo incluye. */
-export function barLayout(items: BarItem[], width = 720, labelWidth = 220, rowHeight = 30) {
+/**
+ * Barras horizontales con signo: el cero queda donde corresponde y el eje siempre lo incluye.
+ * `stacked` (pantallas estrechas): el nombre va encima de cada barra y la barra ocupa todo el ancho, para no cortarlo.
+ */
+export function barLayout(items: BarItem[], width = 720, labelWidth = 220, rowHeight = 30, stacked = false) {
   const values = items.map((i) => i.value);
   const lo = Math.min(0, ...values);
   const hi = Math.max(0, ...values);
-  const plotLeft = labelWidth;
-  const plotW = width - labelWidth - 70;
+  // En modo apilado se reserva sitio a la izquierda para el valor de las barras negativas.
+  const plotLeft = stacked ? (lo < 0 ? 64 : 0) : labelWidth;
+  const plotW = width - plotLeft - 70;
   const scale = (v: number) => plotLeft + ((v - lo) / (hi - lo || 1)) * plotW;
   const zero = scale(0);
+  const row = stacked ? rowHeight + 16 : rowHeight;
   const bars = items.map((it, k) => {
     const a = scale(Math.min(0, it.value));
     const b = scale(Math.max(0, it.value));
-    return { ...it, x: a, y: 8 + k * rowHeight, w: Math.max(1, b - a), h: rowHeight - 10, negative: it.value < 0, textX: it.value < 0 ? a - 6 : b + 6 };
+    const y = 8 + k * row + (stacked ? 18 : 0);
+    return {
+      ...it,
+      x: a,
+      y,
+      w: Math.max(1, b - a),
+      h: rowHeight - 10,
+      negative: it.value < 0,
+      textX: it.value < 0 ? a - 6 : b + 6,
+      labelY: stacked ? y - 6 : y + (rowHeight - 10) / 2 + 4,
+    };
   });
-  return { bars, zero, height: 16 + items.length * rowHeight };
+  return { bars, zero, height: 16 + items.length * row };
 }
 
 /** Caja con margen derecho para rotular cada serie al final de su línea (estilo infografía). */
@@ -183,7 +199,20 @@ export interface Marker {
 }
 
 /** Posición X de cada hito presente en el eje. */
-export function markerPositions(layout: LineLayout, markers: Marker[]): { x: number; text: string }[] {
+export function markerPositions(layout: LineLayout, markers: Marker[], box?: Box): { x: number; text: string; row: number; textX: number }[] {
   const index = new Map(layout.labels.map((l, i) => [l, i]));
-  return markers.filter((m) => index.has(m.label)).map((m) => ({ x: layout.x(index.get(m.label) ?? 0), text: m.text }));
+  // Ancho aproximado del texto (11 px ≈ 6 px por carácter). Si no cabe a la derecha de su línea, se desplaza a la izquierda
+  // hasta caber en el gráfico; si pisa a otro, baja una fila.
+  const ancho = (t: string) => t.length * 6 + 8;
+  const limite = box ? box.width : Infinity;
+  const out: { x: number; text: string; row: number; textX: number; to: number }[] = [];
+  for (const m of markers.filter((m) => index.has(m.label))) {
+    const x = layout.x(index.get(m.label) ?? 0);
+    const from = Math.max(0, Math.min(x, limite - ancho(m.text)));
+    const to = from + ancho(m.text);
+    let row = 0;
+    while (out.some((o) => o.row === row && from < o.to && to > o.textX - 4)) row++;
+    out.push({ x, text: m.text, row, textX: from + 4, to });
+  }
+  return out.map(({ x, text, row, textX }) => ({ x, text, row, textX }));
 }
