@@ -41,6 +41,13 @@
 - Workflows: comprobación en cada cambio, publicación manual en Pages y actualización manual de Eurostat por pull request.
 - README del proyecto y README y ROADMAP de cada app.
 
+## Hecho también (30/11/2026)
+- Publicación automática en Pages y actualización semanal de Eurostat e INE, preparadas con interruptores (`PUBLICAR_PAGES`, `DATOS_AUTOMATICOS`).
+- `scripts/data/actualizar-ine.py` (EPA) con pruebas sin red; página «Estado de los datos» con regla de frescura en `@ca/data-access`.
+- Revisión de mantenibilidad: `@ca/observatorio` (dominio reutilizable), modelo tipado, un fichero por análisis, plantillas `.html`,
+  Prettier a 160 columnas con comprobación en CI y `CONTRIBUTING.md` con convenciones y recetas.
+- Servidor MCP (`apps/mcp`): 11 herramientas de solo lectura, probado con un cliente MCP real.
+
 ## Pendiente, en este orden
 1. Datos: acceso a INE, Eurostat, Seguridad Social, BOE y AEAT para las series pendientes, recomprobar parámetros y contenido de Ayudas y Trámites.
 2. Revisión con la persona responsable de la interfaz por pilares y de las herramientas.

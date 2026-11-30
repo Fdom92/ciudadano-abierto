@@ -14,7 +14,8 @@ import { join, relative } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const SITE = join(ROOT, 'dist/site');
-const APPS = readdirSync(join(ROOT, 'apps')).filter((a) => existsSync(join(ROOT, 'apps', a, 'project.json')));
+/** Apps web (las que tienen index.html); el servidor MCP no se publica en Pages. */
+const APPS = readdirSync(join(ROOT, 'apps')).filter((a) => existsSync(join(ROOT, 'apps', a, 'src/index.html')));
 /** Ficheros de `datos/` que cada app guarda al instalarse para funcionar sin conexión (el resto, al usarse). */
 const DATOS_APP = {
   'observatorio-espana': ['historico', 'vivienda', 'calidad', 'contrastes', 'auditoria', 'programas', 'compromisos', 'cuentas'],

@@ -14,6 +14,8 @@ sus derechos y los datos públicos de su país. Sin cuentas, sin publicidad y si
 
 Cada app tiene su `README.md` (qué hace, fuentes y límites) y su `ROADMAP.md` en `apps/<app>/`.
 
+**Servidor MCP** (`apps/mcp`): permite que asistentes como Claude consulten los indicadores, los análisis y las calculadoras, con sus fuentes. Ver `apps/mcp/README.md`.
+
 ## Principios
 - **Fuentes oficiales** con fecha de revisión; nada inventado ni rellenado.
 - **Tipo de cifra visible**: dato oficial, cálculo propio, estimación, proyección o simulación.
@@ -30,14 +32,14 @@ npm run build:pages && npm run serve:pages   # sitio completo en http://localhos
 
 Estructura: Nx + Angular (componentes independientes, señales, sin zone.js).
 - `apps/`: el portal y las 15 herramientas. Las apps no dependen entre sí.
-- `libs/`: `@ca/ui` (diseño y gráficas), `@ca/calculators`, `@ca/analysis`, `@ca/search`, `@ca/data-access`, `@ca/storage`, `@ca/utilities`.
+- `libs/`: `@ca/ui` (diseño y gráficas), `@ca/calculators`, `@ca/analysis`, `@ca/observatorio` (dominio del Observatorio), `@ca/search`, `@ca/data-access`, `@ca/storage`, `@ca/utilities`.
 - `data/`: conjuntos de datos compartidos; `scripts/data/`: scripts de actualización.
 - `docs/`: especificación, estado, parámetros verificados y documentación del Observatorio.
 
 ## Publicación
 `npm run build:pages` genera `dist/site/` con todas las apps, los datos una sola vez y una PWA por app (manifiesto y
-service worker para usarla sin conexión). El workflow «Publicar en GitHub Pages» lo despliega a mano; requiere activar
-Pages con origen «GitHub Actions».
+service worker para usarla sin conexión). Con Pages activado, cada cambio en `main` se publica solo y los datos de Eurostat e INE
+se proponen cada semana en una pull request. Ambos están apagados hasta activarlos: ver `docs/DEPLOYMENT.md`.
 
 ## Licencia
 Pendiente de decidir (software libre).
