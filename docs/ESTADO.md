@@ -71,7 +71,10 @@
   Hogar Preparado, Economía Familiar y Observatorio Municipal. Sin resultados de ejemplo: se pide el dato y se muestra la respuesta.
 - En el móvil, el primer campo está ahora entre 220 y 370 px (antes hasta 2.100) y hay entre 19 y 31 palabras antes de poder actuar (antes 30–63).
 - Cabecera común: flecha para volver a todas las herramientas e icono de sol o luna para el tema.
-- Pendiente de la 0.2: Vistazo y A fondo del Observatorio España; páginas de comparar (Nómina, Hipoteca, Factura) con el mismo marco.
+- Comparar salarios, hipotecas y tarifas con el mismo marco; Derechos plegado por temas; Mi Hipoteca simula adelantos una vez, cada mes o cada año
+  (reducir plazo o cuota).
+- Observatorio España en dos niveles: «De un vistazo» (unas 3 pantallas en el móvil) y «A fondo» (`?vista=fondo`), en los temas, Dinero público y Gobierno.
+- Pendiente: revisión en escritorio; fusiones de la 0.3 (Mi Luz, Ahorrar con cabeza) y catálogo por necesidades.
 
 ## Para publicar la 0.1 (lo hace la persona responsable)
 Ver la lista de comprobación de `docs/DEPLOYMENT.md`, sección «Publicar una versión».
