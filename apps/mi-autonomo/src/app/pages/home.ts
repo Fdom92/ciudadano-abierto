@@ -15,8 +15,8 @@ import { formatEur, formatNumber } from '@ca/utilities';
     />
     <ca-notice kind="estimacion"
       ><p>
-        <strong>Orientativo.</strong> No aplica tarifa plana, bonificaciones ni gastos de difícil justificación (pendientes de verificar). La reserva para IRPF
-        es un porcentaje que eliges tú; el impuesto real depende de tu declaración.
+        <strong>Orientativo.</strong> Calcula la cuota normal por tramos: no aplica la cuota reducida de inicio («tarifa plana»; ver abajo), otras
+        bonificaciones ni gastos de difícil justificación. La reserva para IRPF es un porcentaje que eliges tú; el impuesto real depende de tu declaración.
       </p></ca-notice
     >
     <div class="ca-split ca-result-first">
@@ -70,7 +70,31 @@ import { formatEur, formatNumber } from '@ca/utilities';
         </p>
       </section>
     </div>
-    <ca-sources [sources]="fuentes" updated="2026-11-27" />
+    <h2>¿Empiezas como autónomo? La cuota reducida («tarifa plana»)</h2>
+    <p>
+      Según el artículo 38 ter de la Ley del Estatuto del Trabajo Autónomo, si te das de alta por primera vez o no has estado de alta en los dos años
+      anteriores:
+    </p>
+    <ul>
+      <li>Pagas una <strong>cuota reducida durante los 12 primeros meses</strong> naturales completos, sea cual sea tu rendimiento.</li>
+      <li>
+        Puedes seguir con ella <strong>otros 12 meses</strong> si tus rendimientos netos van a ser inferiores al salario mínimo interprofesional anual. Si al
+        final lo superas, se regulariza.
+      </li>
+      <li>Con una discapacidad del 33 % o más, o si eres víctima de violencia de género o de terrorismo, los periodos son de 24 y 36 meses.</li>
+      <li>
+        Hay que <strong>pedirla al darte de alta</strong> (y, para el segundo periodo, antes de que empiece, con una declaración de rendimientos previstos).
+      </li>
+      <li>
+        Si ya la disfrutaste en un alta anterior, hacen falta tres años sin estar de alta para volver a tenerla. No la tienen los familiares del autónomo hasta
+        segundo grado que se incorporan a su negocio.
+      </li>
+    </ul>
+    <p>
+      <strong>¿Cuánto es?</strong> La fija la Ley de Presupuestos de cada año: de 2023 a 2025 fue de 80 € al mes. Para 2026, con los presupuestos prorrogados,
+      no hemos encontrado la cuantía publicada en el BOE, así que no la mostramos: confírmala con la Seguridad Social al darte de alta.
+    </p>
+    <ca-sources [sources]="fuentes" updated="2026-11-30" />
   `,
 })
 export class HomePage {
@@ -101,7 +125,11 @@ export class HomePage {
     { label: 'Cuota de autónomos', value: this.r().cuotaAutonomo },
     { label: 'Reserva para IRPF', value: this.r().provisionIrpf, kind: 'simulacion' as const },
   ]);
-  protected readonly fuentes = [RETA_2026.fuente, IVA_2026.fuente, RETENCION_PROFESIONAL_2026.fuente].map(referenciaFuente);
+  protected readonly fuentes = [
+    ...[RETA_2026.fuente, IVA_2026.fuente, RETENCION_PROFESIONAL_2026.fuente].map(referenciaFuente),
+    { label: 'BOE · Ley 20/2007 del Estatuto del Trabajo Autónomo, art. 38 ter', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2007-13409#a3-5' },
+    { label: 'BOE · Real Decreto-ley 13/2022, disposición transitoria quinta', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2022-12482#dt-5' },
+  ];
   protected eur = (v: number) => formatEur(v);
   protected eurOr = (v: number | null) => (v === null ? '—' : formatEur(v));
   protected num = (v: number) => formatNumber(v, 0);

@@ -69,6 +69,11 @@
 - **Certificado FNMT persona física** (https://www.sede.fnmt.gob.es/certificados/persona-fisica/obtener-certificado-software y acreditar-identidad,
   leído el 30/11/2026): 4 pasos (configurador, solicitud con código por correo, acreditación presencial, descarga en el mismo equipo y usuario);
   mayores de 18 o emancipados; más de 2.400 oficinas, no Correos; representante solo con firma legitimada ante notario; DNI digital admitido desde el 2/04/2026.
+- **Cuota reducida de inicio («tarifa plana»)** — Ley 20/2007, art. 38 ter (https://www.boe.es/buscar/act.php?id=BOE-A-2007-13409, consolidada
+  02/09/2026, leída el 30/11/2026): alta inicial o sin alta en 2 años (3 si ya se disfrutó); 12 meses; otros 12 si rendimientos < SMI anual;
+  24 y 36 meses con discapacidad ≥33 %, violencia de género o terrorismo; se pide al darse de alta; excluye familiares hasta 2.º grado.
+  Cuantía: RDL 13/2022, DT 5.ª (BOE-A-2022-12482): 80 €/mes en 2023–2025; desde 2026, la que fije la LPGE. **2026: no encontrada** (presupuestos
+  prorrogados; no está en la Orden PJC/297/2026 ni en el RDL 3/2026). No publicar cifra para 2026.
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
@@ -76,7 +81,7 @@ Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 ET 37.9, 48 bis; LAU 10.3, 20; bono social (MITECO).
 
 ## Sin verificar: no usar
-Reparto de las semanas de nacimiento tras las 6 obligatorias; tarifa plana de autónomos; gastos de difícil justificación (IRPF y 7 %/3 % RETA); Impuesto Especial sobre la Electricidad;
+Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación (IRPF y 7 %/3 % RETA); Impuesto Especial sobre la Electricidad;
 deducción por maternidad; Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; documentos y pasos de certificado digital,
 Cl@ve, vida laboral y antecedentes penales; frecuencia de revisión del kit; URL de ITSS. Protección Civil estatal no ofrecía lista de kit en las páginas probadas.
 La UE solo fija el objetivo de 72 h de autosuficiencia (https://commission.europa.eu/topics/preparedness_en).

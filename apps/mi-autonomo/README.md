@@ -12,7 +12,8 @@ Saber cuánto queda de verdad como autónomo.
 Tramos del RETA 2026, IVA 2026 y retención profesional (AEAT).
 
 ## Límites
-- Sin tarifa plana, bonificaciones ni gastos de difícil justificación (no verificados)
+- Explica la cuota reducida de inicio (art. 38 ter LETA), pero no la aplica al cálculo: su cuantía para 2026 no está publicada en el BOE
+- Sin otras bonificaciones ni gastos de difícil justificación (no verificados)
 
 ## Privacidad
 Todo se calcula en el navegador. No hay cuentas, cookies de seguimiento ni analítica. Lo que se guarda, se guarda solo en este navegador.
