@@ -1,9 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CaNotice, CaPageHeader, CaSparkCard } from '@ca/ui';
+import { CaNotice, CaSparkCard } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
-import { ANALYSES, sourcesFor } from '@ca/observatorio';
-import { AnalysisCard, ContrastView } from '../core/analysis-view';
+import { ANALYSES } from '@ca/observatorio';
+import { ContrastView } from '../core/analysis-view';
+import { HallazgosView, VistazoView } from '../core/hallazgos-view';
+import { VerificacionesView } from '../core/verificaciones-view';
+import { PercepcionView } from '../core/percepcion-view';
 import { Bolsillo } from '../core/bolsillo';
 import { Serie, ultimoIndice } from '../core/data';
 import { OCDE, PENSIONES_LARGO_PLAZO } from '@ca/observatorio';
@@ -15,40 +18,29 @@ import { useData } from '../core/use-data';
 import { ultimoPeriodo, ultimoValor } from '../core/series';
 
 /**
- * Pestaña de un pilar: primero las gráficas clave; después, plegado, el detalle de indicadores,
- * contrastes y comparativas de donde procede la información.
+ * Pestaña de un pilar: primero lo más relevante (hallazgos ordenados por relevancia); después, plegado, el detalle de
+ * indicadores, contrastes y comparativas de donde procede la información.
  */
 @Component({
   selector: 'ca-pilar',
-  imports: [CaPageHeader, CaNotice, CaSparkCard, RouterLink, AnalysisCard, ContrastView, Bolsillo, ObsQuestions],
+  imports: [VistazoView, CaNotice, CaSparkCard, RouterLink, ContrastView, Bolsillo, ObsQuestions, HallazgosView, VerificacionesView, PercepcionView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pilar.html',
 })
 export class PilarPage {
   /** Identificador del pilar (datos de la ruta). */
   readonly pilar = input.required<string>();
+  /** `?vista=fondo` muestra todo; sin él, el vistazo de una pantalla. */
+  readonly vista = input<string>();
+  protected readonly aFondo = computed(() => this.vista() === 'fondo');
   protected readonly data = useData(DATOS_ANALISIS);
   protected readonly pen = PENSIONES_LARGO_PLAZO;
   protected readonly def = computed(() => pilar(this.pilar()));
   protected readonly todas = computed(() => modelo.series(this.data.value()));
-  private readonly analisis = computed(() => {
-    const d = this.data.value();
-    const ids = this.def()?.analisis ?? [];
-    return ids
-      .map((id) => ANALYSES.find((a) => a.id === id))
-      .filter((a) => !!a)
-      .map((a) => ({
-        ...a,
-        result: d && a.compute ? a.compute(d) : null,
-        fuentes: d
-          ? sourcesFor(a, d)
-              .map((f) => f.label)
-              .join(' · ')
-          : '',
-      }));
-  });
-  protected readonly publicados = computed(() => this.analisis().filter((a) => a.status === 'publicado' && a.result));
-  protected readonly pendientes = computed(() => this.analisis().filter((a) => a.status === 'pendiente'));
+  /** Análisis del pilar que esperan una serie oficial. */
+  protected readonly pendientes = computed(() =>
+    (this.def()?.analisis ?? []).map((id) => ANALYSES.find((a) => a.id === id)).filter((a): a is NonNullable<typeof a> => a?.status === 'pendiente'),
+  );
   protected readonly indicadores = computed(() =>
     (this.def()?.series ?? []).map((id) => this.serie(id)).filter((s): s is Serie => !!s && ultimoIndice(s.values) >= 0),
   );

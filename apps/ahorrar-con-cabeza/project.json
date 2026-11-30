@@ -1,0 +1,91 @@
+{
+  "name": "ahorrar-con-cabeza",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "ca",
+  "sourceRoot": "apps/ahorrar-con-cabeza/src",
+  "tags": [
+    "type:app"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/ahorrar-con-cabeza",
+        "browser": "apps/ahorrar-con-cabeza/src/main.ts",
+        "tsConfig": "apps/ahorrar-con-cabeza/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/ahorrar-con-cabeza/public"
+          }
+        ],
+        "styles": [
+          "libs/ui/src/styles/theme.css",
+          "apps/ahorrar-con-cabeza/src/styles.css"
+        ]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4215
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "ahorrar-con-cabeza:build:production"
+        },
+        "development": {
+          "buildTarget": "ahorrar-con-cabeza:build:development"
+        }
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": [
+        "build"
+      ],
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "ahorrar-con-cabeza:build",
+        "port": 4215,
+        "staticFilePath": "dist/apps/ahorrar-con-cabeza/browser",
+        "spa": true
+      }
+    }
+  }
+}

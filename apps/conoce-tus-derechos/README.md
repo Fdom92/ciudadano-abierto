@@ -1,13 +1,13 @@
 # Conoce tus Derechos
 
-Saber qué dice la ley sobre permisos, despidos y otros derechos.
+Saber qué dice la ley sobre el trabajo, el alquiler y las compras.
 
 ## Qué hace
-- Respuestas sobre permisos, nacimiento y despido con el artículo exacto
+- 17 respuestas con el artículo exacto: permisos, nacimiento y lactancia, jornada, vacaciones y horas extra, despido, alquiler de vivienda (duración, subidas, fianza, salida) y compras (devoluciones y garantía)
 - Buscador por necesidad
 
 ## De dónde salen los datos
-Estatuto de los Trabajadores (BOE), artículos 37.3, 48.4, 53 y 56, leídos en la fuente.
+Textos consolidados del BOE, leídos el 30/11/2026: Estatuto de los Trabajadores (arts. 34, 35, 37.3, 37.4, 38, 48.4, 53 y 56), Ley de Arrendamientos Urbanos (arts. 9, 10, 11, 18 y 36) y Ley General para la Defensa de los Consumidores y Usuarios (arts. 92, 102, 107 y 120).
 
 ## Límites
 - Información general, no asesoramiento jurídico

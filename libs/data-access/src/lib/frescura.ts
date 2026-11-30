@@ -1,13 +1,14 @@
 /**
  * Frescura de una serie: compara su último periodo con la fecha actual y el retraso habitual de publicación.
  * Anual: el dato de un año suele publicarse entre uno y dos años después. Trimestral: uno o dos trimestres después.
+ * Mensual («AAAA-MM»): uno o dos meses después.
  */
 export type EstadoFrescura = 'al-dia' | 'revisar' | 'antigua' | 'sin-dato';
 
 export interface Frescura {
   ultimo: string | null;
-  frecuencia: 'anual' | 'trimestral' | 'otra';
-  /** Periodos (años o trimestres) entre el último dato y la fecha actual. */
+  frecuencia: 'anual' | 'trimestral' | 'mensual' | 'otra';
+  /** Periodos (años, trimestres o meses) entre el último dato y la fecha actual. */
   retraso: number | null;
   estado: EstadoFrescura;
 }
@@ -20,7 +21,7 @@ export const ESTADO_FRESCURA: Record<EstadoFrescura, string> = {
 };
 
 /** Umbrales [al día hasta, revisar hasta] en periodos de retraso. */
-const UMBRAL = { anual: [2, 3], trimestral: [2, 4] } as const;
+const UMBRAL = { anual: [2, 3], trimestral: [2, 4], mensual: [2, 4] } as const;
 
 export function frescura(labels: string[], values: (number | null | undefined)[], hoy: Date = new Date()): Frescura {
   let i = values.length - 1;
@@ -38,6 +39,11 @@ export function frescura(labels: string[], values: (number | null | undefined)[]
   if (m) {
     const retraso = (anio - Number(m[1])) * 4 + (trimestre - Number(m[2]));
     return { ultimo, frecuencia: 'trimestral', retraso, estado: clasificar(retraso, UMBRAL.trimestral) };
+  }
+  m = /^(\d{4})-(\d{2})$/.exec(ultimo);
+  if (m) {
+    const retraso = (anio - Number(m[1])) * 12 + (hoy.getUTCMonth() + 1 - Number(m[2]));
+    return { ultimo, frecuencia: 'mensual', retraso, estado: clasificar(retraso, UMBRAL.mensual) };
   }
   return { ultimo, frecuencia: 'otra', retraso: null, estado: 'revisar' };
 }

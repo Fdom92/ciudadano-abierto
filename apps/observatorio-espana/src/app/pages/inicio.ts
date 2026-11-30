@@ -1,11 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
-import { CaNotice, CaPageHeader } from '@ca/ui';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { CaNotice } from '@ca/ui';
 import { VALUE_KIND_LABEL, ValueKind } from '@ca/utilities';
-import { ANALYSES } from '@ca/observatorio';
-import { PILARES } from '@ca/observatorio';
+import { DATOS_ANALISIS, PILARES, Sentido, vistazo } from '@ca/observatorio';
 import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
+import { ObsSearch } from '../core/search-box';
+import { PercepcionView } from '../core/percepcion-view';
 
 interface Resumen {
   id: string;
@@ -16,19 +17,20 @@ interface Resumen {
   etiqueta: string;
   kind?: ValueKind;
   frase: string;
+  sentido?: Sentido;
 }
 
 /** Portada: una cifra y una frase por pilar, con acceso directo a cada pestaña. */
 @Component({
   selector: 'ca-inicio',
-  imports: [CaPageHeader, CaNotice, RouterLink],
+  imports: [ObsSearch, CaNotice, RouterLink, PercepcionView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header
-      eyebrow="Observatorio España"
-      title="España en datos, explicada"
-      intro="Elige lo que te preocupa. Cada pestaña empieza por las gráficas clave y deja el detalle de los indicadores y sus fuentes para quien quiera profundizar."
-    />
+    <header class="ca-tool-head">
+      <h1>España en datos, explicada</h1>
+      <p class="ca-muted">Elige un tema: primero lo más relevante, ya interpretado; el detalle y las fuentes, para quien quiera profundizar.</p>
+    </header>
+    <ca-obs-search />
     @if (data.error()) {
       <ca-notice kind="aviso"><p>No se pudieron cargar los datos. Comprueba la conexión y recarga la página.</p></ca-notice>
     } @else if (!data.hasValue()) {
@@ -39,24 +41,31 @@ interface Resumen {
           <a class="ca-card ca-pillar" [routerLink]="r.ruta">
             <span class="ca-eyebrow">{{ r.nombre }}</span>
             <strong class="ca-pillar-q">{{ r.pregunta }}</strong>
-            <span class="ca-pillar-value">{{ r.valor }}</span>
-            <span class="ca-muted">{{ r.etiqueta }}</span>
+            @if (r.valor) {
+              <span class="ca-pillar-value">{{ r.valor }}</span>
+              <span class="ca-muted">{{ r.etiqueta }}</span>
+            } @else {
+              <span>{{ r.etiqueta }}</span>
+            }
+            @if (r.sentido && r.sentido !== 'neutro') {
+              <span class="ca-tag" [class.ok]="r.sentido === 'mejora'" [class.warn]="r.sentido === 'empeora'" style="justify-self:start">{{
+                r.sentido === 'mejora' ? 'Mejora' : 'Empeora'
+              }}</span>
+            }
             @if (r.kind) {
               <span class="ca-tag ca-kind" [class.warn]="r.kind !== 'oficial' && r.kind !== 'calculo'" style="justify-self:start">{{ kindLabel[r.kind] }}</span>
             }
             <span class="ca-pillar-go">Ver {{ r.nombre.toLowerCase() }} →</span>
           </a>
         }
-        <form class="ca-card ca-pillar" (submit)="$event.preventDefault(); buscarTerritorio()">
-          <span class="ca-eyebrow">Tu territorio</span>
-          <strong class="ca-pillar-q">¿Cómo está mi comunidad o mi municipio?</strong>
-          <label class="ca-field"
-            ><span>Municipio, provincia o comunidad</span
-            ><input type="search" placeholder="Ej.: Talavera de la Reina" [value]="lugar()" (input)="lugar.set($any($event.target).value)"
-          /></label>
-          <button class="ca-button" style="justify-self:start">Buscar</button>
-        </form>
+        <a class="ca-card ca-pillar" href="../observatorio-municipal/">
+          <span class="ca-eyebrow">Tu municipio</span>
+          <strong class="ca-pillar-q">¿Cómo está mi municipio?</strong>
+          <span class="ca-muted">Población, paro, renta y deuda del ayuntamiento de cualquier municipio, en el Observatorio Municipal.</span>
+          <span class="ca-pillar-go">Abrir el Observatorio Municipal →</span>
+        </a>
       </div>
+      <div style="margin-top:1.2rem"><ca-percepcion [portada]="true" /></div>
       <p class="ca-sources-row" style="margin-top:1.2rem">
         <a routerLink="/analisis">Galería de todos los análisis</a> <a routerLink="/datos">Todos los indicadores</a>
         <a routerLink="/metodo">Fuentes y cobertura</a> <a routerLink="/estado-datos">Estado de los datos</a> <a routerLink="/cuaderno">Mi cuaderno</a>
@@ -65,21 +74,22 @@ interface Resumen {
   `,
 })
 export class InicioPage {
-  private readonly router = inject(Router);
-  protected readonly data = useData(['cuentas']);
+  protected readonly data = useData(DATOS_ANALISIS);
   protected readonly kindLabel = VALUE_KIND_LABEL;
-  protected readonly lugar = signal('');
   protected readonly resumen = computed<Resumen[]>(() => {
     const d = this.data.value();
     if (!d) return [];
-    return PILARES.filter((p) => p.id !== 'territorio').map((p) => {
+    return PILARES.map((p) => {
       const base = { id: p.id, ruta: p.ruta, nombre: p.nombre, pregunta: p.pregunta };
-      for (const id of p.analisis) {
-        const a = ANALYSES.find((x) => x.id === id);
-        const r = a?.compute?.(d);
-        if (r) return { ...base, valor: r.headline.value, etiqueta: r.headline.label, kind: r.headline.kind, frase: r.summary };
-      }
-      if (p.id === 'gobierno') {
+      if (p.id !== 'gobierno') {
+        // El hallazgo más relevante del pilar (el mismo que encabeza su pestaña).
+        const h = vistazo(p, d)[0];
+        if (h?.analisis) {
+          const r = h.analisis.result;
+          return { ...base, valor: r.headline.value, etiqueta: r.headline.label, kind: r.headline.kind, frase: r.summary };
+        }
+        if (h) return { ...base, valor: '', etiqueta: h.titulo, kind: 'oficial' as ValueKind, frase: '', sentido: h.sentido };
+      } else {
         const rec = modelo.compromisos(d);
         const cumplidos = rec.filter((r) => r.status === 'Cumplido').length;
         return {
@@ -93,7 +103,4 @@ export class InicioPage {
       return { ...base, valor: '', etiqueta: p.intro, frase: '' };
     });
   });
-  protected buscarTerritorio(): void {
-    this.router.navigate(['/territorios'], { queryParams: { q: this.lugar() || null } });
-  }
 }

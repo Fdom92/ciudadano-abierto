@@ -1,63 +1,80 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { CaNotice, CaPageHeader, CaStat } from '@ca/ui';
-import { formatEur, formatPct } from '@ca/utilities';
+import { CaEspera, CaNumber, CaResultHero, CaSelect, CaSiguiente, CaTool, Paso } from '@ca/ui';
+import { formatEur, formatNumber } from '@ca/utilities';
 import { calcular } from './home';
-import { Persona, PERSONA_INICIAL } from './person';
-import { PersonForm } from './person-form';
+import { DISCAPACIDAD, PAGAS, Persona, PERSONA_INICIAL, SITUACION } from './person';
 
+/** ¿Cuánto de una subida o de una oferta llega al bolsillo? La misma persona con dos salarios brutos. */
 @Component({
   selector: 'ca-compare',
-  imports: [CaPageHeader, CaNotice, CaStat, PersonForm],
+  imports: [CaTool, CaEspera, CaSiguiente, CaResultHero, CaNumber, CaSelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header eyebrow="Ejercicio 2026" title="Comparar dos salarios" intro="¿Cuánto de una subida o de una oferta llega a tu bolsillo?" />
-    <ca-notice kind="estimacion"><p>Estimación con los parámetros de 2026. La retención no es el impuesto final.</p></ca-notice>
-    @if (comparacion(); as c) {
-      <div class="ca-grid" aria-live="polite">
-        <ca-stat label="Diferencia bruta anual" [value]="eur(c.bruta)" />
-        <ca-stat label="Diferencia neta anual" [value]="eur(c.neta)" kind="simulacion" />
-        <ca-stat label="Parte de la diferencia que llega al neto" [value]="c.porcentaje === null ? '—' : pct(c.porcentaje)" kind="calculo" />
-      </div>
-    } @else {
-      <ca-notice kind="aviso"><p>Revisa los datos: alguna de las dos situaciones no es válida.</p></ca-notice>
-    }
-    <div class="ca-split" style="grid-template-columns:1fr 1fr">
-      <section class="ca-card">
-        <h2 style="margin-top:0">Salario A</h2>
-        <ca-person-form [(p)]="a" />
-        @if (neto(a()); as n) {
-          <p>
-            <strong>Neto anual: {{ n }}</strong>
+    <ca-tool
+      titulo="¿Cuánto de una subida me llega al bolsillo?"
+      intro="Escribe tu salario bruto actual y el nuevo (una subida o una oferta)."
+      afinar="Afinar: pagas, hijos, situación familiar…"
+      [detalle]="''"
+      [nota]="listo() ? 'Estimación con los parámetros de 2026.' : ''"
+    >
+      <ng-container caCampos>
+        <ca-number label="Salario bruto actual, al año" unit="€" [min]="0" [vacio]="true" placeholder="Por ejemplo, 24000" [(value)]="brutoA" />
+        <ca-number label="Salario bruto nuevo, al año" unit="€" [min]="0" [vacio]="true" placeholder="Por ejemplo, 26000" [(value)]="brutoB" />
+      </ng-container>
+      <ng-container caAfinar>
+        <ca-select label="Número de pagas" [options]="pagas" [value]="p().pagas" (valueChange)="set('pagas', $event)" />
+        <ca-number label="Hijos menores de 25 años" [min]="0" [max]="16" [value]="p().hijos" (valueChange)="set('hijos', $event)" />
+        <ca-number label="Año de nacimiento" [min]="1906" [max]="2026" [value]="p().anioNacimiento" (valueChange)="set('anioNacimiento', $event)" />
+        <ca-select label="Situación familiar" [options]="situacion" [value]="p().situacionFamiliar" (valueChange)="set('situacionFamiliar', $event)" />
+        <ca-select label="Discapacidad" [options]="discapacidad" [value]="p().discapacidad" (valueChange)="set('discapacidad', $event)" />
+      </ng-container>
+      <ng-container caResultado>
+        @if (!listo()) {
+          <ca-espera><p>Escribe los dos salarios y aquí verás cuánto de la diferencia te llega neto.</p></ca-espera>
+        } @else if (c(); as c) {
+          <ca-result-hero
+            [value]="(c.neta >= 0 ? '+' : '') + eur(c.neta)"
+            label="netos al año con el salario nuevo"
+            [note]="
+              'De ' +
+              eur(c.bruta) +
+              ' brutos de diferencia te llegan ' +
+              eur(c.neta) +
+              (c.porcentaje === null ? '.' : ' (' + num(c.porcentaje) + ' de cada 100 €).')
+            "
+            kind="simulacion"
+          />
+          <p style="margin:0">
+            Al mes, en {{ p().pagas }} pagas: <strong>{{ eur(c.mesA) }}</strong> ahora y <strong>{{ eur(c.mesB) }}</strong> con el nuevo.
           </p>
+        } @else {
+          <ca-espera><p>Revisa los datos: alguno de los dos salarios no se puede calcular.</p></ca-espera>
         }
-      </section>
-      <section class="ca-card">
-        <h2 style="margin-top:0">Salario B</h2>
-        <ca-person-form [(p)]="b" />
-        @if (neto(b()); as n) {
-          <p>
-            <strong>Neto anual: {{ n }}</strong>
-          </p>
-        }
-      </section>
-    </div>
+      </ng-container>
+      <ca-siguiente caSiguiente [pasos]="siguiente" />
+    </ca-tool>
   `,
 })
 export class ComparePage {
-  protected readonly a = signal<Persona>(PERSONA_INICIAL);
-  protected readonly b = signal<Persona>({ ...PERSONA_INICIAL, brutoAnual: 33000 });
-  protected readonly comparacion = computed(() => {
-    const ra = calcular(this.a());
-    const rb = calcular(this.b());
+  protected readonly brutoA = signal(0);
+  protected readonly brutoB = signal(0);
+  protected readonly p = signal<Persona>(PERSONA_INICIAL);
+  protected readonly listo = computed(() => this.brutoA() > 0 && this.brutoB() > 0);
+  protected readonly pagas = PAGAS;
+  protected readonly situacion = SITUACION;
+  protected readonly discapacidad = DISCAPACIDAD;
+  protected readonly siguiente: Paso[] = [{ texto: '¿Te han subido el sueldo de verdad?', href: '../mi-poder-adquisitivo/' }];
+  protected readonly c = computed(() => {
+    const ra = calcular({ ...this.p(), brutoAnual: this.brutoA() });
+    const rb = calcular({ ...this.p(), brutoAnual: this.brutoB() });
     if (!('ok' in ra) || !('ok' in rb)) return null;
     const bruta = rb.ok.brutoAnual - ra.ok.brutoAnual;
     const neta = rb.ok.netoAnual - ra.ok.netoAnual;
-    return { bruta, neta, porcentaje: bruta === 0 ? null : (neta / bruta) * 100 };
+    return { bruta, neta, porcentaje: bruta === 0 ? null : (neta / bruta) * 100, mesA: ra.ok.netoPagaOrdinaria, mesB: rb.ok.netoPagaOrdinaria };
   });
-  protected neto(p: Persona): string | null {
-    const r = calcular(p);
-    return 'ok' in r ? formatEur(r.ok.netoAnual) : null;
+  protected set<K extends keyof Persona>(k: K, v: Persona[K]): void {
+    this.p.update((p) => ({ ...p, [k]: k === 'hijos' ? Math.round(v as number) : v }));
   }
   protected eur = (v: number) => formatEur(v);
-  protected pct = (v: number) => formatPct(v);
+  protected num = (v: number) => formatNumber(v, 0);
 }

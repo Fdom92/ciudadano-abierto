@@ -7,6 +7,6 @@ Monorepo Nx + Angular (zoneless, signals). Todo el contenido y la interfaz, en e
 - Arranque en una máquina limpia: `npm ci`. Comprobación: `npx nx run-many -t test build`.
 - Ejecutar tareas con `npx nx ...`; consultar `--help` antes de usar una opción desconocida.
 - Datasets compartidos: `data/`. Librerías: `libs/` (`@ca/*`). Las apps no dependen entre sí.
-- `legacy/observatorio-v10/` es el original de Observatorio España, solo como referencia para la migración.
-  Su buscador se prueba con `node legacy/observatorio-v10/scripts/test-search.mjs` (27 consultas).
+- La migración del Observatorio España V10 está terminada; el original queda en el historial de git (eliminado el 30/11/2026).
+  Sus 27 consultas de regresión del buscador se prueban en `libs/search/src/lib/observatorio/buscador.spec.ts`.
 - Commits pequeños; el repositorio debe compilar después de cada uno.

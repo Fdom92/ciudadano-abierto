@@ -55,3 +55,49 @@ export function puntos(serie: Record<string, number | string> | undefined): { la
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([label, v]) => ({ label, value: typeof v === 'number' ? v : null }));
 }
+
+/** Municipios de un ámbito: los de una provincia (`PR-…`) o todos (`ES`). */
+export function municipiosDe(territorios: Territorio[], ambito: string): Territorio[] {
+  return territorios.filter((t) => t.level === 'Municipio' && (ambito === 'ES' || t.parent === ambito));
+}
+
+/**
+ * Renta media por habitante de un conjunto de municipios en un año: media de cada municipio ponderada por su población ese año
+ * (equivale a renta total / población). Solo cuenta los municipios con dato de renta y de población. Cálculo propio.
+ */
+export function rentaMedia(municipios: Territorio[], renta: RentaMunicipal, anio: string): number | null {
+  let suma = 0;
+  let pob = 0;
+  for (const t of municipios) {
+    const r = renta[t.key.replace(/^MU-/, '')]?.[anio];
+    const p = t.population[anio];
+    if (typeof r === 'number' && p) {
+      suma += r * p;
+      pob += p;
+    }
+  }
+  return pob ? suma / pob : null;
+}
+
+/** Deuda viva por habitante de un conjunto de municipios: deuda a 31/12 del año entre la población a 1 de enero del siguiente. Cálculo propio. */
+export function deudaPorHabitante(municipios: Territorio[], deuda: DeudaMunicipal, anio: string): number | null {
+  let suma = 0;
+  let pob = 0;
+  const siguiente = String(Number(anio) + 1);
+  for (const t of municipios) {
+    const d = deuda.values[t.key]?.[anio];
+    const p = t.population[siguiente];
+    if (typeof d === 'number' && p) {
+      suma += d;
+      pob += p;
+    }
+  }
+  return pob ? suma / pob : null;
+}
+
+/** «un 12 % más que», «un 5 % menos que» o «igual que» (±2 %). */
+export function comparar(valor: number, referencia: number): string {
+  const d = (valor / referencia - 1) * 100;
+  if (Math.abs(d) < 2) return 'parecida a';
+  return `un ${Math.round(Math.abs(d))} % ${d > 0 ? 'más alta' : 'más baja'} que`;
+}

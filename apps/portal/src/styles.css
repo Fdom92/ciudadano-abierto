@@ -1,1 +1,130 @@
 /* Estilos propios de Ciudadano Abierto. El tema común está en libs/ui/src/styles/theme.css. */
+
+/* Portada: buscador y catálogo de herramientas (pages/home.ts). */
+.pt-herramienta {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  grid-template-rows: auto 1fr auto;
+  column-gap: 0.85rem;
+  row-gap: 0.2rem;
+  align-items: start;
+  padding: 1rem;
+  border: 1px solid var(--ca-border);
+  border-radius: var(--ca-radius);
+  background: var(--ca-surface);
+  color: var(--ca-text);
+  text-decoration: none;
+}
+.pt-herramienta:hover {
+  border-color: var(--pt-color);
+}
+.pt-herramienta:focus-visible {
+  outline: 3px solid var(--pt-color);
+  outline-offset: 2px;
+}
+.pt-icono {
+  grid-row: 1 / span 3;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.55rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--pt-color) 14%, transparent);
+  color: var(--pt-color);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pt-nombre {
+  font-weight: 650;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+.pt-frase {
+  color: var(--ca-muted);
+  font-size: 0.93rem;
+  line-height: 1.4;
+}
+.pt-herramienta .ca-tag {
+  justify-self: start;
+  margin-top: 0.4rem;
+}
+
+.pt-hero {
+  max-width: 46rem;
+  margin: 0.5rem 0 2.2rem;
+}
+.pt-hero h1 {
+  font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.6rem;
+}
+.pt-buscar {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1.4rem;
+  font-weight: 650;
+}
+.pt-buscar input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 400;
+  font-size: 1.1rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--ca-border);
+  border-radius: var(--ca-radius);
+  background: var(--ca-surface);
+  color: var(--ca-text);
+}
+.pt-buscar input:focus {
+  outline: 3px solid color-mix(in srgb, var(--ca-accent) 35%, transparent);
+  border-color: var(--ca-accent);
+}
+.pt-grupo h2 {
+  font-size: 1.15rem;
+  margin: 2rem 0 0.8rem;
+}
+.pt-mosaico {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15.5rem, 100%), 1fr));
+  gap: 0.75rem;
+}
+.pt-mosaico li {
+  display: flex;
+}
+.pt-pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.pt-atajos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+.pt-atajos a {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--ca-border);
+  border-radius: 999px;
+  background: var(--ca-surface);
+  text-decoration: none;
+  font-size: 0.93rem;
+}
+.pt-atajos a:hover {
+  border-color: var(--ca-accent);
+}
+.pt-grupo-desc {
+  margin: -0.5rem 0 0.8rem;
+}

@@ -1,8 +1,9 @@
-<ca-page-header
-  eyebrow="Gobierno y elecciones"
-  title="¿Qué se prometió y qué se ha cumplido?"
-  intro="Promesas y pactos documentados, programas del 29-N y verificaciones del debate. No orientamos el voto ni comparamos partidos por recuentos."
-/>
+<header class="ca-tool-head">
+  <h1>¿Qué se prometió y qué se ha cumplido?</h1>
+  <p class="ca-muted">
+    Promesas y pactos documentados, programas del 29-N y verificaciones del debate. No orientamos el voto ni comparamos partidos por recuentos.
+  </p>
+</header>
 @if (data.error()) {
 <ca-notice kind="aviso"><p>No se pudieron cargar los datos.</p></ca-notice>
 } @else if (data.hasValue()) {
@@ -28,6 +29,18 @@
     <span class="ca-muted">Cada estado se apoya en documentos fechados.</span><a routerLink="/pactos">Ver los compromisos y sus pruebas →</a>
   </footer>
 </section>
+@if (!aFondo()) { @if (pilarDef(); as p) {
+<ca-vistazo [pilar]="p" [data]="data.value()!" />
+}
+<p class="ca-vista-cambio">
+  <a class="ca-button" [routerLink]="[]" [queryParams]="{ vista: 'fondo' }">Ver a fondo: programas, verificaciones, indicadores y fuentes</a>
+</p>
+} @else { @if (pilarDef(); as p) {
+<p><a [routerLink]="[]" [queryParams]="{}">← Volver al vistazo</a></p>
+<ca-percepcion [pilar]="p.id" />
+<ca-hallazgos [pilar]="p" [data]="data.value()!" />
+<ca-verificaciones [pilar]="p.id" />
+}
 <div class="ca-grid" style="margin-top: 1rem">
   <a class="ca-card" routerLink="/programas"
     ><strong>Programas del 29-N</strong>
@@ -108,6 +121,6 @@
 <p class="ca-muted" style="margin-top: 1rem">
   A fecha de corte quedan por documentar las proclamaciones definitivas, la investidura y los pactos posteriores al 29-N.
 </p>
-} @else {
+} } @else {
 <p role="status">Cargando…</p>
 }

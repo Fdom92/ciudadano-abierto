@@ -45,7 +45,7 @@
   </table>
 </details>
 <p class="ca-muted">{{ lista().length }} fichas en la selección</p>
-<div class="ca-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))">
+<div class="ca-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr))">
   @for (v of lista(); track v.id) {
   <article class="ca-card">
     <span class="ca-eyebrow">{{ v.party }} · {{ v.topic }} · minuto {{ v.minute }}</span>

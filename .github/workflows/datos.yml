@@ -40,6 +40,12 @@ jobs:
         run: python scripts/data/actualizar-ine.py data/calidad.json
       - name: Seguridad Social (pensiones)
         run: python scripts/data/actualizar-pensiones.py data/calidad.json
+      - name: Fotocasa (precios de oferta de vivienda)
+        run: python scripts/data/actualizar-fotocasa.py data/vivienda.json
+      - name: CIS (principales problemas)
+        run: python scripts/data/actualizar-cis.py data/percepcion.json
+      - name: Verificaciones de medios independientes
+        run: python scripts/data/actualizar-verificaciones.py data/verificaciones.json
       - name: Inventario de fuentes
         run: node scripts/data/inventario-fuentes.mjs
       - name: Proponer los cambios

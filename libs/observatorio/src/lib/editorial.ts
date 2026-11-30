@@ -1,5 +1,5 @@
 /**
- * Cifras editoriales de la V10 (legacy/observatorio-v10/web: evaluacion.js, cuentas.js, politicas.js e interfaz.js),
+ * Cifras editoriales de la V10 (la V10 original (historial de git), web: evaluacion.js, cuentas.js, politicas.js e interfaz.js),
  * trasladadas sin cambios, cada una con su fuente. Edición del 27 de noviembre de 2026.
  */
 

@@ -1,7 +1,6 @@
 dist
 coverage
 node_modules
-legacy
 data
 .nx
 libs/search/src/lib/observatorio/*.js

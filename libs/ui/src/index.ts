@@ -4,3 +4,4 @@ export * from './lib/chart-geometry';
 export * from './lib/charts';
 export * from './lib/fields';
 export * from './lib/pwa';
+export * from './lib/tool';

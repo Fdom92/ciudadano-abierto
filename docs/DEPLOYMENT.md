@@ -47,7 +47,7 @@ Lista de comprobación para la 0.1.0 (y siguientes). Los pasos marcados con (R) 
 1. **Comprobación completa** en local o en CI, sin errores:
    ```bash
    npm ci && npm run format:check && npx nx run-many -t lint typecheck test build
-   node legacy/observatorio-v10/scripts/test-search.mjs && python -m unittest discover -s scripts/data -p 'test_*.py'
+   python -m unittest discover -s scripts/data -p 'test_*.py'
    npm run build:pages && npm run serve:pages   # revisar el portal y varias herramientas en móvil y escritorio
    ```
 2. **Datos al día**: ejecutar «Actualizar datos» (o los scripts de `scripts/data/`) y revisar la página «Estado de los datos».

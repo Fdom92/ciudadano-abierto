@@ -8,15 +8,17 @@
 ## Hecho
 - Librerías con tests: `utilities`, `storage`, `data-access`, `calculators` (60 tests), `ui` (tema claro/oscuro, estructura común,
   avisos, cifras con clase de valor, fuentes, campos de formulario, gráficas de líneas y barras accesibles y exportables como PNG),
-  `search` (catálogo de 15 herramientas, buscador tolerante y buscador de la V10 portado con sus 27 consultas como tests),
+  `search` (catálogo de herramientas, buscador tolerante y buscador de la V10 portado con sus 27 consultas como tests),
   `analysis` (motor declarativo: índice base 100, tasas encadenadas, reparto por cada 100, validación de rigor).
-- **Portal**: presentación, buscador, catálogo por categorías con versión y estado, acerca, privacidad, principios y borrado de datos.
+- **Portal**: buscador como primer elemento, catálogo visual (icono del color de su categoría, nombre y frase), acerca, privacidad, principios y borrado de datos.
 - **Apps con cálculo funcional**: Mi Nómina (y comparación), Mi Hipoteca (amortización anticipada y comparación),
   Mi Poder Adquisitivo (serie de Eurostat), Mi Jubilación, Mi Autónomo, Mi Energía, Mi Factura (y comparación),
   Aprende Finanzas (interés compuesto, fondo de emergencia, endeudamiento), Hogar Preparado (agua, kit verificado, revisión, plan familiar),
-  Economía Familiar (registro, balance, categorías, objetivo, exportar, importar y borrar), Observatorio Municipal (buscador y ficha).
+  Economía Familiar (registro, balance, categorías, objetivo, exportar, importar y borrar), Observatorio Municipal (buscador, ficha y comparación con provincia y España).
 - **Conoce tus Derechos**: solo artículos del Estatuto leídos en el BOE (37.3, 48.4, 53, 56), con buscador por necesidad.
-- **Ayudas a mi Alcance y Trámites Fácil**: «Próximamente»; páginas base sin requisitos ni pasos, hasta verificarlos en la fuente oficial.
+- **Ayudas a mi Alcance**: cuestionario y evaluación orientativa de cuatro ayudas leídas en la fuente oficial (IMV, Complemento de Ayuda para la Infancia,
+  nacimiento y cuidado de menor, paro contributivo).
+- **Trámites Fácil**: cuatro guías leídas en la sede oficial (renovar el DNI, Cl@ve, vida laboral, certificado digital de la FNMT).
 - **Observatorio España en Angular**: las 12 rutas de la V10, el buscador ciudadano, análisis interpretativos (30 publicados a 30/11/2026), galería con filtros, niveles 1–3 en cada análisis, y el cuaderno con la clave `oe-records` de la V10.
 - Datasets en `data/`; scripts de actualización en `scripts/data/`, ejecutados el 30/11/2026.
 
@@ -53,7 +55,33 @@
   con inventario regenerable (`scripts/data/inventario-fuentes.mjs`). Entorno de la nube con acceso a Eurostat, INE, BOE, Seguridad Social y SEPE.
 - Cotizaciones 2026, SMI y RETA leídos en el BOE y marcados `fuente-leida`.
 - 30 análisis publicados; uno pendiente (`irpf-salario-real`).
-- Ayudas a mi Alcance y Trámites Fácil, «Próximamente». Cifra principal, método y fuentes en las calculadoras (`docs/EVALUACION-HERRAMIENTAS.md`).
+- Ayudas a mi Alcance con cuatro ayudas verificadas; Trámites Fácil con cuatro guías verificadas. Cifra principal, método y fuentes en las calculadoras (`docs/EVALUACION-HERRAMIENTAS.md`).
+
+## Hecho también (30/11/2026, primera versión de todas las herramientas)
+- Conoce tus Derechos: 17 respuestas leídas en el BOE (Estatuto de los Trabajadores, LAU y Ley de Consumidores).
+- Ayudas a mi Alcance: cuestionario y cuatro ayudas (IMV, Complemento de Ayuda para la Infancia, nacimiento y cuidado, paro contributivo).
+- Trámites Fácil: cuatro guías (DNI, Cl@ve, vida laboral, certificado FNMT) con su propia dirección.
+- Mi Autónomo: explica la cuota reducida de inicio (art. 38 ter LETA); su cuantía de 2026 no está publicada y no se muestra.
+- Observatorio Municipal: renta y deuda por habitante frente a la provincia y España.
+- Observatorio España: cuatro hallazgos a la vista y el resto plegado, «mejora/empeora» con su porqué en los análisis, glosario.
+- Accesibilidad (axe-core, WCAG 2.1 AA, 23 páginas en claro y oscuro): sin errores; foco visible, contraste ≥ 4,5:1, sin desbordes a 320 px.
+
+## Hecho también (30/11/2026, versión 0.2 en curso)
+- Marco común de tres niveles (`libs/ui/src/lib/tool.ts`: `ca-tool`, `ca-espera`, `ca-siguiente`) aplicado a las calculadoras, Ayudas, Derechos, Trámites,
+  Hogar Preparado, Economía Familiar y Observatorio Municipal. Sin resultados de ejemplo: se pide el dato y se muestra la respuesta.
+- En el móvil, el primer campo está ahora entre 220 y 370 px (antes hasta 2.100) y hay entre 19 y 31 palabras antes de poder actuar (antes 30–63).
+- Cabecera común: flecha para volver a todas las herramientas e icono de sol o luna para el tema.
+- Comparar salarios, hipotecas y tarifas con el mismo marco; Derechos plegado por temas; Mi Hipoteca simula adelantos una vez, cada mes o cada año
+  (reducir plazo o cuota).
+- Observatorio España en dos niveles: «De un vistazo» (unas 3 pantallas en el móvil) y «A fondo» (`?vista=fondo`), en los temas, Dinero público y Gobierno.
+- Revisión en escritorio: vistazo del Observatorio en dos columnas, buscador bajo el título y análisis principal por tema.
+
+## Hecho también (30/11/2026, versión 0.3)
+- Mi Luz une Mi Factura y Mi Energía (Mi factura, Comparar tarifas, Placas solares).
+- Ahorrar con cabeza une Mi Jubilación y Aprende Finanzas (Fondo de emergencia, Jubilación, Deudas, Interés compuesto).
+- Las direcciones antiguas (`/mi-factura/`, `/mi-energia/`, `/mi-jubilacion/`, `/aprende-finanzas/`) redirigen a las nuevas (`scripts/build-pages.mjs`).
+- Portal por necesidades: Mi dinero, Mi casa, Mi vida y Mi país, con accesos directos a lo más buscado.
+- Siguiente (0.4): ¿Qué hago si…?
 
 ## Para publicar la 0.1 (lo hace la persona responsable)
 Ver la lista de comprobación de `docs/DEPLOYMENT.md`, sección «Publicar una versión».
@@ -66,6 +94,9 @@ Ver `docs/ROADMAP.md`.
 - Datos una sola vez en `<sitio>/datos/`; el build añade `<meta name="ca-datos" content="../datos/">` (en desarrollo, `datos/` de la app).
 
 ## Decisiones tomadas
+- Tras la auditoría (30/11/2026): diseño común en tres niveles (inmediato, personalizado, detallado); fusiones Mi Luz y Ahorrar con cabeza;
+  Observatorio España en dos niveles dentro de la misma herramienta; portal por necesidades (Mi dinero, Mi casa, Mi vida, Mi país);
+  «¿Qué hago si…?» con prioridad muy alta; nuevas calculadoras solo si están justificadas; publicar como beta; pruebas con usuarios reales. Plan en `docs/ROADMAP.md`.
 - Licencia AGPL-3.0-or-later para el código y CC BY 4.0 para los contenidos (30/11/2026).
-- Ayudas y Trámites se muestran como «Próximamente» hasta tener contenido verificado (30/11/2026).
+- Ayudas y Trámites se publican solo con contenido verificado en la fuente oficial (30/11/2026).
 - GitHub Pages con repositorio privado exige un plan de pago de GitHub; con repositorio público es gratis.

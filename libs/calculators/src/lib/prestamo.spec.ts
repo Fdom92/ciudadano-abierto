@@ -1,4 +1,4 @@
-import { amortizar, cuotaMensual, ratioEndeudamiento, resumenAnual } from './prestamo';
+import { amortizar, aportacionesPeriodicas, cuotaMensual, efectoAportaciones, ratioEndeudamiento, resumenAnual } from './prestamo';
 
 const suma = (xs: number[]): number => xs.reduce((a, b) => a + b, 0);
 
@@ -51,5 +51,32 @@ describe('préstamo de cuota constante', () => {
   it('calcula la ratio de endeudamiento', () => {
     expect(ratioEndeudamiento(700, 2000)).toBe(35);
     expect(ratioEndeudamiento(700, 0)).toBeNull();
+  });
+});
+
+describe('aportaciones periódicas', () => {
+  const e = { capital: 150000, tipoAnual: 3, plazoMeses: 300 };
+  it('genera una aportación cada mes o cada año, sin pasar del plazo', () => {
+    expect(
+      aportacionesPeriodicas(300, 100, 12, 'plazo')
+        .map((a) => a.mes)
+        .slice(0, 3),
+    ).toEqual([12, 24, 36]);
+    expect(aportacionesPeriodicas(300, 100, 12, 'plazo').at(-1)?.mes).toBe(288);
+    expect(aportacionesPeriodicas(300, 0, 1, 'plazo')).toEqual([]);
+  });
+  it('reducir plazo ahorra más intereses que reducir cuota y acorta el préstamo', () => {
+    const r = efectoAportaciones(e, 2000, 12);
+    expect(r.plazo.meses).toBeLessThan(r.sin.meses);
+    expect(r.plazo.mesesAhorrados).toBeGreaterThan(0);
+    expect(r.cuota.meses).toBe(r.sin.meses);
+    expect(r.cuota.cuotaTras12).toBeLessThan(r.sin.cuota);
+    expect(r.plazo.interesesAhorrados).toBeGreaterThan(r.cuota.interesesAhorrados);
+    expect(r.cuota.interesesAhorrados).toBeGreaterThan(0);
+  });
+  it('lo adelantado más la deuda pagada cuadra con el capital', () => {
+    const r = efectoAportaciones(e, 100, 1);
+    const capitalPagado = r.plazo.tabla.reduce((s, f) => s + f.amortizacion + f.anticipada, 0);
+    expect(capitalPagado).toBeCloseTo(150000, 0);
   });
 });

@@ -1,4 +1,4 @@
-# Parámetros y fuentes verificadas (consulta: 27 de noviembre de 2026; cotizaciones, SMI y RETA: 30 de noviembre de 2026)
+# Parámetros y fuentes verificadas (consulta: 27 de noviembre de 2026; cotizaciones, SMI, RETA, leyes y ayudas: 30 de noviembre de 2026)
 
 ## Leído directamente en la fuente
 - **Retenciones IRPF 2026** — algoritmo AEAT desde el 10/09/2026: `docs/fuentes/aeat-algoritmo-retenciones-2026-desde-10sep.txt`
@@ -30,21 +30,58 @@
   Tipos: contingencias comunes 28,30 %; profesionales 1,30 %; cese de actividad 0,90 %; formación profesional 0,10 %; MEI 0,90 % (suma: 31,50 %, cálculo propio).
   Rendimiento neto para cotizar en estimación directa: casilla 0224 + 0186 (AEAT, sistema de cotización de autónomos; pendiente de releer).
 
+- **Estatuto de los Trabajadores, más artículos** (texto consolidado, actualizado el 25/11/2026, leído el 30/11/2026): 34 jornada máxima 40 h
+  semanales de promedio anual, máximo 9 h ordinarias diarias salvo convenio, 12 h entre jornadas, descanso de 15 min si la jornada continuada
+  supera 6 h; 35 horas extra pagadas al menos como la ordinaria o compensadas con descanso (en defecto de pacto, en 4 meses), máximo 80 al año;
+  37.3 b bis duelo 10 días laborables (cónyuge, pareja, 1.er grado de consanguinidad) o 3 laborables (1.er grado de afinidad, 2.º grado), +2 con
+  desplazamiento, dentro de las 4 semanas siguientes; 37.4 lactancia 1 h diaria (o dos fracciones) hasta los 9 meses, sustituible por media hora
+  menos de jornada o acumulable, intransferible; 38 vacaciones mínimo 30 días naturales, no sustituibles por dinero, fechas conocidas 2 meses antes.
+- **Ley de Arrendamientos Urbanos** (https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003, actualizada el 13/11/2026, leída el 30/11/2026):
+  9.1 prórroga obligatoria anual hasta 5 años (7 si el arrendador es persona jurídica), salvo aviso del inquilino con 30 días; 10.1 prórroga tácita
+  anual hasta 3 años más si nadie avisa (arrendador 4 meses, arrendatario 2); 11.1 desistimiento del inquilino tras 6 meses con 30 días de aviso,
+  sin indemnización (redacción vigente desde el 08/10/2026); 18.1 actualización anual solo si se pacta, con el límite de la variación del IRAV;
+  18.2 exigible desde el mes siguiente a la notificación escrita; 36.1 fianza de una mensualidad; 36.4 intereses si no se devuelve en un mes;
+  36.5 garantía adicional máxima de dos mensualidades en contratos de hasta 5 (o 7) años y prohibición de exigir seguros de impago.
+- **Ley General para la Defensa de los Consumidores y Usuarios** (https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555, actualizada el
+  25/11/2026, leída el 30/11/2026): 92 ámbito de contratos a distancia y fuera del establecimiento; 102 desistimiento en 14 días naturales sin
+  motivo (30 en visitas a domicilio no solicitadas y excursiones); 104 plazo desde la recepción de los bienes; 107.1 reembolso, incluida la
+  entrega ordinaria, en 14 días; 120 falta de conformidad: 3 años en bienes, 2 en contenidos digitales, mínimo pactable de 1 año en segunda mano.
+- **Ingreso Mínimo Vital 2026** (https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/65850d68-8d06-4645-bde7-05374ee42ac7,
+  leído el 30/11/2026): renta garantizada 733,60 €/mes una persona; +30 % por miembro adicional hasta 220 % (953,68; 1.173,76; 1.393,84; 1.613,92 €);
+  monoparental +22 % (1.115,07 € con un menor). Titular ≥23 años (excepciones de 18 a 22); residencia legal y efectiva de 1 año; ingresos al menos 10 €
+  por debajo de la renta garantizada; patrimonio sin vivienda habitual < 26.409,60 € × escala (+0,4 por miembro, máx. 2,6). Cuantía = renta garantizada − ingresos.
+  **Complemento de Ayuda para la Infancia** (misma página): por menor, 115 € (<3 años), 80,50 € (3 a 5), 57,50 € (6 a 17);
+  ingresos < 300 % de la renta garantizada y patrimonio < 150 % del límite.
+- **Nacimiento y cuidado de menor** (https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/6b96a085-4dc0-47af-b2cb-97e00716791e,
+  leído el 30/11/2026): alta; carencia <21 años ninguna; 21–25, 90 días en 7 años o 180 en la vida; ≥26, 180 en 7 años o 360 en la vida; 100 % de la base reguladora.
+- **Prestación contributiva por desempleo** (https://www.sepe.es/HomeSepe/prestaciones-desempleo/prestacion-contributiva/prestacion-contributiva-mas-de-un-anyo.html,
+  leído el 30/11/2026): situación legal de desempleo, inscripción como demandante, ≥360 días cotizados en los 6 años anteriores; 70 % de la base reguladora
+  los primeros 180 días y 60 % después; solicitud en 15 días hábiles. Topes y tabla de duración: no leídos, no se publican.
+- **DNI** (https://www.dnielectronico.es/PortalDNIe/PRF1_Cons02.action?pag=REF_420, REF_480, REF_1070, leído el 30/11/2026; RD 255/2025): renovar en
+  los últimos 180 días, en persona; DNI anterior (o denuncia); foto 32×26 mm, fondo blanco, ≤2 años; empadronamiento ≤3 meses si cambia el domicilio
+  (no si se consulta el padrón y lleva ≥2 meses); tasa 12 € (gratis por cambio de datos con DNI en vigor o familia numerosa); validez <5 años: 2;
+  5–29: 5; 30–69: 10; ≥70: más de diez; certificados del chip: 2 años. Cita previa en www.citapreviadnie.es (enlazada por la fuente; no leída).
+- **Cl@ve** (https://clave.gob.es/registro/como-puedo-registrarme y subpáginas, leído el 30/11/2026): registro por videoidentificación (app; solo
+  españoles con DNI en vigor; básico, avanzado tras revisión), carta de invitación (domicilio fiscal, CSV de 16 caracteres; básico), certificado o
+  DNIe (avanzado) u oficina (en persona, sin representante; avanzado). Móvil propio (un DNI/NIE por número) y correo. Nivel básico no sirve para Cl@ve Firma.
+- **Vida laboral** (sede.seg-social.gob.es, Ciudadanos › Informes y certificados, leído el 30/11/2026): consulta online identificándose como persona
+  física; por correo postal desde Importass («Recibir informe en mi domicilio»).
+- **Certificado FNMT persona física** (https://www.sede.fnmt.gob.es/certificados/persona-fisica/obtener-certificado-software y acreditar-identidad,
+  leído el 30/11/2026): 4 pasos (configurador, solicitud con código por correo, acreditación presencial, descarga en el mismo equipo y usuario);
+  mayores de 18 o emancipados; más de 2.400 oficinas, no Correos; representante solo con firma legitimada ante notario; DNI digital admitido desde el 2/04/2026.
+- **Cuota reducida de inicio («tarifa plana»)** — Ley 20/2007, art. 38 ter (https://www.boe.es/buscar/act.php?id=BOE-A-2007-13409, consolidada
+  02/09/2026, leída el 30/11/2026): alta inicial o sin alta en 2 años (3 si ya se disfrutó); 12 meses; otros 12 si rendimientos < SMI anual;
+  24 y 36 meses con discapacidad ≥33 %, violencia de género o terrorismo; se pide al darse de alta; excluye familiares hasta 2.º grado.
+  Cuantía: RDL 13/2022, DT 5.ª (BOE-A-2022-12482): 80 €/mes en 2023–2025; desde 2026, la que fije la LPGE. **2026: no encontrada** (presupuestos
+  prorrogados; no está en la Orden PJC/297/2026 ni en el RDL 3/2026). No publicar cifra para 2026.
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
-- **IMV 2026** (seg-social.es): 733,60 €/mes una persona; 953,68 € dos. Titular ≥23 años con excepciones; residencia 1 año; patrimonio < 26.409,60 €.
-  **CAPI**: <3 años 115 €; 3–6, 80,50 €; 6–18, 57,50 €; ingresos < 300 % y patrimonio < 150 % de los límites.
-- **Nacimiento y cuidado** (seg-social.es): 100 % base reguladora; carencia: <21 ninguna; 21–25, 90 días en 7 años o 180 en la vida; ≥26, 180 en 7 años o 360.
-- **Desempleo contributivo** (sepe.es): 360 días cotizados o más.
-- **DNI** (dnielectronico.es, REF_420, 480, 1070): renovar en los últimos 180 días; DNI anterior; foto 32x26 mm; tasa 12 €;
-  validez <5 años: 2; 5–29: 5; 30–69: 10; ≥70 más de diez. La cita (citapreviadnie.es) no se pudo leer.
-- **LAU** 9.1 prórroga hasta 5 años (7 persona jurídica); 10.1 prórroga tácita hasta 3 años; 36 fianza de una mensualidad.
-  BOE-A-1994-26003; varios apartados tienen notas de 2026 contradictorias.
+Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
 ## Solo resumen automático: NO publicar sin leer el BOE o la fuente
-ET 34, 37.4, 37.9, 48 bis; consumidores (desistimiento 14 días, garantía 3 años, BOE-A-2007-20555); LAU 10.2, 10.3, 11, 20; bono social (MITECO).
+ET 37.9, 48 bis; LAU 10.3, 20; bono social (MITECO).
 
 ## Sin verificar: no usar
-Reparto de las semanas de nacimiento tras las 6 obligatorias; tarifa plana de autónomos; gastos de difícil justificación (IRPF y 7 %/3 % RETA); Impuesto Especial sobre la Electricidad;
+Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación (IRPF y 7 %/3 % RETA); Impuesto Especial sobre la Electricidad;
 deducción por maternidad; Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; documentos y pasos de certificado digital,
 Cl@ve, vida laboral y antecedentes penales; frecuencia de revisión del kit; URL de ITSS. Protección Civil estatal no ofrecía lista de kit en las páginas probadas.
 La UE solo fija el objetivo de 72 h de autosuficiencia (https://commission.europa.eu/topics/preparedness_en).

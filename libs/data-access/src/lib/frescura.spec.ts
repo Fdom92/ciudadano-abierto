@@ -14,6 +14,11 @@ describe('frescura de las series', () => {
     expect(frescura(['2025 T4'], [1], hoy).estado).toBe('revisar');
     expect(frescura(['2025 T3'], [1], hoy).estado).toBe('antigua');
   });
+  it('series mensuales', () => {
+    expect(frescura(['2026-11'], [1], hoy)).toMatchObject({ frecuencia: 'mensual', retraso: 0, estado: 'al-dia' });
+    expect(frescura(['2026-08'], [1], hoy).estado).toBe('revisar');
+    expect(frescura(['2026-05'], [1], hoy).estado).toBe('antigua');
+  });
   it('ignora huecos finales y reconoce series sin dato o con periodos especiales', () => {
     expect(frescura(['2025', '2026'], [1, null], hoy).ultimo).toBe('2025');
     expect(frescura(['2025'], [null], hoy).estado).toBe('sin-dato');

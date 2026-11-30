@@ -11,6 +11,8 @@ export interface Pilar {
   intro: string;
   /** Análisis, en orden de importancia. */
   analisis: string[];
+  /** Análisis que responde directamente a la pregunta del pilar: encabeza el vistazo y la portada aunque puntúe menos. */
+  principal?: string;
   /** Series de detalle, en orden de importancia. */
   series: string[];
   /** Temas de los contrastes (`contrastes.json`) y de las comparativas OCDE que pertenecen al pilar. */
@@ -24,6 +26,7 @@ export const PILARES: Pilar[] = [
     nombre: 'Tu bolsillo',
     pregunta: '¿Llego mejor o peor a fin de mes?',
     intro: 'Salarios, precios y lo que queda de la nómina: cómo ha cambiado el poder de compra de los hogares.',
+    principal: 'salarios-inflacion',
     analisis: ['salarios-inflacion', 'coste-vida', 'bruto-neto', 'salario-medio-mediano', 'ahorro-hogares', 'pib-por-habitante', 'productividad-salarios'],
     series: [
       'mediana-real',
@@ -49,6 +52,7 @@ export const PILARES: Pilar[] = [
     nombre: 'Trabajo',
     pregunta: '¿Hay más y mejor empleo?',
     intro: 'Cuánta gente trabaja, cuántas horas, con qué contratos y cuánta busca empleo sin encontrarlo.',
+    principal: 'paro-europa',
     analisis: ['ocupacion-horas', 'paro-europa', 'temporalidad-parcialidad', 'fijos-discontinuos'],
     series: [
       'paro-trimestral',
@@ -75,11 +79,14 @@ export const PILARES: Pilar[] = [
     nombre: 'Vivienda',
     pregunta: '¿Puedo comprar o alquilar una vivienda?',
     intro: 'Precios de compra y alquiler frente a los ingresos, esfuerzo para pagar y viviendas que se construyen.',
-    analisis: ['vivienda-renta', 'hogares-viviendas', 'emancipacion', 'poblacion-vivienda', 'vivienda-protegida'],
+    principal: 'vivienda-renta',
+    analisis: ['vivienda-renta', 'portales-oficiales', 'hogares-viviendas', 'emancipacion', 'poblacion-vivienda', 'vivienda-protegida'],
     series: [
       'bde-anos-renta',
       'bde-esfuerzo',
       'precio-vivienda',
+      'fotocasa-venta',
+      'fotocasa-alquiler',
       'ipv-nacional',
       'ipv-nueva',
       'ipv-usada',
@@ -113,17 +120,9 @@ export const PILARES: Pilar[] = [
     nombre: 'Pensiones',
     pregunta: '¿Están aseguradas las pensiones?',
     intro: 'Lo que se ingresa por cotizaciones, lo que se gasta en pensiones y lo que proyectan las instituciones.',
+    principal: 'pensiones-salarios',
     analisis: ['pensiones-salarios', 'cotizaciones-pensiones'],
-    series: [
-      'pension-media-jubilacion',
-      'pension-media',
-      'numero-pensiones',
-      'ss-cobertura',
-      'ss-cotizaciones',
-      'ss-contributivas',
-      'gasto-vejez',
-      'deuda-pib',
-    ],
+    series: ['pension-media-jubilacion', 'pension-media', 'numero-pensiones', 'ss-cobertura', 'ss-cotizaciones', 'ss-contributivas', 'gasto-vejez'],
     temas: ['Pensiones'],
   },
   {
@@ -202,16 +201,6 @@ export const PILARES: Pilar[] = [
     analisis: ['corrupcion-percepcion'],
     series: ['percepcion-corrupcion', 'gasto-tribunales'],
     temas: ['Instituciones'],
-  },
-  {
-    id: 'territorio',
-    ruta: '/territorios',
-    nombre: 'Tu territorio',
-    pregunta: '¿Cómo está mi comunidad o mi municipio?',
-    intro: 'Población, renta, paro, deuda municipal y compromisos de cualquier territorio.',
-    analisis: [],
-    series: [],
-    temas: [],
   },
 ];
 

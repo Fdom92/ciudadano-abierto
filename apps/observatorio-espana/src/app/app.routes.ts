@@ -6,7 +6,7 @@ const T = (t: string) => `${t} · Observatorio España`;
 
 /**
  * Rutas de la V10 conservadas: inicio, cuentas, politicas, electoral, contraste, datos, debate,
- * programas, pactos, territorios, metodo y cuaderno. Las secundarias se cargan bajo demanda.
+ * programas, pactos, metodo y cuaderno. Las secundarias se cargan bajo demanda.
  */
 export const appRoutes: Route[] = [
   { path: '', component: InicioPage, title: T('Inicio') },
@@ -27,7 +27,8 @@ export const appRoutes: Route[] = [
   { path: 'electoral', redirectTo: 'politicas' },
   { path: 'programas', loadComponent: () => import('./pages/programas').then((m) => m.ProgramasPage), title: T('Programas') },
   { path: 'debate', loadComponent: () => import('./pages/debate').then((m) => m.DebatePage), title: T('Especial debate · Verificaciones') },
-  { path: 'territorios', loadComponent: () => import('./pages/territorios').then((m) => m.TerritoriosPage), title: T('Tu territorio') },
+  // Los municipios tienen su propia herramienta (Observatorio Municipal).
+  { path: 'territorios', redirectTo: '' },
   { path: 'estado-datos', loadComponent: () => import('./pages/estado-datos').then((m) => m.EstadoDatosPage), title: T('Estado de los datos') },
   { path: 'metodo', loadComponent: () => import('./pages/metodo').then((m) => m.MetodoPage), title: T('Fuentes y cobertura') },
   { path: 'cuaderno', loadComponent: () => import('./pages/cuaderno').then((m) => m.CuadernoPage), title: T('Mi cuaderno') },

@@ -10,3 +10,8 @@
 - Pensión compensatoria y anualidades por alimentos
 
 Las cifras normativas solo se incorporan desde `docs/PARAMETROS-VERIFICADOS.md`.
+
+## Ideas propuestas (30/11/2026, sin fecha)
+- Elegir un porcentaje de retención voluntario superior al calculado (el que pides a la empresa) y ver su efecto en el neto mensual y en la renta.
+- Retribución flexible (seguro médico, transporte, formación, guardería…), solo con los límites exentos leídos en la norma.
+- Evolución de tu salario frente a la inflación (hoy en Mi Poder Adquisitivo, enlazado desde el resultado).

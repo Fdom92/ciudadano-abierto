@@ -1,9 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, resource, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { per100 } from '@ca/analysis';
-import { CaBarChart, CaLineChart, CaNotice, CaPageHeader, CaSelect, CaSources, Option } from '@ca/ui';
+import { CaBarChart, CaLineChart, CaNotice, CaSelect, CaSources, Option } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
-import { ANALYSES, DATOS_ANALISIS, sourcesFor } from '@ca/observatorio';
-import { AnalysisCard } from '../core/analysis-view';
+import { DATOS_ANALISIS } from '@ca/observatorio';
+import { HallazgosView, VistazoView } from '../core/hallazgos-view';
+import { VerificacionesView } from '../core/verificaciones-view';
+import { PercepcionView } from '../core/percepcion-view';
 import { ObservatorioStore, Serie, ultimoIndice } from '../core/data';
 import { DINERO, RECAUDACION } from '@ca/observatorio';
 import { GOBIERNOS } from '../core/gobiernos';
@@ -53,11 +56,27 @@ export function escalarGasto(
 
 @Component({
   selector: 'ca-cuentas',
-  imports: [CaPageHeader, CaNotice, CaBarChart, CaLineChart, CaSelect, CaSources, ObsQuestions, CuentasDetalle, AnalysisCard],
+  imports: [
+    VistazoView,
+    RouterLink,
+    CaNotice,
+    CaBarChart,
+    CaLineChart,
+    CaSelect,
+    CaSources,
+    ObsQuestions,
+    CuentasDetalle,
+    HallazgosView,
+    VerificacionesView,
+    PercepcionView,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './cuentas.html',
 })
 export class CuentasPage {
+  /** `?vista=fondo` muestra todo; sin él, el vistazo de una pantalla. */
+  readonly vista = input<string>();
+  protected readonly aFondo = computed(() => this.vista() === 'fondo');
   /** Desde el buscador: `?partida=GF07` o `?detalle=contratos`. */
   readonly partida = input<string>();
   readonly detalle = input<string>();
@@ -144,20 +163,7 @@ export class CuentasPage {
       };
     }),
   );
-  protected readonly analisis = computed(() => {
-    const d = this.data.value();
-    const a = ANALYSES.find((x) => x.id === 'cada-100-euros');
-    const result = d && a?.compute ? a.compute(d) : null;
-    return a && d && result
-      ? {
-          ...a,
-          result,
-          fuentes: sourcesFor(a, d)
-            .map((f) => f.label)
-            .join(' · '),
-        }
-      : null;
-  });
+  protected readonly pilarDef = computed(() => modelo.pilar('dinero'));
   protected serie = (id: string) => this.todas().find((s) => s.id === id);
   protected finanzas(grupo: 'deuda' | 'pensiones' | 'ingresos') {
     const ids =

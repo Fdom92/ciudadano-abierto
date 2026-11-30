@@ -14,6 +14,10 @@
 - 30 análisis interpretativos: pregunta, cifra destacada, gráfica, interpretación, contraste entre fuentes, matices, datos de origen,
   método y limitaciones. Estado de las 65 gráficas del catálogo en `docs/OBSERVATORIO-ANALISIS.md`.
 - 65 series de Eurostat, series de la EPA (INE) y pensiones de la Seguridad Social, con scripts de actualización probados.
+- Contraste independiente: verificaciones de Newtral y EFE Verifica, evaluaciones de la AIReF, precios de oferta de Fotocasa frente a
+  los del INE y principales problemas de España según el barómetro del CIS (con su evolución desde mayo de 2026).
+- Cada pestaña empieza por lo más relevante de sus datos (motor de hallazgos con puntuación de relevancia); la pestaña de territorio
+  se retira en favor del Observatorio Municipal.
 - Página «Estado de los datos» con la frescura de cada serie.
 
 ### Plataforma

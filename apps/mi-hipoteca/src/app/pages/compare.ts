@@ -1,54 +1,68 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { amortizar } from '@ca/calculators';
-import { CaNotice, CaNumber, CaPageHeader, CaStat } from '@ca/ui';
+import { CaEspera, CaNumber, CaResultHero, CaTool } from '@ca/ui';
 import { formatEur } from '@ca/utilities';
 
-interface Oferta {
-  capital: number;
-  tipo: number;
-  anios: number;
-}
-
+/** Dos ofertas por el mismo importe: cuota y total de intereses de cada una. */
 @Component({
   selector: 'ca-compare',
-  imports: [CaPageHeader, CaNotice, CaNumber, CaStat],
+  imports: [CaTool, CaEspera, CaResultHero, CaNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header
-      title="Comparar dos hipotecas"
-      intro="Pon dos ofertas lado a lado: un plazo más largo baja la cuota, pero suele subir el total de intereses."
-    />
-    <ca-notice kind="estimacion"
-      ><p>Compara solo cuota e intereses con tipo fijo. Revisa también comisiones, vinculaciones y seguros de cada oferta.</p></ca-notice
+    <ca-tool
+      titulo="¿Qué oferta de hipoteca me sale mejor?"
+      intro="Escribe el importe y el interés y el plazo de cada banco."
+      [detalle]="''"
+      [nota]="listo() ? 'Solo cuota e intereses con tipo fijo: revisa también comisiones, seguros y vinculaciones.' : ''"
     >
-    <div class="ca-grid">
-      @for (o of [a, b]; track $index; let i = $index) {
-        <section class="ca-card ca-form">
-          <h2 style="margin:0">Oferta {{ i === 0 ? 'A' : 'B' }}</h2>
-          <ca-number label="Importe" unit="€" [min]="0" [value]="o().capital" (valueChange)="upd(o, 'capital', $event)" />
-          <ca-number label="Tipo nominal anual" unit="%" [min]="0" [max]="30" [value]="o().tipo" (valueChange)="upd(o, 'tipo', $event)" />
-          <ca-number label="Plazo" unit="años" [min]="1" [max]="50" [value]="o().anios" (valueChange)="upd(o, 'anios', $event)" />
-          <p>
-            <strong>Cuota: {{ eur(res()[i].cuota) }}</strong
-            ><br />Intereses: {{ eur(res()[i].totalIntereses) }}
+      <ng-container caCampos>
+        <ca-number label="Importe del préstamo" unit="€" [min]="0" [vacio]="true" placeholder="Por ejemplo, 150000" [(value)]="capital" />
+        <fieldset class="ca-par">
+          <legend>Oferta A</legend>
+          <ca-number label="Interés anual" unit="%" [min]="0" [max]="30" [(value)]="tipoA" />
+          <ca-number label="Plazo" unit="años" [min]="1" [max]="50" [(value)]="aniosA" />
+        </fieldset>
+        <fieldset class="ca-par">
+          <legend>Oferta B</legend>
+          <ca-number label="Interés anual" unit="%" [min]="0" [max]="30" [(value)]="tipoB" />
+          <ca-number label="Plazo" unit="años" [min]="1" [max]="50" [(value)]="aniosB" />
+        </fieldset>
+      </ng-container>
+      <ng-container caResultado>
+        @if (!listo()) {
+          <ca-espera><p>Escribe el importe y aquí verás la cuota y los intereses de cada oferta.</p></ca-espera>
+        } @else {
+          @let a = r()[0];
+          @let b = r()[1];
+          @let mejor = a.totalIntereses <= b.totalIntereses ? 'A' : 'B';
+          <ca-result-hero
+            [value]="eur(diffIntereses())"
+            [label]="'menos de intereses con la oferta ' + mejor"
+            [note]="'Cuota: ' + eur(a.cuota) + ' con A y ' + eur(b.cuota) + ' con B.'"
+            kind="calculo"
+          />
+          <p style="margin:0">
+            Intereses en total: {{ eur(a.totalIntereses) }} con A y {{ eur(b.totalIntereses) }} con B. Un plazo más largo baja la cuota, pero suele subir los
+            intereses.
           </p>
-        </section>
-      }
-    </div>
-    <div class="ca-grid" aria-live="polite">
-      <ca-stat label="Diferencia de cuota (B − A)" [value]="eur(res()[1].cuota - res()[0].cuota)" kind="calculo" />
-      <ca-stat label="Diferencia de intereses totales (B − A)" [value]="eur(res()[1].totalIntereses - res()[0].totalIntereses)" kind="calculo" />
-    </div>
+        }
+      </ng-container>
+    </ca-tool>
   `,
 })
 export class ComparePage {
-  protected readonly a = signal<Oferta>({ capital: 150000, tipo: 3, anios: 25 });
-  protected readonly b = signal<Oferta>({ capital: 150000, tipo: 2.8, anios: 30 });
-  protected readonly res = computed(() =>
-    [this.a(), this.b()].map((o) => amortizar({ capital: o.capital, tipoAnual: o.tipo, plazoMeses: Math.round(o.anios * 12) })),
+  protected readonly capital = signal(0);
+  protected readonly tipoA = signal(3);
+  protected readonly aniosA = signal(25);
+  protected readonly tipoB = signal(2.8);
+  protected readonly aniosB = signal(30);
+  protected readonly listo = computed(() => this.capital() > 0);
+  protected readonly r = computed(() =>
+    [
+      [this.tipoA(), this.aniosA()],
+      [this.tipoB(), this.aniosB()],
+    ].map(([tipo, anios]) => amortizar({ capital: this.capital(), tipoAnual: tipo, plazoMeses: Math.round(anios * 12) })),
   );
-  protected upd(s: ReturnType<typeof signal<Oferta>>, k: keyof Oferta, v: number): void {
-    s.update((o) => ({ ...o, [k]: v }));
-  }
+  protected readonly diffIntereses = computed(() => Math.abs(this.r()[0].totalIntereses - this.r()[1].totalIntereses));
   protected eur = (v: number) => formatEur(v);
 }

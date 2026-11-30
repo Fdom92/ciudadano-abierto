@@ -100,6 +100,8 @@ Clases de fuente: **oficial** (organismo productor), **secundaria** (recopilaci�
 | Ingresos por cotizaciones sociales (`ss-cotizaciones`) | Pensiones | 2025 | [Serie 2005–2025 · Todo lo que pagas, datos de la Seguridad Social](https://todoloquepagas.com/como-se-usan-tus-impuestos/pensiones/) | secundaria |
 | Gasto en pensiones contributivas (`ss-contributivas`) | Pensiones | 2025 | [Serie 2005–2025 · Todo lo que pagas, datos de la Seguridad Social](https://todoloquepagas.com/como-se-usan-tus-impuestos/pensiones/) | secundaria |
 | Cotizaciones respecto del gasto en pensiones contributivas (`ss-cobertura`) | Pensiones | 2025 | [Serie 2005–2025 · Todo lo que pagas, datos de la Seguridad Social](https://todoloquepagas.com/como-se-usan-tus-impuestos/pensiones/) | secundaria |
+| Precio medio de oferta de vivienda en venta (Fotocasa) (`fotocasa-venta`) | Vivienda | 2026-11 | [Fotocasa · precio medio de la vivienda en España](https://www.fotocasa.es/es/indice-precio-vivienda/) | oficial |
+| Precio medio de oferta de vivienda en alquiler (Fotocasa) (`fotocasa-alquiler`) | Vivienda | 2026-11 | [Fotocasa · precio medio de la vivienda en España](https://www.fotocasa.es/es/indice-precio-vivienda/) | oficial |
 
 ## `calidad.json`
 
@@ -130,10 +132,10 @@ Clases de fuente: **oficial** (organismo productor), **secundaria** (recopilaci�
 | `renta-municipal.json` | Renta neta media por habitante | INE · Atlas de distribución de renta |
 | `deuda-municipal.json` | Deuda viva de los ayuntamientos | Ministerio de Hacienda |
 | `paro-municipal.json` | Paro registrado por municipio (octubre) | SEPE |
-| `indicadores-madrid.json` | Paro registrado y centros de salud por municipio | Instituto de Estadística de la Comunidad de Madrid |
-| `mapa-provincias.json` | Geometría simplificada de provincias | EGRN / SIU (Ministerio de Transportes) |
 | `contrastes.json` | Análisis de contraste por tema y catálogo de fuentes citadas | Editorial, con fuentes enlazadas |
 | `auditoria.json` | Verificaciones del debate del 26-N | Editorial, con fuentes enlazadas |
+| `percepcion.json` | Principales problemas de España según cada barómetro mensual del CIS (% que cita cada uno) | CIS, fichero de respuesta múltiple del avance de resultados, `scripts/data/actualizar-cis.py` |
+| `verificaciones.json` | Titulares y enlaces de verificaciones y evaluaciones recientes por pilar (no se copia su contenido) | Newtral y EFE Verifica (feeds RSS), AIReF (listados de informes, opiniones y estudios), `scripts/data/actualizar-verificaciones.py` |
 | `compromisos.json` | Promesas y pactos con hitos documentados | Editorial, con documentos enlazados |
 | `programas.json` | Propuestas seleccionadas de los programas del 29-N | Programas de las candidaturas |
 | `paginas.json` | Índice de palabras por página de los programas | Programas de las candidaturas (PDF) |

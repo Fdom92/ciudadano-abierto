@@ -6,6 +6,50 @@ import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
 import { formatDate } from '@ca/utilities';
 
+/** Términos que aparecen en los análisis, explicados sin tecnicismos. */
+const GLOSARIO = [
+  {
+    termino: 'Inflación, IPC e IPCA',
+    definicion: 'Cuánto suben los precios de lo que compran los hogares. El IPCA es la versión armonizada que permite comparar con otros países de la UE.',
+  },
+  {
+    termino: 'Descontada la inflación (en términos reales)',
+    definicion: 'Una cifra a la que se le resta la subida de precios, para saber si con ese dinero se puede comprar más o menos que antes.',
+  },
+  {
+    termino: 'Salario medio y salario mediano',
+    definicion:
+      'El medio es la media de todos los salarios; los sueldos muy altos lo suben. El mediano es el del centro: la mitad cobra menos y la otra mitad más, y refleja mejor lo que cobra una persona corriente.',
+  },
+  {
+    termino: 'Tasa de paro (EPA) y paro registrado',
+    definicion:
+      'La tasa de paro sale de la Encuesta de Población Activa del INE: porcentaje de quienes quieren trabajar y buscan empleo sin encontrarlo. El paro registrado son las personas inscritas como demandantes en las oficinas de empleo; son medidas distintas.',
+  },
+  { termino: 'Población activa', definicion: 'Las personas que trabajan más las que buscan trabajo.' },
+  { termino: 'PIB', definicion: 'El valor de todo lo que produce la economía en un año. «Real» significa descontada la subida de precios.' },
+  { termino: 'En % del PIB', definicion: 'Una cifra comparada con el tamaño de la economía, para poder comparar años y países distintos.' },
+  {
+    termino: 'Índice (base 100)',
+    definicion: 'Se pone a 100 el valor de un año de partida para ver cuánto ha crecido cada cosa desde entonces: 120 significa un 20 % más que ese año.',
+  },
+  { termino: 'UE-27', definicion: 'La media de los 27 países de la Unión Europea.' },
+  {
+    termino: 'Renta disponible',
+    definicion: 'El dinero que les queda a los hogares para gastar o ahorrar después de impuestos y cotizaciones, y sumadas las prestaciones.',
+  },
+  {
+    termino: 'Riesgo de pobreza',
+    definicion: 'Personas que viven en hogares con ingresos por debajo del 60 % de la renta mediana del país, ajustada al tamaño del hogar.',
+  },
+  { termino: 'Temporalidad', definicion: 'Porcentaje de asalariados con contrato temporal.' },
+  { termino: 'Productividad por hora', definicion: 'Cuánto se produce, en valor, por cada hora trabajada.' },
+  {
+    termino: 'Deuda pública',
+    definicion: 'Lo que deben las administraciones públicas a quienes les han prestado dinero; por ella se pagan intereses cada año.',
+  },
+];
+
 @Component({
   selector: 'ca-metodo',
   imports: [CaPageHeader, RouterLink],
@@ -24,6 +68,40 @@ import { formatDate } from '@ca/utilities';
       <li>Los años completos dentro de cada presidencia son una convención para comparar, sin atribución causal automática.</li>
       <li>Se distinguen datos oficiales, cálculos propios, estimaciones, proyecciones y simulaciones.</li>
     </ul>
+    <h2 id="relevancia">Cómo se elige lo más relevante de cada pestaña</h2>
+    <p>
+      Con los datos de cada pestaña se generan todas las interpretaciones posibles: los análisis que cruzan varias fuentes y, para cada indicador, su lectura
+      más destacada (cuánto ha cambiado en cinco años, cómo está frente a la UE-27, si marca un récord o, en las tasas de variación, si está por encima o por
+      debajo de su media). Cada una recibe una puntuación de 0 a 10:
+    </p>
+    <ul>
+      <li>
+        <strong>Impacto (0–3)</strong>: cuánto afecta directamente a las personas (bolsillo, empleo, vivienda o salud puntúan más que las cuentas públicas).
+      </li>
+      <li>
+        <strong>Magnitud (0–3)</strong>: tamaño del cambio o de la diferencia. En porcentajes, 0,8, 2 y 5 puntos; en el resto, un 4, un 10 y un 20 % de
+        diferencia.
+      </li>
+      <li><strong>Cruce de fuentes (0–2)</strong>: cuántas fuentes distintas intervienen.</li>
+      <li><strong>Actualidad (0–2)</strong>: si el último dato está al día.</li>
+    </ul>
+    <p>
+      Se muestran primero las que llegan a 6 puntos, con un mínimo de 4 y un máximo de 8 por pestaña; el resto queda en «Otras interpretaciones». Un indicador
+      que ya forma parte de un análisis no se repite suelto. «Mejora» o «empeora» indican el sentido para el ciudadano (menos paro es mejora; vivienda más cara
+      es empeora); cuando no hay un sentido claro (por ejemplo, el gasto en porcentaje del PIB), se muestra como contexto. En los análisis que cruzan datos,
+      solo se marca en los que el sentido es claro (salarios frente a precios, paro, abandono escolar, temporalidad, pobreza, edad de emancipación, corrupción
+      percibida y deuda), y la tarjeta dice en qué se basa. Cada tarjeta explica por qué se ha destacado y enlaza a la serie o al análisis completo con sus
+      fuentes.
+    </p>
+    <h2 id="glosario">Qué significa cada término</h2>
+    <dl class="ca-glosario">
+      @for (g of glosario; track g.termino) {
+        <dt>
+          <strong>{{ g.termino }}</strong>
+        </dt>
+        <dd>{{ g.definicion }}</dd>
+      }
+    </dl>
     @if (cobertura().length) {
       <h2>Qué se ha contrastado</h2>
       <div class="ca-scroll">
@@ -97,6 +175,7 @@ import { formatDate } from '@ca/utilities';
   `,
 })
 export class MetodoPage {
+  protected readonly glosario = GLOSARIO;
   protected readonly data = useData();
   /** Todos los ficheros publicados en `datos/`. */
   protected readonly ficheros = [
@@ -112,10 +191,10 @@ export class MetodoPage {
     'renta-municipal',
     'deuda-municipal',
     'paro-municipal',
-    'indicadores-madrid',
-    'mapa-provincias',
     'cuentas',
     'detalle-gasto',
+    'verificaciones',
+    'percepcion',
     'paginas',
   ];
   protected readonly inventario = computed(() => Object.values(modelo.fuentesContraste(this.data.value())));

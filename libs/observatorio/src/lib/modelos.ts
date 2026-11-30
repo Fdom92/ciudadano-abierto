@@ -87,3 +87,14 @@ export const compromisos = (d: D): Compromiso[] => (d?.['compromisos']?.records 
 export const auditoria = (d: D): Verificacion[] => (d?.['auditoria'] as Verificacion[] | undefined) ?? [];
 export const programas = (d: D): Programa[] => (d?.['programas']?.parties as Programa[] | undefined) ?? [];
 export const cuentasPublicas = (d: D): CuentasPublicas | undefined => d?.['cuentas'] as CuentasPublicas | undefined;
+
+/**
+ * Verificaciones de medios independientes y evaluaciones de la AIReF por pilar
+ * (`verificaciones.json`, scripts/data/actualizar-verificaciones.py).
+ */
+export interface Verificaciones {
+  actualizado: string;
+  nota: string;
+  fuentes: Record<string, { nombre: string; web: string; tipo: string; clase: 'verificacion' | 'evaluacion' }>;
+  pilares: Record<string, { fuente: string; titulo: string; fecha: string; url: string }[]>;
+}

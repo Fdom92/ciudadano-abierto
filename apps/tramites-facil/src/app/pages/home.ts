@@ -1,47 +1,45 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { CaNotice, CaPageHeader } from '@ca/ui';
-
-/** Trámites previstos (especificación §6.14). Se publican cuando cada paso esté comprobado en la sede oficial. */
-const TRAMITES = [
-  'Renovar el DNI',
-  'Obtener el certificado digital',
-  'Registrarse en Cl@ve',
-  'Solicitar el informe de vida laboral',
-  'Empadronarse',
-  'Obtener la tarjeta sanitaria',
-  'Solicitar la prestación por desempleo',
-  'Solicitar certificados administrativos',
-];
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { searchItems } from '@ca/search';
+import { TRAMITES } from './tramites';
 
 @Component({
   selector: 'ca-home',
-  imports: [CaPageHeader, CaNotice],
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header
-      eyebrow="Próximamente"
-      title="¿Cómo hago este trámite?"
-      intro="Guías paso a paso para los trámites más habituales: qué es, quién puede pedirlo, qué documentación necesitas, los pasos, el organismo y el enlace oficial."
-    />
-    <ca-notice kind="estimacion"
-      ><p>
-        <strong>Estamos comprobando cada guía en la sede oficial correspondiente.</strong> Para no darte pasos o documentos equivocados, solo publicaremos cada
-        trámite cuando esté verificado, con su fecha de revisión.
-      </p></ca-notice
-    >
-    <h2>Trámites previstos</h2>
-    <div class="ca-grid">
-      @for (t of tramites; track t) {
-        <div class="ca-card">
-          <h3>{{ t }}</h3>
-          <span class="ca-tag warn">Verificando pasos</span>
-        </div>
+    <header class="ca-tool-head">
+      <h1>¿Cómo hago este trámite?</h1>
+      <p class="ca-muted">Qué llevar, los pasos y el enlace oficial. Comprobado en la sede de cada organismo.</p>
+    </header>
+    <label class="ca-field" style="max-width:36rem">
+      <span>Busca un trámite</span>
+      <input type="search" placeholder="Ej.: DNI, vida laboral, firmar por internet" [value]="q()" (input)="q.set($any($event.target).value)" />
+    </label>
+    <div class="ca-grid" style="margin-top:1rem">
+      @for (t of lista(); track t.id) {
+        <a class="ca-card" [routerLink]="['/', t.id]" style="text-decoration:none;color:inherit">
+          <h2 style="margin:0 0 .3rem;font-size:1.15rem">{{ t.titulo }}</h2>
+          <p style="margin:0">{{ t.resumen }}</p>
+          <p class="ca-muted" style="margin:.5rem 0 0">{{ t.organismo }}</p>
+        </a>
+      } @empty {
+        <p>No hay ninguna guía con esas palabras todavía.</p>
       }
     </div>
-    <h2>Qué tendrá cada guía</h2>
-    <p>Qué es · Quién puede solicitarlo · Documentación necesaria · Pasos · Organismo responsable · Enlace oficial · Fecha de revisión.</p>
+    <h2>Próximas guías</h2>
+    <p class="ca-muted">Empadronarse, tarjeta sanitaria y certificados administrativos, cuando sus pasos estén comprobados en la sede oficial.</p>
   `,
 })
 export class HomePage {
-  protected readonly tramites = TRAMITES;
+  protected readonly q = signal('');
+  protected readonly lista = computed(() => {
+    const q = this.q().trim();
+    if (!q) return TRAMITES;
+    return searchItems(
+      TRAMITES.map((t) => ({ ...t, title: t.titulo, keywords: t.palabras })),
+      q,
+      10,
+    ).map((h) => h.item);
+  });
 }

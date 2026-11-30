@@ -1,4 +1,4 @@
-// Las 27 consultas de regresión de la V10 (legacy/observatorio-v10/scripts/test-search.mjs), sobre los datos de data/.
+// Las 27 consultas de regresión de la V10 (scripts/test-search.mjs de la V10), sobre los datos de data/.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Answer, findAnswer, renderAnswer, searchNeeds } from './buscador.js';

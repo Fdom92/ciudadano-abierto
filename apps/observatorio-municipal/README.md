@@ -6,6 +6,7 @@ Conocer la situación de cualquier municipio.
 - Buscador de municipios sin tildes
 - Ficha con población, paro registrado, renta neta media y deuda viva del ayuntamiento
 - Enlace compartible a cada ficha (`?m=MU-código INE`)
+- Comparación de la renta y la deuda por habitante con la media de la provincia y de España (cálculo propio, mismo año)
 
 ## De dónde salen los datos
 INE (censo anual y Atlas de renta), SEPE (paro por municipios) y Hacienda (deuda viva de los ayuntamientos).

@@ -72,19 +72,12 @@ export const PREGUNTAS_POR_SECCION: Record<string, number[]> = {
   servicios: [],
   cuentas: [1, 7, 6],
   politicas: [],
-  territorios: [],
 };
 export const ENLACES_POR_SECCION: Record<string, [string, string, Record<string, string>?][]> = {
   politicas: [
     ['¿Qué compromisos se han cumplido?', '/pactos'],
     ['¿Qué propone cada candidatura?', '/programas'],
     ['¿Qué se dijo en el debate?', '/debate'],
-  ],
-  territorios: [
-    ['¿Cuánto debe mi ayuntamiento?', '/territorios', { ver: 'deuda' }],
-    ['¿Cómo ha cambiado el paro en mi municipio?', '/territorios', { ver: 'paro' }],
-    ['¿Cómo ha evolucionado la renta?', '/territorios', { ver: 'renta' }],
-    ['¿Qué compromisos municipales se han cumplido?', '/territorios', { ver: 'compromisos' }],
   ],
 };
 

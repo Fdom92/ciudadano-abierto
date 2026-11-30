@@ -125,7 +125,7 @@ export const EDITORIAL_DATASETS = [
   'compromisos',
   'localizadores',
   'detalle-gasto',
-  'indicadores-madrid',
-  'mapa-provincias',
   'paginas',
+  'verificaciones',
+  'percepcion',
 ] as const;

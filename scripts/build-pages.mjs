@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build conjunto para GitHub Pages: compila las 16 apps y las reúne en dist/site/<app>/,
+ * Build conjunto para GitHub Pages: compila todas las apps y las reúne en dist/site/<app>/,
  * con los datos una sola vez en dist/site/datos/, y añade a cada app su manifiesto y su service worker (PWA).
  *
  * Uso: node scripts/build-pages.mjs [--skip-build]
@@ -18,7 +18,19 @@ const SITE = join(ROOT, 'dist/site');
 const APPS = readdirSync(join(ROOT, 'apps')).filter((a) => existsSync(join(ROOT, 'apps', a, 'src/index.html')));
 /** Ficheros de `datos/` que cada app guarda al instalarse para funcionar sin conexión (el resto, al usarse). */
 const DATOS_APP = {
-  'observatorio-espana': ['historico', 'vivienda', 'calidad', 'contrastes', 'auditoria', 'programas', 'compromisos', 'cuentas', 'detalle-gasto'],
+  'observatorio-espana': [
+    'historico',
+    'vivienda',
+    'calidad',
+    'contrastes',
+    'auditoria',
+    'programas',
+    'compromisos',
+    'cuentas',
+    'detalle-gasto',
+    'verificaciones',
+    'percepcion',
+  ],
   'observatorio-municipal': ['territorios', 'paro-municipal', 'deuda-municipal', 'renta-municipal'],
   'mi-poder-adquisitivo': ['historico'],
 };
@@ -123,6 +135,17 @@ const redir = (to) =>
   `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Ciudadano Abierto</title><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${to}"></head><body><p><a href="${to}">Ir a Ciudadano Abierto</a></p></body></html>`;
 writeFileSync(join(SITE, 'index.html'), redir('portal/'));
 writeFileSync(join(SITE, '404.html'), redir('/'));
+// Herramientas fusionadas (0.3): sus direcciones antiguas llevan a la nueva, para no romper enlaces compartidos.
+const REDIRECCIONES = {
+  'mi-factura': '../mi-luz/',
+  'mi-energia': '../mi-luz/#/placas',
+  'aprende-finanzas': '../ahorrar-con-cabeza/#/interes-compuesto',
+  'mi-jubilacion': '../ahorrar-con-cabeza/#/jubilacion',
+};
+for (const [antigua, nueva] of Object.entries(REDIRECCIONES)) {
+  mkdirSync(join(SITE, antigua), { recursive: true });
+  writeFileSync(join(SITE, antigua, 'index.html'), redir(nueva));
+}
 writeFileSync(join(SITE, '.nojekyll'), '');
 
 const total = ficheros(SITE).reduce((n, f) => n + statSync(join(SITE, f)).size, 0);
