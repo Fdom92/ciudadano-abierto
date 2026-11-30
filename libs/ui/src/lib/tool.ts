@@ -75,8 +75,8 @@ export interface Paso {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (pasos().length) {
-      <nav class="ca-siguiente" aria-label="Siguiente paso">
-        <h2>Siguiente paso</h2>
+      <nav class="ca-siguiente" aria-label="También te puede servir">
+        <p>También te puede servir</p>
         <ul>
           @for (p of pasos(); track p.href) {
             <li>

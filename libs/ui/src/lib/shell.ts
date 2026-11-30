@@ -29,20 +29,31 @@ export function applySavedTheme(): Theme {
     <a class="ca-skip" href="#contenido">Ir al contenido</a>
     <header class="ca-header">
       <div class="ca-header-inner">
+        @if (!isPortal()) {
+          <a class="ca-icon-btn" [href]="portalHref()" aria-label="Volver a todas las herramientas" title="Todas las herramientas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </a>
+        }
         <a class="ca-brand" [attr.href]="isPortal() ? null : portalHref()" [routerLink]="isPortal() ? '/' : null">
           <span class="ca-brand-mark" aria-hidden="true">CA</span>
-          <span
-            >{{ appName() }}<small>{{ tagline() }}</small></span
-          >
+          <span>{{ appName() }}</span>
         </a>
-        <div class="ca-header-actions">
-          @if (!isPortal()) {
-            <a [href]="portalHref()">Todas las herramientas</a>
+        <button
+          type="button"
+          class="ca-icon-btn ca-theme"
+          (click)="toggleTheme()"
+          [attr.aria-label]="theme() === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+          [attr.title]="theme() === 'dark' ? 'Tema claro' : 'Tema oscuro'"
+        >
+          @if (theme() === 'dark') {
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+            </svg>
+          } @else {
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
           }
-          <button type="button" class="ca-theme" (click)="toggleTheme()" [attr.aria-pressed]="theme() === 'dark'">
-            {{ theme() === 'dark' ? 'Tema claro' : 'Tema oscuro' }}
-          </button>
-        </div>
+        </button>
       </div>
     </header>
     @if (links().length) {
@@ -72,6 +83,7 @@ export function applySavedTheme(): Theme {
 })
 export class CaShell {
   readonly appName = input.required<string>();
+  /** Ya no se muestra (la cabecera solo lleva el nombre); se mantiene para no romper las apps que lo pasan. */
   readonly tagline = input('Ciudadano Abierto');
   readonly links = input<NavLink[]>([]);
   readonly isPortal = input(false);

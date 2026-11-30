@@ -19,10 +19,10 @@ export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string 
   template: `
     <ca-tool
       titulo="¿Cuánto voy a cobrar al mes?"
-      intro="Escribe tu salario bruto anual (lo dice tu contrato) y verás tu sueldo neto de 2026."
-      afinar="Afinar el cálculo: hijos, edad, contrato, discapacidad…"
-      detalle="Desglose, cómo lo calculamos y fuentes"
-      [nota]="listo() ? 'Es una estimación: la retención es un adelanto del IRPF; la declaración de la renta puede salir a pagar o a devolver.' : ''"
+      intro="Escribe tu salario bruto anual: lo encontrarás en tu contrato."
+      afinar="Afinar: hijos, edad, contrato…"
+      detalle="Desglose y fuentes"
+      [nota]="listo() ? 'Estimación: la renta puede salir a pagar o a devolver.' : ''"
     >
       <ng-container caCampos>
         <ca-number
@@ -78,8 +78,8 @@ export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string 
               kind="simulacion"
             />
             <p style="margin:0">
-              De cada 100 € brutos te llegan <strong>{{ num((r.ok.netoAnual / r.ok.brutoAnual) * 100) }} €</strong>. El resto son cotizaciones a la Seguridad
-              Social y la retención de IRPF ({{ pct(r.ok.retencion.tipo) }}).
+              De cada 100 € brutos te llegan <strong>{{ num((r.ok.netoAnual / r.ok.brutoAnual) * 100) }} €</strong>. Retención de IRPF:
+              {{ pct(r.ok.retencion.tipo) }}.
             </p>
           } @else {
             <ca-espera
@@ -131,10 +131,9 @@ export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string 
             </p>
           }
         }
-        <p>
-          Calculamos las cotizaciones del trabajador y la retención de IRPF con el algoritmo oficial de la Agencia Tributaria para 2026. No incluye horas extra,
-          pluses variables, retribución en especie, regularizaciones, pensión compensatoria, anualidades por alimentos ni cuotas sindicales. Tu comunidad
-          autónoma no cambia la retención, pero sí el impuesto final.
+        <p class="ca-muted">
+          Cotizaciones y retención de IRPF con el algoritmo oficial de la Agencia Tributaria para 2026. No incluye horas extra, pluses, retribución en especie
+          ni regularizaciones.
         </p>
         <ca-sources [sources]="fuentes" updated="2026-11-27" />
       </div>
