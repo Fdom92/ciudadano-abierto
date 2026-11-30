@@ -1,16 +1,25 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { Category, CATEGORY_LABEL, searchTools, Tool, TOOLS } from '@ca/search';
+import { CATEGORIES, Category, CATEGORY_DESC, CATEGORY_LABEL, searchTools, Tool, TOOLS } from '@ca/search';
 import { ICONOS } from './iconos';
 
 /** Color de cada categoría (paleta categórica del tema): el color del icono dice a qué grupo pertenece la herramienta. */
 const COLOR: Record<Category, string> = {
-  transparencia: 'var(--ca-s1)',
-  economia: 'var(--ca-s2)',
-  hogar: 'var(--ca-s3)',
-  derechos: 'var(--ca-s4)',
+  dinero: 'var(--ca-s2)',
+  casa: 'var(--ca-s3)',
+  vida: 'var(--ca-s4)',
+  pais: 'var(--ca-s1)',
 };
+
+/** Lo más buscado: accesos directos bajo el buscador. */
+const ATAJOS = [
+  { texto: 'Mi sueldo neto', href: '../mi-nomina/' },
+  { texto: '¿Qué ayudas tengo?', href: '../ayudas-a-mi-alcance/' },
+  { texto: 'Renovar el DNI', href: '../tramites-facil/#/renovar-dni' },
+  { texto: 'Mi factura de la luz', href: '../mi-luz/' },
+  { texto: 'Mi municipio', href: '../observatorio-municipal/' },
+];
 
 const ESTADO = { disponible: 'Disponible', 'en-construccion': 'En construcción', proximamente: 'Próximamente' } as const;
 
@@ -54,6 +63,12 @@ class Herramienta {
         <span>¿Qué necesitas resolver?</span>
         <input type="search" autocomplete="off" placeholder="Ej.: mi sueldo neto, renovar el DNI" [value]="q()" (input)="q.set($any($event.target).value)" />
       </label>
+      <nav class="pt-atajos" aria-label="Lo más buscado">
+        <span class="ca-muted">Lo más buscado:</span>
+        @for (a of atajos; track a.href) {
+          <a [href]="a.href">{{ a.texto }}</a>
+        }
+      </nav>
     </header>
 
     @if (q().trim()) {
@@ -75,6 +90,7 @@ class Herramienta {
     @for (c of categorias; track c) {
       <section class="pt-grupo" [attr.aria-labelledby]="'cat-' + c">
         <h2 [id]="'cat-' + c">{{ etiqueta[c] }}</h2>
+        <p class="ca-muted pt-grupo-desc">{{ descripcion[c] }}</p>
         <ul class="pt-mosaico">
           @for (t of porCategoria(c); track t.id) {
             <li>
@@ -94,7 +110,9 @@ class Herramienta {
 export class HomePage {
   protected readonly q = signal('');
   protected readonly hits = computed(() => searchTools(this.q()));
-  protected readonly categorias: Category[] = ['economia', 'derechos', 'hogar', 'transparencia'];
+  protected readonly categorias = CATEGORIES;
+  protected readonly descripcion = CATEGORY_DESC;
+  protected readonly atajos = ATAJOS;
   protected readonly etiqueta = CATEGORY_LABEL;
   /** Las herramientas «Próximamente» van al final de su categoría. */
   protected porCategoria = (c: Category) =>

@@ -74,7 +74,14 @@
 - Comparar salarios, hipotecas y tarifas con el mismo marco; Derechos plegado por temas; Mi Hipoteca simula adelantos una vez, cada mes o cada año
   (reducir plazo o cuota).
 - Observatorio España en dos niveles: «De un vistazo» (unas 3 pantallas en el móvil) y «A fondo» (`?vista=fondo`), en los temas, Dinero público y Gobierno.
-- Pendiente: revisión en escritorio; fusiones de la 0.3 (Mi Luz, Ahorrar con cabeza) y catálogo por necesidades.
+- Revisión en escritorio: vistazo del Observatorio en dos columnas, buscador bajo el título y análisis principal por tema.
+
+## Hecho también (30/11/2026, versión 0.3)
+- Mi Luz une Mi Factura y Mi Energía (Mi factura, Comparar tarifas, Placas solares).
+- Ahorrar con cabeza une Mi Jubilación y Aprende Finanzas (Fondo de emergencia, Jubilación, Deudas, Interés compuesto).
+- Las direcciones antiguas (`/mi-factura/`, `/mi-energia/`, `/mi-jubilacion/`, `/aprende-finanzas/`) redirigen a las nuevas (`scripts/build-pages.mjs`).
+- Portal por necesidades: Mi dinero, Mi casa, Mi vida y Mi país, con accesos directos a lo más buscado.
+- Siguiente (0.4): ¿Qué hago si…?
 
 ## Para publicar la 0.1 (lo hace la persona responsable)
 Ver la lista de comprobación de `docs/DEPLOYMENT.md`, sección «Publicar una versión».

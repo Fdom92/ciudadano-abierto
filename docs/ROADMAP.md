@@ -20,13 +20,13 @@ un bloque «Siguiente paso» que enlace con la herramienta que sigue.
 | Versión | Objetivo |
 | --- | --- |
 | 0.2 | Componentes compartidos (formulario, resultado, avisos, fuentes, navegación) y experiencia móvil común en las 15 herramientas |
-| 0.3 | Fusiones (Mi Luz = Mi Factura + Mi Energía; Ahorrar con cabeza = Mi Jubilación + Aprende Finanzas) y catálogo de 14 herramientas por necesidades |
+| 0.3 | Hecho (30/11/2026): Mi Luz (Mi Factura + Mi Energía), Ahorrar con cabeza (Mi Jubilación + Aprende Finanzas) y portal por necesidades; 13 herramientas, 14 con ¿Qué hago si…? |
 | 0.4 | ¿Qué hago si…?: itinerarios por situaciones de vida que reutilizan ayudas, trámites y derechos |
 | 0.5 | Más ayudas (bono social, subsidios, paro), trámites (padrón, tarjeta sanitaria) y derechos (baja médica, reclamaciones), tras verificarlos |
 | 0.6 | Análisis visuales avanzados del Observatorio España (`docs/OBSERVATORIO-ANALISIS.md`) |
 | 1.0 | Auditoría funcional, accesibilidad con lector de pantalla, revisión de fuentes y pruebas con usuarios reales |
 
-## Catálogo objetivo (0.3)
+## Catálogo (0.3)
 | Necesidad | Herramientas |
 | --- | --- |
 | Mi dinero | Mi Nómina · Mi Autónomo · Mi Poder Adquisitivo · Economía Familiar · Ahorrar con cabeza |

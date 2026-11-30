@@ -106,3 +106,25 @@
   gap: 0.5rem 1.5rem;
   margin-top: 2.5rem;
 }
+
+.pt-atajos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+.pt-atajos a {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--ca-border);
+  border-radius: 999px;
+  background: var(--ca-surface);
+  text-decoration: none;
+  font-size: 0.93rem;
+}
+.pt-atajos a:hover {
+  border-color: var(--ca-accent);
+}
+.pt-grupo-desc {
+  margin: -0.5rem 0 0.8rem;
+}

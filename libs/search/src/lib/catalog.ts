@@ -1,12 +1,24 @@
 /** Catálogo de herramientas de Ciudadano Abierto (especificación §5 y §6). */
-export type Category = 'transparencia' | 'economia' | 'hogar' | 'derechos';
+/** Necesidades del ciudadano (0.3): agrupan las herramientas por lo que resuelven, no por su tema técnico. */
+export type Category = 'dinero' | 'casa' | 'vida' | 'pais';
 
 export const CATEGORY_LABEL: Record<Category, string> = {
-  transparencia: 'Transparencia y ciudadanía',
-  economia: 'Economía y finanzas',
-  hogar: 'Hogar y sostenibilidad',
-  derechos: 'Derechos y servicios públicos',
+  dinero: 'Mi dinero',
+  casa: 'Mi casa',
+  vida: 'Mi vida',
+  pais: 'Mi país',
 };
+
+/** Qué encuentras en cada necesidad, en una línea. */
+export const CATEGORY_DESC: Record<Category, string> = {
+  dinero: 'Tu sueldo, tus ahorros y tus gastos.',
+  casa: 'La hipoteca, la luz y estar preparado para una emergencia.',
+  vida: 'Ayudas, derechos y trámites, explicados.',
+  pais: 'Cómo va España y cómo está tu municipio.',
+};
+
+/** Orden en que se muestran las necesidades. */
+export const CATEGORIES: Category[] = ['dinero', 'casa', 'vida', 'pais'];
 
 export interface Tool {
   id: string;
@@ -26,7 +38,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'observatorio-espana',
     name: 'Observatorio España',
-    category: 'transparencia',
+    category: 'pais',
     version: '0.1.0',
     status: 'disponible',
     problem: 'Ver cómo van el empleo, los precios, la vivienda y el dinero público, con datos oficiales y sin sesgo partidista.',
@@ -52,7 +64,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'observatorio-municipal',
     name: 'Observatorio Municipal',
-    category: 'transparencia',
+    category: 'pais',
     version: '0.1.0',
     status: 'disponible',
     problem: 'Conocer la población, el paro, la renta y la deuda de cualquier municipio.',
@@ -72,7 +84,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'mi-nomina',
     name: 'Mi Nómina',
-    category: 'economia',
+    category: 'dinero',
     version: '0.1.0',
     status: 'disponible',
     problem: 'Saber cuánto vas a cobrar al mes a partir del salario bruto, y por qué.',
@@ -94,7 +106,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'mi-hipoteca',
     name: 'Mi Hipoteca',
-    category: 'economia',
+    category: 'casa',
     version: '0.1.0',
     status: 'disponible',
     problem: 'Calcular la cuota y el coste total de una hipoteca o un préstamo antes de firmar.',
@@ -103,7 +115,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'mi-poder-adquisitivo',
     name: 'Mi Poder Adquisitivo',
-    category: 'economia',
+    category: 'dinero',
     version: '0.1.0',
     status: 'disponible',
     problem: 'Ver cuánto ha perdido o ganado tu dinero o tu salario con la inflación.',
@@ -112,7 +124,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'economia-familiar',
     name: 'Economía Familiar',
-    category: 'economia',
+    category: 'dinero',
     version: '0.1.0',
     status: 'disponible',
     problem: 'Organizar ingresos y gastos de casa y saber cuánto puedes ahorrar cada mes.',
@@ -121,7 +133,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'mi-autonomo',
     name: 'Mi Autónomo',
-    category: 'economia',
+    category: 'dinero',
     version: '0.1.0',
     status: 'disponible',
     problem: 'Saber cuánto te queda de verdad como autónomo después de cuota, IVA e IRPF.',
@@ -130,7 +142,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'ahorrar-con-cabeza',
     name: 'Ahorrar con cabeza',
-    category: 'economia',
+    category: 'dinero',
     version: '0.1.0',
     status: 'disponible',
     problem: 'Saber cuánto guardar para imprevistos y para la jubilación, y cuánto cuesta de verdad una deuda.',
@@ -157,7 +169,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'hogar-preparado',
     name: 'Hogar Preparado',
-    category: 'hogar',
+    category: 'casa',
     version: '0.1.0',
     status: 'disponible',
     problem: 'Preparar a tu familia para una emergencia: agua, kit básico y plan de contacto.',
@@ -177,7 +189,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'mi-luz',
     name: 'Mi Luz',
-    category: 'hogar',
+    category: 'casa',
     version: '0.1.0',
     status: 'disponible',
     problem: 'Entender tu factura de la luz, comparar dos tarifas y ver si te compensan las placas solares.',
@@ -200,7 +212,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'ayudas-a-mi-alcance',
     name: 'Ayudas a mi Alcance',
-    category: 'derechos',
+    category: 'vida',
     version: '0.1.0',
     status: 'disponible',
     problem: 'Descubrir qué ayudas públicas estatales podrían corresponderte.',
@@ -219,7 +231,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'conoce-tus-derechos',
     name: 'Conoce tus Derechos',
-    category: 'derechos',
+    category: 'vida',
     version: '0.1.0',
     status: 'disponible',
     problem: 'Saber qué dice la ley sobre tu trabajo, tu alquiler y tus compras.',
@@ -246,7 +258,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'tramites-facil',
     name: 'Trámites Fácil',
-    category: 'derechos',
+    category: 'vida',
     version: '0.1.0',
     status: 'disponible',
     problem: 'Hacer paso a paso trámites como renovar el DNI o pedir la vida laboral.',
