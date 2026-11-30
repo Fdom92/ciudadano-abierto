@@ -117,3 +117,125 @@ las imágenes tampoco se guardan en el repositorio, porque son de terceros.
 INE ETCL (salario y coste laboral trimestral), IPC general, ECH/ECP y proyecciones de hogares, EPA, Contabilidad Nacional
 (productividad y horas), pensión media (Seguridad Social), Eurostat `gov_10a_taxag` (recaudación por impuesto) y parámetros
 de IRPF y cotización de años anteriores. Todas necesitan acceso de red a las fuentes oficiales (véase «Bloqueos» en `docs/ESTADO.md`).
+
+## 5. Catálogo completo de la biblioteca visual (estado al 30/11/2026)
+
+Formato de cada análisis: **pregunta** como título, **cifra destacada**, **gráfica** (descargable en imagen y CSV, con valores
+al pasar el ratón), **explicación breve** generada con los datos, **datos exactos** (tabla y series de origen), **fuentes** y
+**limitaciones**. Leyenda: ✅ publicado (identificador) · ◐ aproximación publicada, falta la serie exacta · ⏳ falta la serie oficial.
+
+Las categorías coinciden con `AnalysisCategory`. Cada análisis se muestra en su pilar (`libs/observatorio/src/lib/pilares.ts`).
+
+### Los diez imprescindibles
+| Pregunta | Estado |
+|----------|--------|
+| ¿Somos realmente más ricos que hace diez años? | ✅ `pib-por-habitante` |
+| ¿Por qué cuesta cada vez más comprar una vivienda? | ✅ `vivienda-renta` (renta del hogar; falta salario) |
+| ¿Construimos suficientes viviendas para los nuevos hogares? | ◐ `poblacion-vivienda` (residentes nuevos por vivienda); ⏳ `hogares-viviendas` (INE, hogares) |
+| ¿Cuánto poder adquisitivo pierde o gana un trabajador? | ✅ `salarios-inflacion`, `coste-vida` |
+| ¿Pagamos más impuestos por el mismo salario real? | ⏳ parámetros de IRPF y cotización de años anteriores (BOE), sin verificar |
+| ¿Hay más empleo o realmente trabajamos más? | ✅ `ocupacion-horas` |
+| ¿Cómo evolucionan salarios y pensiones? | ⏳ `pensiones-salarios` (pensión media, Seguridad Social) |
+| ¿A dónde va cada euro de nuestros impuestos? | ✅ `cada-100-euros` |
+| ¿Crece la población al mismo ritmo que los servicios públicos? | ✅ `poblacion-servicios` |
+| ¿Se traduce una mayor recaudación en mejores servicios públicos? | ✅ `recaudacion-servicios` |
+
+### 1. Economía y poder adquisitivo
+| Gráfica | Estado |
+|---------|--------|
+| Salario bruto, neto e inflación | ✅ `salarios-inflacion`, `bruto-neto` (neto solo con parámetros 2026) |
+| PIB frente a PIB por habitante | ✅ `pib-por-habitante` |
+| Coste laboral frente a salario neto | ◐ `bruto-neto` (cotización empresarial 2026); ⏳ serie ETCL del INE |
+| Salario medio frente a mediano | ✅ `salario-medio-mediano` |
+| Salarios frente a alimentos, energía y vivienda | ✅ `coste-vida` (alimentos y alquiler); ⏳ energía (IPCA por grupos) |
+| Renta real por grupos de edad | ⏳ ECV del INE por edad |
+| Productividad frente a salarios | ⏳ Contabilidad Nacional (productividad por hora) |
+| Capacidad de ahorro de los hogares | ⏳ tasa de ahorro de los hogares (INE, cuentas trimestrales) |
+
+### 2. Vivienda y emancipación
+| Gráfica | Estado |
+|---------|--------|
+| Nuevos hogares frente a viviendas terminadas | ◐ `poblacion-vivienda`; ⏳ hogares (INE) |
+| Precio de vivienda frente a salario real | ✅ `vivienda-renta` |
+| Ahorro acumulado frente a entrada necesaria | ⏳ ahorro por edad y precio medio por vivienda |
+| Precio del alquiler frente a salario neto | ◐ contraste de sobrecarga de inquilinos en `vivienda-renta`; ⏳ alquiler medio (SERPAVI nacional) |
+| Años de salario necesarios para comprar | ◐ `bde-anos-renta` (solo cuatro trimestres) |
+| Edad de emancipación en España y Europa | ⏳ Eurostat `yth_demo_030` |
+| Vivienda protegida frente a vivienda libre | ✅ `vivienda-protegida` |
+| Ocupación ilegal, desahucios e impagos | ⏳ CGPJ (lanzamientos) y Ministerio del Interior; solo hay `atrasos-vivienda` |
+| Alquiler disponible frente a demanda | ⏳ sin fuente oficial identificada |
+
+### 3. Empleo y calidad laboral
+| Gráfica | Estado |
+|---------|--------|
+| Ocupados frente a horas efectivas | ✅ `ocupacion-horas` |
+| Paro EPA frente a paro registrado | ⏳ serie nacional mensual del SEPE |
+| Fijos discontinuos activos e inactivos | ✅ `fijos-discontinuos` (fuente secundaria UGT, señalada) |
+| Temporalidad frente a parcialidad involuntaria | ✅ `temporalidad-parcialidad` |
+| Empleo público frente a privado | ⏳ EPA por sector (INE) |
+| Paro juvenil frente a media europea | ✅ `paro-europa` |
+| Horas perdidas por incapacidad temporal | ⏳ ETCL del INE |
+| Autónomos: ingresos, costes y cotizaciones | ⏳ datos agregados de autónomos (Seguridad Social, AEAT); hay calculadora en Mi Autónomo |
+
+### 4. Pensiones y equilibrio generacional
+| Gráfica | Estado |
+|---------|--------|
+| Pensión media frente a salario medio y mediano | ⏳ `pensiones-salarios` |
+| Evolución real de pensiones y salarios | ⏳ pensión media (Seguridad Social) |
+| Cotizaciones frente a gasto contributivo | ✅ `cotizaciones-pensiones` (fuente secundaria señalada) |
+| Fondo de reserva frente a deuda de la Seguridad Social | ⏳ informes del Fondo de Reserva y del Banco de España |
+| Trabajadores por pensionista | ⏳ afiliación media y número de pensiones (Seguridad Social) |
+| Coste de la revalorización por tramo de pensión | ⏳ distribución de pensiones por cuantía |
+| Pensiones por tipo y cuantía | ⏳ estadística de pensiones (Seguridad Social) |
+| Proyección del gasto hasta 2050 | ◐ cifras de la AIReF en el pilar Pensiones; ⏳ serie anual de proyección |
+
+### 5. Fiscalidad y dinero público
+| Gráfica | Estado |
+|---------|--------|
+| IRPF a igual salario real en distintos años | ⏳ parámetros de IRPF de años anteriores (BOE) |
+| Recaudación desglosada por impuestos | ✅ `recaudacion-impuestos` (2025); ⏳ serie histórica (Eurostat `gov_10a_taxag`) |
+| Destino de cada 100 € de gasto | ✅ `cada-100-euros` |
+| Gasto público real por habitante | ✅ `gasto-real-habitante` |
+| Presupuesto frente a ejecución | ✅ `presupuesto-ejecucion` (Estado, 2025) |
+| Deuda pública e intereses | ✅ `deuda-intereses` |
+| Fondos europeos recibidos, adjudicados y ejecutados | ⏳ datos del Plan de Recuperación (Hacienda) |
+| Subvenciones por beneficiario y finalidad | ◐ subvenciones del BOE en «Dinero público»; ⏳ BDNS completa |
+| Coste de altos cargos y asesores | ◐ plantillas de 2025 en «Dinero público»; ⏳ serie anual |
+
+### 6. Inmigración y demografía
+| Gráfica | Estado |
+|---------|--------|
+| Inmigración, emigración y saldo migratorio | ✅ `crecimiento-poblacion` (saldo); ⏳ entradas y salidas por separado (INE, EM) |
+| Residentes por nacionalidad y lugar de nacimiento | ⏳ INE, Estadística Continua de Población |
+| Inmigración regular e irregular | ⏳ Ministerio del Interior (llegadas irregulares); fuentes distintas, a presentar por separado |
+| Crecimiento poblacional frente a construcción | ✅ `poblacion-vivienda` |
+| Población frente a recursos sanitarios y educativos | ✅ `poblacion-servicios` |
+| Afiliación por nacionalidad | ⏳ Seguridad Social |
+| Natalidad frente a mortalidad | ◐ `crecimiento-poblacion` (crecimiento natural por diferencia); ⏳ nacimientos y defunciones (INE, MNP) |
+| Pirámide de población actual y futura | ⏳ INE, población por edad y proyecciones |
+| Emigración de españoles por edad | ⏳ INE, Estadística de Migraciones |
+
+### 7. Sanidad, educación y bienestar
+| Gráfica | Estado |
+|---------|--------|
+| Gasto sanitario frente a listas de espera | ✅ `sanidad-resultados` |
+| Médicos y enfermeros por habitante | ◐ último dato OCDE en `poblacion-servicios`; ⏳ serie anual |
+| Gasto educativo frente a resultados | ✅ `educacion-europa` (abandono), `recaudacion-servicios` |
+| Pobreza infantil en España y Europa | ⏳ Eurostat `ilc_peps01n` por edad |
+| Dificultad para llegar a fin de mes por edad | ⏳ ECV del INE |
+| Ayudas familiares por hijo frente a otros países | ◐ `gasto-familia` (% del PIB) entre los indicadores; ⏳ gasto por hijo |
+| Gasto en dependencia frente a beneficiarios | ⏳ IMSERSO (SISAAD) |
+| Pobreza antes y después de transferencias | ⏳ Eurostat `ilc_li10` |
+
+### 8. Corrupción y calidad institucional
+| Gráfica | Estado |
+|---------|--------|
+| Índice de percepción de la corrupción | ✅ `corrupcion-percepcion` |
+| Casos judiciales por partido y estado procesal | ⏳ no hay un registro oficial único; exige un método documentado y revisión antes de publicarlo |
+| Dinero defraudado acreditado frente a recuperado | ⏳ memorias de la Fiscalía y del Tribunal de Cuentas |
+| Contratos públicos con un único licitador | ◐ concurrencia trimestral en «Dinero público»; ⏳ Single Market Scoreboard |
+| Tiempo de resolución judicial | ⏳ CGPJ y Cuadro de Indicadores de la Justicia de la UE |
+| Compromisos frente a cumplimiento documentado | ◐ expedientes en «Gobierno y elecciones» (muestra parcial, no representativa) |
+
+**Recuento**: 24 análisis publicados (10 iniciales + 14 nuevos), 2 pendientes con definición. De las 65 gráficas del catálogo,
+22 están cubiertas, 12 tienen una aproximación y 31 esperan una serie oficial que hay que descargar.

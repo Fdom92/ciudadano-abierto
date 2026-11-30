@@ -33,8 +33,8 @@
   análisis con cifra destacada, contraste entre fuentes y matices para interpretar.
 
 ## Hecho también (29/11/2026, tarde)
-- Observatorio reorganizado en 8 pilares (`docs/OBSERVATORIO-REVISION.md`); análisis publicados: 10 (paro y educación frente a
-  Europa, salarios frente a inflación y ocupación frente a horas incluidos); pendientes: pensiones frente a salarios y hogares frente a viviendas.
+- Observatorio reorganizado en 8 pilares (`docs/OBSERVATORIO-REVISION.md`); análisis publicados: 24, pendientes: 2 (pensiones frente
+  a salarios y hogares frente a viviendas). Estado de las 65 gráficas del catálogo: `docs/OBSERVATORIO-ANALISIS.md`, sección 5.
 - Formularios más sencillos en las calculadoras («Más opciones») y resultado primero en móvil.
 - Build conjunto (`npm run build:pages`) con datos una sola vez, PWA por app (manifiesto, service worker y funcionamiento sin conexión
   probado) y servidor local (`npm run serve:pages`).
