@@ -184,6 +184,8 @@ export interface Hallazgo {
   /** Interpretación en una frase. */
   titulo: string;
   sentido: Sentido;
+  /** En qué se basa «mejora» o «empeora», en palabras sencillas. */
+  porQue?: string;
   puntuacion: Puntuacion;
   /** Último periodo con dato. */
   periodo: string;
@@ -335,6 +337,48 @@ function magnitudAnalisis(r: AnalysisResult): number {
   return 2;
 }
 
+type Puntos = { label: string; value: number | null }[];
+const conDato = (pts: Puntos) => pts.filter((x): x is { label: string; value: number } => typeof x.value === 'number');
+
+/** Tendencia de una serie de la gráfica: último dato frente al de cinco datos antes (o el primero). */
+function tendencia(r: AnalysisResult, i: number, mejor: 'sube' | 'baja'): { sentido: Sentido; porQue: string } | null {
+  const s = r.charts[0]?.series?.[i];
+  const pts = s ? conDato(s.points) : [];
+  if (!s || pts.length < 2) return null;
+  const a = pts[Math.max(0, pts.length - 6)];
+  const b = pts[pts.length - 1];
+  const rel = Math.abs(b.value - a.value) / (Math.abs(a.value) || 1);
+  const sentido: Sentido = rel < 0.01 ? 'neutro' : sentidoDe(mejor, b.value - a.value);
+  return { sentido, porQue: `${s.name}: ${fmt(a.value, s.unit ?? '')} en ${a.label} y ${fmt(b.value, s.unit ?? '')} en ${b.label}` };
+}
+
+/** Cuál de dos series de la gráfica ha crecido más al final (índices con la misma base). */
+function carrera(r: AnalysisResult, bueno: number, malo: number): { sentido: Sentido; porQue: string } | null {
+  const sb = r.charts[0]?.series?.[bueno];
+  const sm = r.charts[0]?.series?.[malo];
+  const b = sb ? conDato(sb.points).at(-1) : undefined;
+  const m = sm ? conDato(sm.points).at(-1) : undefined;
+  if (!sb || !sm || !b || !m) return null;
+  const sentido: Sentido = Math.abs(b.value - m.value) / m.value < 0.002 ? 'neutro' : b.value > m.value ? 'mejora' : 'empeora';
+  return { sentido, porQue: `${sb.name} ${b.value > m.value ? 'ha crecido más' : 'ha crecido menos'} que ${sm.name.toLowerCase()}` };
+}
+
+/**
+ * Sentido de los análisis en los que está claro qué es mejor para el ciudadano. El resto queda como contexto:
+ * por ejemplo, cuánto se ahorra o cuánto gasta el Estado no es bueno ni malo por sí solo.
+ */
+const SENTIDO_ANALISIS: Record<string, (r: AnalysisResult) => { sentido: Sentido; porQue: string } | null> = {
+  'salarios-inflacion': (r) => carrera(r, 0, 1),
+  'coste-vida': (r) => carrera(r, 0, 1),
+  'paro-europa': (r) => tendencia(r, 0, 'baja'),
+  'educacion-europa': (r) => tendencia(r, 0, 'baja'),
+  'temporalidad-parcialidad': (r) => tendencia(r, 0, 'baja'),
+  'pobreza-transferencias': (r) => tendencia(r, 1, 'baja'),
+  emancipacion: (r) => tendencia(r, 0, 'baja'),
+  'corrupcion-percepcion': (r) => tendencia(r, 0, 'sube'),
+  'deuda-intereses': (r) => tendencia(r, 0, 'baja'),
+};
+
 /** Todos los candidatos de un pilar, puntuados y ordenados de más a menos relevante. */
 export function candidatos(p: Pilar, d: D, hoy = new Date()): Hallazgo[] {
   const lista: Hallazgo[] = [];
@@ -351,7 +395,7 @@ export function candidatos(p: Pilar, d: D, hoy = new Date()): Hallazgo[] {
       id,
       tipo: 'analisis',
       titulo: def.question,
-      sentido: 'neutro',
+      ...(SENTIDO_ANALISIS[id]?.(result) ?? { sentido: 'neutro' as Sentido }),
       periodo: result.period,
       fuentes,
       analisis: { def, result },

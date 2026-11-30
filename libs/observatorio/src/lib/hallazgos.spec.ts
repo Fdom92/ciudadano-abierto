@@ -65,3 +65,14 @@ describe('hallazgos', () => {
     expect(ids.some((id) => id.startsWith('hogares:'))).toBe(false);
   });
 });
+
+describe('sentido de los análisis', () => {
+  const todos = PILARES.flatMap((p) => candidatos(p, d, HOY)).filter((h) => h.tipo === 'analisis');
+  it('marca mejora o empeora, con su porqué, solo en los análisis con sentido claro', () => {
+    const salarios = todos.find((h) => h.id === 'salarios-inflacion');
+    expect(salarios?.sentido).not.toBe('neutro');
+    expect(salarios?.porQue).toMatch(/ha crecido (más|menos) que/);
+    expect(todos.find((h) => h.id === 'cada-100-euros')?.sentido).toBe('neutro');
+    for (const h of todos.filter((x) => x.sentido !== 'neutro')) expect(h.porQue).toBeTruthy();
+  });
+});

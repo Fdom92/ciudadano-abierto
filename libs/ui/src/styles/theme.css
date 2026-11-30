@@ -697,3 +697,11 @@ a.ca-card.ca-pillar,
   gap: 0.5rem;
   padding-left: 1.2rem;
 }
+
+.ca-glosario dt {
+  margin-top: 0.8rem;
+}
+.ca-glosario dd {
+  margin: 0.2rem 0 0;
+  max-width: 48rem;
+}

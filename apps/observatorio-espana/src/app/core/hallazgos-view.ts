@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { ObservatorioData } from '@ca/search';
 import { candidatos, Hallazgo, Pilar, seleccionar, TipoHallazgo } from '@ca/observatorio';
@@ -28,6 +28,9 @@ const SENTIDO = { mejora: 'Mejora', empeora: 'Empeora', neutro: 'Contexto' } as 
           <span class="ca-tag" [class.ok]="h.sentido === 'mejora'" [class.warn]="h.sentido === 'empeora'">{{ sentido[h.sentido] }}</span>
         }
       </header>
+      @if (h.porQue && h.sentido !== 'neutro') {
+        <p class="ca-muted" style="margin:.2rem 0 0;font-size:.9rem">{{ sentido[h.sentido] }}: {{ h.porQue }}.</p>
+      }
       @if (h.analisis; as a) {
         <h3 class="ca-infographic-title">{{ h.titulo }}</h3>
         <ca-analysis-hero [r]="a.result" />
@@ -38,10 +41,8 @@ const SENTIDO = { mejora: 'Mejora', empeora: 'Empeora', neutro: 'Contexto' } as 
         <ca-line-chart [title]="s.name" [unit]="s.unit + ' · ' + s.sourceLabel" [series]="lineas()" [compact]="true" />
       }
       <footer class="ca-infographic-foot">
-        <span class="ca-muted"
-          >Fuentes: {{ fuentes() }} · Relevancia {{ h.puntuacion.total }}/10 (impacto {{ h.puntuacion.impacto }}, magnitud {{ h.puntuacion.magnitud }}, cruce
-          {{ h.puntuacion.cruce }}, actualidad {{ h.puntuacion.actualidad }})</span
-        >
+        <span class="ca-muted">Fuentes: {{ fuentes() }}</span>
+        <span class="ca-muted" [title]="detalle()">{{ motivo() }}</span>
         @if (h.analisis) {
           <a [routerLink]="['/analisis', h.id]">Interpretación completa, contraste y datos →</a>
         } @else if (h.serie; as s) {
@@ -61,6 +62,21 @@ export class HallazgoCard {
       .fuentes.map((f) => f.label)
       .join(' · '),
   );
+  /** Por qué se ha elegido, en palabras: lo que más pesa en su puntuación. */
+  protected readonly motivo = computed(() => {
+    const p = this.hallazgo().puntuacion;
+    const razones = [
+      p.impacto >= 3 ? 'afecta directamente a tu bolsillo o a tu vida diaria' : '',
+      p.magnitud >= 2 ? 'el cambio es grande' : '',
+      p.cruce >= 1 ? 'cruza datos de varias fuentes' : '',
+      p.actualidad >= 2 ? 'el dato es reciente' : '',
+    ].filter(Boolean);
+    return razones.length ? `Destacado porque ${razones.join(', ')}.` : '';
+  });
+  protected readonly detalle = computed(() => {
+    const p = this.hallazgo().puntuacion;
+    return `Relevancia ${p.total}/10: impacto ${p.impacto}, magnitud ${p.magnitud}, cruce ${p.cruce}, actualidad ${p.actualidad}`;
+  });
   protected readonly lineas = computed(() => {
     const s = this.hallazgo().serie;
     if (!s) return [];
@@ -85,7 +101,7 @@ export class HallazgoCard {
     <h2 style="margin-bottom:.2rem">Lo más relevante</h2>
     <p class="ca-muted" style="margin-top:0">
       {{ s.destacados.length }} de {{ total() }} interpretaciones posibles con los datos de este pilar, ordenadas por relevancia para el ciudadano.
-      <a routerLink="/metodo" fragment="relevancia">Cómo se eligen</a>
+      <a routerLink="/metodo" fragment="relevancia">Cómo se eligen</a> · <a routerLink="/metodo" fragment="glosario">Qué significa cada término</a>
     </p>
     <section class="ca-card ca-resumen" aria-label="Resumen">
       <h3 style="margin-top:0">En resumen</h3>
@@ -104,10 +120,20 @@ export class HallazgoCard {
       </ol>
     </section>
     <ol class="ca-stack" style="list-style:none;padding:0">
-      @for (h of s.destacados; track h.id; let i = $index) {
+      @for (h of s.destacados.slice(0, visibles); track h.id; let i = $index) {
         <li [id]="'hallazgo-' + (i + 1)"><ca-hallazgo [hallazgo]="h" [posicion]="i + 1" /></li>
       }
     </ol>
+    @if (s.destacados.length > visibles) {
+      <details class="ca-card" style="margin-bottom:1rem" [open]="masAbierto()" (toggle)="masAbierto.set($any($event.target).open)">
+        <summary>Ver {{ s.destacados.length - visibles }} hallazgos destacados más</summary>
+        <ol class="ca-stack" style="list-style:none;padding:0" [start]="visibles + 1">
+          @for (h of s.destacados.slice(visibles); track h.id; let i = $index) {
+            <li [id]="'hallazgo-' + (i + visibles + 1)"><ca-hallazgo [hallazgo]="h" [posicion]="i + visibles + 1" /></li>
+          }
+        </ol>
+      </details>
+    }
     @if (s.otros.length) {
       <details class="ca-card" style="margin-bottom: 1rem">
         <summary>Otras interpretaciones, menos relevantes ({{ s.otros.length }})</summary>
@@ -138,7 +164,12 @@ export class HallazgosView {
     const r = h.analisis?.result;
     return r ? `${r.headline.value} ${r.headline.label}` : h.titulo;
   }
+  /** Tarjetas a la vista; el resto de destacados se pliega para que la página no sea interminable. */
+  protected readonly visibles = 4;
+  protected readonly masAbierto = signal(false);
   protected ir(i: number): void {
-    document.getElementById('hallazgo-' + (i + 1))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (i >= this.visibles) this.masAbierto.set(true);
+    // Tras abrir el desplegable, espera a que se pinte antes de desplazarse.
+    setTimeout(() => document.getElementById('hallazgo-' + (i + 1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
 }
