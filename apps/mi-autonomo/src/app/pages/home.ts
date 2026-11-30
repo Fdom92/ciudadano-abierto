@@ -1,104 +1,80 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { calcularAutonomo, IVA_2026, RETA_2026, RETENCION_PROFESIONAL_2026, referenciaFuente, salarioEquivalente, tarifaHoraria } from '@ca/calculators';
-import { CaBarChart, CaNotice, CaNumber, CaPageHeader, CaSources, CaStat } from '@ca/ui';
+import { CaBarChart, CaEspera, CaNumber, CaResultHero, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
 import { formatEur, formatNumber } from '@ca/utilities';
 
 @Component({
   selector: 'ca-home',
-  imports: [CaPageHeader, CaNotice, CaNumber, CaStat, CaSources, CaBarChart],
+  imports: [CaTool, CaEspera, CaSiguiente, CaResultHero, CaNumber, CaSources, CaBarChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header
-      eyebrow="Estimación directa · 2026"
-      title="¿Cuánto me queda de verdad como autónomo?"
-      intro="Separa lo que facturas de lo que es tuyo: el IVA no es ingreso, la cuota depende de tu rendimiento y conviene reservar para el IRPF."
-    />
-    <ca-notice kind="estimacion"
-      ><p>
-        <strong>Orientativo.</strong> Calcula la cuota normal, sin la tarifa plana de inicio (explicada abajo) ni otras bonificaciones. El IRPF real depende de
-        tu declaración.
-      </p></ca-notice
+    <ca-tool
+      titulo="¿Cuánto me queda de verdad como autónomo?"
+      intro="Escribe lo que facturas y tus gastos al mes, sin IVA."
+      afinar="Afinar: IRPF, IVA y horas facturables"
+      detalle="Reparto, tarifa plana, cómo se calcula y fuentes"
+      [nota]="listo() ? 'Orientativo: cuota normal por tramos, sin tarifa plana ni bonificaciones.' : ''"
     >
-    <div class="ca-split ca-result-first">
-      <section class="ca-card ca-form" aria-label="Datos">
-        <ca-number label="Facturación mensual sin IVA" unit="€" [min]="0" [(value)]="facturacion" />
-        <ca-number label="Gastos deducibles mensuales sin IVA" unit="€" [min]="0" [(value)]="gastos" />
+      <ng-container caCampos>
+        <ca-number label="Facturación al mes, sin IVA" unit="€" [min]="0" [vacio]="true" placeholder="Por ejemplo, 3000" [(value)]="facturacion" />
+        <ca-number label="Gastos de la actividad al mes, sin IVA" unit="€" [min]="0" [(value)]="gastos" />
+      </ng-container>
+      <ng-container caAfinar>
         <ca-number
           label="Reserva para IRPF sobre el beneficio"
           unit="%"
           [min]="0"
           [max]="60"
           [(value)]="provision"
-          [help]="
-            'Referencia: la retención en facturas profesionales es del ' +
-            retGeneral +
-            ' % (' +
-            retInicio +
-            ' % en el inicio de actividad), pero es un pago a cuenta, no el impuesto final.'
-          "
+          [help]="'Lo que apartas para la renta. La retención en facturas es del ' + retGeneral + ' % (' + retInicio + ' % al empezar), pero es un adelanto.'"
         />
-        <details class="ca-more">
-          <summary>Más opciones: IVA y horas facturables</summary>
-          <ca-number label="IVA soportado deducible al mes" unit="€" [min]="0" [(value)]="ivaSoportado" />
-          <ca-number
-            label="Tipo de IVA que repercutes"
-            unit="%"
-            [min]="0"
-            [max]="21"
-            [(value)]="iva"
-            help="21 % es el tipo general. Pon 0 si tu actividad está exenta."
+        <ca-number label="IVA de tus gastos que puedes deducir, al mes" unit="€" [min]="0" [(value)]="ivaSoportado" />
+        <ca-number label="Tipo de IVA que cobras" unit="%" [min]="0" [max]="21" [(value)]="iva" help="21 % es el general. Pon 0 si tu actividad está exenta." />
+        <ca-number label="Horas que facturas al mes" [min]="1" [max]="400" [(value)]="horas" />
+      </ng-container>
+      <ng-container caResultado>
+        @if (!listo()) {
+          <ca-espera><p>Escribe lo que facturas al mes y aquí verás lo que te queda después de cuota, IVA e IRPF.</p></ca-espera>
+        } @else {
+          <ca-result-hero
+            [value]="eur(r().netoMensual)"
+            label="te quedan al mes"
+            [note]="'Cuota de autónomos: ' + eur(r().cuotaAutonomo) + ' (tramo ' + r().tramo.indice + '). IVA a ingresar: ' + eur(r().ivaAIngresar) + '.'"
+            kind="simulacion"
           />
-          <ca-number label="Horas facturables al mes" [min]="1" [max]="400" [(value)]="horas" />
-        </details>
-      </section>
-      <section aria-live="polite">
-        <div class="ca-grid">
-          <ca-stat label="Neto mensual estimado" [value]="eur(r().netoMensual)" [note]="'Anual: ' + eur(r().netoAnual)" kind="simulacion" />
-          <ca-stat
-            label="Cuota de autónomos"
-            [value]="eur(r().cuotaAutonomo)"
-            [note]="'Tramo ' + r().tramo.indice + ' · base ' + eur(r().baseCotizacion)"
-            kind="calculo"
-          />
-          <ca-stat label="IVA a ingresar a Hacienda" [value]="eur(r().ivaAIngresar)" note="Cobrado a tus clientes; no es tuyo" kind="calculo" />
-          <ca-stat label="Tarifa por hora para este neto" [value]="eurOr(tarifa())" [note]="'Con ' + num(horas()) + ' h facturables'" kind="calculo" />
-        </div>
-        <ca-bar-chart title="A dónde va lo que facturas al mes" unit="Euros al mes" [digits]="0" [items]="reparto()" />
+          <p style="margin:0">
+            Para quedarte con esto necesitas cobrar <strong>{{ eurOr(tarifa()) }} la hora</strong> ({{ num(horas()) }} h al mes). Un asalariado con el mismo
+            neto tendría un bruto de unos {{ eurOr(equivalente()) }} al año.
+          </p>
+        }
+      </ng-container>
+      <div caDetalle>
+        @if (listo()) {
+          <ca-bar-chart title="A dónde va lo que facturas al mes" unit="Euros al mes" [digits]="0" [items]="reparto()" />
+        }
+        <h3>¿Empiezas? La tarifa plana</h3>
         <p>
-          Un salario por cuenta ajena con el mismo neto anual (14 pagas, sin hijos) sería de unos <strong>{{ eurOr(equivalente()) }} brutos al año</strong>.
-          <span class="ca-muted">Orientativo: el asalariado tiene además vacaciones pagadas, indemnizaciones y otra protección.</span>
+          Si te das de alta por primera vez o llevas dos años sin estar de alta, pagas una cuota reducida los 12 primeros meses, y otros 12 si ganas menos del
+          salario mínimo anual (24 y 36 meses con discapacidad del 33 % o más, o siendo víctima de violencia de género o de terrorismo). Se pide al darte de
+          alta. No hemos encontrado su importe para 2026 en el BOE (de 2023 a 2025 fue de 80 € al mes): confírmalo con la Seguridad Social.
         </p>
-      </section>
-    </div>
-    <h2>¿Empiezas como autónomo? La cuota reducida («tarifa plana»)</h2>
-    <p>
-      Según el artículo 38 ter de la Ley del Estatuto del Trabajo Autónomo, si te das de alta por primera vez o no has estado de alta en los dos años
-      anteriores:
-    </p>
-    <ul>
-      <li>Pagas una <strong>cuota reducida durante los 12 primeros meses</strong> naturales completos, sea cual sea tu rendimiento.</li>
-      <li>
-        Puedes seguir con ella <strong>otros 12 meses</strong> si tus rendimientos netos van a ser inferiores al salario mínimo interprofesional anual. Si al
-        final lo superas, se regulariza.
-      </li>
-      <li>Con una discapacidad del 33 % o más, o si eres víctima de violencia de género o de terrorismo, los periodos son de 24 y 36 meses.</li>
-      <li>
-        Hay que <strong>pedirla al darte de alta</strong> (y, para el segundo periodo, antes de que empiece, con una declaración de rendimientos previstos).
-      </li>
-      <li>
-        Si ya la disfrutaste en un alta anterior, hacen falta tres años sin estar de alta para volver a tenerla. No la tienen los familiares del autónomo hasta
-        segundo grado que se incorporan a su negocio.
-      </li>
-    </ul>
-    <p>
-      <strong>¿Cuánto es?</strong> La fija la Ley de Presupuestos de cada año: de 2023 a 2025 fue de 80 € al mes. Para 2026, con los presupuestos prorrogados,
-      no hemos encontrado la cuantía publicada en el BOE, así que no la mostramos: confírmala con la Seguridad Social al darte de alta.
-    </p>
-    <ca-sources [sources]="fuentes" updated="2026-11-30" />
+        <p class="ca-muted">
+          La cuota sale de la tabla de tramos por rendimiento neto de 2026; el IVA cobrado a tus clientes no es ingreso tuyo; la reserva de IRPF es el
+          porcentaje que eliges, no el impuesto final. El salario equivalente supone 14 pagas y sin hijos, y no incluye vacaciones pagadas ni indemnizaciones.
+        </p>
+        <ca-sources [sources]="fuentes" updated="2026-11-30" />
+      </div>
+      <ca-siguiente caSiguiente [pasos]="siguiente" />
+    </ca-tool>
   `,
 })
 export class HomePage {
-  protected readonly facturacion = signal(3000);
+  protected readonly facturacion = signal(0);
+  protected readonly listo = computed(() => this.facturacion() > 0);
+  protected readonly siguiente: Paso[] = [
+    { texto: 'Comparar con un sueldo por cuenta ajena', href: '../mi-nomina/' },
+    { texto: 'Organizar tus gastos de casa', href: '../economia-familiar/' },
+  ];
   protected readonly gastos = signal(400);
   protected readonly ivaSoportado = signal(60);
   protected readonly iva = signal<number>(IVA_2026.general);
