@@ -1,6 +1,6 @@
 # Fuentes de datos
 
-Inventario generado a partir de `data/` (edición del 27/11/2026). Cada serie conserva en su fichero la fuente, la nota metodológica y la fecha.
+Inventario generado a partir de `data/` (edición del 30/11/2026). Cada serie conserva en su fichero la fuente, la nota metodológica y la fecha.
 
 Clases de fuente: **oficial** (organismo productor), **secundaria** (recopilación de terceros a partir de datos oficiales; se indica en la interfaz).
 
@@ -57,6 +57,22 @@ Clases de fuente: **oficial** (organismo productor), **secundaria** (recopilaci�
 | Población de 25 a 34 años con educación superior (`educacion-superior-joven`) | Educación | 2025 | [Eurostat · edat_lfse_03](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_03?unit=PC&sex=T&age=Y25-34&isced11=ED5-8&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
 | Jóvenes sin empleo y sin estudios o formación (`sin-empleo-formacion`) | Educación | 2025 | [Eurostat · edat_lfse_20](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_20?unit=PC&sex=T&age=Y15-29&training=NO_FE_NO_NFE&wstatus=NEMP&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
 | Personas adultas que participan en educación o formación (`formacion-adultos`) | Educación | 2025 | [Eurostat · trng_lfse_01](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/trng_lfse_01?unit=PC&sex=T&age=Y25-64&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
+| Inflación de electricidad, gas y otros combustibles (`precios-energia`) | Economía | 2025 | [Eurostat · prc_hicp_aind](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_aind?coicop=CP045&unit=RCH_A_AVG&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
+| Tasa de ahorro bruto de los hogares (`tasa-ahorro-hogares`) | Economía | 2025 | [Eurostat · nasa_10_ki](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nasa_10_ki?na_item=SRG_S14_S15&sector=S14_S15&unit=PC&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
+| Productividad real por hora trabajada (`productividad-hora`) | Economía | 2025 | [Eurostat · nama_10_lp_ulc](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_lp_ulc?na_item=RLPR_HW&unit=I15&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
+| Remuneración de los asalariados por hora trabajada (`remuneracion-hora`) | Economía | 2025 | [Eurostat · nama_10_lp_ulc](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_lp_ulc?na_item=D1_SAL_HW&unit=EUR&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
+| Hogares privados (`hogares`) | Vivienda | 2025 | [Eurostat · lfst_hhnhtych](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfst_hhnhtych?phhcomp=TOTAL&n_child=TOTAL&agechild=TOTAL&unit=THS_HH&geo=ES&freq=A&sinceTimePeriod=2000) | oficial |
+| Edad media de emancipación (`edad-emancipacion`) | Vivienda | 2025 | [Eurostat · yth_demo_030](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/yth_demo_030?sex=T&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
+| Nacimientos (`nacimientos`) | Inmigración | 2025 | [Eurostat · demo_gind](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?indic_de=LBIRTH&geo=ES&freq=A&sinceTimePeriod=2000) | oficial |
+| Defunciones (`defunciones`) | Inmigración | 2025 | [Eurostat · demo_gind](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?indic_de=DEATH&geo=ES&freq=A&sinceTimePeriod=2000) | oficial |
+| Inmigración (`inmigracion`) | Inmigración | 2024 | [Eurostat · migr_imm1ctz](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_imm1ctz?citizen=TOTAL&agedef=COMPLET&age=TOTAL&sex=T&unit=NR&geo=ES&freq=A&sinceTimePeriod=2000) | oficial |
+| Emigración (`emigracion`) | Inmigración | 2024 | [Eurostat · migr_emi1ctz](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_emi1ctz?citizen=TOTAL&agedef=COMPLET&age=TOTAL&sex=T&unit=NR&geo=ES&freq=A&sinceTimePeriod=2000) | oficial |
+| Riesgo de pobreza o exclusión social de menores de 18 años (`pobreza-infantil`) | Familia y bienestar | 2025 | [Eurostat · ilc_peps01n](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_peps01n?unit=PC&age=Y_LT18&sex=T&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
+| Riesgo de pobreza antes de transferencias sociales (`pobreza-antes-transferencias`) | Familia y bienestar | 2025 | [Eurostat · ilc_li10](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li10?unit=PC&age=TOTAL&sex=T&rskpovth=B_60&statinfo=MED_EI&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
+| Riesgo de pobreza tras transferencias sociales (`pobreza-despues-transferencias`) | Familia y bienestar | 2025 | [Eurostat · ilc_li02](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?unit=PC&age=TOTAL&sex=T&rskpovth=B_60&statinfo=MED_EI&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
+| Impuestos sobre la renta de los hogares (`recaudacion-renta-hogares`) | Fiscalidad | 2025 | [Eurostat · gov_10a_taxag](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?unit=PC_GDP&sector=S13_S212&na_item=D51A_C1&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
+| Impuestos sobre los beneficios de las empresas (`recaudacion-sociedades`) | Fiscalidad | 2025 | [Eurostat · gov_10a_taxag](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?unit=PC_GDP&sector=S13_S212&na_item=D51B_C2&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
+| Cotizaciones sociales netas (`cotizaciones-sociales`) | Fiscalidad | 2025 | [Eurostat · gov_10a_taxag](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?unit=PC_GDP&sector=S13_S212&na_item=D61&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
 
 ## `vivienda.json`
 
@@ -100,6 +116,9 @@ Clases de fuente: **oficial** (organismo productor), **secundaria** (recopilaci�
 | Salario mediano mensual en euros de 2025 (`mediana-real`) | Empleo | 2025 | [INE · Salario del empleo principal 2025](https://www.ine.es/dyngs/Prensa/dsEPA2025.pdf) | oficial |
 | Fijos discontinuos en actividad (estimación UGT–EPA) (`fd-actividad`) | Empleo | 2025 T4 | [UGT · Balance del empleo 2025](https://ugt.es/sites/default/files/EMPLEO_2025_BALANCE_EN_PERSPECTIVA.pdf) | secundaria |
 | Fijos discontinuos en inactividad (estimación UGT–EPA) (`fd-inactividad`) | Empleo | 2025 T4 | [UGT · Balance del empleo 2025](https://ugt.es/sites/default/files/EMPLEO_2025_BALANCE_EN_PERSPECTIVA.pdf) | secundaria |
+| Pensión contributiva media (`pension-media`) | Pensiones | 2025 | [Seguridad Social · Evolución mensual de las pensiones](https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/e558ff85-1ef3-4c85-b609-8ffb8567c923) | oficial |
+| Pensión media de jubilación (`pension-media-jubilacion`) | Pensiones | 2025 | [Seguridad Social · Evolución mensual de las pensiones](https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/e558ff85-1ef3-4c85-b609-8ffb8567c923) | oficial |
+| Pensiones contributivas en vigor (`numero-pensiones`) | Pensiones | 2025 | [Seguridad Social · Evolución mensual de las pensiones](https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/e558ff85-1ef3-4c85-b609-8ffb8567c923) | oficial |
 
 ## Otras colecciones
 

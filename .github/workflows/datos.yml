@@ -38,6 +38,8 @@ jobs:
           cp "$RUNNER_TEMP/historico.json" data/historico.json
       - name: INE (EPA)
         run: python scripts/data/actualizar-ine.py data/calidad.json
+      - name: Seguridad Social (pensiones)
+        run: python scripts/data/actualizar-pensiones.py data/calidad.json
       - name: Proponer los cambios
         env:
           GH_TOKEN: ${{ github.token }}
@@ -47,6 +49,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$rama"
-          git commit -am "datos: actualizar series de Eurostat e INE"
+          git commit -am "datos: actualizar series de Eurostat, INE y Seguridad Social"
           git push origin "$rama"
-          gh pr create --title "Actualizar datos de Eurostat e INE" --body "Actualización automática de data/historico.json y de las series de la EPA en data/calidad.json. Revisa las revisiones de valores y las marcas de la fuente antes de fusionar." --head "$rama"
+          gh pr create --title "Actualizar datos de Eurostat, INE y Seguridad Social" --body "Actualización automática de data/historico.json y de las series de la EPA y de pensiones en data/calidad.json. Revisa las revisiones de valores y las marcas de la fuente antes de fusionar." --head "$rama"
