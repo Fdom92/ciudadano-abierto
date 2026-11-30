@@ -100,3 +100,38 @@ export function ratioEndeudamiento(cuotasMensuales: number, ingresosNetosMensual
   if (ingresosNetosMensuales <= 0) return null;
   return round2((Math.max(0, cuotasMensuales) / ingresosNetosMensuales) * 100);
 }
+
+/** Aportaciones extra repetidas: `importe` cada `cadaMeses` meses (1 = cada mes, 12 = cada año), desde `desdeMes`. */
+export function aportacionesPeriodicas(
+  plazoMeses: number,
+  importe: number,
+  cadaMeses: number,
+  modo: 'plazo' | 'cuota',
+  desdeMes = cadaMeses,
+): AmortizacionAnticipada[] {
+  if (importe <= 0 || cadaMeses < 1) return [];
+  const out: AmortizacionAnticipada[] = [];
+  for (let mes = Math.max(1, Math.round(desdeMes)); mes < plazoMeses; mes += Math.round(cadaMeses)) out.push({ mes, importe, modo });
+  return out;
+}
+
+export interface EfectoAportaciones {
+  sin: ResultadoPrestamo;
+  /** Manteniendo la cuota: el préstamo acaba antes. */
+  plazo: ResultadoPrestamo & { mesesAhorrados: number; interesesAhorrados: number };
+  /** Manteniendo el plazo: la cuota baja. `cuotaTras12` es la cuota del mes 13, tras un año de aportaciones. */
+  cuota: ResultadoPrestamo & { cuotaTras12: number; interesesAhorrados: number };
+}
+
+/** Qué pasa si adelantas dinero de forma periódica: cuánto antes acabas o cuánto baja la cuota, y cuántos intereses te ahorras. */
+export function efectoAportaciones(e: EntradaPrestamo, importe: number, cadaMeses: number): EfectoAportaciones {
+  const sin = amortizar(e);
+  const p = amortizar(e, aportacionesPeriodicas(e.plazoMeses, importe, cadaMeses, 'plazo'));
+  const c = amortizar(e, aportacionesPeriodicas(e.plazoMeses, importe, cadaMeses, 'cuota'));
+  const fila13 = c.tabla.find((f) => f.mes === 13);
+  return {
+    sin,
+    plazo: { ...p, mesesAhorrados: sin.meses - p.meses, interesesAhorrados: round2(sin.totalIntereses - p.totalIntereses) },
+    cuota: { ...c, cuotaTras12: fila13 ? fila13.cuota : c.cuota, interesesAhorrados: round2(sin.totalIntereses - c.totalIntereses) },
+  };
+}

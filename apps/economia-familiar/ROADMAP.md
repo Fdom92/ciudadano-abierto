@@ -11,3 +11,6 @@
 - Presupuesto por categoría y alertas
 
 Las cifras normativas solo se incorporan desde `docs/PARAMETROS-VERIFICADOS.md`.
+
+## Ideas propuestas (30/11/2026)
+- Ver en qué categorías se va más dinero respecto a tu media y sugerir dónde se podría recortar, sin juicios ni recomendaciones de productos.

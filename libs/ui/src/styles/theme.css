@@ -936,3 +936,24 @@ a.ca-card.ca-pillar,
 .ca-tema[open] > summary {
   margin-bottom: 0.4rem;
 }
+
+/* Dos opciones lado a lado (p. ej., reducir plazo o reducir cuota). */
+.ca-opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 0.7rem;
+}
+.ca-opciones h3 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+.ca-opcion-cifra {
+  margin: 0.3rem 0;
+  font-size: 1.5rem;
+  font-weight: 750;
+  color: var(--ca-accent);
+}
+.ca-opciones .ca-muted {
+  margin: 0;
+  font-size: 0.92rem;
+}
