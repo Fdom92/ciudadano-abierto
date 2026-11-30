@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, signal } from '@angular/core';
 import { AGUA_EMERGENCIA, reservaAgua } from '@ca/calculators';
 import { readLocal, writeLocal } from '@ca/storage';
-import { CaNotice, CaNumber, CaPageHeader, CaSources, CaStat } from '@ca/ui';
+import { CaNumber, CaSources, CaStat } from '@ca/ui';
 import { ageInDays, formatDate, formatNumber } from '@ca/utilities';
 import { KIT, KIT_FUENTE } from './kit';
 
@@ -10,14 +10,13 @@ const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v ==
 
 @Component({
   selector: 'ca-home',
-  imports: [CaPageHeader, CaNotice, CaNumber, CaStat, CaSources],
+  imports: [CaNumber, CaStat, CaSources],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header
-      eyebrow="Preparación"
-      title="¿Qué necesito si hay un apagón o una emergencia?"
-      intro="Calcula el agua que necesitas guardar y revisa el kit básico. Funciona sin conexión una vez abierta."
-    />
+    <header class="ca-tool-head">
+      <h1>¿Qué necesito si hay un apagón o una emergencia?</h1>
+      <p class="ca-muted">Cuánta agua guardar y una lista para revisar. Funciona sin conexión.</p>
+    </header>
     <h2>Reserva de agua</h2>
     <div class="ca-split">
       <section class="ca-card ca-form">
@@ -37,11 +36,7 @@ const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v ==
       </div>
     </div>
     <h2>Kit de emergencia</h2>
-    <ca-notice
-      ><p>
-        Lista de Protecció Civil de la Generalitat de Catalunya. Adáptala a tu familia: bebés, personas mayores, mascotas o necesidades médicas.
-      </p></ca-notice
-    >
+    <p class="ca-tool-nota">Lista de Protecció Civil de la Generalitat de Catalunya. Añade lo que necesiten bebés, mayores, mascotas o medicación.</p>
     <div class="ca-grid">
       <section class="ca-card">
         <h3>Para quedarse en casa</h3>
