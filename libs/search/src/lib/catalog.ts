@@ -209,15 +209,7 @@ export const TOOLS: Tool[] = [
     version: '0.1.0',
     status: 'disponible',
     problem: 'Saber qué dice la ley sobre tus permisos de trabajo, el permiso por nacimiento y el despido.',
-    keywords: [
-      'derechos',
-      'derechos laborales',
-      'permisos',
-      'despido',
-      'indemnizacion',
-      'baja por nacimiento',
-      'estatuto de los trabajadores',
-    ],
+    keywords: ['derechos', 'derechos laborales', 'permisos', 'despido', 'indemnizacion', 'baja por nacimiento', 'estatuto de los trabajadores'],
   },
   {
     id: 'tramites-facil',
