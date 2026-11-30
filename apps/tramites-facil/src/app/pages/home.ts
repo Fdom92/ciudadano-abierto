@@ -1,19 +1,17 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { searchItems } from '@ca/search';
-import { CaPageHeader } from '@ca/ui';
 import { TRAMITES } from './tramites';
 
 @Component({
   selector: 'ca-home',
-  imports: [CaPageHeader, RouterLink],
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header
-      eyebrow="Guías paso a paso"
-      title="¿Cómo hago este trámite?"
-      intro="Qué necesitas, los pasos y el enlace oficial, explicado con palabras sencillas. Cada guía está comprobada en la sede del organismo."
-    />
+    <header class="ca-tool-head">
+      <h1>¿Cómo hago este trámite?</h1>
+      <p class="ca-muted">Qué llevar, los pasos y el enlace oficial. Comprobado en la sede de cada organismo.</p>
+    </header>
     <label class="ca-field" style="max-width:36rem">
       <span>Busca un trámite</span>
       <input type="search" placeholder="Ej.: DNI, vida laboral, firmar por internet" [value]="q()" (input)="q.set($any($event.target).value)" />
