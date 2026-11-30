@@ -1,10 +1,19 @@
 @if (def(); as p) {
-<ca-page-header [eyebrow]="p.nombre" [title]="p.pregunta" [intro]="p.intro" />
+<header class="ca-tool-head">
+  <h1>{{ p.pregunta }}</h1>
+  <p class="ca-muted">{{ p.intro }}</p>
+</header>
 @if (data.error()) {
 <ca-notice kind="aviso"><p>No se pudieron cargar los datos. Comprueba la conexión y recarga la página.</p></ca-notice>
 } @else if (!data.hasValue()) {
 <p role="status">Cargando…</p>
+} @else if (!aFondo()) {
+<ca-vistazo [pilar]="p" [data]="data.value()!" />
+<p class="ca-vista-cambio">
+  <a class="ca-button" [routerLink]="[]" [queryParams]="{ vista: 'fondo' }">Ver a fondo: todos los análisis, datos y fuentes</a>
+</p>
 } @else {
+<p><a [routerLink]="[]" [queryParams]="{}">← Volver al vistazo</a></p>
 <ca-percepcion [pilar]="p.id" />
 <ca-hallazgos [pilar]="p" [data]="data.value()!" />
 <ca-verificaciones [pilar]="p.id" />

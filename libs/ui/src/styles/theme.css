@@ -160,11 +160,15 @@ a.ca-card:hover {
   border-color: var(--ca-accent);
 }
 .ca-button {
+  display: inline-block;
   background: var(--ca-accent);
   color: var(--ca-accent-text);
   border: 0;
   border-radius: 8px;
   padding: 0.6rem 1rem;
+  line-height: 1.35;
+  text-decoration: none;
+  font-weight: 600;
   cursor: pointer;
 }
 .ca-button.secondary {
@@ -956,4 +960,19 @@ a.ca-card.ca-pillar,
 .ca-opciones .ca-muted {
   margin: 0;
   font-size: 0.92rem;
+}
+
+/* Observatorio: vistazo de un pilar. */
+.ca-vistazo h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+}
+.ca-vistazo ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.55rem;
+}
+.ca-vista-cambio {
+  margin: 1.2rem 0;
 }

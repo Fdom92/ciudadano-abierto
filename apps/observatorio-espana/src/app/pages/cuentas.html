@@ -1,11 +1,17 @@
-<ca-page-header
-  eyebrow="Dinero público"
-  title="¿De dónde sale y a dónde va el dinero público?"
-  intro="Impuestos, gasto por funciones y deuda; el detalle de contratos, subvenciones y altos cargos queda más abajo, con sus fuentes."
-/>
+<header class="ca-tool-head">
+  <h1>¿De dónde sale y a dónde va el dinero público?</h1>
+  <p class="ca-muted">Impuestos, gasto por funciones y deuda; el detalle de contratos, subvenciones y altos cargos queda más abajo, con sus fuentes.</p>
+</header>
 @if (data.error()) {
 <ca-notice kind="aviso"><p>No se pudieron cargar los datos.</p></ca-notice>
-} @else if (cuentas(); as c) { @if (pilarDef(); as p) {
+} @else if (cuentas(); as c) { @if (!aFondo()) { @if (pilarDef(); as p) {
+<ca-vistazo [pilar]="p" [data]="data.value()!" />
+}
+<p class="ca-vista-cambio">
+  <a class="ca-button" [routerLink]="[]" [queryParams]="{ vista: 'fondo' }">Ver a fondo: impuestos, gasto, deuda, contratos y fuentes</a>
+</p>
+} @else { @if (pilarDef(); as p) {
+<p><a [routerLink]="[]" [queryParams]="{}">← Volver al vistazo</a></p>
 <ca-percepcion [pilar]="p.id" />
 <ca-hallazgos [pilar]="p" [data]="data.value()!" />
 <ca-verificaciones [pilar]="p.id" />
@@ -183,6 +189,6 @@
   </details>
   }
 </section>
-} @else {
+} } @else {
 <p role="status">Cargando cuentas públicas…</p>
 }

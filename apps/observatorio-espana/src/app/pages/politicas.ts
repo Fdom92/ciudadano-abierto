@@ -1,23 +1,26 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ObsQuestions } from '../core/questions';
-import { CaBarChart, CaCheckbox, CaNotice, CaPageHeader, CaSelect, Option } from '@ca/ui';
+import { CaBarChart, CaCheckbox, CaNotice, CaSelect, Option } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
 import { COMPROMISOS_POR_GOBIERNO, corte, GOBIERNOS, ventana } from '../core/gobiernos';
 import { statusClass } from '../core/refs';
 import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
-import { HallazgosView } from '../core/hallazgos-view';
+import { HallazgosView, VistazoView } from '../core/hallazgos-view';
 import { VerificacionesView } from '../core/verificaciones-view';
 import { PercepcionView } from '../core/percepcion-view';
 
 @Component({
   selector: 'ca-politicas',
-  imports: [CaBarChart, ObsQuestions, CaPageHeader, CaNotice, CaSelect, CaCheckbox, RouterLink, HallazgosView, VerificacionesView, PercepcionView],
+  imports: [VistazoView, CaBarChart, ObsQuestions, CaNotice, CaSelect, CaCheckbox, RouterLink, HallazgosView, VerificacionesView, PercepcionView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './politicas.html',
 })
 export class PoliticasPage {
+  /** `?vista=fondo` muestra todo; sin él, el vistazo de una pantalla. */
+  readonly vista = input<string>();
+  protected readonly aFondo = computed(() => this.vista() === 'fondo');
   readonly gobierno = input<string>();
   private readonly router = inject(Router);
   protected readonly data = useData();

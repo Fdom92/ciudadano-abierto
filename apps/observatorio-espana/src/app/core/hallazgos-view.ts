@@ -173,3 +173,44 @@ export class HallazgosView {
     setTimeout(() => document.getElementById('hallazgo-' + (i + 1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
 }
+
+/**
+ * Vistazo de un pilar (una pantalla): las cuatro lecturas más relevantes en una frase, con su mejora o empeora, y la
+ * principal con su gráfica. El resto está en «A fondo» (docs/ROADMAP.md, Observatorio en dos niveles).
+ */
+@Component({
+  selector: 'ca-vistazo',
+  imports: [HallazgoCard],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @let s = seleccion();
+    <section class="ca-card ca-resumen ca-vistazo" aria-label="De un vistazo">
+      <h2>De un vistazo</h2>
+      <ul>
+        @for (h of s.destacados.slice(0, 4); track h.id) {
+          <li>
+            <span>{{ frase(h) }}</span>
+            @if (h.sentido !== 'neutro') {
+              {{ ' '
+              }}<span class="ca-tag" [class.ok]="h.sentido === 'mejora'" [class.warn]="h.sentido === 'empeora'">{{
+                h.sentido === 'mejora' ? 'Mejora' : 'Empeora'
+              }}</span>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+    @if (s.destacados[0]; as h) {
+      <ca-hallazgo [hallazgo]="h" [posicion]="1" />
+    }
+  `,
+})
+export class VistazoView {
+  readonly pilar = input.required<Pilar>();
+  readonly data = input.required<ObservatorioData>();
+  protected readonly seleccion = computed(() => seleccionar(candidatos(this.pilar(), this.data())));
+  protected frase(h: Hallazgo): string {
+    const r = h.analisis?.result;
+    return r ? `${r.headline.value} ${r.headline.label}` : h.titulo;
+  }
+}

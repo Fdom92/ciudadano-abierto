@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, resource, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { per100 } from '@ca/analysis';
-import { CaBarChart, CaLineChart, CaNotice, CaPageHeader, CaSelect, CaSources, Option } from '@ca/ui';
+import { CaBarChart, CaLineChart, CaNotice, CaSelect, CaSources, Option } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
 import { DATOS_ANALISIS } from '@ca/observatorio';
-import { HallazgosView } from '../core/hallazgos-view';
+import { HallazgosView, VistazoView } from '../core/hallazgos-view';
 import { VerificacionesView } from '../core/verificaciones-view';
 import { PercepcionView } from '../core/percepcion-view';
 import { ObservatorioStore, Serie, ultimoIndice } from '../core/data';
@@ -56,7 +57,8 @@ export function escalarGasto(
 @Component({
   selector: 'ca-cuentas',
   imports: [
-    CaPageHeader,
+    VistazoView,
+    RouterLink,
     CaNotice,
     CaBarChart,
     CaLineChart,
@@ -72,6 +74,9 @@ export function escalarGasto(
   templateUrl: './cuentas.html',
 })
 export class CuentasPage {
+  /** `?vista=fondo` muestra todo; sin él, el vistazo de una pantalla. */
+  readonly vista = input<string>();
+  protected readonly aFondo = computed(() => this.vista() === 'fondo');
   /** Desde el buscador: `?partida=GF07` o `?detalle=contratos`. */
   readonly partida = input<string>();
   readonly detalle = input<string>();
