@@ -132,7 +132,7 @@ Clases de fuente: **oficial** (organismo productor), **secundaria** (recopilaci�
 | `paro-municipal.json` | Paro registrado por municipio (octubre) | SEPE |
 | `contrastes.json` | Análisis de contraste por tema y catálogo de fuentes citadas | Editorial, con fuentes enlazadas |
 | `auditoria.json` | Verificaciones del debate del 26-N | Editorial, con fuentes enlazadas |
-| `verificaciones.json` | Titulares y enlaces de verificaciones recientes por pilar (no se copia su contenido) | Newtral (feeds RSS por etiqueta), `scripts/data/actualizar-verificaciones.py` |
+| `verificaciones.json` | Titulares y enlaces de verificaciones y evaluaciones recientes por pilar (no se copia su contenido) | Newtral y EFE Verifica (feeds RSS), AIReF (listados de informes, opiniones y estudios), `scripts/data/actualizar-verificaciones.py` |
 | `compromisos.json` | Promesas y pactos con hitos documentados | Editorial, con documentos enlazados |
 | `programas.json` | Propuestas seleccionadas de los programas del 29-N | Programas de las candidaturas |
 | `paginas.json` | Índice de palabras por página de los programas | Programas de las candidaturas (PDF) |
