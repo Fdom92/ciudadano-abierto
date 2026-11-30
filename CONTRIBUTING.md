@@ -19,7 +19,6 @@ npx nx serve observatorio-espana     # o cualquier otra app de apps/
 ```bash
 npm run format                                           # formato (Prettier, 160 columnas)
 npx nx run-many -t test build lint typecheck             # tests, compilación y lint de todo
-node legacy/observatorio-v10/scripts/test-search.mjs     # 27 consultas del buscador original
 python -m unittest discover -s scripts/data -p 'test_*.py'
 ```
 Commits pequeños: el repositorio debe compilar después de cada uno.

@@ -1,4 +1,4 @@
-// Utilidades mínimas de legacy/observatorio-v10/web/interfaz.js que necesita el buscador, sin dependencias del DOM.
+// Utilidades mínimas de la V10 original (historial de git), web/interfaz.js que necesita el buscador, sin dependencias del DOM.
 export const safe = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 export const fold = (value) => String(value ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 export const num = (value, digits = 2) => (Number.isFinite(value) ? value.toLocaleString('es-ES', { maximumFractionDigits: digits, useGrouping: 'always' }) : 'Sin dato');

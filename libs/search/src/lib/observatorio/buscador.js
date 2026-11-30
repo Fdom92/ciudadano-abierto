@@ -1,4 +1,4 @@
-// Portado sin cambios de lógica desde legacy/observatorio-v10/web/buscador.js (V10). Tipos en buscador.d.ts.
+// Portado sin cambios de lógica desde la V10 original (historial de git), web/buscador.js (V10). Tipos en buscador.d.ts.
 /* eslint-disable */
 import {fold,safe,num,link,route,readJson} from './interfaz.js';
 import {semanticIntent,expandQuery} from './intenciones.js';

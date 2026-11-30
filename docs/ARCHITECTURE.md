@@ -8,7 +8,6 @@ apps/      portal y 15 herramientas (Angular; no dependen entre sí) y mcp (serv
 libs/      código compartido (@ca/*)
 data/      conjuntos de datos JSON compartidos
 scripts/   build-pages.mjs, serve-pages.mjs y scripts/data/ (actualización de datos)
-legacy/    Observatorio España V10, solo como referencia (excluido de Nx y ESLint)
 docs/      especificación, estado, parámetros verificados y documentación
 ```
 
@@ -37,4 +36,4 @@ docs/      especificación, estado, parámetros verificados y documentación
 respuestas que la web a asistentes compatibles con MCP. Se empaqueta con esbuild en un único fichero (`dist/apps/mcp/main.mjs`).
 
 ## Calidad
-`npx nx run-many -t test build lint typecheck` y `node legacy/observatorio-v10/scripts/test-search.mjs` (27 consultas) en cada cambio (workflow «Comprobación»).
+`npx nx run-many -t test build lint typecheck` (incluidas las 27 consultas del buscador de la V10, en `libs/search`) en cada cambio (workflow «Comprobación»).

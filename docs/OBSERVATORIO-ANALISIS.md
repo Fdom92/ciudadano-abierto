@@ -7,7 +7,7 @@ preguntas concretas, sin orientar políticamente.
 ## 1. Requisitos
 
 ### Estructura
-- Se conservan las cinco secciones de la v10 (`legacy/observatorio-v10/web/interfaz.js`, `titles`):
+- Se conservan las cinco secciones de la v10 (`la V10 original (historial de git), web/interfaz.js`, `titles`):
   Situación de España (`inicio`), Dinero público (`cuentas`), Gestión de gobiernos (`politicas`), Elecciones (`electoral`), Territorios (`territorios`).
 - **Situación de España** pasa a tener como contenido principal los análisis, agrupados por temática: primero los más relevantes de cada
   categoría y, a continuación, la opción de desplegar los demás.

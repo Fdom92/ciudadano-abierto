@@ -1,4 +1,4 @@
-// Portado sin cambios desde legacy/observatorio-v10/web/intenciones.js (V10).
+// Portado sin cambios desde la V10 original (historial de git), web/intenciones.js (V10).
 /* eslint-disable */
 // Local, deterministic semantic retrieval: phrases describe concepts, not answers.
 const intents = [

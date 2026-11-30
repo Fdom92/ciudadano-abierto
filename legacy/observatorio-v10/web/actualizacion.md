@@ -1,5 +1,0 @@
-Edición pública de consulta y actualización de series
-
-La edición pública sirve la captura incluida en el código o la última consulta válida almacenada. Las únicas consultas de actualización admitidas son las de las series del catálogo; el servidor obtiene directamente los datos de Eurostat, valida sus dimensiones y conserva una copia durante al menos 24 horas antes de volver a consultar. No acepta cargas de datos, URLs arbitrarias ni escrituras de visitantes.
-
-Procedimiento desatendido: 1. Leer GET /api/catalogo. 2. Consultar GET /api/serie/{id}?actual=1 para cada identificador del catálogo, con concurrencia máxima de tres; comprobar live, persisted, checked y último periodo. 3. Leer GET /datos/historico.json y comprobar que las series consultadas conservan la misma fecha y último valor. Si existe una incidencia, conservar el dato anterior y registrar el identificador, el periodo y el motivo; no estimar cifras. Las fichas editoriales, las fuentes no automatizadas y los cambios de metodología requieren revisión humana y nueva publicación.
