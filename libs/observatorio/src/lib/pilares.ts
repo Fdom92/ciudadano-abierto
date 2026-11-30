@@ -114,16 +114,7 @@ export const PILARES: Pilar[] = [
     pregunta: '¿Están aseguradas las pensiones?',
     intro: 'Lo que se ingresa por cotizaciones, lo que se gasta en pensiones y lo que proyectan las instituciones.',
     analisis: ['pensiones-salarios', 'cotizaciones-pensiones'],
-    series: [
-      'pension-media-jubilacion',
-      'pension-media',
-      'numero-pensiones',
-      'ss-cobertura',
-      'ss-cotizaciones',
-      'ss-contributivas',
-      'gasto-vejez',
-      'deuda-pib',
-    ],
+    series: ['pension-media-jubilacion', 'pension-media', 'numero-pensiones', 'ss-cobertura', 'ss-cotizaciones', 'ss-contributivas', 'gasto-vejez'],
     temas: ['Pensiones'],
   },
   {

@@ -74,37 +74,41 @@ export const ANALYSES: AnalysisDefinition<D>[] = [
 /** Ficheros de `data/` que necesitan los análisis, además de los básicos. */
 export const DATOS_ANALISIS = [...new Set(ANALYSES.flatMap((a) => a.datasets))];
 
+/** Series que usa cada análisis (para citar sus fuentes y no repetirlas como hallazgos sueltos). */
+export const SERIES_DE_ANALISIS: Record<string, string[]> = {
+  'vivienda-renta': ['precio-vivienda', 'ecv-renta-hogar', 'bde-anos-renta'],
+  'cotizaciones-pensiones': ['ss-cotizaciones', 'ss-contributivas'],
+  'salarios-inflacion': ['sueldo-mediano', 'mediana-real', 'inflacion-armonizada'],
+  'ocupacion-horas': ['ocupacion-trimestral', 'horas-efectivas'],
+  'paro-europa': ['paro-anual', 'paro-trimestral', 'paro-joven'],
+  'educacion-europa': ['abandono-educativo'],
+  'sanidad-resultados': ['gasto-sanidad', 'espera-medica', 'consulta-no-atendida'],
+  'salario-medio-mediano': ['sueldo-medio', 'sueldo-mediano'],
+  'coste-vida': ['sueldo-mediano', 'inflacion-armonizada', 'precios-alimentos', 'precios-energia', 'alquileres-ipca'],
+  'temporalidad-parcialidad': ['temporalidad-asalariada', 'parcialidad-involuntaria', 'temporalidad'],
+  'fijos-discontinuos': ['fd-actividad'],
+  'vivienda-protegida': ['viv-protegidas-fin'],
+  'poblacion-vivienda': ['poblacion-residente', 'viv-terminadas'],
+  'crecimiento-poblacion': ['nacimientos', 'poblacion-residente', 'inmigracion', 'emigracion'],
+  'poblacion-servicios': ['poblacion-residente', 'camas-hospitalarias', 'inflacion-armonizada'],
+  'gasto-real-habitante': ['poblacion-residente', 'inflacion-armonizada'],
+  'deuda-intereses': ['deuda-pib'],
+  'recaudacion-impuestos': ['presion-fiscal'],
+  'hogares-viviendas': ['hogares', 'viv-terminadas'],
+  'pensiones-salarios': ['pension-media-jubilacion', 'sueldo-medio', 'inflacion-armonizada'],
+  'productividad-salarios': ['productividad-hora', 'remuneracion-hora', 'inflacion-armonizada'],
+  'ahorro-hogares': ['tasa-ahorro-hogares'],
+  emancipacion: ['edad-emancipacion'],
+  'pobreza-transferencias': ['pobreza-antes-transferencias', 'pobreza-despues-transferencias', 'pobreza-infantil'],
+  'recaudacion-servicios': ['presion-fiscal', 'gasto-publico', 'inflacion-armonizada', 'espera-medica', 'abandono-educativo'],
+  'corrupcion-percepcion': ['percepcion-corrupcion'],
+};
+
 /** Fuentes de un análisis: las declaradas más las de las series que usa. */
 export function sourcesFor(a: AnalysisDefinition<D>, d: D): { label: string; url: string }[] {
-  const ids: Record<string, string[]> = {
-    'vivienda-renta': ['precio-vivienda', 'ecv-renta-hogar', 'bde-anos-renta'],
-    'cotizaciones-pensiones': ['ss-cotizaciones', 'ss-contributivas'],
-    'salarios-inflacion': ['sueldo-mediano', 'mediana-real', 'inflacion-armonizada'],
-    'ocupacion-horas': ['ocupacion-trimestral', 'horas-efectivas'],
-    'paro-europa': ['paro-anual', 'paro-trimestral', 'paro-joven'],
-    'educacion-europa': ['abandono-educativo'],
-    'sanidad-resultados': ['gasto-sanidad', 'espera-medica', 'consulta-no-atendida'],
-    'salario-medio-mediano': ['sueldo-medio', 'sueldo-mediano'],
-    'coste-vida': ['sueldo-mediano', 'inflacion-armonizada', 'precios-alimentos', 'precios-energia', 'alquileres-ipca'],
-    'temporalidad-parcialidad': ['temporalidad-asalariada', 'parcialidad-involuntaria', 'temporalidad'],
-    'fijos-discontinuos': ['fd-actividad'],
-    'vivienda-protegida': ['viv-protegidas-fin'],
-    'poblacion-vivienda': ['poblacion-residente', 'viv-terminadas'],
-    'crecimiento-poblacion': ['nacimientos', 'poblacion-residente', 'inmigracion', 'emigracion'],
-    'poblacion-servicios': ['poblacion-residente', 'camas-hospitalarias', 'inflacion-armonizada'],
-    'gasto-real-habitante': ['poblacion-residente', 'inflacion-armonizada'],
-    'deuda-intereses': ['deuda-pib'],
-    'recaudacion-impuestos': ['presion-fiscal'],
-    'hogares-viviendas': ['hogares', 'viv-terminadas'],
-    'pensiones-salarios': ['pension-media-jubilacion', 'sueldo-medio', 'inflacion-armonizada'],
-    'productividad-salarios': ['productividad-hora', 'remuneracion-hora', 'inflacion-armonizada'],
-    'ahorro-hogares': ['tasa-ahorro-hogares'],
-    emancipacion: ['edad-emancipacion'],
-    'pobreza-transferencias': ['pobreza-antes-transferencias', 'pobreza-despues-transferencias', 'pobreza-infantil'],
-    'recaudacion-servicios': ['presion-fiscal', 'gasto-publico', 'inflacion-armonizada', 'espera-medica', 'abandono-educativo'],
-    'corrupcion-percepcion': ['percepcion-corrupcion'],
-  };
   const extra = a.id === 'presupuesto-ejecucion' ? fuentesEjecucion(d) : [];
   const seen = new Set<string>();
-  return [...a.sources, ...extra, ...(ids[a.id] ?? []).flatMap((id) => ref(serie(d, id)))].filter((s) => !seen.has(s.label) && !!seen.add(s.label));
+  return [...a.sources, ...extra, ...(SERIES_DE_ANALISIS[a.id] ?? []).flatMap((id) => ref(serie(d, id)))].filter(
+    (s) => !seen.has(s.label) && !!seen.add(s.label),
+  );
 }
