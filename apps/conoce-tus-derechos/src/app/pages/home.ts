@@ -19,22 +19,26 @@ import { DERECHOS } from './derechos';
 
     <p class="ca-muted" aria-live="polite">{{ lista().length }} {{ lista().length === 1 ? 'respuesta' : 'respuestas' }}</p>
     @for (tema of temas(); track tema) {
-      <h2>{{ tema }}</h2>
-      @for (d of porTema(tema); track d.id) {
-        <article class="ca-card ca-derecho">
-          <h3>{{ d.pregunta }}</h3>
-          <p class="ca-derecho-corta">{{ d.respuesta[0] }}</p>
-          <details>
-            <summary>Detalle y artículo</summary>
-            @for (p of d.respuesta.slice(1); track $index) {
-              <p>{{ p }}</p>
-            }
-            <p class="ca-muted">
-              <a [href]="d.url" target="_blank" rel="noopener">{{ d.norma }}, {{ d.articulo }}</a>
-            </p>
-          </details>
-        </article>
-      }
+      <details class="ca-tema" [open]="q().trim().length > 1">
+        <summary>
+          <span class="ca-tema-nombre">{{ tema }}</span> <span class="ca-muted">{{ porTema(tema).length }}</span>
+        </summary>
+        @for (d of porTema(tema); track d.id) {
+          <article class="ca-card ca-derecho">
+            <h3>{{ d.pregunta }}</h3>
+            <p class="ca-derecho-corta">{{ d.respuesta[0] }}</p>
+            <details>
+              <summary>Detalle y artículo</summary>
+              @for (p of d.respuesta.slice(1); track $index) {
+                <p>{{ p }}</p>
+              }
+              <p class="ca-muted">
+                <a [href]="d.url" target="_blank" rel="noopener">{{ d.norma }}, {{ d.articulo }}</a>
+              </p>
+            </details>
+          </article>
+        }
+      </details>
     }
     <p class="ca-tool-nota">
       Información general, no asesoramiento jurídico: tu convenio o tu contrato pueden mejorar estos mínimos. Ante un caso concreto, un sindicato, una asesoría

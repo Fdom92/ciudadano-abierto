@@ -920,3 +920,19 @@ a.ca-card.ca-pillar,
   font-weight: 650;
   padding: 0 0.3rem;
 }
+.ca-tema {
+  border-top: 1px solid var(--ca-border);
+  padding: 0.3rem 0;
+}
+.ca-tema > summary {
+  cursor: pointer;
+  padding: 0.7rem 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+.ca-tema-nombre {
+  margin-right: 0.4rem;
+}
+.ca-tema[open] > summary {
+  margin-bottom: 0.4rem;
+}
