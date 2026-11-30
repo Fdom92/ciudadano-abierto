@@ -30,6 +30,7 @@ import { productividadSalarios } from './productividad-salarios';
 import { ahorroHogares } from './ahorro-hogares';
 import { emancipacion } from './emancipacion';
 import { pobrezaTransferencias } from './pobreza-transferencias';
+import { portalesOficiales } from './portales-oficiales';
 import { PENDIENTES } from './pendientes';
 
 /**
@@ -68,6 +69,7 @@ export const ANALYSES: AnalysisDefinition<D>[] = [
   ahorroHogares,
   emancipacion,
   pobrezaTransferencias,
+  portalesOficiales,
   ...PENDIENTES,
 ];
 
@@ -95,6 +97,7 @@ export const SERIES_DE_ANALISIS: Record<string, string[]> = {
   'deuda-intereses': ['deuda-pib'],
   'recaudacion-impuestos': ['presion-fiscal'],
   'hogares-viviendas': ['hogares', 'viv-terminadas'],
+  'portales-oficiales': ['fotocasa-venta', 'fotocasa-alquiler', 'ipv-nacional', 'ine-ipva-tasa', 'alquileres-ipca'],
   'pensiones-salarios': ['pension-media-jubilacion', 'sueldo-medio', 'inflacion-armonizada'],
   'productividad-salarios': ['productividad-hora', 'remuneracion-hora', 'inflacion-armonizada'],
   'ahorro-hogares': ['tasa-ahorro-hogares'],

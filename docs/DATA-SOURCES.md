@@ -100,6 +100,8 @@ Clases de fuente: **oficial** (organismo productor), **secundaria** (recopilaci�
 | Ingresos por cotizaciones sociales (`ss-cotizaciones`) | Pensiones | 2025 | [Serie 2005–2025 · Todo lo que pagas, datos de la Seguridad Social](https://todoloquepagas.com/como-se-usan-tus-impuestos/pensiones/) | secundaria |
 | Gasto en pensiones contributivas (`ss-contributivas`) | Pensiones | 2025 | [Serie 2005–2025 · Todo lo que pagas, datos de la Seguridad Social](https://todoloquepagas.com/como-se-usan-tus-impuestos/pensiones/) | secundaria |
 | Cotizaciones respecto del gasto en pensiones contributivas (`ss-cobertura`) | Pensiones | 2025 | [Serie 2005–2025 · Todo lo que pagas, datos de la Seguridad Social](https://todoloquepagas.com/como-se-usan-tus-impuestos/pensiones/) | secundaria |
+| Precio medio de oferta de vivienda en venta (Fotocasa) (`fotocasa-venta`) | Vivienda | 2026-11 | [Fotocasa · precio medio de la vivienda en España](https://www.fotocasa.es/es/indice-precio-vivienda/) | oficial |
+| Precio medio de oferta de vivienda en alquiler (Fotocasa) (`fotocasa-alquiler`) | Vivienda | 2026-11 | [Fotocasa · precio medio de la vivienda en España](https://www.fotocasa.es/es/indice-precio-vivienda/) | oficial |
 
 ## `calidad.json`
 
