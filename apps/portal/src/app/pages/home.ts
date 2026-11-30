@@ -52,13 +52,7 @@ class Herramienta {
       </p>
       <label class="pt-buscar">
         <span>¿Qué necesitas resolver?</span>
-        <input
-          type="search"
-          autocomplete="off"
-          placeholder="Ej.: mi sueldo neto, renovar el DNI"
-          [value]="q()"
-          (input)="q.set($any($event.target).value)"
-        />
+        <input type="search" autocomplete="off" placeholder="Ej.: mi sueldo neto, renovar el DNI" [value]="q()" (input)="q.set($any($event.target).value)" />
       </label>
     </header>
 

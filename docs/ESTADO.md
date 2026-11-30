@@ -10,7 +10,7 @@
   avisos, cifras con clase de valor, fuentes, campos de formulario, gráficas de líneas y barras accesibles y exportables como PNG),
   `search` (catálogo de 15 herramientas, buscador tolerante y buscador de la V10 portado con sus 27 consultas como tests),
   `analysis` (motor declarativo: índice base 100, tasas encadenadas, reparto por cada 100, validación de rigor).
-- **Portal**: presentación, buscador, catálogo por categorías con versión y estado, acerca, privacidad, principios y borrado de datos.
+- **Portal**: buscador como primer elemento, catálogo visual (icono del color de su categoría, nombre y frase), acerca, privacidad, principios y borrado de datos.
 - **Apps con cálculo funcional**: Mi Nómina (y comparación), Mi Hipoteca (amortización anticipada y comparación),
   Mi Poder Adquisitivo (serie de Eurostat), Mi Jubilación, Mi Autónomo, Mi Energía, Mi Factura (y comparación),
   Aprende Finanzas (interés compuesto, fondo de emergencia, endeudamiento), Hogar Preparado (agua, kit verificado, revisión, plan familiar),
@@ -56,6 +56,15 @@
 - Cotizaciones 2026, SMI y RETA leídos en el BOE y marcados `fuente-leida`.
 - 30 análisis publicados; uno pendiente (`irpf-salario-real`).
 - Ayudas a mi Alcance con cuatro ayudas verificadas; Trámites Fácil con cuatro guías verificadas. Cifra principal, método y fuentes en las calculadoras (`docs/EVALUACION-HERRAMIENTAS.md`).
+
+## Hecho también (30/11/2026, primera versión de todas las herramientas)
+- Conoce tus Derechos: 17 respuestas leídas en el BOE (Estatuto de los Trabajadores, LAU y Ley de Consumidores).
+- Ayudas a mi Alcance: cuestionario y cuatro ayudas (IMV, Complemento de Ayuda para la Infancia, nacimiento y cuidado, paro contributivo).
+- Trámites Fácil: cuatro guías (DNI, Cl@ve, vida laboral, certificado FNMT) con su propia dirección.
+- Mi Autónomo: explica la cuota reducida de inicio (art. 38 ter LETA); su cuantía de 2026 no está publicada y no se muestra.
+- Observatorio Municipal: renta y deuda por habitante frente a la provincia y España.
+- Observatorio España: cuatro hallazgos a la vista y el resto plegado, «mejora/empeora» con su porqué en los análisis, glosario.
+- Accesibilidad (axe-core, WCAG 2.1 AA, 23 páginas en claro y oscuro): sin errores; foco visible, contraste ≥ 4,5:1, sin desbordes a 320 px.
 
 ## Para publicar la 0.1 (lo hace la persona responsable)
 Ver la lista de comprobación de `docs/DEPLOYMENT.md`, sección «Publicar una versión».
