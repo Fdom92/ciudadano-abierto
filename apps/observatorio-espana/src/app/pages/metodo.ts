@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { DATASETS } from '@ca/data-access';
 import { RouterLink } from '@angular/router';
 import { CaPageHeader } from '@ca/ui';
-import { SourceMap } from '../core/refs';
+import * as modelo from '../core/modelos';
 import { useData } from '../core/use-data';
 import { formatDate } from '@ca/utilities';
 
@@ -65,20 +65,20 @@ export class MetodoPage {
   protected readonly data = useData();
   /** Todos los ficheros publicados en `datos/`. */
   protected readonly ficheros = ['historico', 'vivienda', 'calidad', 'contrastes', 'auditoria', 'programas', 'compromisos', 'localizadores', 'podcast', 'territorios', 'renta-municipal', 'deuda-municipal', 'paro-municipal', 'indicadores-madrid', 'mapa-provincias', 'cuentas', 'detalle-gasto', 'paginas'];
-  protected readonly inventario = computed(() => Object.values((this.data.value()?.['contrastes']?.sources as SourceMap | undefined) ?? {}));
+  protected readonly inventario = computed(() => Object.values(modelo.fuentesContraste(this.data.value())));
   /** Cobertura de cada colección (observatorio.js, `methodology`). */
   protected readonly cobertura = computed(() => {
     const d = this.data.value();
     if (!d) return [];
-    const nAll = (d['all'] as unknown[]).length;
-    const temas = (d['topics'] as string[]).length;
-    const propuestas = (d['programas'].parties as { proposals: unknown[] }[]).reduce((n, p) => n + p.proposals.length, 0);
+    const nAll = modelo.series(d).length;
+    const nTemas = modelo.temas(d).length;
+    const propuestas = modelo.programas(d).reduce((n, p) => n + p.proposals.length, 0);
     return [
       ['Indicadores', `${nAll} series. Cada serie indica periodo, unidad, fuente y fecha.`],
-      ['Contrastes', `${d['contrastes'].files.length} análisis para ${temas} áreas. Comparativas de la OCDE en sanidad, educación y fiscalidad. El acuerdo entre publicaciones puede proceder de una única fuente.`],
-      ['Debate', `${(d['auditoria'] as unknown[]).length} fichas seleccionadas. Queda pendiente la atribución y verificación frase a frase del resto de la grabación.`],
+      ['Contrastes', `${modelo.contrastes(d).length} análisis para ${nTemas} áreas. Comparativas de la OCDE en sanidad, educación y fiscalidad. El acuerdo entre publicaciones puede proceder de una única fuente.`],
+      ['Debate', `${modelo.auditoria(d).length} fichas seleccionadas. Queda pendiente la atribución y verificación frase a frase del resto de la grabación.`],
       ['Programas', `420 páginas indexadas de los cuatro textos. ${propuestas} propuestas con lectura de coste y ejecución. El resto se consulta en su página original.`],
-      ['Compromisos', `${d['compromisos'].records.length} expedientes. Cada resultado indica el alcance formal o material y la evidencia disponible.`],
+      ['Compromisos', `${modelo.compromisos(d).length} expedientes. Cada resultado indica el alcance formal o material y la evidencia disponible.`],
       ['Territorios', 'Censo, renta, deuda municipal y selección de indicadores autonómicos. La auditoría local es parcial.'],
       ['Dinero público', '80 categorías y subcategorías COFOG; prórrogas y ejecución 2025, contratación, subvenciones y retribuciones por puesto. No es un inventario exhaustivo.'],
       ['Análisis interpretativos', 'Diez análisis del MVP: seis publicados con método, limitaciones y contraste entre fuentes; cuatro pendientes de series oficiales.'],

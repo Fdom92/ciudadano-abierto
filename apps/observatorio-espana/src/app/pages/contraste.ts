@@ -5,17 +5,11 @@ import { formatNumber } from '@ca/utilities';
 import { Serie, ultimoIndice } from '../core/data';
 import { OCDE, PRIORIDAD } from '../core/editorial';
 import { ContrastView } from '../core/analysis-view';
-import { SourceMap } from '../core/refs';
+import * as modelo from '../core/modelos';
+import type { Contraste } from '../core/modelos';
 import { useData } from '../core/use-data';
+import { ultimoValor } from '../core/series';
 
-interface Contraste {
-  topic: string;
-  title: string;
-  finding: string;
-  contrast: string;
-  test: string;
-  refs: string[];
-}
 
 @Component({
   selector: 'ca-contraste',
@@ -76,9 +70,9 @@ export class ContrastePage {
   readonly tema = input<string>();
   private readonly router = inject(Router);
   protected readonly data = useData();
-  private readonly todos = computed(() => (this.data.value()?.['contrastes']?.files as Contraste[] | undefined) ?? []);
-  protected readonly revisado = computed(() => (this.data.value()?.['contrastes']?.reviewed as string) ?? '');
-  private readonly listaTemas = computed(() => (this.data.value()?.['topics'] as string[] | undefined) ?? []);
+  private readonly todos = computed(() => modelo.contrastes(this.data.value()));
+  protected readonly revisado = computed(() => modelo.revisionContrastes(this.data.value()));
+  private readonly listaTemas = computed(() => modelo.temas(this.data.value()));
   protected readonly temas = computed<Option<string>[]>(() => this.listaTemas().map((t) => ({ value: t, label: t })));
   /** Como en la V10, «Empleo» si no se indica un tema válido. */
   protected readonly temaActual = computed(() => (this.listaTemas().includes(this.tema() ?? '') ? (this.tema() as string) : 'Empleo'));
@@ -86,7 +80,7 @@ export class ContrastePage {
   protected readonly indicadores = computed(() => {
     const pr = PRIORIDAD[this.temaActual()] ?? [];
     const rank = (s: Serie) => (pr.includes(s.id) ? pr.indexOf(s.id) : pr.length);
-    return ((this.data.value()?.['all'] as Serie[]) ?? []).filter((s) => s.topic === this.temaActual() && ultimoIndice(s.values) >= 0).sort((a, b) => rank(a) - rank(b));
+    return modelo.series(this.data.value()).filter((s) => s.topic === this.temaActual() && ultimoIndice(s.values) >= 0).sort((a, b) => rank(a) - rank(b));
   });
   protected readonly ocde = computed(() => {
     const o = OCDE[this.temaActual()];
@@ -95,16 +89,13 @@ export class ContrastePage {
       : null;
   });
   protected refs = (c: Contraste) => {
-    const map = this.data.value()?.['contrastes']?.sources as SourceMap;
+    const map = modelo.fuentesContraste(this.data.value());
     return (c.refs ?? []).flatMap((id) => {
       const x = map?.[id];
       return x && /^https?:\/\//.test(x[1]) ? [{ label: x[0], url: x[1], origen: x[2] ?? '' }] : [];
     });
   };
-  protected ult(s: Serie): string {
-    const i = ultimoIndice(s.values);
-    return i < 0 ? 'Sin dato' : formatNumber(s.values[i] as number, 2);
-  }
+  protected ult = ultimoValor;
   protected previo(s: Serie): string {
     const i = ultimoIndice(s.values);
     const j = ultimoIndice(s.values.slice(0, i));

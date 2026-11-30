@@ -2,20 +2,11 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, resource, 
 import { CaNotice, CaPageHeader, CaSelect, Option } from '@ca/ui';
 import { fold } from '@ca/utilities';
 import { ObservatorioStore } from '../core/data';
-import { resolveRefs, SourceMap, statusClass } from '../core/refs';
+import { resolveRefs, statusClass } from '../core/refs';
+import * as modelo from '../core/modelos';
+import type { Verificacion } from '../core/modelos';
 import { useData } from '../core/use-data';
 
-interface Verificacion {
-  id: string;
-  party: string;
-  topic: string;
-  minute: string;
-  claim: string;
-  status: string;
-  detail: string;
-  refs: string[];
-  checked: string;
-}
 
 /** Candidaturas del debate y sus portavoces (observatorio.js, `partyNames`). */
 export const CANDIDATOS: Record<string, string> = { PSOE: 'Pedro Sánchez', PP: 'Alberto Núñez Feijóo', Vox: 'Santiago Abascal', 'Frente Amplio': 'Ada Colau' };
@@ -93,8 +84,8 @@ export class DebatePage {
   private readonly store = inject(ObservatorioStore);
   protected readonly data = useData();
   protected readonly candidatos = CANDIDATOS;
-  private readonly todos = computed(() => (this.data.value()?.['auditoria'] as Verificacion[] | undefined) ?? []);
-  private readonly fuentes = computed(() => this.data.value()?.['contrastes']?.sources as SourceMap | undefined);
+  private readonly todos = computed(() => modelo.auditoria(this.data.value()));
+  private readonly fuentes = computed(() => modelo.fuentesContraste(this.data.value()));
   protected readonly debateUrl = computed(() => this.fuentes()?.['debate']?.[1]);
   protected readonly q = signal('');
   protected readonly estado = signal('todas');
@@ -104,7 +95,7 @@ export class DebatePage {
   protected readonly temaActual = computed(() => this.temaSel() ?? this.tema() ?? 'todas');
   protected readonly candidaturas: Option<string>[] = [{ value: 'todas', label: 'Todas' }, ...Object.keys(CANDIDATOS).map((p) => ({ value: p, label: p }))];
   private opts = (vals: string[]): Option<string>[] => [{ value: 'todas', label: 'Todas' }, ...[...new Set(vals)].map((v) => ({ value: v, label: v }))];
-  protected readonly temas = computed(() => this.opts((this.data.value()?.['topics'] as string[]) ?? []));
+  protected readonly temas = computed(() => this.opts(modelo.temas(this.data.value())));
   protected readonly estados = computed(() => this.opts(this.todos().map((v) => v.status)));
   protected readonly lista = computed(() =>
     this.todos().filter(

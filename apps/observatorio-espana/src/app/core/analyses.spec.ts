@@ -1,10 +1,11 @@
+import type { ObservatorioData } from '@ca/search';
 import { validateDefinition } from '@ca/analysis';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ANALYSES, sourcesFor } from './analyses';
 
 const DATA = resolve(__dirname, '../../../../../data');
-const d: Record<string, any> = {};
+const d: ObservatorioData = {};
 for (const n of ['historico', 'vivienda', 'calidad', 'cuentas']) d[n] = JSON.parse(readFileSync(resolve(DATA, n + '.json'), 'utf8'));
 d['all'] = ['historico', 'vivienda', 'calidad'].flatMap((n) => d[n].series);
 

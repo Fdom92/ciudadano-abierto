@@ -3,9 +3,9 @@ import { Router, RouterLink } from '@angular/router';
 import { ObsQuestions } from '../core/questions';
 import { CaBarChart, CaCheckbox, CaNotice, CaPageHeader, CaSelect, Option } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
-import { Serie } from '../core/data';
 import { COMPROMISOS_POR_GOBIERNO, corte, GOBIERNOS, ventana } from '../core/gobiernos';
 import { statusClass } from '../core/refs';
+import * as modelo from '../core/modelos';
 import { useData } from '../core/use-data';
 
 @Component({
@@ -90,9 +90,9 @@ export class PoliticasPage {
   protected readonly cuatro = signal(false);
   protected readonly actual = computed(() => GOBIERNOS.find((g) => g[0] === this.gobierno()) ?? GOBIERNOS[GOBIERNOS.length - 1]);
   protected readonly hasta = computed(() => corte(this.actual()[3], this.actual()[4], this.cuatro()));
-  protected readonly temas = computed<Option<string>[]>(() => ['Todos', ...((this.data.value()?.['topics'] as string[]) ?? [])].map((t) => ({ value: t, label: t })));
+  protected readonly temas = computed<Option<string>[]>(() => ['Todos', ...modelo.temas(this.data.value())].map((t) => ({ value: t, label: t })));
   protected readonly filas = computed(() =>
-    ((this.data.value()?.['all'] as Serie[]) ?? [])
+    modelo.series(this.data.value())
       .filter((s) => this.tema() === 'Todos' || s.topic === this.tema())
       .map((s) => {
         const v = ventana(s.labels, s.values, this.actual()[3], this.hasta());
@@ -101,11 +101,11 @@ export class PoliticasPage {
       }),
   );
   protected readonly compromisos = computed(() => {
-    const rec = (this.data.value()?.['compromisos']?.records ?? []) as { title: string; status: string; topic: string }[];
+    const rec = modelo.compromisos(this.data.value());
     return (COMPROMISOS_POR_GOBIERNO[this.actual()[0]] ?? []).map((i) => rec[i]).filter((r) => r && (this.tema() === 'Todos' || r.topic === this.tema()));
   });
-  protected readonly todasSeries = computed(() => (this.data.value()?.['all'] as Serie[]) ?? []);
-  private readonly registros = computed(() => (this.data.value()?.['compromisos']?.records ?? []) as { status: string }[]);
+  protected readonly todasSeries = computed(() => modelo.series(this.data.value()));
+  private readonly registros = computed(() => modelo.compromisos(this.data.value()));
   protected readonly totalCompromisos = computed(() => this.registros().length);
   protected readonly cumplidos = computed(() => this.registros().filter((r) => r.status === 'Cumplido').length);
   protected readonly porEstado = computed(() => {

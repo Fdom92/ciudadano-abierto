@@ -3,25 +3,9 @@ import { CaCheckbox, CaNotice, CaPageHeader, CaSelect, Option } from '@ca/ui';
 import { fold, formatNumber } from '@ca/utilities';
 import { ObservatorioStore } from '../core/data';
 import { ESCENARIO_CE } from '../core/editorial';
+import * as modelo from '../core/modelos';
 import { useData } from '../core/use-data';
 
-interface Propuesta {
-  topic: string;
-  title: string;
-  reference: string;
-  evidence: string;
-  feasibility: string;
-  cost: string;
-  source?: string;
-}
-interface Programa {
-  party: string;
-  actor: string;
-  url: string;
-  document: string;
-  scope: string;
-  proposals: Propuesta[];
-}
 /** Copias alternativas de los documentos (V10, politicas.js). */
 const ALTERNATE: Record<string, string> = {
   PSOE: 'https://ep01.epimg.net/estaticos/arc/2026/11/elecciones/20261129_01_comparador_programas/documents/programa_psoe_29n.pdf',
@@ -142,7 +126,7 @@ export class ProgramasPage {
   private readonly store = inject(ObservatorioStore);
   protected readonly data = useData();
   protected readonly alternate = ALTERNATE;
-  protected readonly programas = computed(() => (this.data.value()?.['programas']?.parties as Programa[] | undefined) ?? []);
+  protected readonly programas = computed(() => modelo.programas(this.data.value()));
   protected readonly temaSel = signal<string | null>(null);
   protected readonly temaActual = computed(() => this.temaSel() ?? this.tema() ?? 'todos');
   protected readonly ce = ESCENARIO_CE;

@@ -1,21 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { CaNotice, CaPageHeader, CaSelect, Option } from '@ca/ui';
 import { statusClass } from '../core/refs';
+import * as modelo from '../core/modelos';
 import { useData } from '../core/use-data';
 
-interface Compromiso {
-  territory: string;
-  party: string;
-  topic: string;
-  title: string;
-  origin: string;
-  target: string;
-  deadline: string;
-  status: string;
-  milestones: { date: string; text: string; url: string }[];
-  result: string;
-  nextCheck?: string;
-}
 
 @Component({
   selector: 'ca-pactos',
@@ -64,7 +52,7 @@ export class PactosPage {
   protected readonly temaActual = computed(() => this.temaSel() ?? this.tema() ?? 'todos');
   protected readonly temas = computed(() => this.opts(this.todos().map((c) => c.topic), 'Todos los temas'));
   protected readonly data = useData();
-  protected readonly todos = computed(() => (this.data.value()?.['compromisos']?.records as Compromiso[] | undefined) ?? []);
+  protected readonly todos = computed(() => modelo.compromisos(this.data.value()));
   protected readonly territorio = signal('todos');
   protected readonly estado = signal('todos');
   private opts = (vals: string[], todos: string): Option<string>[] => [{ value: 'todos', label: todos }, ...[...new Set(vals)].map((v) => ({ value: v, label: v }))];

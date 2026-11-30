@@ -2,10 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { Router, RouterLink } from '@angular/router';
 import { CaCheckbox, CaLineChart, CaNotice, CaPageHeader, CaSelect, CaSources, Option } from '@ca/ui';
 import { formatDate, formatNumber } from '@ca/utilities';
-import { Serie } from '../core/data';
 import { HITOS } from '../core/editorial';
 import { GOBIERNOS, ventana } from '../core/gobiernos';
-import { SourceMap } from '../core/refs';
+import * as modelo from '../core/modelos';
 import { useData } from '../core/use-data';
 
 const FLAGS: Record<string, string> = { p: 'provisional', e: 'estimación', b: 'ruptura de serie', d: 'definición diferente', u: 'poco fiable' };
@@ -106,7 +105,7 @@ export class DatosPage {
     { value: 'original', label: 'Unidad original' },
     { value: 'indice', label: 'Índice: primer año = 100' },
   ];
-  private readonly all = computed(() => (this.data.value()?.['all'] as Serie[] | undefined) ?? []);
+  private readonly all = computed(() => modelo.series(this.data.value()));
   protected readonly temas = computed<Option<string>[]>(() => [...new Set(this.all().map((s) => s.topic))].sort().map((t) => ({ value: t, label: t })));
   protected readonly actual = computed(() => this.all().find((s) => s.id === this.id()) ?? this.all().find((s) => s.topic === (this.tema() ?? 'Empleo')) ?? this.all()[0]);
   protected readonly opciones = computed<Option<string>[]>(() => this.all().filter((s) => s.topic === this.actual()?.topic).map((s) => ({ value: s.id, label: s.name })));
@@ -168,7 +167,7 @@ export class DatosPage {
     });
   });
   protected readonly cronologia = computed(() => {
-    const c = (this.data.value()?.['contrastes']?.sources as SourceMap | undefined)?.['cron'];
+    const c = modelo.fuentesContraste(this.data.value())?.['cron'];
     return c ? { label: 'Cronología oficial de los gobiernos', url: c[1] } : null;
   });
   protected readonly retrieved = computed(() => (this.data.value()?.['historico']?.retrieved as string) ?? '');

@@ -5,6 +5,7 @@ import { fold, formatNumber } from '@ca/utilities';
 import { ObservatorioStore } from '../core/data';
 import { ObsQuestions } from '../core/questions';
 import { statusClass } from '../core/refs';
+import * as modelo from '../core/modelos';
 import { useData } from '../core/use-data';
 
 interface Territorio {
@@ -21,18 +22,6 @@ interface Medida {
   note: string;
   source: string;
   values: Record<string, Record<string, number>>;
-}
-interface Compromiso {
-  territory: string;
-  party: string;
-  topic: string;
-  title: string;
-  status: string;
-  result: string;
-  origin: string;
-  target: string;
-  deadline: string;
-  milestones: { date: string; text: string; url: string }[];
 }
 interface Coleccion {
   territorios: Territorio[];
@@ -299,7 +288,7 @@ export class TerritoriosPage {
   });
   protected readonly compromisos = computed(() => {
     const nombre = NOMBRES_COMPROMISOS[this.item()?.key ?? ''];
-    return ((this.base.value()?.['compromisos']?.records ?? []) as Compromiso[]).filter((r) => nombre && r.territory === nombre);
+    return modelo.compromisos(this.base.value()).filter((r) => nombre && r.territory === nombre);
   });
   protected readonly sinDato = computed(() => {
     const v = this.ver();

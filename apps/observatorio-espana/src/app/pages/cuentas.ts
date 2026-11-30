@@ -8,14 +8,10 @@ import { ObservatorioStore, Serie, ultimoIndice } from '../core/data';
 import { DINERO, RECAUDACION } from '../core/editorial';
 import { GOBIERNOS } from '../core/gobiernos';
 import { ObsQuestions } from '../core/questions';
+import * as modelo from '../core/modelos';
 import { useData } from '../core/use-data';
 import { CuentasDetalle, DetalleGasto } from './cuentas-detalle';
 
-interface Cuentas {
-  sourceUrl: string;
-  labels: string[];
-  series: { id: string; name: string; values: (number | null)[] }[];
-}
 
 const FINANZAS: [string, string][] = [
   ['presion-fiscal', 'Impuestos y cotizaciones'],
@@ -157,8 +153,8 @@ export class CuentasPage {
     { value: 'habitante', label: 'Por habitante' },
     { value: 'real', label: 'Descontando la inflación' },
   ];
-  protected readonly todas = computed(() => (this.data.value()?.['all'] as Serie[] | undefined) ?? []);
-  protected readonly cuentas = computed(() => this.data.value()?.['cuentas'] as Cuentas | undefined);
+  protected readonly todas = computed(() => modelo.series(this.data.value()));
+  protected readonly cuentas = computed(() => modelo.cuentasPublicas(this.data.value()));
   private readonly tot = computed(() => this.cuentas()?.series.find((s) => s.id === 'TOTAL'));
   private readonly categorias = computed(() => this.cuentas()?.series.filter((s) => /^GF\d{2}$/.test(s.id)) ?? []);
   protected readonly anios = computed<Option<string>[]>(() => {

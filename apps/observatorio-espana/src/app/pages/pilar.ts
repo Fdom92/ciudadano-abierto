@@ -9,17 +9,11 @@ import { Serie, ultimoIndice } from '../core/data';
 import { OCDE, PENSIONES_LARGO_PLAZO } from '../core/editorial';
 import { pilar } from '../core/pilares';
 import { ObsQuestions } from '../core/questions';
-import { SourceMap } from '../core/refs';
+import * as modelo from '../core/modelos';
+import type { Contraste } from '../core/modelos';
 import { useData } from '../core/use-data';
+import { ultimoPeriodo, ultimoValor } from '../core/series';
 
-interface Contraste {
-  topic: string;
-  title: string;
-  finding: string;
-  contrast: string;
-  test: string;
-  refs: string[];
-}
 
 /**
  * Pestaña de un pilar: primero las gráficas clave; después, plegado, el detalle de indicadores,
@@ -110,7 +104,7 @@ export class PilarPage {
   protected readonly data = useData(['cuentas']);
   protected readonly pen = PENSIONES_LARGO_PLAZO;
   protected readonly def = computed(() => pilar(this.pilar()));
-  protected readonly todas = computed(() => (this.data.value()?.['all'] as Serie[] | undefined) ?? []);
+  protected readonly todas = computed(() => modelo.series(this.data.value()));
   private readonly analisis = computed(() => {
     const d = this.data.value();
     const ids = this.def()?.analisis ?? [];
@@ -119,7 +113,7 @@ export class PilarPage {
   protected readonly publicados = computed(() => this.analisis().filter((a) => a.status === 'publicado' && a.result));
   protected readonly pendientes = computed(() => this.analisis().filter((a) => a.status === 'pendiente'));
   protected readonly indicadores = computed(() => (this.def()?.series ?? []).map((id) => this.serie(id)).filter((s): s is Serie => !!s && ultimoIndice(s.values) >= 0));
-  protected readonly contrastes = computed(() => ((this.data.value()?.['contrastes']?.files ?? []) as Contraste[]).filter((c) => this.def()?.temas.includes(c.topic)));
+  protected readonly contrastes = computed(() => modelo.contrastes(this.data.value()).filter((c) => this.def()?.temas.includes(c.topic)));
   protected readonly ocde = computed(() =>
     (this.def()?.temas ?? [])
       .filter((t) => OCDE[t])
@@ -130,19 +124,13 @@ export class PilarPage {
   );
   protected serie = (id: string) => this.todas().find((s) => s.id === id);
   protected refs(c: Contraste) {
-    const map = this.data.value()?.['contrastes']?.sources as SourceMap | undefined;
+    const map = modelo.fuentesContraste(this.data.value());
     return (c.refs ?? []).flatMap((id) => {
       const x = map?.[id];
       return x && /^https?:\/\//.test(x[1]) ? [{ label: x[0], url: x[1], origen: x[2] ?? '' }] : [];
     });
   }
-  protected ult(s: Serie): string {
-    const i = ultimoIndice(s.values);
-    return i < 0 ? 'Sin dato' : formatNumber(s.values[i] as number, 2);
-  }
-  protected periodo(s: Serie): string {
-    const i = ultimoIndice(s.values);
-    return i < 0 ? '' : s.labels[i];
-  }
+  protected ult = ultimoValor;
+  protected periodo = ultimoPeriodo;
   protected n = (v: number) => formatNumber(v, 1);
 }

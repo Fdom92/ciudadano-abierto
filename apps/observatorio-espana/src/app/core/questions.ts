@@ -3,8 +3,9 @@ import { RouterLink } from '@angular/router';
 import { CaSparkCard } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
 import { Bolsillo } from './bolsillo';
-import { ObservatorioStore, Serie, ultimoIndice } from './data';
+import { ObservatorioStore, Serie } from './data';
 import { ENLACES_POR_SECCION, PREGUNTAS, PREGUNTAS_POR_SECCION } from './preguntas';
+import { ultimoPeriodo, ultimoValor } from './series';
 
 interface DetalleGasto {
   execution: { source: string; initial: { source: string; values: number[] } };
@@ -85,13 +86,7 @@ export class ObsQuestions {
     params: () => (this.actual()?.extra && this.actual()?.extra !== 'bolsillo' ? true : undefined),
     loader: () => this.store.load<DetalleGasto>('detalle-gasto'),
   });
-  protected ultimo(s: Serie): string {
-    const i = ultimoIndice(s.values);
-    return i < 0 ? 'Sin dato' : formatNumber(s.values[i] as number, 2);
-  }
-  protected periodo(s: Serie): string {
-    const i = ultimoIndice(s.values);
-    return i < 0 ? '' : s.labels[i];
-  }
+  protected ultimo = ultimoValor;
+  protected periodo = ultimoPeriodo;
   protected n = (v: number) => formatNumber(v, 1);
 }

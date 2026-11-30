@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ESTADO_FRESCURA, EstadoFrescura, frescura } from '@ca/data-access';
 import { CaCheckbox, CaNotice, CaPageHeader } from '@ca/ui';
 import { formatDate } from '@ca/utilities';
-import { Serie } from '../core/data';
+import * as modelo from '../core/modelos';
 import { useData } from '../core/use-data';
 
 const CLASE: Record<EstadoFrescura, string> = { 'al-dia': 'ca-tag ok', revisar: 'ca-tag warn', antigua: 'ca-tag bad', 'sin-dato': 'ca-tag bad' };
@@ -54,7 +54,7 @@ export class EstadoDatosPage {
   protected readonly clase = CLASE;
   protected readonly etiqueta = ESTADO_FRESCURA;
   private readonly todas = computed(() =>
-    ((this.data.value()?.['all'] as Serie[] | undefined) ?? []).map((s) => ({ s, f: frescura(s.labels, s.values) })),
+    (modelo.series(this.data.value())).map((s) => ({ s, f: frescura(s.labels, s.values) })),
   );
   protected readonly resumen = computed(() =>
     (['al-dia', 'revisar', 'antigua', 'sin-dato'] as EstadoFrescura[]).map((estado) => ({ estado, n: this.todas().filter((x) => x.f.estado === estado).length })).filter((r) => r.n > 0),

@@ -4,6 +4,7 @@ import { CaNotice, CaPageHeader } from '@ca/ui';
 import { VALUE_KIND_LABEL, ValueKind } from '@ca/utilities';
 import { ANALYSES } from '../core/analyses';
 import { PILARES } from '../core/pilares';
+import * as modelo from '../core/modelos';
 import { useData } from '../core/use-data';
 
 interface Resumen {
@@ -70,7 +71,7 @@ export class InicioPage {
         if (r) return { ...base, valor: r.headline.value, etiqueta: r.headline.label, kind: r.headline.kind, frase: r.summary };
       }
       if (p.id === 'gobierno') {
-        const rec = (d['compromisos']?.records ?? []) as { status: string }[];
+        const rec = modelo.compromisos(d);
         const cumplidos = rec.filter((r) => r.status === 'Cumplido').length;
         return { ...base, valor: `${cumplidos} de ${rec.length}`, etiqueta: 'compromisos documentados constan como cumplidos (muestra parcial)', kind: 'calculo' as ValueKind, frase: '' };
       }
