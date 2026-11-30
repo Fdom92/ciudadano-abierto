@@ -188,7 +188,7 @@ export const TOOLS: Tool[] = [
     name: 'Ayudas a mi Alcance',
     category: 'derechos',
     version: '0.1.0',
-    status: 'proximamente',
+    status: 'disponible',
     problem: 'Descubrir qué ayudas públicas estatales podrían corresponderte.',
     keywords: [
       'ayudas',

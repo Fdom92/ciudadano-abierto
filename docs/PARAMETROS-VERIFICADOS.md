@@ -1,4 +1,4 @@
-# Parámetros y fuentes verificadas (consulta: 27 de noviembre de 2026; cotizaciones, SMI y RETA: 30 de noviembre de 2026)
+# Parámetros y fuentes verificadas (consulta: 27 de noviembre de 2026; cotizaciones, SMI, RETA, leyes y ayudas: 30 de noviembre de 2026)
 
 ## Leído directamente en la fuente
 - **Retenciones IRPF 2026** — algoritmo AEAT desde el 10/09/2026: `docs/fuentes/aeat-algoritmo-retenciones-2026-desde-10sep.txt`
@@ -46,11 +46,18 @@
   25/11/2026, leída el 30/11/2026): 92 ámbito de contratos a distancia y fuera del establecimiento; 102 desistimiento en 14 días naturales sin
   motivo (30 en visitas a domicilio no solicitadas y excursiones); 104 plazo desde la recepción de los bienes; 107.1 reembolso, incluida la
   entrega ordinaria, en 14 días; 120 falta de conformidad: 3 años en bienes, 2 en contenidos digitales, mínimo pactable de 1 año en segunda mano.
+- **Ingreso Mínimo Vital 2026** (https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/65850d68-8d06-4645-bde7-05374ee42ac7,
+  leído el 30/11/2026): renta garantizada 733,60 €/mes una persona; +30 % por miembro adicional hasta 220 % (953,68; 1.173,76; 1.393,84; 1.613,92 €);
+  monoparental +22 % (1.115,07 € con un menor). Titular ≥23 años (excepciones de 18 a 22); residencia legal y efectiva de 1 año; ingresos al menos 10 €
+  por debajo de la renta garantizada; patrimonio sin vivienda habitual < 26.409,60 € × escala (+0,4 por miembro, máx. 2,6). Cuantía = renta garantizada − ingresos.
+  **Complemento de Ayuda para la Infancia** (misma página): por menor, 115 € (<3 años), 80,50 € (3 a 5), 57,50 € (6 a 17);
+  ingresos < 300 % de la renta garantizada y patrimonio < 150 % del límite.
+- **Nacimiento y cuidado de menor** (https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/6b96a085-4dc0-47af-b2cb-97e00716791e,
+  leído el 30/11/2026): alta; carencia <21 años ninguna; 21–25, 90 días en 7 años o 180 en la vida; ≥26, 180 en 7 años o 360 en la vida; 100 % de la base reguladora.
+- **Prestación contributiva por desempleo** (https://www.sepe.es/HomeSepe/prestaciones-desempleo/prestacion-contributiva/prestacion-contributiva-mas-de-un-anyo.html,
+  leído el 30/11/2026): situación legal de desempleo, inscripción como demandante, ≥360 días cotizados en los 6 años anteriores; 70 % de la base reguladora
+  los primeros 180 días y 60 % después; solicitud en 15 días hábiles. Topes y tabla de duración: no leídos, no se publican.
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
-- **IMV 2026** (seg-social.es): 733,60 €/mes una persona; 953,68 € dos. Titular ≥23 años con excepciones; residencia 1 año; patrimonio < 26.409,60 €.
-  **CAPI**: <3 años 115 €; 3–6, 80,50 €; 6–18, 57,50 €; ingresos < 300 % y patrimonio < 150 % de los límites.
-- **Nacimiento y cuidado** (seg-social.es): 100 % base reguladora; carencia: <21 ninguna; 21–25, 90 días en 7 años o 180 en la vida; ≥26, 180 en 7 años o 360.
-- **Desempleo contributivo** (sepe.es): 360 días cotizados o más.
 - **DNI** (dnielectronico.es, REF_420, 480, 1070): renovar en los últimos 180 días; DNI anterior; foto 32x26 mm; tasa 12 €;
   validez <5 años: 2; 5–29: 5; 30–69: 10; ≥70 más de diez. La cita (citapreviadnie.es) no se pudo leer.
 
