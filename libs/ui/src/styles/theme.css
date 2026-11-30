@@ -5,7 +5,7 @@
   --ca-surface: #ffffff;
   --ca-surface-2: #e6eef5;
   --ca-text: #172536;
-  --ca-muted: #5b6e80;
+  --ca-muted: #55687a;
   --ca-border: #d8e1e9;
   --ca-nav: #12283c;
   --ca-nav-text: #dce7ef;
@@ -102,9 +102,14 @@ textarea {
   padding: 0.55rem 0.65rem;
   max-width: 100%;
 }
+/* Foco: azul del tema sobre el contenido (contraste ≥ 3:1 en claro y oscuro); amarillo de marca sobre la cabecera oscura. */
 :focus-visible {
-  outline: 3px solid var(--ca-brand);
+  outline: 3px solid var(--ca-accent);
   outline-offset: 2px;
+}
+.ca-header :focus-visible,
+.ca-skip:focus-visible {
+  outline-color: var(--ca-brand);
 }
 .ca-skip {
   position: absolute;
@@ -130,7 +135,7 @@ textarea {
 }
 .ca-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 0.9rem;
   margin: 0 0 1.4rem;
 }
@@ -208,8 +213,31 @@ a.ca-card:hover {
 }
 .ca-check {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.6rem;
   align-items: flex-start;
+  padding: 0.15rem 0;
+}
+/* Casillas más grandes que las del navegador (13 px): más fáciles de pulsar en el móvil. */
+.ca-check input,
+input[type='checkbox'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  margin: 0.1rem 0 0;
+  accent-color: var(--ca-accent);
+}
+/* Los campos de formulario muestran siempre el foco (algunos, como las fechas, no activan :focus-visible en el propio campo). */
+input:focus,
+input:focus-within,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--ca-accent);
+  outline-offset: 1px;
+}
+.ca-field input,
+.ca-field select {
+  max-width: 100%;
+  min-width: 0;
 }
 .ca-table {
   border-collapse: collapse;
@@ -639,7 +667,7 @@ details > summary {
 }
 .ca-pillars {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 1rem;
 }
 a.ca-card.ca-pillar,

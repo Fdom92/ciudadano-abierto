@@ -120,7 +120,7 @@ import {
         @if (!otros.hasValue() && !otros.error()) {
           <p role="status">Cargando paro, renta y deuda…</p>
         }
-        <div class="ca-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+        <div class="ca-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))">
           <div class="ca-card">
             <h3>Población</h3>
             <ca-line-chart

@@ -76,8 +76,7 @@ export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string 
                     </tr>
                   }
                   <tr>
-                    <th>Salario neto</th>
-                    <th></th>
+                    <th scope="row" colspan="2">Salario neto</th>
                     <th class="num">{{ eur(r.ok.netoAnual) }}</th>
                     <th class="num">{{ eur(r.ok.netoMensualMedio) }}</th>
                   </tr>

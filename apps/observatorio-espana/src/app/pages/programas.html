@@ -34,7 +34,7 @@
   </fieldset>
 </div>
 <p class="ca-muted">{{ propuestas().length }} propuestas</p>
-<div class="ca-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))">
+<div class="ca-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr))">
   @for (x of propuestas(); track x.party + x.p.title) {
   <article class="ca-card">
     <span class="ca-tag">{{ x.party }}</span> <span class="ca-muted">{{ x.p.topic }} · {{ x.p.reference }}</span>

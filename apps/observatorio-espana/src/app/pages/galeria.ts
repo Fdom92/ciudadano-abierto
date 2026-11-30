@@ -21,7 +21,7 @@ import { useData } from '../core/use-data';
       <ca-select label="Estado" [options]="estados" [(value)]="estado" />
     </div>
     <p class="ca-muted" aria-live="polite">{{ lista().length }} análisis</p>
-    <ul class="ca-grid" style="list-style:none;padding:0;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+    <ul class="ca-grid" style="list-style:none;padding:0;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))">
       @for (a of lista(); track a.id) {
         <li>
           <a class="ca-card" [routerLink]="['/analisis', a.id]" style="height:100%">
