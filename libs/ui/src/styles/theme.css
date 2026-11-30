@@ -905,3 +905,18 @@ a.ca-card.ca-pillar,
   gap: 0.4rem;
   padding-left: 1.3rem;
 }
+
+/* Comparaciones: dos grupos de campos (A y B) uno junto a otro. */
+.ca-par {
+  border: 1px solid var(--ca-border);
+  border-radius: var(--ca-radius);
+  padding: 0.6rem 0.8rem 0.8rem;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.ca-par legend {
+  font-weight: 650;
+  padding: 0 0.3rem;
+}
