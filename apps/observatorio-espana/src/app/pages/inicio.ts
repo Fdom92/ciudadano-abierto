@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CaNotice, CaPageHeader } from '@ca/ui';
+import { CaNotice } from '@ca/ui';
 import { VALUE_KIND_LABEL, ValueKind } from '@ca/utilities';
-import { candidatos, DATOS_ANALISIS, PILARES, Sentido } from '@ca/observatorio';
+import { DATOS_ANALISIS, PILARES, Sentido, vistazo } from '@ca/observatorio';
 import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
+import { ObsSearch } from '../core/search-box';
 import { PercepcionView } from '../core/percepcion-view';
 
 interface Resumen {
@@ -22,14 +23,14 @@ interface Resumen {
 /** Portada: una cifra y una frase por pilar, con acceso directo a cada pestaña. */
 @Component({
   selector: 'ca-inicio',
-  imports: [CaPageHeader, CaNotice, RouterLink, PercepcionView],
+  imports: [ObsSearch, CaNotice, RouterLink, PercepcionView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header
-      eyebrow="Observatorio España"
-      title="España en datos, explicada"
-      intro="Elige lo que te preocupa. Cada pestaña empieza por lo más relevante de sus datos, ya interpretado, y deja el detalle de los indicadores y sus fuentes para quien quiera profundizar."
-    />
+    <header class="ca-tool-head">
+      <h1>España en datos, explicada</h1>
+      <p class="ca-muted">Elige un tema: primero lo más relevante, ya interpretado; el detalle y las fuentes, para quien quiera profundizar.</p>
+    </header>
+    <ca-obs-search />
     @if (data.error()) {
       <ca-notice kind="aviso"><p>No se pudieron cargar los datos. Comprueba la conexión y recarga la página.</p></ca-notice>
     } @else if (!data.hasValue()) {
@@ -82,7 +83,7 @@ export class InicioPage {
       const base = { id: p.id, ruta: p.ruta, nombre: p.nombre, pregunta: p.pregunta };
       if (p.id !== 'gobierno') {
         // El hallazgo más relevante del pilar (el mismo que encabeza su pestaña).
-        const h = candidatos(p, d)[0];
+        const h = vistazo(p, d)[0];
         if (h?.analisis) {
           const r = h.analisis.result;
           return { ...base, valor: r.headline.value, etiqueta: r.headline.label, kind: r.headline.kind, frase: r.summary };

@@ -1,7 +1,7 @@
 import type { ObservatorioData } from '@ca/search';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { candidatos, lecturasSerie, magnitud, seleccionar, SELECCION } from './hallazgos';
+import { candidatos, lecturasSerie, magnitud, seleccionar, SELECCION, vistazo } from './hallazgos';
 import { PILARES } from './pilares';
 import type { Serie } from './serie';
 
@@ -74,5 +74,16 @@ describe('sentido de los análisis', () => {
     expect(salarios?.porQue).toMatch(/ha crecido (más|menos) que/);
     expect(todos.find((h) => h.id === 'cada-100-euros')?.sentido).toBe('neutro');
     for (const h of todos.filter((x) => x.sentido !== 'neutro')) expect(h.porQue).toBeTruthy();
+  });
+});
+
+describe('vistazo', () => {
+  it('encabeza cada pilar con su análisis principal', () => {
+    for (const p of PILARES.filter((x) => x.principal)) {
+      const v = vistazo(p, d, HOY);
+      expect(v[0]?.id).toBe(p.principal);
+      expect(v.length).toBeLessThanOrEqual(4);
+      expect(new Set(v.map((h) => h.id)).size).toBe(v.length);
+    }
   });
 });

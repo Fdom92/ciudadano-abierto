@@ -976,3 +976,13 @@ a.ca-card.ca-pillar,
 .ca-vista-cambio {
   margin: 1.2rem 0;
 }
+.ca-vistazo-grid {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+@media (min-width: 1000px) {
+  .ca-vistazo-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}

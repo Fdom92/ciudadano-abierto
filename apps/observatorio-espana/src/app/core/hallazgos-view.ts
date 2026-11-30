@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { ObservatorioData } from '@ca/search';
-import { candidatos, Hallazgo, Pilar, seleccionar, TipoHallazgo } from '@ca/observatorio';
+import { candidatos, Hallazgo, Pilar, seleccionar, TipoHallazgo, vistazo } from '@ca/observatorio';
 import { CaLineChart } from '@ca/ui';
 import { AnalysisChart, AnalysisHero } from './analysis-view';
 
@@ -183,32 +183,34 @@ export class HallazgosView {
   imports: [HallazgoCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @let s = seleccion();
-    <section class="ca-card ca-resumen ca-vistazo" aria-label="De un vistazo">
-      <h2>De un vistazo</h2>
-      <ul>
-        @for (h of s.destacados.slice(0, 4); track h.id) {
-          <li>
-            <span>{{ frase(h) }}</span>
-            @if (h.sentido !== 'neutro') {
-              {{ ' '
-              }}<span class="ca-tag" [class.ok]="h.sentido === 'mejora'" [class.warn]="h.sentido === 'empeora'">{{
-                h.sentido === 'mejora' ? 'Mejora' : 'Empeora'
-              }}</span>
-            }
-          </li>
-        }
-      </ul>
-    </section>
-    @if (s.destacados[0]; as h) {
-      <ca-hallazgo [hallazgo]="h" [posicion]="1" />
-    }
+    @let v = lecturas();
+    <div class="ca-vistazo-grid">
+      <section class="ca-card ca-resumen ca-vistazo" aria-label="De un vistazo">
+        <h2>De un vistazo</h2>
+        <ul>
+          @for (h of v; track h.id) {
+            <li>
+              <span>{{ frase(h) }}</span>
+              @if (h.sentido !== 'neutro') {
+                {{ ' '
+                }}<span class="ca-tag" [class.ok]="h.sentido === 'mejora'" [class.warn]="h.sentido === 'empeora'">{{
+                  h.sentido === 'mejora' ? 'Mejora' : 'Empeora'
+                }}</span>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+      @if (v[0]; as h) {
+        <ca-hallazgo [hallazgo]="h" [posicion]="1" />
+      }
+    </div>
   `,
 })
 export class VistazoView {
   readonly pilar = input.required<Pilar>();
   readonly data = input.required<ObservatorioData>();
-  protected readonly seleccion = computed(() => seleccionar(candidatos(this.pilar(), this.data())));
+  protected readonly lecturas = computed(() => vistazo(this.pilar(), this.data()));
   protected frase(h: Hallazgo): string {
     const r = h.analisis?.result;
     return r ? `${r.headline.value} ${r.headline.label}` : h.titulo;

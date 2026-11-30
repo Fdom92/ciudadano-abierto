@@ -142,7 +142,8 @@ export const INDICADORES: Record<string, [Mejor, 1 | 2 | 3]> = {
 const IMPACTO_ANALISIS: Record<string, 1 | 2 | 3> = {
   'salarios-inflacion': 3,
   'coste-vida': 3,
-  'bruto-neto': 3,
+  // Simulación del sistema fiscal: explica la nómina, pero no dice cómo evoluciona la situación.
+  'bruto-neto': 2,
   'vivienda-renta': 3,
   'portales-oficiales': 3,
   'hogares-viviendas': 3,
@@ -424,4 +425,12 @@ export function seleccionar(lista: Hallazgo[]): { destacados: Hallazgo[]; otros:
   const sobre = lista.filter((h) => h.puntuacion.total >= SELECCION.umbral).length;
   const n = Math.min(SELECCION.maximo, Math.max(SELECCION.minimo, sobre));
   return { destacados: lista.slice(0, n), otros: lista.slice(n) };
+}
+
+/** Lecturas del vistazo de un pilar: su análisis principal primero (si existe y se puede calcular) y después los destacados por relevancia. */
+export function vistazo(p: Pilar, d: D, hoy = new Date(), n = 4): Hallazgo[] {
+  const lista = candidatos(p, d, hoy);
+  const principal = p.principal ? lista.find((h) => h.id === p.principal) : undefined;
+  const destacados = seleccionar(lista).destacados.filter((h) => h !== principal);
+  return (principal ? [principal, ...destacados] : destacados).slice(0, n);
 }
