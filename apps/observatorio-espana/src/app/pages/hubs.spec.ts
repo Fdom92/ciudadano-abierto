@@ -50,4 +50,3 @@ describe('simulador presupuestario', () => {
     expect(costeCuatroAnios([100, null, 10, 5])).toBe('Sin estimar');
   });
 });
-

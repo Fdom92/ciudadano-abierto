@@ -682,3 +682,13 @@ a.ca-card.ca-pillar,
     order: -1;
   }
 }
+/* Resumen de hallazgos: una línea por interpretación, para ver el estado de un vistazo. */
+.ca-resumen ol {
+  margin: 0;
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 0.55rem;
+}
+.ca-resumen .ca-link {
+  text-align: left;
+}

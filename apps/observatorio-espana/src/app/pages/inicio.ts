@@ -2,8 +2,7 @@ import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CaNotice, CaPageHeader } from '@ca/ui';
 import { VALUE_KIND_LABEL, ValueKind } from '@ca/utilities';
-import { ANALYSES } from '@ca/observatorio';
-import { PILARES } from '@ca/observatorio';
+import { candidatos, DATOS_ANALISIS, PILARES, Sentido } from '@ca/observatorio';
 import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
 
@@ -16,6 +15,7 @@ interface Resumen {
   etiqueta: string;
   kind?: ValueKind;
   frase: string;
+  sentido?: Sentido;
 }
 
 /** Portada: una cifra y una frase por pilar, con acceso directo a cada pestaña. */
@@ -27,7 +27,7 @@ interface Resumen {
     <ca-page-header
       eyebrow="Observatorio España"
       title="España en datos, explicada"
-      intro="Elige lo que te preocupa. Cada pestaña empieza por las gráficas clave y deja el detalle de los indicadores y sus fuentes para quien quiera profundizar."
+      intro="Elige lo que te preocupa. Cada pestaña empieza por lo más relevante de sus datos, ya interpretado, y deja el detalle de los indicadores y sus fuentes para quien quiera profundizar."
     />
     @if (data.error()) {
       <ca-notice kind="aviso"><p>No se pudieron cargar los datos. Comprueba la conexión y recarga la página.</p></ca-notice>
@@ -39,8 +39,17 @@ interface Resumen {
           <a class="ca-card ca-pillar" [routerLink]="r.ruta">
             <span class="ca-eyebrow">{{ r.nombre }}</span>
             <strong class="ca-pillar-q">{{ r.pregunta }}</strong>
-            <span class="ca-pillar-value">{{ r.valor }}</span>
-            <span class="ca-muted">{{ r.etiqueta }}</span>
+            @if (r.valor) {
+              <span class="ca-pillar-value">{{ r.valor }}</span>
+              <span class="ca-muted">{{ r.etiqueta }}</span>
+            } @else {
+              <span>{{ r.etiqueta }}</span>
+            }
+            @if (r.sentido && r.sentido !== 'neutro') {
+              <span class="ca-tag" [class.ok]="r.sentido === 'mejora'" [class.warn]="r.sentido === 'empeora'" style="justify-self:start">{{
+                r.sentido === 'mejora' ? 'Mejora' : 'Empeora'
+              }}</span>
+            }
             @if (r.kind) {
               <span class="ca-tag ca-kind" [class.warn]="r.kind !== 'oficial' && r.kind !== 'calculo'" style="justify-self:start">{{ kindLabel[r.kind] }}</span>
             }
@@ -62,19 +71,22 @@ interface Resumen {
   `,
 })
 export class InicioPage {
-  protected readonly data = useData(['cuentas']);
+  protected readonly data = useData(DATOS_ANALISIS);
   protected readonly kindLabel = VALUE_KIND_LABEL;
   protected readonly resumen = computed<Resumen[]>(() => {
     const d = this.data.value();
     if (!d) return [];
     return PILARES.map((p) => {
       const base = { id: p.id, ruta: p.ruta, nombre: p.nombre, pregunta: p.pregunta };
-      for (const id of p.analisis) {
-        const a = ANALYSES.find((x) => x.id === id);
-        const r = a?.compute?.(d);
-        if (r) return { ...base, valor: r.headline.value, etiqueta: r.headline.label, kind: r.headline.kind, frase: r.summary };
-      }
-      if (p.id === 'gobierno') {
+      if (p.id !== 'gobierno') {
+        // El hallazgo más relevante del pilar (el mismo que encabeza su pestaña).
+        const h = candidatos(p, d)[0];
+        if (h?.analisis) {
+          const r = h.analisis.result;
+          return { ...base, valor: r.headline.value, etiqueta: r.headline.label, kind: r.headline.kind, frase: r.summary };
+        }
+        if (h) return { ...base, valor: '', etiqueta: h.titulo, kind: 'oficial' as ValueKind, frase: '', sentido: h.sentido };
+      } else {
         const rec = modelo.compromisos(d);
         const cumplidos = rec.filter((r) => r.status === 'Cumplido').length;
         return {

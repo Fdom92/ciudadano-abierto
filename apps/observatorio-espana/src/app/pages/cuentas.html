@@ -5,8 +5,8 @@
 />
 @if (data.error()) {
 <ca-notice kind="aviso"><p>No se pudieron cargar los datos.</p></ca-notice>
-} @else if (cuentas(); as c) { @if (analisis(); as a) {
-<ca-analysis-card [id]="a.id" [question]="a.question" category="Dinero público" [result]="a.result" [sources]="a.fuentes" />
+} @else if (cuentas(); as c) { @if (pilarDef(); as p) {
+<ca-hallazgos [pilar]="p" [data]="data.value()!" />
 }
 <section id="ingresos" style="margin-top: 1.2rem">
   <div class="ca-grid">

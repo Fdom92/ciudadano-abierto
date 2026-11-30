@@ -5,11 +5,7 @@
 } @else if (!data.hasValue()) {
 <p role="status">Cargando…</p>
 } @else {
-<div class="ca-stack">
-  @for (a of publicados(); track a.id) {
-  <ca-analysis-card [id]="a.id" [question]="a.question" [category]="p.nombre" [result]="a.result" [sources]="a.fuentes" />
-  }
-</div>
+<ca-hallazgos [pilar]="p" [data]="data.value()!" />
 @for (a of pendientes(); track a.id) {
 <ca-notice kind="estimacion"
   ><p><strong>En preparación: {{ a.question }}</strong> Falta {{ a.dependency }}</p></ca-notice

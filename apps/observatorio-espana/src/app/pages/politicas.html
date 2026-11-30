@@ -28,6 +28,9 @@
     <span class="ca-muted">Cada estado se apoya en documentos fechados.</span><a routerLink="/pactos">Ver los compromisos y sus pruebas →</a>
   </footer>
 </section>
+@if (pilarDef(); as p) {
+<ca-hallazgos [pilar]="p" [data]="data.value()!" />
+}
 <div class="ca-grid" style="margin-top: 1rem">
   <a class="ca-card" routerLink="/programas"
     ><strong>Programas del 29-N</strong>

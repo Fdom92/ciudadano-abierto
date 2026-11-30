@@ -24,6 +24,29 @@ import { formatDate } from '@ca/utilities';
       <li>Los años completos dentro de cada presidencia son una convención para comparar, sin atribución causal automática.</li>
       <li>Se distinguen datos oficiales, cálculos propios, estimaciones, proyecciones y simulaciones.</li>
     </ul>
+    <h2 id="relevancia">Cómo se elige lo más relevante de cada pestaña</h2>
+    <p>
+      Con los datos de cada pestaña se generan todas las interpretaciones posibles: los análisis que cruzan varias fuentes y, para cada indicador, su lectura
+      más destacada (cuánto ha cambiado en cinco años, cómo está frente a la UE-27, si marca un récord o, en las tasas de variación, si está por encima o por
+      debajo de su media). Cada una recibe una puntuación de 0 a 10:
+    </p>
+    <ul>
+      <li>
+        <strong>Impacto (0–3)</strong>: cuánto afecta directamente a las personas (bolsillo, empleo, vivienda o salud puntúan más que las cuentas públicas).
+      </li>
+      <li>
+        <strong>Magnitud (0–3)</strong>: tamaño del cambio o de la diferencia. En porcentajes, 0,8, 2 y 5 puntos; en el resto, un 4, un 10 y un 20 % de
+        diferencia.
+      </li>
+      <li><strong>Cruce de fuentes (0–2)</strong>: cuántas fuentes distintas intervienen.</li>
+      <li><strong>Actualidad (0–2)</strong>: si el último dato está al día.</li>
+    </ul>
+    <p>
+      Se muestran primero las que llegan a 6 puntos, con un mínimo de 4 y un máximo de 8 por pestaña; el resto queda en «Otras interpretaciones». Un indicador
+      que ya forma parte de un análisis no se repite suelto. «Mejora» o «empeora» indican el sentido para el ciudadano (menos paro es mejora; vivienda más cara
+      es empeora); cuando no hay un sentido claro (por ejemplo, el gasto en porcentaje del PIB), se muestra como contexto. Cada tarjeta indica su puntuación y
+      enlaza a la serie o al análisis completo con sus fuentes.
+    </p>
     @if (cobertura().length) {
       <h2>Qué se ha contrastado</h2>
       <div class="ca-scroll">

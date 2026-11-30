@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, resource, 
 import { per100 } from '@ca/analysis';
 import { CaBarChart, CaLineChart, CaNotice, CaPageHeader, CaSelect, CaSources, Option } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
-import { ANALYSES, DATOS_ANALISIS, sourcesFor } from '@ca/observatorio';
-import { AnalysisCard } from '../core/analysis-view';
+import { DATOS_ANALISIS } from '@ca/observatorio';
+import { HallazgosView } from '../core/hallazgos-view';
 import { ObservatorioStore, Serie, ultimoIndice } from '../core/data';
 import { DINERO, RECAUDACION } from '@ca/observatorio';
 import { GOBIERNOS } from '../core/gobiernos';
@@ -53,7 +53,7 @@ export function escalarGasto(
 
 @Component({
   selector: 'ca-cuentas',
-  imports: [CaPageHeader, CaNotice, CaBarChart, CaLineChart, CaSelect, CaSources, ObsQuestions, CuentasDetalle, AnalysisCard],
+  imports: [CaPageHeader, CaNotice, CaBarChart, CaLineChart, CaSelect, CaSources, ObsQuestions, CuentasDetalle, HallazgosView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './cuentas.html',
 })
@@ -144,20 +144,7 @@ export class CuentasPage {
       };
     }),
   );
-  protected readonly analisis = computed(() => {
-    const d = this.data.value();
-    const a = ANALYSES.find((x) => x.id === 'cada-100-euros');
-    const result = d && a?.compute ? a.compute(d) : null;
-    return a && d && result
-      ? {
-          ...a,
-          result,
-          fuentes: sourcesFor(a, d)
-            .map((f) => f.label)
-            .join(' · '),
-        }
-      : null;
-  });
+  protected readonly pilarDef = computed(() => modelo.pilar('dinero'));
   protected serie = (id: string) => this.todas().find((s) => s.id === id);
   protected finanzas(grupo: 'deuda' | 'pensiones' | 'ingresos') {
     const ids =

@@ -7,10 +7,11 @@ import { COMPROMISOS_POR_GOBIERNO, corte, GOBIERNOS, ventana } from '../core/gob
 import { statusClass } from '../core/refs';
 import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
+import { HallazgosView } from '../core/hallazgos-view';
 
 @Component({
   selector: 'ca-politicas',
-  imports: [CaBarChart, ObsQuestions, CaPageHeader, CaNotice, CaSelect, CaCheckbox, RouterLink],
+  imports: [CaBarChart, ObsQuestions, CaPageHeader, CaNotice, CaSelect, CaCheckbox, RouterLink, HallazgosView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './politicas.html',
 })
@@ -18,6 +19,7 @@ export class PoliticasPage {
   readonly gobierno = input<string>();
   private readonly router = inject(Router);
   protected readonly data = useData();
+  protected readonly pilarDef = computed(() => modelo.pilar('gobierno'));
   protected readonly gobiernos = GOBIERNOS;
   protected readonly tema = signal('Todos');
   protected readonly cuatro = signal(false);
