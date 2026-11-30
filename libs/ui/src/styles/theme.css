@@ -873,3 +873,21 @@ a.ca-card.ca-pillar,
   color: var(--ca-accent);
   font-size: 0.93rem;
 }
+
+/* Conoce tus Derechos: la respuesta corta a la vista y el detalle plegado. */
+.ca-derecho {
+  margin-bottom: 0.6rem;
+}
+.ca-derecho h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.02rem;
+}
+.ca-derecho-corta {
+  margin: 0 0 0.3rem;
+  font-weight: 650;
+}
+.ca-derecho summary {
+  cursor: pointer;
+  color: var(--ca-accent);
+  font-size: 0.93rem;
+}
