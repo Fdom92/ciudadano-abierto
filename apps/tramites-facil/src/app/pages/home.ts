@@ -19,7 +19,7 @@ const TRAMITES = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-page-header
-      eyebrow="En construcción"
+      eyebrow="Próximamente"
       title="¿Cómo hago este trámite?"
       intro="Guías paso a paso para los trámites más habituales: qué es, quién puede pedirlo, qué documentación necesitas, los pasos, el organismo y el enlace oficial."
     />

@@ -16,7 +16,8 @@ export interface Tool {
   problem: string;
   version: string;
   /** Estado de la versión actual. */
-  status: 'disponible' | 'en-construccion';
+  /** `proximamente`: aún sin contenido verificado; su página explica qué hará. */
+  status: 'disponible' | 'en-construccion' | 'proximamente';
   /** Palabras y expresiones con las que la gente busca este problema. */
   keywords: string[];
 }
@@ -27,7 +28,7 @@ export const TOOLS: Tool[] = [
     name: 'Observatorio España',
     category: 'transparencia',
     version: '0.1.0',
-    status: 'en-construccion',
+    status: 'disponible',
     problem: 'Entender cómo evolucionan la economía, el empleo, la vivienda y el dinero público, con datos oficiales y sin interpretaciones partidistas.',
     keywords: [
       'impuestos',
@@ -53,7 +54,7 @@ export const TOOLS: Tool[] = [
     name: 'Observatorio Municipal',
     category: 'transparencia',
     version: '0.1.0',
-    status: 'en-construccion',
+    status: 'disponible',
     problem: 'Conocer la población, el paro, la renta y la deuda de cualquier municipio.',
     keywords: [
       'ayuntamiento',
@@ -187,7 +188,7 @@ export const TOOLS: Tool[] = [
     name: 'Ayudas a mi Alcance',
     category: 'derechos',
     version: '0.1.0',
-    status: 'en-construccion',
+    status: 'proximamente',
     problem: 'Descubrir qué ayudas públicas estatales podrían corresponderte.',
     keywords: [
       'ayudas',
@@ -227,7 +228,7 @@ export const TOOLS: Tool[] = [
     name: 'Trámites Fácil',
     category: 'derechos',
     version: '0.1.0',
-    status: 'en-construccion',
+    status: 'proximamente',
     problem: 'Hacer trámites habituales paso a paso: DNI, certificado digital, Cl@ve, vida laboral.',
     keywords: ['tramites', 'dni', 'renovar dni', 'certificado digital', 'clave', 'vida laboral', 'empadronarse', 'tarjeta sanitaria', 'cita previa'],
   },

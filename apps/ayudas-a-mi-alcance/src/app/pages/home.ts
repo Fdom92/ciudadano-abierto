@@ -18,7 +18,7 @@ const EN_REVISION = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-page-header
-      eyebrow="En construcción"
+      eyebrow="Próximamente"
       title="¿Qué ayudas públicas podrían corresponderme?"
       intro="Un cuestionario breve te mostrará las ayudas estatales que encajan con tu situación laboral, familiar y económica, con sus requisitos y el enlace oficial para pedirlas."
     />

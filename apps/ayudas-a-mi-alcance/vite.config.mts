@@ -24,6 +24,6 @@ export default defineConfig(() => ({
     coverage: {
       reportsDirectory: '../../coverage/apps/ayudas-a-mi-alcance',
       provider: 'v8' as const,
-    }
+    },
   },
 }));

@@ -51,9 +51,7 @@ import { CaPageHeader } from '@ca/ui';
             <a class="ca-card" [href]="href(t)" style="height:100%">
               <strong>{{ t.name }}</strong>
               <p class="ca-muted" style="margin:.4rem 0">{{ t.problem }}</p>
-              <span class="ca-tag" [class.ok]="t.status === 'disponible'" [class.warn]="t.status !== 'disponible'">{{
-                t.status === 'disponible' ? 'Disponible' : 'En construcción'
-              }}</span>
+              <span class="ca-tag" [class.ok]="t.status === 'disponible'" [class.warn]="t.status !== 'disponible'">{{ ESTADO[t.status] }}</span>
               <span class="ca-muted"> · v{{ t.version }}</span>
             </a>
           </li>
@@ -67,11 +65,14 @@ import { CaPageHeader } from '@ca/ui';
   `,
 })
 export class HomePage {
+  protected readonly ESTADO = { disponible: 'Disponible', 'en-construccion': 'En construcción', proximamente: 'Próximamente' } as const;
   protected readonly q = signal('');
   protected readonly hits = computed(() => searchTools(this.q()));
   protected readonly categorias: Category[] = ['transparencia', 'economia', 'hogar', 'derechos'];
   protected readonly etiqueta = CATEGORY_LABEL;
-  protected porCategoria = (c: Category) => TOOLS.filter((t) => t.category === c);
+  /** Las herramientas «Próximamente» van al final de su categoría. */
+  protected porCategoria = (c: Category) =>
+    TOOLS.filter((t) => t.category === c).sort((a, b) => Number(a.status === 'proximamente') - Number(b.status === 'proximamente'));
   /** Las herramientas se publican como carpetas hermanas del portal. */
   protected href = (t: Tool) => `../${t.id}/`;
 }
