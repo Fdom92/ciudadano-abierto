@@ -25,6 +25,7 @@
           }
         ],
         "styles": [
+          "libs/ui/src/styles/theme.css",
           "apps/mi-factura/src/styles.css"
         ]
       },

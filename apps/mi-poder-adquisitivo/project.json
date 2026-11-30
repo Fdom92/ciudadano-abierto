@@ -22,9 +22,15 @@
           {
             "glob": "**/*",
             "input": "apps/mi-poder-adquisitivo/public"
+          },
+          {
+            "glob": "*.json",
+            "input": "data",
+            "output": "datos"
           }
         ],
         "styles": [
+          "libs/ui/src/styles/theme.css",
           "apps/mi-poder-adquisitivo/src/styles.css"
         ]
       },

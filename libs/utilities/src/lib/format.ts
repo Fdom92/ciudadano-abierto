@@ -40,9 +40,7 @@ export function formatPct(value: unknown, digits = 1): string {
 export function formatDate(iso: string | undefined | null): string {
   if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return MISSING;
   const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
-  return new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
-    new Date(Date.UTC(y, m - 1, d)),
-  );
+  return new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)));
 }
 
 /** Minúsculas sin tildes, para búsquedas tolerantes. */

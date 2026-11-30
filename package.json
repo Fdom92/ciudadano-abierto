@@ -7,7 +7,9 @@
     "lint": "nx run-many -t lint",
     "build": "nx run-many -t build",
     "build:pages": "node scripts/build-pages.mjs",
-    "serve:pages": "node scripts/serve-pages.mjs"
+    "serve:pages": "node scripts/serve-pages.mjs",
+    "format": "prettier --write \"apps/**/*.{ts,html,css}\" \"libs/**/*.{ts,html,css}\" \"scripts/*.mjs\"",
+    "format:check": "prettier --check \"apps/**/*.{ts,html,css}\" \"libs/**/*.{ts,html,css}\" \"scripts/*.mjs\""
   },
   "private": true,
   "dependencies": {
@@ -18,7 +20,9 @@
     "@angular/forms": "~22.2.0",
     "@angular/platform-browser": "~22.2.0",
     "@angular/router": "~22.2.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "rxjs": "~7.8.0",
+    "zod": "^4.6.7",
     "zone.js": "0.16.2"
   },
   "devDependencies": {
@@ -65,5 +69,6 @@
     "vite": "8.3.5",
     "vitest": "^5.1.0"
   },
-  "packageManager": "npm@10.9.0"
+  "packageManager": "npm@10.9.0",
+  "license": "AGPL-3.0-or-later"
 }

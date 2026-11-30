@@ -1,13 +1,33 @@
-import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { CaShell, NavLink } from '@ca/ui';
+import { filter, map } from 'rxjs';
+import { PILARES } from '@ca/observatorio';
+import { ObsSearch } from './core/search-box';
 
 @Component({
-  imports: [NxWelcome, RouterModule],
   selector: 'ca-root',
-  templateUrl: './app.html',
-  styleUrl: './app.css',
+  imports: [RouterOutlet, CaShell, ObsSearch],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ca-shell appName="Observatorio España" tagline="Datos públicos explicados" [links]="links">
+      @if (portada()) {
+        <ca-obs-search />
+      }
+      <router-outlet />
+    </ca-shell>
+  `,
 })
 export class App {
-  protected title = 'observatorio-espana';
+  private readonly router = inject(Router);
+  /** El buscador solo encabeza la portada, para no empujar el contenido de cada pilar. */
+  protected readonly portada = toSignal(
+    this.router.events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      map((e) => (e as NavigationEnd).urlAfterRedirects.split('?')[0] === '/'),
+    ),
+    { initialValue: true },
+  );
+  protected readonly links: NavLink[] = [{ path: '/', label: 'Inicio', exact: true }, ...PILARES.map((p) => ({ path: p.ruta, label: p.nombre }))];
 }

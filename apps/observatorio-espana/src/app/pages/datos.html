@@ -1,0 +1,98 @@
+<ca-page-header
+  eyebrow="Situación de España"
+  title="Indicadores históricos"
+  intro="Series oficiales de España y, cuando existe, de la UE-27, con su fuente, unidad, notas y marcas de revisión."
+/>
+@if (data.error()) {
+<ca-notice kind="aviso"><p>No se pudieron cargar los datos.</p></ca-notice>
+} @else if (actual(); as s) {
+<div class="ca-grid">
+  <ca-select label="Tema" [options]="temas()" [value]="s.topic" (valueChange)="ir({ tema: $event, id: null, desde: null, hasta: null })" />
+  <ca-select label="Indicador" [options]="opciones()" [value]="s.id" (valueChange)="ir({ id: $event, desde: null, hasta: null })" />
+</div>
+<section class="ca-card ca-infographic">
+  <header class="ca-infographic-head"><span class="ca-eyebrow">{{ s.topic }}</span><span class="ca-eyebrow">Último dato · {{ ultimo()?.label }}</span></header>
+  <h2 class="ca-infographic-title">{{ s.name }}</h2>
+  <div class="ca-hero">
+    <div class="ca-hero-value">{{ numOr(ultimo()?.value) }}</div>
+    <div>
+      <p class="ca-hero-label">{{ s.unit }}</p>
+      <span class="ca-tag ca-kind">Dato oficial</span>
+    </div>
+  </div>
+  <div class="ca-grid" style="margin: 0.4rem 0">
+    <ca-select label="Desde" [options]="anios()" [value]="desdeSel()" (valueChange)="ir({ desde: $event })" />
+    <ca-select label="Hasta" [options]="anios()" [value]="hastaSel()" (valueChange)="ir({ hasta: $event })" />
+    <ca-select label="Escala" [options]="escalas" [value]="escalaSel()" (valueChange)="ir({ escala: $event === 'original' ? null : $event })" />
+    <div class="ca-form" style="align-content: end">
+      @if (tieneUe()) {
+      <ca-checkbox label="Comparar con la UE-27" [value]="ueSel()" (valueChange)="ir({ ue: $event ? null : 'no' })" />
+      }
+      <ca-checkbox label="Mostrar hitos históricos" [value]="hitosSel()" (valueChange)="ir({ hitos: $event ? 'si' : null })" />
+    </div>
+  </div>
+  @if (base0()) {
+  <ca-notice kind="aviso"><p>Para el índice hace falta un primer valor positivo en el intervalo.</p></ca-notice>
+  } @else {
+  <ca-line-chart
+    [title]="s.name"
+    [unit]="unidad()"
+    [series]="series()"
+    [digits]="2"
+    [gap]="ueSel()"
+    [markers]="hitosSel() ? marcadores : []"
+    [footer]="'Fuente: ' + s.sourceLabel + ' · Observatorio España'"
+  />
+  }
+  <div class="ca-notes">
+    <h3>Cómo interpretar la gráfica</h3>
+    <p style="margin: 0">{{ lectura() }}</p>
+  </div>
+  @if (s.note) {
+  <p>{{ s.note }}</p>
+  } @if (marcas().length) {
+  <p class="ca-muted">Marcas de la fuente: {{ marcas().join('; ') }}.</p>
+  }
+  <ca-sources [sources]="fuentes()" [updated]="s.updated" updatedLabel="Fecha de origen" />
+</section>
+<details class="ca-card" style="margin-top: 1rem">
+  <summary>Comparar periodos de gobierno</summary>
+  <p>
+    Años naturales completos dentro de cada presidencia y disponibles en esta serie; se excluyen los años de relevo. La primera y la última observación
+    describen el periodo; no estiman el efecto de gobernar.
+  </p>
+  <div class="ca-scroll">
+    <table class="ca-table">
+      <thead>
+        <tr>
+          <th>Presidencia</th>
+          <th>Observaciones</th>
+          <th class="num">Inicio</th>
+          <th class="num">Fin</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (g of gobiernos(); track g.n) {
+        <tr>
+          <td>{{ g.n }}<br /><small class="ca-muted">{{ g.fechas }}</small></td>
+          <td>{{ g.obs }}</td>
+          <td class="num">{{ g.a }}</td>
+          <td class="num">{{ g.b }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (cronologia(); as c) {
+  <p>
+    <a [href]="c.url" target="_blank" rel="noopener">{{ c.label }}</a>
+  </p>
+  }
+</details>
+<p>
+  <a routerLink="/contraste" [queryParams]="{ tema: s.topic }">Contrastar titulares de {{ s.topic.toLowerCase() }}</a>
+</p>
+<p class="ca-muted">Datos recuperados el {{ fecha(retrieved()) }}. Las series tienen distintas fechas de cierre, periodos y definiciones.</p>
+} @else {
+<p role="status">Cargando indicadores…</p>
+}

@@ -1,0 +1,40 @@
+# Publicación en GitHub Pages: automática en cada cambio de `main` y también a mano.
+# INTERRUPTOR: no publica nada hasta que la variable del repositorio PUBLICAR_PAGES valga «true»
+# (Settings → Secrets and variables → Actions → Variables). Requisito: Settings → Pages → Source: GitHub Actions.
+# Con repositorio privado, Pages exige un plan de pago.
+name: Publicar en GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: vars.PUBLICAR_PAGES == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:pages
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

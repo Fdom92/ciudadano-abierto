@@ -1,13 +1,13 @@
-import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { CaShell, NavLink } from '@ca/ui';
 
 @Component({
-  imports: [NxWelcome, RouterModule],
   selector: 'ca-root',
-  templateUrl: './app.html',
-  styleUrl: './app.css',
+  imports: [RouterOutlet, CaShell],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<ca-shell appName="Ayudas a mi Alcance" tagline="Ayudas públicas estatales" [links]="links"><router-outlet /></ca-shell>`,
 })
 export class App {
-  protected title = 'ayudas-a-mi-alcance';
+  protected readonly links: NavLink[] = [];
 }

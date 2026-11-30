@@ -24,6 +24,6 @@ export default defineConfig(() => ({
     coverage: {
       reportsDirectory: '../../coverage/apps/mi-autonomo',
       provider: 'v8' as const,
-    }
+    },
   },
 }));

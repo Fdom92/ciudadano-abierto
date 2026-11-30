@@ -1,0 +1,56 @@
+# Actualización semanal de las fuentes con API: Eurostat (data/historico.json) e INE (EPA en data/calidad.json).
+# Propone los cambios en una pull request para revisarlos; al fusionarla, «Publicar en GitHub Pages» publica la web.
+# Nunca sobrescribe la rama principal directamente.
+# INTERRUPTOR: la ejecución programada solo actúa si la variable del repositorio DATOS_AUTOMATICOS vale «true».
+# A mano (Run workflow) funciona siempre. Las colecciones anuales y editoriales se actualizan a mano (docs/DEPLOYMENT.md).
+name: Actualizar datos
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  actualizar:
+    if: github.event_name == 'workflow_dispatch' || vars.DATOS_AUTOMATICOS == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Descargar en una ruta temporal
+        run: python scripts/data/actualizar-series.py "$RUNNER_TEMP/historico.json"
+      - name: Validar antes de sustituir
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          nuevo = json.load(open(os.path.join(os.environ['RUNNER_TEMP'], 'historico.json')))
+          viejo = json.load(open('data/historico.json'))
+          ids_n = {s['id'] for s in nuevo['series']}
+          ids_v = {s['id'] for s in viejo['series']}
+          faltan = ids_v - ids_n
+          if faltan:
+              sys.exit('Faltan series en la descarga: ' + ', '.join(sorted(faltan)))
+          print('Series:', len(ids_n), '· no disponibles:', len(nuevo.get('unavailable', [])))
+          PY
+          cp "$RUNNER_TEMP/historico.json" data/historico.json
+      - name: INE (EPA)
+        run: python scripts/data/actualizar-ine.py data/calidad.json
+      - name: Seguridad Social (pensiones)
+        run: python scripts/data/actualizar-pensiones.py data/calidad.json
+      - name: Inventario de fuentes
+        run: node scripts/data/inventario-fuentes.mjs
+      - name: Proponer los cambios
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet data/ docs/DATA-SOURCES.md; then echo "Sin cambios"; exit 0; fi
+          rama="datos/$(date +%Y%m%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$rama"
+          git commit -am "datos: actualizar series de Eurostat, INE y Seguridad Social"
+          git push origin "$rama"
+          gh pr create --title "Actualizar datos de Eurostat, INE y Seguridad Social" --body "Actualización automática de data/historico.json y de las series de la EPA y de pensiones en data/calidad.json. Revisa las revisiones de valores y las marcas de la fuente antes de fusionar." --head "$rama"

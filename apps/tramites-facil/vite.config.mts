@@ -24,6 +24,6 @@ export default defineConfig(() => ({
     coverage: {
       reportsDirectory: '../../coverage/apps/tramites-facil',
       provider: 'v8' as const,
-    }
+    },
   },
 }));

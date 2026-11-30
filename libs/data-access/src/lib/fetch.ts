@@ -4,7 +4,10 @@
  * conserva la última copia válida para uso sin conexión.
  */
 export class DatasetError extends Error {
-  constructor(public readonly dataset: string, message: string) {
+  constructor(
+    public readonly dataset: string,
+    message: string,
+  ) {
     super(message);
   }
 }

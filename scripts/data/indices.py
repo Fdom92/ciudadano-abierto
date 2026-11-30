@@ -1,21 +1,13 @@
-"""Localiza referencias en el PDF y en la transcripción del usuario. No asigna veredictos."""
-import json, re, sys, unicodedata
+"""Localiza las propuestas en el texto de los programas electorales (una página por salto de página «\f»). No asigna veredictos.
+
+Uso: python scripts/data/indices.py psoe.txt pp.txt vox.txt frente-amplio.txt
+"""
+import json, re, sys
 from pathlib import Path
-def plain(text):
-    return "".join(c for c in unicodedata.normalize("NFD",text.lower()) if not unicodedata.combining(c))
-def words(text):
-    return sorted(set(re.findall(r"[a-z]{3,}|\d{2,}",plain(text))))
 def save(name,value):
     Path("data/"+name+".json").write_text(json.dumps(value,separators=(",",":"),ensure_ascii=False))
-podcast=[]
-for line in Path(sys.argv[1]).read_text().splitlines():
-    match=re.match(r"^((?:\d+:)?\d+:\d\d)",line)
-    if not match:continue
-    transcript=re.sub(r"^\d+ (?:horas?|minutos?|segundos?)(?:(?:, | y )\d+ (?:horas?|minutos?|segundos?))*","",line[match.end():].strip())
-    podcast.append([match[1],words(transcript)])
-save("podcast",podcast)
 maps={}
-for path,party,start,limit in zip(sys.argv[2:6],["PSOE","PP","Vox","Frente Amplio"],[13,12,7,10],[500,249,115,0]):
+for path,party,start,limit in zip(sys.argv[1:5],["PSOE","PP","Vox","Frente Amplio"],[13,12,7,10],[500,249,115,0]):
     result={}
     for i,page in enumerate(Path(path).read_text().split("\f"),1):
         if i<start:continue

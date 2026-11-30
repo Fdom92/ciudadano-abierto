@@ -27,3 +27,14 @@ export interface OfficialParameter<T = number> {
   /** Ejercicio o periodo en que se aplica. */
   validity: string;
 }
+
+/** Clase de una cifra. Se muestra siempre: no se dibuja igual un dato oficial que una simulación. */
+export type ValueKind = 'oficial' | 'calculo' | 'estimacion' | 'proyeccion' | 'simulacion';
+
+export const VALUE_KIND_LABEL: Record<ValueKind, string> = {
+  oficial: 'Dato oficial',
+  calculo: 'Cálculo propio reproducible',
+  estimacion: 'Estimación',
+  proyeccion: 'Proyección',
+  simulacion: 'Simulación',
+};

@@ -1,3 +1,9 @@
 import { Route } from '@angular/router';
+import { AboutPage } from './pages/about';
+import { HomePage } from './pages/home';
 
-export const appRoutes: Route[] = [];
+export const appRoutes: Route[] = [
+  { path: '', component: HomePage, title: 'Herramientas · Ciudadano Abierto' },
+  { path: 'acerca', component: AboutPage, title: 'Acerca y privacidad · Ciudadano Abierto' },
+  { path: '**', redirectTo: '' },
+];

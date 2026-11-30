@@ -70,11 +70,7 @@ export function exportLocal(scope = ''): Record<string, unknown> {
  * Restaura una copia. Solo acepta claves del ámbito indicado y valores que pasen `validate`;
  * devuelve las claves importadas. No borra nada si la copia no es válida.
  */
-export function importLocal(
-  backup: unknown,
-  scope: string,
-  validate: (key: string, value: unknown) => boolean,
-): string[] {
+export function importLocal(backup: unknown, scope: string, validate: (key: string, value: unknown) => boolean): string[] {
   if (!backup || typeof backup !== 'object' || Array.isArray(backup)) throw new Error('Copia no válida');
   const entries = Object.entries(backup as Record<string, unknown>);
   if (entries.some(([k, v]) => !k.startsWith(scope) || !validate(k, v))) throw new Error('Copia no válida');

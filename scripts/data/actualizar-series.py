@@ -137,6 +137,47 @@ include("formacion-adultos", "Educación", "Personas adultas que participan en e
         "EU-LFS. Personas de 25 a 64 años que han participado en educación o formación formal o no formal durante las cuatro semanas previas a la encuesta. Media anual.")
 
 
+# Series añadidas para la versión 0.1 (biblioteca visual del Observatorio, docs/OBSERVATORIO-ANALISIS.md §5).
+include("precios-energia", "Economía", "Inflación de electricidad, gas y otros combustibles", "% anual", "prc_hicp_aind",
+        dict(coicop="CP045", unit="RCH_A_AVG"), "Variación media anual del componente de electricidad, gas y otros combustibles del IPCA (COICOP 04.5).")
+include("tasa-ahorro-hogares", "Economía", "Tasa de ahorro bruto de los hogares", "% de la renta disponible", "nasa_10_ki",
+        dict(na_item="SRG_S14_S15", sector="S14_S15", unit="PC"),
+        "Ahorro bruto de los hogares e instituciones sin fines de lucro dividido entre su renta disponible bruta ajustada (B8G / (B6G + D8)). Contabilidad nacional por sectores.")
+include("productividad-hora", "Economía", "Productividad real por hora trabajada", "índice 2015 = 100", "nama_10_lp_ulc",
+        dict(na_item="RLPR_HW", unit="I15"), "PIB en volumen por hora trabajada en el conjunto de la economía. Índice 2015 = 100.")
+include("remuneracion-hora", "Economía", "Remuneración de los asalariados por hora trabajada", "€ corrientes por hora", "nama_10_lp_ulc",
+        dict(na_item="D1_SAL_HW", unit="EUR"),
+        "Remuneración de asalariados de contabilidad nacional (sueldos más cotizaciones sociales a cargo del empleador) por hora trabajada. Importe nominal.")
+include("hogares", "Vivienda", "Hogares privados", "miles de hogares", "lfst_hhnhtych",
+        dict(phhcomp="TOTAL", n_child="TOTAL", agechild="TOTAL", unit="THS_HH"),
+        "EU-LFS (en España, la EPA). Número de hogares privados en la media del año. No coincide exactamente con la Encuesta Continua de Hogares del INE.", False)
+include("edad-emancipacion", "Vivienda", "Edad media de emancipación", "años", "yth_demo_030",
+        dict(sex="T"), "Edad media estimada a la que los jóvenes dejan el hogar de sus padres, calculada por Eurostat con la EU-LFS.")
+include("nacimientos", "Inmigración", "Nacimientos", "personas", "demo_gind",
+        dict(indic_de="LBIRTH"), "Nacidos vivos en el año.", False)
+include("defunciones", "Inmigración", "Defunciones", "personas", "demo_gind",
+        dict(indic_de="DEATH"), "Fallecimientos registrados en el año.", False)
+include("inmigracion", "Inmigración", "Inmigración", "personas", "migr_imm1ctz",
+        dict(citizen="TOTAL", agedef="COMPLET", age="TOTAL", sex="T", unit="NR"),
+        "Personas que establecen su residencia habitual en España durante el año, de cualquier nacionalidad, incluidos los españoles que regresan.", False)
+include("emigracion", "Inmigración", "Emigración", "personas", "migr_emi1ctz",
+        dict(citizen="TOTAL", agedef="COMPLET", age="TOTAL", sex="T", unit="NR"),
+        "Personas que dejan de tener su residencia habitual en España durante el año, de cualquier nacionalidad.", False)
+include("pobreza-infantil", "Familia y bienestar", "Riesgo de pobreza o exclusión social de menores de 18 años", "% de menores", "ilc_peps01n",
+        dict(unit="PC", age="Y_LT18", sex="T"), "AROPE (objetivo UE 2030) entre la población menor de 18 años: pobreza monetaria, privación material y social severa o baja intensidad laboral del hogar.")
+include("pobreza-antes-transferencias", "Familia y bienestar", "Riesgo de pobreza antes de transferencias sociales", "% de población", "ilc_li10",
+        dict(unit="PC", age="TOTAL", sex="T", rskpovth="B_60", statinfo="MED_EI"),
+        "EU-SILC. Personas con renta inferior al 60 % de la mediana si no se contaran las transferencias sociales distintas de las pensiones (que sí se cuentan como renta).")
+include("pobreza-despues-transferencias", "Familia y bienestar", "Riesgo de pobreza tras transferencias sociales", "% de población", "ilc_li02",
+        dict(unit="PC", age="TOTAL", sex="T", rskpovth="B_60", statinfo="MED_EI"),
+        "EU-SILC. Personas con renta disponible inferior al 60 % de la mediana nacional, después de todas las transferencias sociales.")
+for key, name, item, note in [
+        ("recaudacion-renta-hogares", "Impuestos sobre la renta de los hogares", "D51A_C1", "Impuestos sobre la renta de personas físicas y hogares, incluidas ganancias patrimoniales (en España, sobre todo el IRPF)."),
+        ("recaudacion-sociedades", "Impuestos sobre los beneficios de las empresas", "D51B_C2", "Impuestos sobre la renta o los beneficios de las sociedades, incluidas ganancias patrimoniales."),
+        ("cotizaciones-sociales", "Cotizaciones sociales netas", "D61", "Cotizaciones sociales efectivas e imputadas de empleadores y hogares, netas de comisiones.")]:
+    include(key, "Fiscalidad", name, "% del PIB", "gov_10a_taxag", dict(unit="PC_GDP", sector="S13_S212", na_item=item), note)
+
+
 def collect(spec):
     area = ["ES", "EU27_2020"] if spec["compare"] else ["ES"]
     filters = dict(spec["filters"], geo=area, freq="A", sinceTimePeriod="2000")

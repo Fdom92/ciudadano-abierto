@@ -1,4 +1,4 @@
-# Parámetros y fuentes verificadas (consulta: 27 de noviembre de 2026)
+# Parámetros y fuentes verificadas (consulta: 27 de noviembre de 2026; cotizaciones, SMI y RETA: 30 de noviembre de 2026)
 
 ## Leído directamente en la fuente
 - **Retenciones IRPF 2026** — algoritmo AEAT desde el 10/09/2026: `docs/fuentes/aeat-algoritmo-retenciones-2026-desde-10sep.txt`
@@ -16,17 +16,21 @@
   fallecimiento 10 días laborables (cónyuge, pareja, 1.er grado consanguíneo) o 3, ampliables en 2 (1.er grado afín, 2.º grado); mudanza 1 día.
   48.4 nacimiento 20 semanas, 34 en monoparentalidad, 6 primeras obligatorias. 53 despido objetivo: 20 días/año, máx. 12 mensualidades, preaviso 15 días.
   56 improcedente: 33 días/año, máx. 24 mensualidades.
-
-## Comunicado por agentes como texto literal (recomprobar antes de publicar)
-- **Cotización del trabajador 2026** (Orden PJC/297/2026, BOE-A-2026-7296): CC 4,70 %; desempleo 1,55 % indefinido / 1,60 % temporal; FP 0,10 %; MEI 0,15 %.
-  Base máxima 5.101,20 €/mes. Solidaridad (trabajador): 0,19 % de 5.101,21 a 5.611,32; 0,21 % hasta 7.651,80; 0,24 % por encima.
-  Bases mínimas: grupo 1, 1.989,30; grupo 7, 1.424,40 €/mes. SMI 2026: 1.221 €/mes x 14 = 17.094 € (BOE-A-2026-3815).
-- **RETA 2026** (seg-social.es 36537). Rendimiento neto mensual → base mínima / máxima:
+- **Cotización del trabajador 2026** — Orden PJC/297/2026 (https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-7296), leída el 30/11/2026.
+  Art. 4: contingencias comunes 28,30 % (23,60 empresa, **4,70 trabajador**). Art. 33.2: desempleo indefinido 7,05 % (5,5 + **1,55**),
+  duración determinada 8,30 % (6,70 + **1,60**); formación profesional 0,70 % (0,60 + **0,10**). MEI 0,90 % (0,75 + **0,15**).
+  Art. 2: base máxima **5.101,20 €/mes**. Art. 3: bases mínimas grupo 1 **1.989,30**, grupos 4 a 7 **1.424,40 €/mes**.
+  Solidaridad (trabajador): **0,19 %** de 5.101,21 a 5.611,32 €; **0,21 %** de 5.611,33 a 7.651,80 €; **0,24 %** por encima.
+- **SMI 2026** — Real Decreto 126/2026 (https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-3815), leído el 30/11/2026:
+  art. 1, **1.221 €/mes** (40,70 €/día); art. 3, cuantía anual mínima **17.094 €**.
+- **RETA 2026** — Orden PJC/297/2026, art. 18, leída el 30/11/2026. Rendimiento neto mensual → base mínima / máxima:
   ≤670: 653,59/718,94 · ≤900: 718,95/900 · <1.166,70: 849,67/1.166,70 · ≤1.300: 950,98/1.300 · ≤1.500: 960,78/1.500 · ≤1.700: 960,78/1.700 ·
   ≤1.850: 1.143,79/1.850 · ≤2.030: 1.209,15/2.030 · ≤2.330: 1.274,51/2.330 · ≤2.760: 1.356,21/2.760 · ≤3.190: 1.437,91/3.190 ·
   ≤3.620: 1.519,61/3.620 · ≤4.050: 1.601,31/4.050 · ≤6.000: 1.732,03/5.101,20 · >6.000: 1.928,10/5.101,20.
-  Tipos: CC 28,30 + CP 1,30 + cese 0,90 + FP 0,10 + MEI 0,90 = 31,50 % (suma propia).
-  Rendimiento neto para cotizar en estimación directa: casilla 0224 + 0186 (AEAT, sistema de cotización de autónomos).
+  Tipos: contingencias comunes 28,30 %; profesionales 1,30 %; cese de actividad 0,90 %; formación profesional 0,10 %; MEI 0,90 % (suma: 31,50 %, cálculo propio).
+  Rendimiento neto para cotizar en estimación directa: casilla 0224 + 0186 (AEAT, sistema de cotización de autónomos; pendiente de releer).
+
+## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 - **IMV 2026** (seg-social.es): 733,60 €/mes una persona; 953,68 € dos. Titular ≥23 años con excepciones; residencia 1 año; patrimonio < 26.409,60 €.
   **CAPI**: <3 años 115 €; 3–6, 80,50 €; 6–18, 57,50 €; ingresos < 300 % y patrimonio < 150 % de los límites.
 - **Nacimiento y cuidado** (seg-social.es): 100 % base reguladora; carencia: <21 ninguna; 21–25, 90 días en 7 años o 180 en la vida; ≥26, 180 en 7 años o 360.
