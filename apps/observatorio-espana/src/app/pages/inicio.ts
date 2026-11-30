@@ -50,7 +50,7 @@ interface Resumen {
           <button class="ca-button" style="justify-self:start">Buscar</button>
         </form>
       </div>
-      <p class="ca-sources-row" style="margin-top:1.2rem"><a routerLink="/analisis">Galería de todos los análisis</a> <a routerLink="/datos">Todos los indicadores</a> <a routerLink="/metodo">Fuentes y cobertura</a> <a routerLink="/cuaderno">Mi cuaderno</a></p>
+      <p class="ca-sources-row" style="margin-top:1.2rem"><a routerLink="/analisis">Galería de todos los análisis</a> <a routerLink="/datos">Todos los indicadores</a> <a routerLink="/metodo">Fuentes y cobertura</a> <a routerLink="/estado-datos">Estado de los datos</a> <a routerLink="/cuaderno">Mi cuaderno</a></p>
     }
   `,
 })

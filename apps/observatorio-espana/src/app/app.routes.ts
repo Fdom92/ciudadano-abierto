@@ -28,6 +28,7 @@ export const appRoutes: Route[] = [
   { path: 'programas', loadComponent: () => import('./pages/programas').then((m) => m.ProgramasPage), title: T('Programas') },
   { path: 'debate', loadComponent: () => import('./pages/debate').then((m) => m.DebatePage), title: T('Especial debate · Verificaciones') },
   { path: 'territorios', loadComponent: () => import('./pages/territorios').then((m) => m.TerritoriosPage), title: T('Tu territorio') },
+  { path: 'estado-datos', loadComponent: () => import('./pages/estado-datos').then((m) => m.EstadoDatosPage), title: T('Estado de los datos') },
   { path: 'metodo', loadComponent: () => import('./pages/metodo').then((m) => m.MetodoPage), title: T('Fuentes y cobertura') },
   { path: 'cuaderno', loadComponent: () => import('./pages/cuaderno').then((m) => m.CuadernoPage), title: T('Mi cuaderno') },
   { path: '**', redirectTo: '' },

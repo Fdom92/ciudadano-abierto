@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { DATASETS } from '@ca/data-access';
+import { RouterLink } from '@angular/router';
 import { CaPageHeader } from '@ca/ui';
 import { SourceMap } from '../core/refs';
 import { useData } from '../core/use-data';
@@ -7,11 +8,12 @@ import { formatDate } from '@ca/utilities';
 
 @Component({
   selector: 'ca-metodo',
-  imports: [CaPageHeader],
+  imports: [CaPageHeader, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-page-header eyebrow="Transparencia" title="Fuentes y cobertura"
       intro="Cada conjunto de datos indica su productor, fuente, periodo, unidad, método y limitaciones. Puedes descargar los ficheros originales." />
+    <p><a routerLink="/estado-datos">Consulta el estado de actualización de cada serie →</a></p>
     <h2>Principios</h2>
     <ul>
       <li>Las series tienen distintas fechas de cierre, periodos y definiciones; no se suman automáticamente.</li>
