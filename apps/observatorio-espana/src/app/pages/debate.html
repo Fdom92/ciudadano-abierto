@@ -1,0 +1,91 @@
+<ca-page-header
+  eyebrow="Elecciones"
+  title="Especial debate · Verificaciones"
+  intro="Afirmaciones del debate electoral contrastadas con datos y fuentes. La valoración se refiere a la afirmación, no a la persona ni al partido."
+/>
+@if (data.error()) {
+<ca-notice kind="aviso"><p>No se pudieron cargar los datos.</p></ca-notice>
+} @else if (data.hasValue()) {
+<p>
+  @if (debateUrl(); as u) {
+  <a [href]="u" target="_blank" rel="noopener">Ver el debate íntegro</a> · } Los minutos corresponden al pódcast aportado, que comienza antes de la emisión. Los
+  enunciados son paráfrasis.
+</p>
+<div class="ca-grid">
+  <label class="ca-field"
+    ><span>Palabra o nombre</span><input type="search" placeholder="Ej.: alquiler, pensiones, Feijóo" (input)="q.set($any($event.target).value)"
+  /></label>
+  <ca-select label="Candidatura" [options]="candidaturas" [value]="partidoActual()" (valueChange)="partidoSel.set($event)" />
+  <ca-select label="Área" [options]="temas()" [value]="temaActual()" (valueChange)="temaSel.set($event)" />
+  <ca-select label="Evaluación" [options]="estados()" [(value)]="estado" />
+</div>
+<details class="ca-card" style="margin: 1rem 0">
+  <summary>Cobertura de la auditoría por candidatura</summary>
+  <p>
+    Las cantidades describen las afirmaciones seleccionadas. Una afirmación compuesta puede generar varias fichas. La selección actual no permite comparar la
+    veracidad global de las candidaturas.
+  </p>
+  <table class="ca-table">
+    <thead>
+      <tr>
+        <th>Candidatura</th>
+        <th class="num">Fichas</th>
+        <th>Desglose de la muestra</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (c of cobertura(); track c.p) {
+      <tr>
+        <td>{{ c.p }}</td>
+        <td class="num">{{ c.n }}</td>
+        <td>{{ c.desglose }}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</details>
+<details class="ca-card" style="margin-bottom: 1rem" (toggle)="transcripcion.set($any($event.target).open)">
+  <summary>Localizar una intervención en toda la transcripción</summary>
+  <p>
+    Busca términos en los fragmentos temporales del pódcast. La retransmisión alterna candidatos, moderación y comentarios: cada coincidencia sin ficha necesita
+    identificar la voz y contrastarla con el vídeo.
+  </p>
+  <label class="ca-field"
+    ><span>Palabras del fragmento</span><input type="search" placeholder="Ej.: cotizaciones" (input)="qPod.set($any($event.target).value)"
+  /></label>
+  @if (podcast.hasValue()) {
+  <p class="ca-muted" aria-live="polite">
+    {{ fragmentos().length }} coincidencias en {{ podcast.value()!.length }} fragmentos @if (fragmentos().length) { · {{ fragmentos().slice(0, 100).join(' · ')
+    }} }
+  </p>
+  } @else if (transcripcion()) {
+  <p role="status">Cargando la transcripción…</p>
+  }
+</details>
+<p class="ca-muted">{{ lista().length }} fichas en la selección</p>
+<div class="ca-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))">
+  @for (v of lista(); track v.id) {
+  <article class="ca-card">
+    <span class="ca-eyebrow">{{ v.party }} · {{ v.topic }} · minuto {{ v.minute }}</span>
+    <h3 style="margin-top: 0.4rem">«{{ v.claim }}»</h3>
+    <p>
+      <span [class]="cls(v.status)">{{ v.status }}</span>
+    </p>
+    <details>
+      <summary>Consultar análisis y fuentes</summary>
+      <p>{{ v.detail }}</p>
+      <p class="ca-sources-row">
+        @for (s of refs(v); track s.url) {
+        <a [href]="s.url" target="_blank" rel="noopener">{{ s.label }}</a>
+        }
+      </p>
+      <p class="ca-muted">{{ candidatos[v.party] }} · {{ v.id }} · Revisado el {{ v.checked }}</p>
+    </details>
+  </article>
+  } @empty {
+  <p class="ca-muted">Sin fichas en esta selección.</p>
+  }
+</div>
+} @else {
+<p role="status">Cargando…</p>
+}
