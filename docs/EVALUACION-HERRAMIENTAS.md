@@ -6,6 +6,12 @@ dividido por el alto de la pantalla; «primera cifra» es a qué altura aparece 
 
 Escala: ●●● bien · ●●○ mejorable · ●○○ flojo.
 
+> **Actualización del 30/11/2026 (versión 0.1.0).** Resuelto desde esta evaluación: cifra principal arriba en Mi Jubilación, Economía
+> Familiar y Mi Energía; método y fuentes en Mi Hipoteca, Mi Energía, Mi Jubilación y Aprende Finanzas; mes de ejemplo en Economía
+> Familiar y municipios más poblados como atajos en Observatorio Municipal; cotizaciones 2026 y tramos del RETA leídos en el BOE;
+> Ayudas y Trámites marcadas «Próximamente». Siguen pendientes la tarifa plana de autónomos, el recorrido didáctico de Aprende
+> Finanzas, la lista estatal de Hogar Preparado y el contenido de Derechos, Ayudas y Trámites (`docs/ROADMAP.md`).
+
 ## Resumen
 
 | Herramienta | Campos visibles | Primera cifra | Pantallas | Fácil | Útil | Entendible | Lo más urgente |
