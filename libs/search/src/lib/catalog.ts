@@ -234,7 +234,7 @@ export const TOOLS: Tool[] = [
     name: 'Trámites Fácil',
     category: 'derechos',
     version: '0.1.0',
-    status: 'proximamente',
+    status: 'disponible',
     problem: 'Hacer trámites habituales paso a paso: DNI, certificado digital, Cl@ve, vida laboral.',
     keywords: ['tramites', 'dni', 'renovar dni', 'certificado digital', 'clave', 'vida laboral', 'empadronarse', 'tarjeta sanitaria', 'cita previa'],
   },

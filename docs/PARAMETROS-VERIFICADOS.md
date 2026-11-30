@@ -57,9 +57,20 @@
 - **Prestación contributiva por desempleo** (https://www.sepe.es/HomeSepe/prestaciones-desempleo/prestacion-contributiva/prestacion-contributiva-mas-de-un-anyo.html,
   leído el 30/11/2026): situación legal de desempleo, inscripción como demandante, ≥360 días cotizados en los 6 años anteriores; 70 % de la base reguladora
   los primeros 180 días y 60 % después; solicitud en 15 días hábiles. Topes y tabla de duración: no leídos, no se publican.
+- **DNI** (https://www.dnielectronico.es/PortalDNIe/PRF1_Cons02.action?pag=REF_420, REF_480, REF_1070, leído el 30/11/2026; RD 255/2025): renovar en
+  los últimos 180 días, en persona; DNI anterior (o denuncia); foto 32×26 mm, fondo blanco, ≤2 años; empadronamiento ≤3 meses si cambia el domicilio
+  (no si se consulta el padrón y lleva ≥2 meses); tasa 12 € (gratis por cambio de datos con DNI en vigor o familia numerosa); validez <5 años: 2;
+  5–29: 5; 30–69: 10; ≥70: más de diez; certificados del chip: 2 años. Cita previa en www.citapreviadnie.es (enlazada por la fuente; no leída).
+- **Cl@ve** (https://clave.gob.es/registro/como-puedo-registrarme y subpáginas, leído el 30/11/2026): registro por videoidentificación (app; solo
+  españoles con DNI en vigor; básico, avanzado tras revisión), carta de invitación (domicilio fiscal, CSV de 16 caracteres; básico), certificado o
+  DNIe (avanzado) u oficina (en persona, sin representante; avanzado). Móvil propio (un DNI/NIE por número) y correo. Nivel básico no sirve para Cl@ve Firma.
+- **Vida laboral** (sede.seg-social.gob.es, Ciudadanos › Informes y certificados, leído el 30/11/2026): consulta online identificándose como persona
+  física; por correo postal desde Importass («Recibir informe en mi domicilio»).
+- **Certificado FNMT persona física** (https://www.sede.fnmt.gob.es/certificados/persona-fisica/obtener-certificado-software y acreditar-identidad,
+  leído el 30/11/2026): 4 pasos (configurador, solicitud con código por correo, acreditación presencial, descarga en el mismo equipo y usuario);
+  mayores de 18 o emancipados; más de 2.400 oficinas, no Correos; representante solo con firma legitimada ante notario; DNI digital admitido desde el 2/04/2026.
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
-- **DNI** (dnielectronico.es, REF_420, 480, 1070): renovar en los últimos 180 días; DNI anterior; foto 32x26 mm; tasa 12 €;
-  validez <5 años: 2; 5–29: 5; 30–69: 10; ≥70 más de diez. La cita (citapreviadnie.es) no se pudo leer.
+Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
 ## Solo resumen automático: NO publicar sin leer el BOE o la fuente
 ET 37.9, 48 bis; LAU 10.3, 20; bono social (MITECO).

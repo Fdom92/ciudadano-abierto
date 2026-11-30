@@ -18,7 +18,7 @@
 - **Conoce tus Derechos**: solo artículos del Estatuto leídos en el BOE (37.3, 48.4, 53, 56), con buscador por necesidad.
 - **Ayudas a mi Alcance**: cuestionario y evaluación orientativa de cuatro ayudas leídas en la fuente oficial (IMV, Complemento de Ayuda para la Infancia,
   nacimiento y cuidado de menor, paro contributivo).
-- **Trámites Fácil**: «Próximamente»; página base sin pasos, hasta verificarlos en la fuente oficial.
+- **Trámites Fácil**: cuatro guías leídas en la sede oficial (renovar el DNI, Cl@ve, vida laboral, certificado digital de la FNMT).
 - **Observatorio España en Angular**: las 12 rutas de la V10, el buscador ciudadano, análisis interpretativos (30 publicados a 30/11/2026), galería con filtros, niveles 1–3 en cada análisis, y el cuaderno con la clave `oe-records` de la V10.
 - Datasets en `data/`; scripts de actualización en `scripts/data/`, ejecutados el 30/11/2026.
 
@@ -55,7 +55,7 @@
   con inventario regenerable (`scripts/data/inventario-fuentes.mjs`). Entorno de la nube con acceso a Eurostat, INE, BOE, Seguridad Social y SEPE.
 - Cotizaciones 2026, SMI y RETA leídos en el BOE y marcados `fuente-leida`.
 - 30 análisis publicados; uno pendiente (`irpf-salario-real`).
-- Ayudas a mi Alcance con cuatro ayudas verificadas; Trámites Fácil, «Próximamente». Cifra principal, método y fuentes en las calculadoras (`docs/EVALUACION-HERRAMIENTAS.md`).
+- Ayudas a mi Alcance con cuatro ayudas verificadas; Trámites Fácil con cuatro guías verificadas. Cifra principal, método y fuentes en las calculadoras (`docs/EVALUACION-HERRAMIENTAS.md`).
 
 ## Para publicar la 0.1 (lo hace la persona responsable)
 Ver la lista de comprobación de `docs/DEPLOYMENT.md`, sección «Publicar una versión».
@@ -69,5 +69,5 @@ Ver `docs/ROADMAP.md`.
 
 ## Decisiones tomadas
 - Licencia AGPL-3.0-or-later para el código y CC BY 4.0 para los contenidos (30/11/2026).
-- Ayudas y Trámites se muestran como «Próximamente» hasta tener contenido verificado (30/11/2026).
+- Ayudas y Trámites se publican solo con contenido verificado en la fuente oficial (30/11/2026).
 - GitHub Pages con repositorio privado exige un plan de pago de GitHub; con repositorio público es gratis.
