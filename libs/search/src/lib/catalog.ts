@@ -29,7 +29,7 @@ export const TOOLS: Tool[] = [
     category: 'transparencia',
     version: '0.1.0',
     status: 'disponible',
-    problem: 'Entender cómo evolucionan la economía, el empleo, la vivienda y el dinero público, con datos oficiales y sin interpretaciones partidistas.',
+    problem: 'Ver cómo van el empleo, los precios, la vivienda y el dinero público, con datos oficiales y sin sesgo partidista.',
     keywords: [
       'impuestos',
       'donde van mis impuestos',
@@ -142,7 +142,7 @@ export const TOOLS: Tool[] = [
     category: 'economia',
     version: '0.1.0',
     status: 'disponible',
-    problem: 'Entender interés compuesto, deuda y fondo de emergencia con ejemplos que puedes tocar.',
+    problem: 'Entender el interés compuesto, las deudas y el fondo de emergencia con ejemplos.',
     keywords: ['aprender finanzas', 'educacion financiera', 'interes compuesto', 'fondo de emergencia', 'deudas', 'endeudamiento', 'invertir', 'ahorro'],
   },
   {
@@ -208,7 +208,7 @@ export const TOOLS: Tool[] = [
     category: 'derechos',
     version: '0.1.0',
     status: 'disponible',
-    problem: 'Saber qué dice la ley sobre tu trabajo (permisos, vacaciones, jornada, despido), tu alquiler y tus compras.',
+    problem: 'Saber qué dice la ley sobre tu trabajo, tu alquiler y tus compras.',
     keywords: [
       'derechos',
       'derechos laborales',
@@ -235,7 +235,7 @@ export const TOOLS: Tool[] = [
     category: 'derechos',
     version: '0.1.0',
     status: 'disponible',
-    problem: 'Hacer trámites habituales paso a paso: DNI, certificado digital, Cl@ve, vida laboral.',
+    problem: 'Hacer paso a paso trámites como renovar el DNI o pedir la vida laboral.',
     keywords: ['tramites', 'dni', 'renovar dni', 'certificado digital', 'clave', 'vida laboral', 'empadronarse', 'tarjeta sanitaria', 'cita previa'],
   },
 ];
