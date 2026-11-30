@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, resource, 
 import { CaCheckbox, CaNotice, CaPageHeader, CaSelect, Option } from '@ca/ui';
 import { fold, formatNumber } from '@ca/utilities';
 import { ObservatorioStore } from '../core/data';
-import { ESCENARIO_CE } from '../core/editorial';
-import * as modelo from '../core/modelos';
+import { ESCENARIO_CE } from '@ca/observatorio';
+import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
 
 /** Copias alternativas de los documentos (V10, politicas.js). */

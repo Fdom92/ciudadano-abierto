@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { CaNotice, CaPageHeader, CaSelect, Option } from '@ca/ui';
 import { statusClass } from '../core/refs';
-import * as modelo from '../core/modelos';
+import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
 
 @Component({

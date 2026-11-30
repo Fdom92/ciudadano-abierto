@@ -3,8 +3,8 @@ import { CaNotice, CaPageHeader, CaSelect, Option } from '@ca/ui';
 import { fold } from '@ca/utilities';
 import { ObservatorioStore } from '../core/data';
 import { resolveRefs, statusClass } from '../core/refs';
-import * as modelo from '../core/modelos';
-import type { Verificacion } from '../core/modelos';
+import * as modelo from '@ca/observatorio';
+import type { Verificacion } from '@ca/observatorio';
 import { useData } from '../core/use-data';
 
 /** Candidaturas del debate y sus portavoces (observatorio.js, `partyNames`). */

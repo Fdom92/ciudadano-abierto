@@ -1,5 +1,6 @@
 /** Fuentes citadas por clave en `contrastes.sources`: [etiqueta, url, descripción]. */
-export type SourceMap = Record<string, [string, string, string?]>;
+import type { SourceMap } from '@ca/observatorio';
+export type { SourceMap };
 
 export function resolveRefs(ids: string[] | undefined, map: SourceMap | undefined): { label: string; url: string }[] {
   return (ids ?? []).flatMap((id) => {

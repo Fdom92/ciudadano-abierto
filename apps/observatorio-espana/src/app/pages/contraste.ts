@@ -3,10 +3,10 @@ import { Router, RouterLink } from '@angular/router';
 import { CaNotice, CaPageHeader, CaSelect, CaSparkCard, Option } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
 import { Serie, ultimoIndice } from '../core/data';
-import { OCDE, PRIORIDAD } from '../core/editorial';
+import { OCDE, PRIORIDAD } from '@ca/observatorio';
 import { ContrastView } from '../core/analysis-view';
-import * as modelo from '../core/modelos';
-import type { Contraste } from '../core/modelos';
+import * as modelo from '@ca/observatorio';
+import type { Contraste } from '@ca/observatorio';
 import { useData } from '../core/use-data';
 import { ultimoValor } from '../core/series';
 

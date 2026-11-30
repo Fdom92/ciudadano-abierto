@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { DATASETS } from '@ca/data-access';
 import { RouterLink } from '@angular/router';
 import { CaPageHeader } from '@ca/ui';
-import * as modelo from '../core/modelos';
+import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
 import { formatDate } from '@ca/utilities';
 

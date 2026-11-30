@@ -2,13 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, resource, 
 import { per100 } from '@ca/analysis';
 import { CaBarChart, CaLineChart, CaNotice, CaPageHeader, CaSelect, CaSources, Option } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
-import { ANALYSES, sourcesFor } from '../core/analyses';
+import { ANALYSES, sourcesFor } from '@ca/observatorio';
 import { AnalysisCard } from '../core/analysis-view';
 import { ObservatorioStore, Serie, ultimoIndice } from '../core/data';
-import { DINERO, RECAUDACION } from '../core/editorial';
+import { DINERO, RECAUDACION } from '@ca/observatorio';
 import { GOBIERNOS } from '../core/gobiernos';
 import { ObsQuestions } from '../core/questions';
-import * as modelo from '../core/modelos';
+import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
 import { CuentasDetalle, DetalleGasto } from './cuentas-detalle';
 

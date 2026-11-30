@@ -3,8 +3,8 @@
  * Usa estas funciones en lugar de leer `data['…']` directamente: si cambia un fichero, solo hay que tocar aquí.
  */
 import type { ObservatorioData } from '@ca/search';
-import type { Serie } from './data';
-import type { SourceMap } from './refs';
+import type { Serie } from './serie';
+import type { SourceMap } from './serie';
 
 export interface Contraste {
   topic: string;

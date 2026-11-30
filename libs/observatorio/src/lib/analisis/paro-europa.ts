@@ -1,6 +1,6 @@
 import { AnalysisDefinition, toPoints } from '@ca/analysis';
 import { formatPct } from '@ca/utilities';
-import type { Serie } from '../data';
+import type { Serie } from '../serie';
 import { HITOS } from '../editorial';
 import { D, fila, pts, serie, ultimo } from './comun';
 

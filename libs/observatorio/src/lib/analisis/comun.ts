@@ -1,7 +1,7 @@
 import { toPoints } from '@ca/analysis';
 import type { ObservatorioData } from '@ca/search';
 import { formatNumber } from '@ca/utilities';
-import { Serie } from '../data';
+import { Serie } from '../serie';
 
 /** Utilidades comunes de los análisis: lectura de series y filas de contraste. */
 export type D = ObservatorioData;

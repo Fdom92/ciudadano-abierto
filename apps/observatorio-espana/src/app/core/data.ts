@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
-import { dataBaseUrl, fetchDataset, HistoricoSerie } from '@ca/data-access';
+import { dataBaseUrl, fetchDataset } from '@ca/data-access';
+import type { Serie } from '@ca/observatorio';
 import type { ObservatorioData } from '@ca/search';
 
 /** Colecciones básicas que la V10 cargaba al arrancar. */
 export const BASE = ['historico', 'vivienda', 'calidad', 'contrastes', 'auditoria', 'programas', 'compromisos'] as const;
 
-/** Serie de cualquiera de las colecciones de indicadores (historico, vivienda, calidad). */
-export type Serie = HistoricoSerie & { sources?: unknown; euValues?: (number | null)[] };
+export type { Serie } from '@ca/observatorio';
 
 /** Carga y conserva en memoria los ficheros de `datos/`. Cada fichero se pide una sola vez. */
 @Injectable({ providedIn: 'root' })
@@ -49,8 +49,4 @@ export function legacyLink(href: string): { path: string; query: Record<string, 
   return { path, query: Object.fromEntries(new URLSearchParams(q ?? '')) };
 }
 
-/** Índice del último valor con dato (−1 si no hay ninguno). */
-export function ultimoIndice(values: (number | null | undefined)[]): number {
-  for (let i = values.length - 1; i >= 0; i--) if (typeof values[i] === 'number') return i;
-  return -1;
-}
+export { ultimoIndice } from '@ca/observatorio';

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { CaLineChart } from '@ca/ui';
 import { fold, formatNumber } from '@ca/utilities';
-import { DINERO, RECAUDACION } from '../core/editorial';
+import { DINERO, RECAUDACION } from '@ca/observatorio';
 
 export interface DetalleGasto {
   execution: {

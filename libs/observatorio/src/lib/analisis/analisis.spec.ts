@@ -2,7 +2,7 @@ import type { ObservatorioData } from '@ca/search';
 import { validateDefinition } from '@ca/analysis';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { ANALYSES, sourcesFor } from './analyses';
+import { ANALYSES, sourcesFor } from './index';
 
 const DATA = resolve(__dirname, '../../../../../data');
 const d: ObservatorioData = {};

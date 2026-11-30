@@ -2,15 +2,15 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { RouterLink } from '@angular/router';
 import { CaNotice, CaPageHeader, CaSparkCard } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
-import { ANALYSES, sourcesFor } from '../core/analyses';
+import { ANALYSES, sourcesFor } from '@ca/observatorio';
 import { AnalysisCard, ContrastView } from '../core/analysis-view';
 import { Bolsillo } from '../core/bolsillo';
 import { Serie, ultimoIndice } from '../core/data';
-import { OCDE, PENSIONES_LARGO_PLAZO } from '../core/editorial';
-import { pilar } from '../core/pilares';
+import { OCDE, PENSIONES_LARGO_PLAZO } from '@ca/observatorio';
+import { pilar } from '@ca/observatorio';
 import { ObsQuestions } from '../core/questions';
-import * as modelo from '../core/modelos';
-import type { Contraste } from '../core/modelos';
+import * as modelo from '@ca/observatorio';
+import type { Contraste } from '@ca/observatorio';
 import { useData } from '../core/use-data';
 import { ultimoPeriodo, ultimoValor } from '../core/series';
 

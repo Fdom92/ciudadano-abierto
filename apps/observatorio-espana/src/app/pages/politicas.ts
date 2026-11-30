@@ -5,7 +5,7 @@ import { CaBarChart, CaCheckbox, CaNotice, CaPageHeader, CaSelect, Option } from
 import { formatNumber } from '@ca/utilities';
 import { COMPROMISOS_POR_GOBIERNO, corte, GOBIERNOS, ventana } from '../core/gobiernos';
 import { statusClass } from '../core/refs';
-import * as modelo from '../core/modelos';
+import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
 
 @Component({

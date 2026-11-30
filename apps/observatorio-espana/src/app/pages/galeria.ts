@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { CaPageHeader, CaSelect, Option } from '@ca/ui';
 import { VALUE_KIND_LABEL, ValueKind } from '@ca/utilities';
-import { ANALYSES } from '../core/analyses';
+import { ANALYSES } from '@ca/observatorio';
 import { useData } from '../core/use-data';
 
 @Component({

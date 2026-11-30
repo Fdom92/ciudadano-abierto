@@ -1,5 +1,5 @@
 import { AnalysisDefinition, change, commonLabels, compareSentence, indexBase100, only, signedPct } from '@ca/analysis';
-import type { Serie } from '../data';
+import type { Serie } from '../serie';
 import { HITOS } from '../editorial';
 import { D, fila, n1, pts, serie } from './comun';
 

@@ -1,6 +1,6 @@
 import { AnalysisDefinition, chainIndex, change, commonLabels, compareSentence, indexBase100, only, signedPct } from '@ca/analysis';
 import { formatNumber } from '@ca/utilities';
-import type { Serie } from '../data';
+import type { Serie } from '../serie';
 import { D, pts, serie, ultimo } from './comun';
 
 export const salariosInflacion: AnalysisDefinition<D> = {

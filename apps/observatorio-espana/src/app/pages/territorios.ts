@@ -5,7 +5,7 @@ import { fold, formatNumber } from '@ca/utilities';
 import { ObservatorioStore } from '../core/data';
 import { ObsQuestions } from '../core/questions';
 import { statusClass } from '../core/refs';
-import * as modelo from '../core/modelos';
+import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
 
 interface Territorio {

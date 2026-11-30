@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { Router, RouterLink } from '@angular/router';
 import { CaNotice, CaPageHeader } from '@ca/ui';
 import { VALUE_KIND_LABEL, ValueKind } from '@ca/utilities';
-import { ANALYSES } from '../core/analyses';
-import { PILARES } from '../core/pilares';
-import * as modelo from '../core/modelos';
+import { ANALYSES } from '@ca/observatorio';
+import { PILARES } from '@ca/observatorio';
+import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
 
 interface Resumen {

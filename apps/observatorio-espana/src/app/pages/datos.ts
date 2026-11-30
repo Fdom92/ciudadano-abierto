@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { Router, RouterLink } from '@angular/router';
 import { CaCheckbox, CaLineChart, CaNotice, CaPageHeader, CaSelect, CaSources, Option } from '@ca/ui';
 import { formatDate, formatNumber } from '@ca/utilities';
-import { HITOS } from '../core/editorial';
+import { HITOS } from '@ca/observatorio';
 import { GOBIERNOS, ventana } from '../core/gobiernos';
-import * as modelo from '../core/modelos';
+import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
 
 const FLAGS: Record<string, string> = { p: 'provisional', e: 'estimación', b: 'ruptura de serie', d: 'definición diferente', u: 'poco fiable' };

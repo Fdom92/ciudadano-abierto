@@ -1,5 +1,5 @@
 import { Route } from '@angular/router';
-import { PILARES } from './core/pilares';
+import { PILARES } from '@ca/observatorio';
 import { InicioPage } from './pages/inicio';
 
 const T = (t: string) => `${t} · Observatorio España`;

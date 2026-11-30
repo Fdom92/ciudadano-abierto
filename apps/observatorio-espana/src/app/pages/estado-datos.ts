@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ESTADO_FRESCURA, EstadoFrescura, frescura } from '@ca/data-access';
 import { CaCheckbox, CaNotice, CaPageHeader } from '@ca/ui';
 import { formatDate } from '@ca/utilities';
-import * as modelo from '../core/modelos';
+import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
 
 const CLASE: Record<EstadoFrescura, string> = { 'al-dia': 'ca-tag ok', revisar: 'ca-tag warn', antigua: 'ca-tag bad', 'sin-dato': 'ca-tag bad' };

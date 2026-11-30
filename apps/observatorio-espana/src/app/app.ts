@@ -3,7 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { CaShell, NavLink } from '@ca/ui';
 import { filter, map } from 'rxjs';
-import { PILARES } from './core/pilares';
+import { PILARES } from '@ca/observatorio';
 import { ObsSearch } from './core/search-box';
 
 @Component({
