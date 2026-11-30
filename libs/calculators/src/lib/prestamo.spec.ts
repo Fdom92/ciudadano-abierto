@@ -57,7 +57,11 @@ describe('préstamo de cuota constante', () => {
 describe('aportaciones periódicas', () => {
   const e = { capital: 150000, tipoAnual: 3, plazoMeses: 300 };
   it('genera una aportación cada mes o cada año, sin pasar del plazo', () => {
-    expect(aportacionesPeriodicas(300, 100, 12, 'plazo').map((a) => a.mes).slice(0, 3)).toEqual([12, 24, 36]);
+    expect(
+      aportacionesPeriodicas(300, 100, 12, 'plazo')
+        .map((a) => a.mes)
+        .slice(0, 3),
+    ).toEqual([12, 24, 36]);
     expect(aportacionesPeriodicas(300, 100, 12, 'plazo').at(-1)?.mes).toBe(288);
     expect(aportacionesPeriodicas(300, 0, 1, 'plazo')).toEqual([]);
   });
