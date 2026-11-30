@@ -4,7 +4,7 @@ import { CaEspera, CaNumber, CaResultHero, CaSiguiente, CaSources, CaStat, CaToo
 import { formatEur, formatNumber, formatPct } from '@ca/utilities';
 
 @Component({
-  selector: 'ca-home',
+  selector: 'ca-placas',
   imports: [CaTool, CaEspera, CaSiguiente, CaSources, CaNumber, CaStat, CaResultHero],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -22,7 +22,7 @@ import { formatEur, formatNumber, formatPct } from '@ca/utilities';
           unit="€/kWh"
           [min]="0"
           [(value)]="precio"
-          help="El total de tu factura dividido entre los kWh. Mi Factura te lo calcula."
+          help="El total de tu factura dividido entre los kWh. La pestaña «Mi factura» te lo calcula."
         />
       </ng-container>
       <ng-container caAfinar>
@@ -68,7 +68,7 @@ import { formatEur, formatNumber, formatPct } from '@ca/utilities';
           </div>
         }
         <ul class="ca-muted">
-          <li>Coste = kWh × precio medio. No separa potencia, impuestos ni contador: para eso, Mi Factura.</li>
+          <li>Coste = kWh × precio medio. No separa potencia, impuestos ni contador: para eso, la pestaña «Mi factura».</li>
           <li>Ahorro = lo que gastas al momento × precio + lo que sobra × compensación − mantenimiento.</li>
           <li>Años para recuperarla = precio ÷ ahorro anual. Sin degradación de paneles, cambios de precio ni subvenciones.</li>
         </ul>
@@ -78,10 +78,10 @@ import { formatEur, formatNumber, formatPct } from '@ca/utilities';
     </ca-tool>
   `,
 })
-export class HomePage {
+export class PlacasPage {
   protected readonly kwhMes = signal(0);
   protected readonly listo = computed(() => this.kwhMes() > 0);
-  protected readonly siguiente: Paso[] = [{ texto: 'Entender tu factura de la luz', href: '../mi-factura/' }];
+  protected readonly siguiente: Paso[] = [{ texto: 'Entender tu factura de la luz', href: '#/' }];
   protected readonly precio = signal(0.15);
   protected readonly kwp = signal(3);
   protected readonly produccion = signal(1400);

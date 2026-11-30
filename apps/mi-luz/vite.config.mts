@@ -4,7 +4,7 @@ import angular from '@analogjs/vite-plugin-angular';
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
-  cacheDir: '../../node_modules/.vite/apps/mi-energia',
+  cacheDir: '../../node_modules/.vite/apps/mi-luz',
   resolve: {
     tsconfigPaths: true,
   },
@@ -14,7 +14,7 @@ export default defineConfig(() => ({
   //  plugins: [],
   // },
   test: {
-    name: 'mi-energia',
+    name: 'mi-luz',
     watch: false,
     globals: true,
     environment: 'jsdom',
@@ -22,7 +22,7 @@ export default defineConfig(() => ({
     setupFiles: ['src/test-setup.ts'],
     reporters: ['default'],
     coverage: {
-      reportsDirectory: '../../coverage/apps/mi-energia',
+      reportsDirectory: '../../coverage/apps/mi-luz',
       provider: 'v8' as const,
     },
   },

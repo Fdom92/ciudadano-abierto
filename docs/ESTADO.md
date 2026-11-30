@@ -8,7 +8,7 @@
 ## Hecho
 - Librerías con tests: `utilities`, `storage`, `data-access`, `calculators` (60 tests), `ui` (tema claro/oscuro, estructura común,
   avisos, cifras con clase de valor, fuentes, campos de formulario, gráficas de líneas y barras accesibles y exportables como PNG),
-  `search` (catálogo de 15 herramientas, buscador tolerante y buscador de la V10 portado con sus 27 consultas como tests),
+  `search` (catálogo de herramientas, buscador tolerante y buscador de la V10 portado con sus 27 consultas como tests),
   `analysis` (motor declarativo: índice base 100, tasas encadenadas, reparto por cada 100, validación de rigor).
 - **Portal**: buscador como primer elemento, catálogo visual (icono del color de su categoría, nombre y frase), acerca, privacidad, principios y borrado de datos.
 - **Apps con cálculo funcional**: Mi Nómina (y comparación), Mi Hipoteca (amortización anticipada y comparación),

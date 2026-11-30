@@ -31,7 +31,7 @@ npm run build:pages && npm run serve:pages   # sitio completo en http://localhos
 ```
 
 Estructura: Nx + Angular (componentes independientes, señales, sin zone.js).
-- `apps/`: el portal y las 15 herramientas. Las apps no dependen entre sí.
+- `apps/`: el portal y las herramientas. Las apps no dependen entre sí.
 - `libs/`: `@ca/ui` (diseño y gráficas), `@ca/calculators`, `@ca/analysis`, `@ca/observatorio` (dominio del Observatorio), `@ca/search`, `@ca/data-access`, `@ca/storage`, `@ca/utilities`.
 - `data/`: conjuntos de datos compartidos; `scripts/data/`: scripts de actualización.
 - `docs/`: especificación, estado, parámetros verificados y documentación del Observatorio.

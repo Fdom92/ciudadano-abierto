@@ -1,9 +1,9 @@
 {
-  "name": "mi-factura",
+  "name": "mi-luz",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "prefix": "ca",
-  "sourceRoot": "apps/mi-factura/src",
+  "sourceRoot": "apps/mi-luz/src",
   "tags": [
     "type:app"
   ],
@@ -15,18 +15,18 @@
       ],
       "defaultConfiguration": "production",
       "options": {
-        "outputPath": "dist/apps/mi-factura",
-        "browser": "apps/mi-factura/src/main.ts",
-        "tsConfig": "apps/mi-factura/tsconfig.app.json",
+        "outputPath": "dist/apps/mi-luz",
+        "browser": "apps/mi-luz/src/main.ts",
+        "tsConfig": "apps/mi-luz/tsconfig.app.json",
         "assets": [
           {
             "glob": "**/*",
-            "input": "apps/mi-factura/public"
+            "input": "apps/mi-luz/public"
           }
         ],
         "styles": [
           "libs/ui/src/styles/theme.css",
-          "apps/mi-factura/src/styles.css"
+          "apps/mi-luz/src/styles.css"
         ]
       },
       "configurations": {
@@ -64,10 +64,10 @@
       },
       "configurations": {
         "production": {
-          "buildTarget": "mi-factura:build:production"
+          "buildTarget": "mi-luz:build:production"
         },
         "development": {
-          "buildTarget": "mi-factura:build:development"
+          "buildTarget": "mi-luz:build:development"
         }
       }
     },
@@ -81,9 +81,9 @@
       ],
       "executor": "@nx/web:file-server",
       "options": {
-        "buildTarget": "mi-factura:build",
+        "buildTarget": "mi-luz:build",
         "port": 4210,
-        "staticFilePath": "dist/apps/mi-factura/browser",
+        "staticFilePath": "dist/apps/mi-luz/browser",
         "spa": true
       }
     }

@@ -48,7 +48,7 @@ class Herramienta {
     <header class="pt-hero">
       <h1>Herramientas públicas para entender tu dinero, tus derechos y tu país</h1>
       <p class="ca-muted">
-        Quince herramientas gratuitas. Sin cuentas, sin publicidad y sin seguimiento: todo se calcula en tu navegador, con datos de fuentes oficiales.
+        Herramientas gratuitas. Sin cuentas, sin publicidad y sin seguimiento: todo se calcula en tu navegador, con datos de fuentes oficiales.
       </p>
       <label class="pt-buscar">
         <span>¿Qué necesitas resolver?</span>

@@ -6,8 +6,12 @@ import { CaShell, NavLink } from '@ca/ui';
   selector: 'ca-root',
   imports: [RouterOutlet, CaShell],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ca-shell appName="Mi Energía" tagline="Consumo y autoconsumo" [links]="links"><router-outlet /></ca-shell>`,
+  template: `<ca-shell appName="Mi Luz" [links]="links"><router-outlet /></ca-shell>`,
 })
 export class App {
-  protected readonly links: NavLink[] = [];
+  protected readonly links: NavLink[] = [
+    { path: '/', label: 'Mi factura', exact: true },
+    { path: '/comparar', label: 'Comparar tarifas' },
+    { path: '/placas', label: 'Placas solares' },
+  ];
 }

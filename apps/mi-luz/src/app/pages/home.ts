@@ -75,7 +75,7 @@ export class HomePage {
   protected readonly f = computed(() => calcularFactura(aFactura(this.t())));
   protected readonly siguiente: Paso[] = [
     { texto: 'Comparar dos tarifas', href: '#/comparar' },
-    { texto: '¿Me compensan las placas solares?', href: '../mi-energia/' },
+    { texto: '¿Me compensan las placas solares?', href: '#/placas' },
   ];
   protected set<K extends keyof Tarifa>(k: K, v: number): void {
     this.t.update((t) => ({ ...t, [k]: v }));
