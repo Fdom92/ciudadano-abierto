@@ -106,7 +106,7 @@ export async function obtenerAnalisis(c: Cargador, id: string) {
   const a = ANALYSES.find((x) => x.id === id);
   if (!a) return { error: `No existe el análisis «${id}». Usa listar_analisis para ver los disponibles.` };
   if (a.status === 'pendiente' || !a.compute) return { id, pregunta: a.question, estado: 'pendiente', falta: a.dependency };
-  const d = await cargar(c, BASE);
+  const d = await cargar(c, [...new Set([...BASE, ...a.datasets])]);
   const r = a.compute(d);
   if (!r) return { id, pregunta: a.question, error: 'No hay datos suficientes para calcularlo.' };
   return {

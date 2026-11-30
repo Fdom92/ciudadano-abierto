@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { CaPageHeader, CaSelect, Option } from '@ca/ui';
 import { VALUE_KIND_LABEL, ValueKind } from '@ca/utilities';
-import { ANALYSES } from '@ca/observatorio';
+import { ANALYSES, DATOS_ANALISIS } from '@ca/observatorio';
 import { useData } from '../core/use-data';
 
 @Component({
@@ -41,7 +41,7 @@ import { useData } from '../core/use-data';
   `,
 })
 export class GaleriaPage {
-  protected readonly data = useData(['cuentas']);
+  protected readonly data = useData(DATOS_ANALISIS);
   protected readonly categoria = signal('todas');
   protected readonly tipo = signal<'todos' | ValueKind>('todos');
   protected readonly estado = signal<'todos' | 'publicado' | 'pendiente'>('todos');

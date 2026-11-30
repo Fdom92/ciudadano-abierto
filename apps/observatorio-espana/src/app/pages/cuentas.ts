@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, resource, 
 import { per100 } from '@ca/analysis';
 import { CaBarChart, CaLineChart, CaNotice, CaPageHeader, CaSelect, CaSources, Option } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
-import { ANALYSES, sourcesFor } from '@ca/observatorio';
+import { ANALYSES, DATOS_ANALISIS, sourcesFor } from '@ca/observatorio';
 import { AnalysisCard } from '../core/analysis-view';
 import { ObservatorioStore, Serie, ultimoIndice } from '../core/data';
 import { DINERO, RECAUDACION } from '@ca/observatorio';
@@ -62,7 +62,7 @@ export class CuentasPage {
   readonly partida = input<string>();
   readonly detalle = input<string>();
   private readonly store = inject(ObservatorioStore);
-  protected readonly data = useData(['cuentas']);
+  protected readonly data = useData(DATOS_ANALISIS);
   protected readonly detalleGasto = resource({ loader: () => this.store.load<DetalleGasto>('detalle-gasto') });
   protected readonly din = DINERO;
   protected readonly rec = RECAUDACION;

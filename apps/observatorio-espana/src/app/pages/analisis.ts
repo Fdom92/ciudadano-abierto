@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { RouterLink } from '@angular/router';
 import { CaLineChart, CaNotice, CaPageHeader, CaSources } from '@ca/ui';
 import { formatDate, VALUE_KIND_LABEL } from '@ca/utilities';
-import { ANALYSES, sourcesFor } from '@ca/observatorio';
+import { ANALYSES, DATOS_ANALISIS, sourcesFor } from '@ca/observatorio';
 import { AnalysisChart, AnalysisHero, ContrastView, NotesView } from '../core/analysis-view';
 import { useData } from '../core/use-data';
 
@@ -85,7 +85,7 @@ import { useData } from '../core/use-data';
 })
 export class AnalisisPage {
   readonly id = input<string>();
-  protected readonly data = useData(['cuentas']);
+  protected readonly data = useData(DATOS_ANALISIS);
   protected readonly def = computed(() => ANALYSES.find((a) => a.id === this.id()));
   protected readonly resultado = computed(() => {
     const d = this.data.value();

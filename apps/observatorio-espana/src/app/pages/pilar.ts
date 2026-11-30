@@ -7,7 +7,7 @@ import { AnalysisCard, ContrastView } from '../core/analysis-view';
 import { Bolsillo } from '../core/bolsillo';
 import { Serie, ultimoIndice } from '../core/data';
 import { OCDE, PENSIONES_LARGO_PLAZO } from '@ca/observatorio';
-import { pilar } from '@ca/observatorio';
+import { DATOS_ANALISIS, pilar } from '@ca/observatorio';
 import { ObsQuestions } from '../core/questions';
 import * as modelo from '@ca/observatorio';
 import type { Contraste } from '@ca/observatorio';
@@ -27,7 +27,7 @@ import { ultimoPeriodo, ultimoValor } from '../core/series';
 export class PilarPage {
   /** Identificador del pilar (datos de la ruta). */
   readonly pilar = input.required<string>();
-  protected readonly data = useData(['cuentas']);
+  protected readonly data = useData(DATOS_ANALISIS);
   protected readonly pen = PENSIONES_LARGO_PLAZO;
   protected readonly def = computed(() => pilar(this.pilar()));
   protected readonly todas = computed(() => modelo.series(this.data.value()));
