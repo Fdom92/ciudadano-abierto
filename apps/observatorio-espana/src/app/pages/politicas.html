@@ -30,6 +30,7 @@
 </section>
 @if (pilarDef(); as p) {
 <ca-hallazgos [pilar]="p" [data]="data.value()!" />
+<ca-verificaciones [pilar]="p.id" />
 }
 <div class="ca-grid" style="margin-top: 1rem">
   <a class="ca-card" routerLink="/programas"

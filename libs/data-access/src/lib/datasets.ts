@@ -118,4 +118,13 @@ export const DATASETS: Record<string, DatasetMeta> = {
 };
 
 /** Conjuntos editoriales del Observatorio (revisión humana, sin actualización automática). */
-export const EDITORIAL_DATASETS = ['contrastes', 'auditoria', 'programas', 'compromisos', 'localizadores', 'detalle-gasto', 'paginas'] as const;
+export const EDITORIAL_DATASETS = [
+  'contrastes',
+  'auditoria',
+  'programas',
+  'compromisos',
+  'localizadores',
+  'detalle-gasto',
+  'paginas',
+  'verificaciones',
+] as const;

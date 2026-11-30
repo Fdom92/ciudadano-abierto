@@ -6,6 +6,7 @@
 <p role="status">Cargando…</p>
 } @else {
 <ca-hallazgos [pilar]="p" [data]="data.value()!" />
+<ca-verificaciones [pilar]="p.id" />
 @for (a of pendientes(); track a.id) {
 <ca-notice kind="estimacion"
   ><p><strong>En preparación: {{ a.question }}</strong> Falta {{ a.dependency }}</p></ca-notice

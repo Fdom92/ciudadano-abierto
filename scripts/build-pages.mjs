@@ -18,7 +18,18 @@ const SITE = join(ROOT, 'dist/site');
 const APPS = readdirSync(join(ROOT, 'apps')).filter((a) => existsSync(join(ROOT, 'apps', a, 'src/index.html')));
 /** Ficheros de `datos/` que cada app guarda al instalarse para funcionar sin conexión (el resto, al usarse). */
 const DATOS_APP = {
-  'observatorio-espana': ['historico', 'vivienda', 'calidad', 'contrastes', 'auditoria', 'programas', 'compromisos', 'cuentas', 'detalle-gasto'],
+  'observatorio-espana': [
+    'historico',
+    'vivienda',
+    'calidad',
+    'contrastes',
+    'auditoria',
+    'programas',
+    'compromisos',
+    'cuentas',
+    'detalle-gasto',
+    'verificaciones',
+  ],
   'observatorio-municipal': ['territorios', 'paro-municipal', 'deuda-municipal', 'renta-municipal'],
   'mi-poder-adquisitivo': ['historico'],
 };

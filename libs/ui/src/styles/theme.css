@@ -692,3 +692,8 @@ a.ca-card.ca-pillar,
 .ca-resumen .ca-link {
   text-align: left;
 }
+.ca-verificaciones {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.2rem;
+}

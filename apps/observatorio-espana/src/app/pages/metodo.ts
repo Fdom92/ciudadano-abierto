@@ -137,6 +137,7 @@ export class MetodoPage {
     'paro-municipal',
     'cuentas',
     'detalle-gasto',
+    'verificaciones',
     'paginas',
   ];
   protected readonly inventario = computed(() => Object.values(modelo.fuentesContraste(this.data.value())));

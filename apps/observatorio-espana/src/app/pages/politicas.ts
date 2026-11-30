@@ -8,10 +8,11 @@ import { statusClass } from '../core/refs';
 import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
 import { HallazgosView } from '../core/hallazgos-view';
+import { VerificacionesView } from '../core/verificaciones-view';
 
 @Component({
   selector: 'ca-politicas',
-  imports: [CaBarChart, ObsQuestions, CaPageHeader, CaNotice, CaSelect, CaCheckbox, RouterLink, HallazgosView],
+  imports: [CaBarChart, ObsQuestions, CaPageHeader, CaNotice, CaSelect, CaCheckbox, RouterLink, HallazgosView, VerificacionesView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './politicas.html',
 })

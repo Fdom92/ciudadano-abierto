@@ -5,6 +5,7 @@ import { formatNumber } from '@ca/utilities';
 import { ANALYSES } from '@ca/observatorio';
 import { ContrastView } from '../core/analysis-view';
 import { HallazgosView } from '../core/hallazgos-view';
+import { VerificacionesView } from '../core/verificaciones-view';
 import { Bolsillo } from '../core/bolsillo';
 import { Serie, ultimoIndice } from '../core/data';
 import { OCDE, PENSIONES_LARGO_PLAZO } from '@ca/observatorio';
@@ -21,7 +22,7 @@ import { ultimoPeriodo, ultimoValor } from '../core/series';
  */
 @Component({
   selector: 'ca-pilar',
-  imports: [CaPageHeader, CaNotice, CaSparkCard, RouterLink, ContrastView, Bolsillo, ObsQuestions, HallazgosView],
+  imports: [CaPageHeader, CaNotice, CaSparkCard, RouterLink, ContrastView, Bolsillo, ObsQuestions, HallazgosView, VerificacionesView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pilar.html',
 })

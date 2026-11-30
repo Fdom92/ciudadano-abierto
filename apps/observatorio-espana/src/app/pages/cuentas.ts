@@ -4,6 +4,7 @@ import { CaBarChart, CaLineChart, CaNotice, CaPageHeader, CaSelect, CaSources, O
 import { formatNumber } from '@ca/utilities';
 import { DATOS_ANALISIS } from '@ca/observatorio';
 import { HallazgosView } from '../core/hallazgos-view';
+import { VerificacionesView } from '../core/verificaciones-view';
 import { ObservatorioStore, Serie, ultimoIndice } from '../core/data';
 import { DINERO, RECAUDACION } from '@ca/observatorio';
 import { GOBIERNOS } from '../core/gobiernos';
@@ -53,7 +54,7 @@ export function escalarGasto(
 
 @Component({
   selector: 'ca-cuentas',
-  imports: [CaPageHeader, CaNotice, CaBarChart, CaLineChart, CaSelect, CaSources, ObsQuestions, CuentasDetalle, HallazgosView],
+  imports: [CaPageHeader, CaNotice, CaBarChart, CaLineChart, CaSelect, CaSources, ObsQuestions, CuentasDetalle, HallazgosView, VerificacionesView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './cuentas.html',
 })
