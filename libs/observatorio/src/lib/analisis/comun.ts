@@ -1,4 +1,4 @@
-import { toPoints } from '@ca/analysis';
+import { chainIndex, Point, toPoints } from '@ca/analysis';
 import type { ObservatorioData } from '@ca/search';
 import { formatNumber } from '@ca/utilities';
 import { Serie } from '../serie';
@@ -33,3 +33,56 @@ export const fila = (label: string, s: Serie | undefined, digits = 1) => {
     source: s ? { label: s.sourceLabel, url: s.sourceUrl } : undefined,
   };
 };
+
+/** Valores con dato por periodo. */
+export const mapa = (p: Point[]) => new Map(p.filter((x) => x.value !== null).map((x) => [x.label, x.value as number]));
+
+/** Nivel de precios anual encadenado con el IPCA armonizado (primer año = 100). */
+export function nivelPrecios(d: D): Map<string, number> {
+  const s = serie(d, 'inflacion-armonizada');
+  return s ? mapa(chainIndex(pts(s), s.labels[0])) : new Map();
+}
+
+/** Pasa importes corrientes a euros del año `base` con el IPCA. Un año sin precio queda sin dato (no se rellena). */
+export function aEurosDe(d: D, p: Point[], base: string): Point[] {
+  const n = nivelPrecios(d);
+  const b = n.get(base);
+  return p.map((x) => {
+    const pt = n.get(x.label);
+    return { label: x.label, value: x.value === null || !b || !pt ? null : (x.value * b) / pt };
+  });
+}
+
+/** Población media de cada año: media del 1 de enero de ese año y del siguiente (criterio de Eurostat para tasas por habitante). */
+export function poblacionMedia(d: D): Map<string, number> {
+  const p = mapa(pts(serie(d, 'poblacion-residente')));
+  const out = new Map<string, number>();
+  for (const [y, v] of p) {
+    const sig = p.get(String(Number(y) + 1));
+    if (sig !== undefined) out.set(y, (v + sig) / 2);
+  }
+  return out;
+}
+
+/** Divide una serie entre la población media del año. */
+export const porHabitante = (d: D, p: Point[]): Point[] => {
+  const pob = poblacionMedia(d);
+  return p.map((x) => ({ label: x.label, value: x.value === null || !pob.get(x.label) ? null : x.value / (pob.get(x.label) as number) }));
+};
+
+/** Gasto de las administraciones públicas por funciones (`cuentas.json`, Eurostat gov_10a_exp, millones de euros corrientes). */
+export interface Cuentas {
+  sourceUrl: string;
+  labels: string[];
+  series: { id: string; name: string; values: (number | null)[] }[];
+}
+export const FUENTE_COFOG = {
+  label: 'Eurostat · gov_10a_exp (gasto público por funciones)',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=es',
+};
+/** Partida de gasto COFOG en euros (no en millones). */
+export function gastoFuncion(d: D, id: string): Point[] {
+  const c = d['cuentas'] as Cuentas | undefined;
+  const s = c?.series.find((x) => x.id === id);
+  return c && s ? toPoints(c.labels, s.values).map((p) => ({ label: p.label, value: p.value === null ? null : p.value * 1e6 })) : [];
+}

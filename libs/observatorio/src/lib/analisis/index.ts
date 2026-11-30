@@ -10,6 +10,20 @@ import { salariosInflacion } from './salarios-inflacion';
 import { paroEuropa } from './paro-europa';
 import { educacionEuropa } from './educacion-europa';
 import { ocupacionHoras } from './ocupacion-horas';
+import { salarioMedioMediano } from './salario-medio-mediano';
+import { costeVida } from './coste-vida';
+import { temporalidadParcialidad } from './temporalidad-parcialidad';
+import { fijosDiscontinuos } from './fijos-discontinuos';
+import { viviendaProtegida } from './vivienda-protegida';
+import { poblacionVivienda } from './poblacion-vivienda';
+import { crecimientoPoblacion } from './crecimiento-poblacion';
+import { poblacionServicios } from './poblacion-servicios';
+import { gastoRealHabitante } from './gasto-real-habitante';
+import { deudaIntereses } from './deuda-intereses';
+import { recaudacionImpuestos } from './recaudacion-impuestos';
+import { recaudacionServicios } from './recaudacion-servicios';
+import { presupuestoEjecucion, fuentesEjecucion } from './presupuesto-ejecucion';
+import { corrupcionPercepcion } from './corrupcion-percepcion';
 import { PENDIENTES } from './pendientes';
 
 /**
@@ -28,12 +42,28 @@ export const ANALYSES: AnalysisDefinition<D>[] = [
   paroEuropa,
   educacionEuropa,
   ocupacionHoras,
+  salarioMedioMediano,
+  costeVida,
+  temporalidadParcialidad,
+  fijosDiscontinuos,
+  viviendaProtegida,
+  poblacionVivienda,
+  crecimientoPoblacion,
+  poblacionServicios,
+  gastoRealHabitante,
+  deudaIntereses,
+  recaudacionImpuestos,
+  recaudacionServicios,
+  presupuestoEjecucion,
+  corrupcionPercepcion,
   ...PENDIENTES,
 ];
 
-/** Fuentes de un análisis: las declaradas o, si no hay, las de las series que usa. */
+/** Ficheros de `data/` que necesitan los análisis, además de los básicos. */
+export const DATOS_ANALISIS = [...new Set(ANALYSES.flatMap((a) => a.datasets))];
+
+/** Fuentes de un análisis: las declaradas más las de las series que usa. */
 export function sourcesFor(a: AnalysisDefinition<D>, d: D): { label: string; url: string }[] {
-  if (a.sources.length) return a.sources;
   const ids: Record<string, string[]> = {
     'vivienda-renta': ['precio-vivienda', 'ecv-renta-hogar', 'bde-anos-renta'],
     'cotizaciones-pensiones': ['ss-cotizaciones', 'ss-contributivas'],
@@ -42,7 +72,21 @@ export function sourcesFor(a: AnalysisDefinition<D>, d: D): { label: string; url
     'paro-europa': ['paro-anual', 'paro-trimestral', 'paro-joven'],
     'educacion-europa': ['abandono-educativo'],
     'sanidad-resultados': ['gasto-sanidad', 'espera-medica', 'consulta-no-atendida'],
+    'salario-medio-mediano': ['sueldo-medio', 'sueldo-mediano'],
+    'coste-vida': ['sueldo-mediano', 'inflacion-armonizada', 'precios-alimentos', 'alquileres-ipca'],
+    'temporalidad-parcialidad': ['temporalidad-asalariada', 'parcialidad-involuntaria', 'temporalidad'],
+    'fijos-discontinuos': ['fd-actividad'],
+    'vivienda-protegida': ['viv-protegidas-fin'],
+    'poblacion-vivienda': ['poblacion-residente', 'viv-terminadas'],
+    'crecimiento-poblacion': ['poblacion-residente', 'saldo-migratorio'],
+    'poblacion-servicios': ['poblacion-residente', 'camas-hospitalarias', 'inflacion-armonizada'],
+    'gasto-real-habitante': ['poblacion-residente', 'inflacion-armonizada'],
+    'deuda-intereses': ['deuda-pib'],
+    'recaudacion-impuestos': ['presion-fiscal'],
+    'recaudacion-servicios': ['presion-fiscal', 'gasto-publico', 'inflacion-armonizada', 'espera-medica', 'abandono-educativo'],
+    'corrupcion-percepcion': ['percepcion-corrupcion'],
   };
+  const extra = a.id === 'presupuesto-ejecucion' ? fuentesEjecucion(d) : [];
   const seen = new Set<string>();
-  return (ids[a.id] ?? []).flatMap((id) => ref(serie(d, id))).filter((s) => !seen.has(s.url) && !!seen.add(s.url));
+  return [...a.sources, ...extra, ...(ids[a.id] ?? []).flatMap((id) => ref(serie(d, id)))].filter((s) => !seen.has(s.label) && !!seen.add(s.label));
 }

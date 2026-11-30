@@ -6,7 +6,7 @@ import { ANALYSES, sourcesFor } from './index';
 
 const DATA = resolve(__dirname, '../../../../../data');
 const d: ObservatorioData = {};
-for (const n of ['historico', 'vivienda', 'calidad', 'cuentas']) d[n] = JSON.parse(readFileSync(resolve(DATA, n + '.json'), 'utf8'));
+for (const n of ['historico', 'vivienda', 'calidad', 'cuentas', 'detalle-gasto']) d[n] = JSON.parse(readFileSync(resolve(DATA, n + '.json'), 'utf8'));
 d['all'] = ['historico', 'vivienda', 'calidad'].flatMap((n) => d[n].series);
 
 describe('catálogo de análisis', () => {

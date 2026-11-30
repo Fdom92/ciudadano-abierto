@@ -24,7 +24,7 @@ export const PILARES: Pilar[] = [
     nombre: 'Tu bolsillo',
     pregunta: '¿Llego mejor o peor a fin de mes?',
     intro: 'Salarios, precios y lo que queda de la nómina: cómo ha cambiado el poder de compra de los hogares.',
-    analisis: ['salarios-inflacion', 'bruto-neto', 'pib-por-habitante'],
+    analisis: ['salarios-inflacion', 'coste-vida', 'bruto-neto', 'salario-medio-mediano', 'pib-por-habitante'],
     series: [
       'mediana-real',
       'sueldo-mediano',
@@ -45,7 +45,7 @@ export const PILARES: Pilar[] = [
     nombre: 'Trabajo',
     pregunta: '¿Hay más y mejor empleo?',
     intro: 'Cuánta gente trabaja, cuántas horas, con qué contratos y cuánta busca empleo sin encontrarlo.',
-    analisis: ['paro-europa', 'ocupacion-horas'],
+    analisis: ['ocupacion-horas', 'paro-europa', 'temporalidad-parcialidad', 'fijos-discontinuos'],
     series: [
       'paro-trimestral',
       'ocupacion-trimestral',
@@ -71,7 +71,7 @@ export const PILARES: Pilar[] = [
     nombre: 'Vivienda',
     pregunta: '¿Puedo comprar o alquilar una vivienda?',
     intro: 'Precios de compra y alquiler frente a los ingresos, esfuerzo para pagar y viviendas que se construyen.',
-    analisis: ['vivienda-renta', 'hogares-viviendas'],
+    analisis: ['vivienda-renta', 'poblacion-vivienda', 'vivienda-protegida', 'hogares-viviendas'],
     series: [
       'bde-anos-renta',
       'bde-esfuerzo',
@@ -117,7 +117,7 @@ export const PILARES: Pilar[] = [
     nombre: 'Servicios públicos',
     pregunta: '¿Cómo funcionan la sanidad, la educación y la protección social?',
     intro: 'Recursos y resultados de los servicios públicos, comparados con Europa y la OCDE.',
-    analisis: ['sanidad-resultados', 'educacion-europa'],
+    analisis: ['poblacion-servicios', 'sanidad-resultados', 'educacion-europa', 'crecimiento-poblacion'],
     series: [
       'espera-medica',
       'consulta-no-atendida',
@@ -147,7 +147,7 @@ export const PILARES: Pilar[] = [
     nombre: 'Dinero público',
     pregunta: '¿De dónde sale y a dónde va el dinero público?',
     intro: 'Impuestos, gasto por funciones, deuda y el detalle de contratos, subvenciones y altos cargos.',
-    analisis: ['cada-100-euros'],
+    analisis: ['cada-100-euros', 'recaudacion-servicios', 'recaudacion-impuestos', 'gasto-real-habitante', 'deuda-intereses', 'presupuesto-ejecucion'],
     series: ['presion-fiscal', 'iva', 'gasto-publico', 'deuda-pib', 'deuda-euros', 'saldo-publico', 'gasto-defensa', 'gasto-tribunales'],
     temas: ['Fiscalidad', 'Deuda y gasto', 'Exterior y defensa'],
   },
@@ -157,7 +157,7 @@ export const PILARES: Pilar[] = [
     nombre: 'Gobierno y elecciones',
     pregunta: '¿Qué se prometió y qué se ha cumplido?',
     intro: 'Promesas y pactos documentados, programas electorales, verificaciones del debate e indicadores por presidencia.',
-    analisis: [],
+    analisis: ['corrupcion-percepcion'],
     series: ['percepcion-corrupcion', 'gasto-tribunales'],
     temas: ['Instituciones'],
   },
