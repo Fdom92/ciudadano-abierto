@@ -4,11 +4,15 @@
   "projectType": "application",
   "prefix": "ca",
   "sourceRoot": "apps/mi-energia/src",
-  "tags": ["type:app"],
+  "tags": [
+    "type:app"
+  ],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/mi-energia",
@@ -20,7 +24,10 @@
             "input": "apps/mi-energia/public"
           }
         ],
-        "styles": ["libs/ui/src/styles/theme.css", "apps/mi-energia/src/styles.css"]
+        "styles": [
+          "libs/ui/src/styles/theme.css",
+          "apps/mi-energia/src/styles.css"
+        ]
       },
       "configurations": {
         "production": {
@@ -69,7 +76,9 @@
       "readyWhen": {
         "signal": true
       },
-      "dependsOn": ["build"],
+      "dependsOn": [
+        "build"
+      ],
       "executor": "@nx/web:file-server",
       "options": {
         "buildTarget": "mi-energia:build",
