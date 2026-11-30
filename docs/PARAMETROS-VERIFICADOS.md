@@ -30,6 +30,22 @@
   Tipos: contingencias comunes 28,30 %; profesionales 1,30 %; cese de actividad 0,90 %; formación profesional 0,10 %; MEI 0,90 % (suma: 31,50 %, cálculo propio).
   Rendimiento neto para cotizar en estimación directa: casilla 0224 + 0186 (AEAT, sistema de cotización de autónomos; pendiente de releer).
 
+- **Estatuto de los Trabajadores, más artículos** (texto consolidado, actualizado el 25/11/2026, leído el 30/11/2026): 34 jornada máxima 40 h
+  semanales de promedio anual, máximo 9 h ordinarias diarias salvo convenio, 12 h entre jornadas, descanso de 15 min si la jornada continuada
+  supera 6 h; 35 horas extra pagadas al menos como la ordinaria o compensadas con descanso (en defecto de pacto, en 4 meses), máximo 80 al año;
+  37.3 b bis duelo 10 días laborables (cónyuge, pareja, 1.er grado de consanguinidad) o 3 laborables (1.er grado de afinidad, 2.º grado), +2 con
+  desplazamiento, dentro de las 4 semanas siguientes; 37.4 lactancia 1 h diaria (o dos fracciones) hasta los 9 meses, sustituible por media hora
+  menos de jornada o acumulable, intransferible; 38 vacaciones mínimo 30 días naturales, no sustituibles por dinero, fechas conocidas 2 meses antes.
+- **Ley de Arrendamientos Urbanos** (https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003, actualizada el 13/11/2026, leída el 30/11/2026):
+  9.1 prórroga obligatoria anual hasta 5 años (7 si el arrendador es persona jurídica), salvo aviso del inquilino con 30 días; 10.1 prórroga tácita
+  anual hasta 3 años más si nadie avisa (arrendador 4 meses, arrendatario 2); 11.1 desistimiento del inquilino tras 6 meses con 30 días de aviso,
+  sin indemnización (redacción vigente desde el 08/10/2026); 18.1 actualización anual solo si se pacta, con el límite de la variación del IRAV;
+  18.2 exigible desde el mes siguiente a la notificación escrita; 36.1 fianza de una mensualidad; 36.4 intereses si no se devuelve en un mes;
+  36.5 garantía adicional máxima de dos mensualidades en contratos de hasta 5 (o 7) años y prohibición de exigir seguros de impago.
+- **Ley General para la Defensa de los Consumidores y Usuarios** (https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555, actualizada el
+  25/11/2026, leída el 30/11/2026): 92 ámbito de contratos a distancia y fuera del establecimiento; 102 desistimiento en 14 días naturales sin
+  motivo (30 en visitas a domicilio no solicitadas y excursiones); 104 plazo desde la recepción de los bienes; 107.1 reembolso, incluida la
+  entrega ordinaria, en 14 días; 120 falta de conformidad: 3 años en bienes, 2 en contenidos digitales, mínimo pactable de 1 año en segunda mano.
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 - **IMV 2026** (seg-social.es): 733,60 €/mes una persona; 953,68 € dos. Titular ≥23 años con excepciones; residencia 1 año; patrimonio < 26.409,60 €.
   **CAPI**: <3 años 115 €; 3–6, 80,50 €; 6–18, 57,50 €; ingresos < 300 % y patrimonio < 150 % de los límites.
@@ -37,11 +53,9 @@
 - **Desempleo contributivo** (sepe.es): 360 días cotizados o más.
 - **DNI** (dnielectronico.es, REF_420, 480, 1070): renovar en los últimos 180 días; DNI anterior; foto 32x26 mm; tasa 12 €;
   validez <5 años: 2; 5–29: 5; 30–69: 10; ≥70 más de diez. La cita (citapreviadnie.es) no se pudo leer.
-- **LAU** 9.1 prórroga hasta 5 años (7 persona jurídica); 10.1 prórroga tácita hasta 3 años; 36 fianza de una mensualidad.
-  BOE-A-1994-26003; varios apartados tienen notas de 2026 contradictorias.
 
 ## Solo resumen automático: NO publicar sin leer el BOE o la fuente
-ET 34, 37.4, 37.9, 48 bis; consumidores (desistimiento 14 días, garantía 3 años, BOE-A-2007-20555); LAU 10.2, 10.3, 11, 20; bono social (MITECO).
+ET 37.9, 48 bis; LAU 10.3, 20; bono social (MITECO).
 
 ## Sin verificar: no usar
 Reparto de las semanas de nacimiento tras las 6 obligatorias; tarifa plana de autónomos; gastos de difícil justificación (IRPF y 7 %/3 % RETA); Impuesto Especial sobre la Electricidad;
