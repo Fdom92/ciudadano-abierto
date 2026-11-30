@@ -14,7 +14,7 @@
 - **Apps con cálculo funcional**: Mi Nómina (y comparación), Mi Hipoteca (amortización anticipada y comparación),
   Mi Poder Adquisitivo (serie de Eurostat), Mi Jubilación, Mi Autónomo, Mi Energía, Mi Factura (y comparación),
   Aprende Finanzas (interés compuesto, fondo de emergencia, endeudamiento), Hogar Preparado (agua, kit verificado, revisión, plan familiar),
-  Economía Familiar (registro, balance, categorías, objetivo, exportar, importar y borrar), Observatorio Municipal (buscador y ficha).
+  Economía Familiar (registro, balance, categorías, objetivo, exportar, importar y borrar), Observatorio Municipal (buscador, ficha y comparación con provincia y España).
 - **Conoce tus Derechos**: solo artículos del Estatuto leídos en el BOE (37.3, 48.4, 53, 56), con buscador por necesidad.
 - **Ayudas a mi Alcance**: cuestionario y evaluación orientativa de cuatro ayudas leídas en la fuente oficial (IMV, Complemento de Ayuda para la Infancia,
   nacimiento y cuidado de menor, paro contributivo).

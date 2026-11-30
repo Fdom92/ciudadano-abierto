@@ -3,7 +3,19 @@ import { Router } from '@angular/router';
 import { dataBaseUrl, DATASETS, fetchDataset } from '@ca/data-access';
 import { CaLineChart, CaNotice, CaPageHeader, CaSources, CaStat } from '@ca/ui';
 import { formatEur, formatNumber } from '@ca/utilities';
-import { buscarMunicipios, DeudaMunicipal, ParoMunicipal, puntos, RentaMunicipal, Territorio, ultimo } from './municipios';
+import {
+  buscarMunicipios,
+  comparar,
+  DeudaMunicipal,
+  deudaPorHabitante,
+  municipiosDe,
+  ParoMunicipal,
+  puntos,
+  rentaMedia,
+  RentaMunicipal,
+  Territorio,
+  ultimo,
+} from './municipios';
 
 @Component({
   selector: 'ca-home',
@@ -69,6 +81,42 @@ import { buscarMunicipios, DeudaMunicipal, ParoMunicipal, puntos, RentaMunicipal
             kind="oficial"
           />
         </div>
+        @if (comparacion().length) {
+          <div class="ca-card" style="margin:1rem 0">
+            <h3 style="margin-top:0">Comparado con su provincia y con España</h3>
+            <div class="ca-scroll">
+              <table class="ca-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Por habitante</th>
+                    <th scope="col">{{ m.name }}</th>
+                    <th scope="col">Media de {{ provincia() }}</th>
+                    <th scope="col">Media de España</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (c of comparacion(); track c.nombre) {
+                    <tr>
+                      <th scope="row">{{ c.nombre }}</th>
+                      <td>{{ eurOr(c.municipio) }}</td>
+                      <td>{{ eurOr(c.provincia ?? undefined) }}</td>
+                      <td>{{ eurOr(c.espana ?? undefined) }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            @for (c of comparacion(); track c.nombre) {
+              @if (c.frase) {
+                <p style="margin:.4rem 0">{{ c.frase }}</p>
+              }
+            }
+            <p class="ca-muted" style="margin-bottom:0">
+              Cálculo propio: las medias suman los municipios con dato y dividen entre su población. Una deuda más alta no es por sí sola mala gestión: depende
+              de las inversiones y de los ingresos del ayuntamiento.
+            </p>
+          </div>
+        }
         @if (!otros.hasValue() && !otros.error()) {
           <p role="status">Cargando paro, renta y deuda…</p>
         }
@@ -173,6 +221,40 @@ export class HomePage {
     const p = d ? this.municipio()?.population[String(Number(d[0]) + 1)] : undefined;
     return d && p ? d[1] / p : null;
   });
+  /** Renta y deuda por habitante del municipio frente a la media de su provincia y de España, en el mismo año. */
+  protected readonly comparacion = computed(() => {
+    const o = this.otros.value();
+    const m = this.municipio();
+    const todos = this.territorios.value() ?? [];
+    if (!o || !m) return [];
+    const prov = municipiosDe(todos, m.parent);
+    const es = municipiosDe(todos, 'ES');
+    const filas: { nombre: string; municipio: number; provincia: number | null; espana: number | null; frase: string }[] = [];
+    const r = this.rentaUlt();
+    if (r) {
+      const provincia = rentaMedia(prov, o.renta, r[0]);
+      const espana = rentaMedia(es, o.renta, r[0]);
+      filas.push({ nombre: `Renta neta media (${r[0]})`, municipio: r[1], provincia, espana, frase: this.frase('La renta media', r[1], provincia, espana) });
+    }
+    const d = this.deudaUlt();
+    const h = this.deudaHab();
+    if (d && h !== null) {
+      const provincia = deudaPorHabitante(prov, o.deuda, d[0]);
+      const espana = deudaPorHabitante(es, o.deuda, d[0]);
+      filas.push({
+        nombre: `Deuda del ayuntamiento (${d[0]})`,
+        municipio: h,
+        provincia,
+        espana,
+        frase: this.frase('La deuda por habitante', h, provincia, espana),
+      });
+    }
+    return filas;
+  });
+  private frase(que: string, v: number, provincia: number | null, espana: number | null): string {
+    const partes = [provincia ? `${comparar(v, provincia)} la media de la provincia` : '', espana ? `${comparar(v, espana)} la de España` : ''].filter(Boolean);
+    return partes.length ? `${que} es ${partes.join(' y ')}.` : '';
+  }
   protected readonly rentaUlt = computed(() => ultimo(this.otros.value()?.renta[(this.m() ?? '').replace(/^MU-/, '')]));
   protected readonly fuentes = (['territorios', 'paro-municipal', 'renta-municipal', 'deuda-municipal'] as const).flatMap((id) => DATASETS[id].sources);
   protected elegir(key: string): void {
