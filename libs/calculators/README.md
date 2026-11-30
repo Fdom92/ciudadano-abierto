@@ -21,7 +21,7 @@ al presentar los resultados; los cálculos intermedios conservan la precisión c
 - Nómina: retribución fija, sin horas extra ni conceptos exentos; las pagas extra se prorratean en la base de cotización.
 - Autónomo: sin tarifa plana, bonificaciones ni gastos de difícil justificación (no verificados); la provisión de IRPF es un supuesto.
 - Factura: el impuesto eléctrico y otros conceptos los introduce la persona usuaria, porque su tipo no está verificado.
-- Las cotizaciones 2026 y el RETA están marcados `pendiente-recomprobar`: hay que confirmarlos en el BOE antes de publicar.
+- Cotizaciones 2026, SMI y RETA leídos en el BOE el 30/11/2026 (Orden PJC/297/2026 y Real Decreto 126/2026).
 
 ## Tests
 

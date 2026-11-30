@@ -18,10 +18,9 @@ export const brutoNeto: AnalysisDefinition<D> = {
   limitations: [
     'Es una simulación de la retención, no del impuesto final de la declaración.',
     'La comparación histórica «a igual salario real» necesita parámetros de años anteriores, todavía sin verificar.',
-    'Las cotizaciones de 2026 están pendientes de recomprobar en el BOE.',
   ],
   sources: [IRPF_RETENCIONES_2026.fuente, COTIZACION_GENERAL_2026.fuente].map(referenciaFuente).map((r) => ({ label: r.label, url: r.url ?? '' })),
-  updated: '2026-11-27',
+  updated: '2026-11-30',
   status: 'publicado',
   compute: () => {
     const brutos = Array.from({ length: 14 }, (_, i) => 15000 + i * 5000);

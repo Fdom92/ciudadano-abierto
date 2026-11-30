@@ -165,8 +165,7 @@ export function calcularNominaMcp(a: ArgsNomina) {
     desglose: r.desglose,
     clase_de_dato: VALUE_KIND_LABEL.simulacion,
     fuentes: [IRPF_RETENCIONES_2026.fuente, COTIZACION_GENERAL_2026.fuente].map(referenciaFuente),
-    aviso:
-      'Estimación con los parámetros de 2026. La retención es un pago a cuenta, no el impuesto final. Cotizaciones 2026 pendientes de recomprobar en el BOE.',
+    aviso: 'Estimación con los parámetros de 2026. La retención es un pago a cuenta, no el impuesto final.',
   };
 }
 

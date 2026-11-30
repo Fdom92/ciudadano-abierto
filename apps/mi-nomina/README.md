@@ -12,7 +12,6 @@ Algoritmo de retenciones de la AEAT para 2026 y cotizaciones de la Orden PJC/297
 
 ## Límites
 - La retención no es el impuesto final
-- Cotizaciones 2026 pendientes de recomprobar en el BOE
 - Sin horas extra, especie, regularizaciones ni anualidades
 
 ## Privacidad

@@ -82,9 +82,10 @@ export const IRPF_RETENCIONES_2026 = {
 /** Cotización del trabajador por cuenta ajena 2026 (Orden PJC/297/2026). */
 export const COTIZACION_GENERAL_2026 = {
   fuente: {
-    titulo: 'Orden PJC/297/2026 (BOE-A-2026-7296), bases y tipos de cotización 2026',
-    estado: 'pendiente-recomprobar',
-    consultado: '2026-11-27',
+    titulo: 'Orden PJC/297/2026 (BOE-A-2026-7296), artículos 2, 3, 4, 33 y cotización adicional de solidaridad',
+    url: 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-7296',
+    estado: 'fuente-leida',
+    consultado: '2026-11-30',
   } satisfies FuenteParametros,
   /** Tipos a cargo del trabajador, en %. */
   contingenciasComunes: 4.7,
@@ -107,9 +108,10 @@ export const COTIZACION_GENERAL_2026 = {
 /** Salario mínimo interprofesional 2026 (BOE-A-2026-3815). */
 export const SMI_2026 = {
   fuente: {
-    titulo: 'Real Decreto del SMI 2026 (BOE-A-2026-3815)',
-    estado: 'pendiente-recomprobar',
-    consultado: '2026-11-27',
+    titulo: 'Real Decreto 126/2026 del salario mínimo interprofesional (BOE-A-2026-3815), artículos 1 y 3',
+    url: 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-3815',
+    estado: 'fuente-leida',
+    consultado: '2026-11-30',
   } satisfies FuenteParametros,
   mensual14Pagas: 1221,
   anual: 17094,
@@ -118,9 +120,10 @@ export const SMI_2026 = {
 /** RETA 2026: tramos por rendimiento neto mensual y tipos de cotización. */
 export const RETA_2026 = {
   fuente: {
-    titulo: 'Seguridad Social. Cotización de autónomos por ingresos reales 2026 (seg-social.es, página 36537)',
-    estado: 'pendiente-recomprobar',
-    consultado: '2026-11-27',
+    titulo: 'Orden PJC/297/2026 (BOE-A-2026-7296), artículo 18 y tipos de cese de actividad, formación profesional y MEI del RETA',
+    url: 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-7296',
+    estado: 'fuente-leida',
+    consultado: '2026-11-30',
   } satisfies FuenteParametros,
   /**
    * [rendimiento neto mensual hasta (incluido), base mínima, base máxima].

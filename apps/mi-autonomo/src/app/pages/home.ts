@@ -16,7 +16,7 @@ import { formatEur, formatNumber } from '@ca/utilities';
     <ca-notice kind="estimacion"
       ><p>
         <strong>Orientativo.</strong> No aplica tarifa plana, bonificaciones ni gastos de difícil justificación (pendientes de verificar). La reserva para IRPF
-        es un porcentaje que eliges tú; el impuesto real depende de tu declaración. Los tramos del RETA están pendientes de recomprobar.
+        es un porcentaje que eliges tú; el impuesto real depende de tu declaración.
       </p></ca-notice
     >
     <div class="ca-split ca-result-first">
