@@ -24,6 +24,12 @@ import { recaudacionImpuestos } from './recaudacion-impuestos';
 import { recaudacionServicios } from './recaudacion-servicios';
 import { presupuestoEjecucion, fuentesEjecucion } from './presupuesto-ejecucion';
 import { corrupcionPercepcion } from './corrupcion-percepcion';
+import { hogaresViviendas } from './hogares-viviendas';
+import { pensionesSalarios } from './pensiones-salarios';
+import { productividadSalarios } from './productividad-salarios';
+import { ahorroHogares } from './ahorro-hogares';
+import { emancipacion } from './emancipacion';
+import { pobrezaTransferencias } from './pobreza-transferencias';
 import { PENDIENTES } from './pendientes';
 
 /**
@@ -56,6 +62,12 @@ export const ANALYSES: AnalysisDefinition<D>[] = [
   recaudacionServicios,
   presupuestoEjecucion,
   corrupcionPercepcion,
+  hogaresViviendas,
+  pensionesSalarios,
+  productividadSalarios,
+  ahorroHogares,
+  emancipacion,
+  pobrezaTransferencias,
   ...PENDIENTES,
 ];
 
@@ -73,16 +85,22 @@ export function sourcesFor(a: AnalysisDefinition<D>, d: D): { label: string; url
     'educacion-europa': ['abandono-educativo'],
     'sanidad-resultados': ['gasto-sanidad', 'espera-medica', 'consulta-no-atendida'],
     'salario-medio-mediano': ['sueldo-medio', 'sueldo-mediano'],
-    'coste-vida': ['sueldo-mediano', 'inflacion-armonizada', 'precios-alimentos', 'alquileres-ipca'],
+    'coste-vida': ['sueldo-mediano', 'inflacion-armonizada', 'precios-alimentos', 'precios-energia', 'alquileres-ipca'],
     'temporalidad-parcialidad': ['temporalidad-asalariada', 'parcialidad-involuntaria', 'temporalidad'],
     'fijos-discontinuos': ['fd-actividad'],
     'vivienda-protegida': ['viv-protegidas-fin'],
     'poblacion-vivienda': ['poblacion-residente', 'viv-terminadas'],
-    'crecimiento-poblacion': ['poblacion-residente', 'saldo-migratorio'],
+    'crecimiento-poblacion': ['nacimientos', 'poblacion-residente', 'inmigracion', 'emigracion'],
     'poblacion-servicios': ['poblacion-residente', 'camas-hospitalarias', 'inflacion-armonizada'],
     'gasto-real-habitante': ['poblacion-residente', 'inflacion-armonizada'],
     'deuda-intereses': ['deuda-pib'],
     'recaudacion-impuestos': ['presion-fiscal'],
+    'hogares-viviendas': ['hogares', 'viv-terminadas'],
+    'pensiones-salarios': ['pension-media-jubilacion', 'sueldo-medio', 'inflacion-armonizada'],
+    'productividad-salarios': ['productividad-hora', 'remuneracion-hora', 'inflacion-armonizada'],
+    'ahorro-hogares': ['tasa-ahorro-hogares'],
+    emancipacion: ['edad-emancipacion'],
+    'pobreza-transferencias': ['pobreza-antes-transferencias', 'pobreza-despues-transferencias', 'pobreza-infantil'],
     'recaudacion-servicios': ['presion-fiscal', 'gasto-publico', 'inflacion-armonizada', 'espera-medica', 'abandono-educativo'],
     'corrupcion-percepcion': ['percepcion-corrupcion'],
   };

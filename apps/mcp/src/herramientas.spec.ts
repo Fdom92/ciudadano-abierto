@@ -26,7 +26,7 @@ describe('herramientas del MCP', () => {
     expect(a.cifra.clase_de_dato).toBe('Cálculo propio reproducible');
     expect(a.fuentes.length).toBeGreaterThan(0);
     expect(a.contraste_con_otras_fuentes.length).toBeGreaterThan(0);
-    expect((await h.obtenerAnalisis(datos, 'hogares-viviendas')).estado).toBe('pendiente');
+    expect((await h.obtenerAnalisis(datos, 'irpf-salario-real')).estado).toBe('pendiente');
   });
   it('responde preguntas con el buscador del Observatorio', async () => {
     const r = await h.responderPregunta(datos, '¿Cuánto debe mi ayuntamiento de Torrejón de Ardoz?');

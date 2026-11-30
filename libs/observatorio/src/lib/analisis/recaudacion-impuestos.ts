@@ -17,12 +17,13 @@ export const recaudacionImpuestos: AnalysisDefinition<D> = {
   id: 'recaudacion-impuestos',
   title: 'Recaudación desglosada por impuestos',
   question: '¿De qué impuestos sale el dinero?',
-  description: 'Reparte la recaudación tributaria de la Agencia Tributaria por impuestos y la sitúa frente a la presión fiscal total y la media europea.',
+  description:
+    'Reparte la recaudación de la Agencia Tributaria por impuestos y muestra cómo han evolucionado desde 2000 los grandes impuestos y las cotizaciones, frente a Europa.',
   category: 'Fiscalidad y dinero público',
   datasets: ['historico'],
   keywords: ['recaudacion', 'impuestos', 'irpf', 'iva', 'sociedades', 'de donde sale el dinero', 'presion fiscal'],
   method:
-    'Recaudación tributaria neta de devoluciones de 2025 por impuestos (AEAT, informe mensual de diciembre, cuadro 1.2). Cada impuesto se divide entre el total y se multiplica por 100 (cálculo propio). La presión fiscal (impuestos y cotizaciones obligatorias en % del PIB) procede de Eurostat.',
+    'Recaudación tributaria neta de devoluciones de 2025 por impuestos (AEAT, informe mensual de diciembre, cuadro 1.2). Cada impuesto se divide entre el total y se multiplica por 100 (cálculo propio). La evolución desde 2000 (impuestos sobre la renta de los hogares, sobre los beneficios de las empresas, IVA y cotizaciones sociales, en % del PIB) y la presión fiscal total proceden de Eurostat (gov_10a_taxag).',
   limitations: [
     'La recaudación de la AEAT no incluye cotizaciones sociales, tributos propios de comunidades ni impuestos locales.',
     'Incluye la parte de IRPF e IVA que después se transfiere a comunidades autónomas y ayuntamientos.',
@@ -65,6 +66,23 @@ export const recaudacionImpuestos: AnalysisDefinition<D> = {
         },
         {
           type: 'lineas',
+          title: 'Grandes impuestos y cotizaciones desde 2000',
+          unit: '% del PIB · Eurostat (todas las administraciones)',
+          includeZero: true,
+          series: (
+            [
+              ['cotizaciones-sociales', 'Cotizaciones sociales'],
+              ['recaudacion-renta-hogares', 'Renta de los hogares (IRPF)'],
+              ['iva', 'IVA'],
+              ['recaudacion-sociedades', 'Beneficios de las empresas'],
+            ] as const
+          ).flatMap(([id, name]) => {
+            const x = serie(d, id);
+            return x ? [{ name, points: pts(x), kind: 'oficial' as const, unit: '% del PIB' }] : [];
+          }),
+        },
+        {
+          type: 'lineas',
           title: 'Presión fiscal',
           unit: 'Impuestos y cotizaciones, % del PIB · Eurostat',
           gap: true,
@@ -85,7 +103,16 @@ export const recaudacionImpuestos: AnalysisDefinition<D> = {
           })),
           note: RECAUDACION.note,
         },
-        { title: 'Impuestos en Eurostat', columns: ['Indicador', 'España', 'UE-27', 'Unidad'], rows: [fila('Recaudación del IVA', serie(d, 'iva'))] },
+        {
+          title: 'Impuestos en Eurostat frente a la UE-27',
+          columns: ['Indicador', 'España', 'UE-27', 'Unidad'],
+          rows: [
+            fila('Impuestos sobre la renta de los hogares', serie(d, 'recaudacion-renta-hogares')),
+            fila('Impuestos sobre los beneficios de las empresas', serie(d, 'recaudacion-sociedades')),
+            fila('IVA', serie(d, 'iva')),
+            fila('Cotizaciones sociales netas', serie(d, 'cotizaciones-sociales')),
+          ],
+        },
       ],
       notes: [
         '«Resto» agrupa los demás conceptos del informe de recaudación de la AEAT.',
