@@ -4,15 +4,11 @@
   "projectType": "application",
   "prefix": "ca",
   "sourceRoot": "apps/observatorio-espana/src",
-  "tags": [
-    "type:app"
-  ],
+  "tags": ["type:app"],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
-      "outputs": [
-        "{options.outputPath}"
-      ],
+      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/observatorio-espana",
@@ -29,10 +25,7 @@
             "output": "datos"
           }
         ],
-        "styles": [
-          "libs/ui/src/styles/theme.css",
-          "apps/observatorio-espana/src/styles.css"
-        ]
+        "styles": ["libs/ui/src/styles/theme.css", "apps/observatorio-espana/src/styles.css"]
       },
       "configurations": {
         "production": {
@@ -81,9 +74,7 @@
       "readyWhen": {
         "signal": true
       },
-      "dependsOn": [
-        "build"
-      ],
+      "dependsOn": ["build"],
       "executor": "@nx/web:file-server",
       "options": {
         "buildTarget": "observatorio-espana:build",

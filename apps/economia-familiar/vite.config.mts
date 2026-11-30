@@ -24,6 +24,6 @@ export default defineConfig(() => ({
     coverage: {
       reportsDirectory: '../../coverage/apps/economia-familiar',
       provider: 'v8' as const,
-    }
+    },
   },
 }));

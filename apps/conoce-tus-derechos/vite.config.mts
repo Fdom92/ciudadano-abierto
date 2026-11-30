@@ -24,6 +24,6 @@ export default defineConfig(() => ({
     coverage: {
       reportsDirectory: '../../coverage/apps/conoce-tus-derechos',
       provider: 'v8' as const,
-    }
+    },
   },
 }));

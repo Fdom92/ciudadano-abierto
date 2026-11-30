@@ -6,6 +6,8 @@ export interface Movimiento {
   importe: number;
   /** Fecha ISO AAAA-MM-DD. */
   fecha: string;
+  /** Movimiento del mes de ejemplo (se puede borrar de una vez). */
+  ejemplo?: boolean;
 }
 
 export interface BalanceMensual {

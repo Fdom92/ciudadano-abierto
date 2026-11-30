@@ -4,15 +4,11 @@
   "projectType": "application",
   "prefix": "ca",
   "sourceRoot": "apps/economia-familiar/src",
-  "tags": [
-    "type:app"
-  ],
+  "tags": ["type:app"],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
-      "outputs": [
-        "{options.outputPath}"
-      ],
+      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/economia-familiar",
@@ -24,10 +20,7 @@
             "input": "apps/economia-familiar/public"
           }
         ],
-        "styles": [
-          "libs/ui/src/styles/theme.css",
-          "apps/economia-familiar/src/styles.css"
-        ]
+        "styles": ["libs/ui/src/styles/theme.css", "apps/economia-familiar/src/styles.css"]
       },
       "configurations": {
         "production": {
@@ -76,9 +69,7 @@
       "readyWhen": {
         "signal": true
       },
-      "dependsOn": [
-        "build"
-      ],
+      "dependsOn": ["build"],
       "executor": "@nx/web:file-server",
       "options": {
         "buildTarget": "economia-familiar:build",

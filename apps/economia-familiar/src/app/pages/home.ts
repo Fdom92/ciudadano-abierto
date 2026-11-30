@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, signal } from '@angular/core';
 import { balancePorMes, gastosPorCategoria, Movimiento, progresoObjetivo } from '@ca/calculators';
-import { CaBarChart, CaNotice, CaNumber, CaPageHeader, CaSelect, CaStat, Option } from '@ca/ui';
+import { CaBarChart, CaNotice, CaNumber, CaPageHeader, CaResultHero, CaSelect, CaStat, Option } from '@ca/ui';
 import { formatEur, formatPct } from '@ca/utilities';
 import { CATEGORIAS_GASTO, CATEGORIAS_INGRESO, cargarMovimientos, cargarObjetivo, guardarMovimientos, guardarObjetivo, Objetivo } from './store';
 
@@ -8,7 +8,7 @@ const hoy = () => new Date().toISOString().slice(0, 10);
 
 @Component({
   selector: 'ca-home',
-  imports: [CaPageHeader, CaNotice, CaNumber, CaSelect, CaStat, CaBarChart],
+  imports: [CaPageHeader, CaNotice, CaNumber, CaSelect, CaStat, CaBarChart, CaResultHero],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-page-header
@@ -17,7 +17,7 @@ const hoy = () => new Date().toISOString().slice(0, 10);
       intro="Apunta ingresos y gastos. Verás el balance de cada mes y en qué se va el dinero."
     />
     <ca-notice><p>Tus datos se guardan solo en este navegador: no hay cuentas ni servidor. Haz copias en «Mis datos».</p></ca-notice>
-    <div class="ca-split">
+    <div class="ca-split ca-result-first">
       <section class="ca-card ca-form" aria-label="Nuevo movimiento">
         <h2 style="margin:0">Nuevo movimiento</h2>
         <ca-select label="Tipo" [options]="tipos" [(value)]="tipo" />
@@ -27,13 +27,34 @@ const hoy = () => new Date().toISOString().slice(0, 10);
         <button type="button" class="ca-button" (click)="anadir()" [disabled]="importe() <= 0">Añadir</button>
       </section>
       <section aria-live="polite">
+        @if (resumen(); as r) {
+          <ca-result-hero
+            [value]="(r.balance > 0 ? '+' : '') + eur(r.balance)"
+            [label]="r.balance >= 0 ? 'te quedan este mes después de los gastos' : 'gastas este mes por encima de tus ingresos'"
+            [note]="notaAhorro()"
+            kind="calculo"
+          />
+        } @else {
+          <div class="ca-card">
+            <p style="margin-top:0"><strong>Apunta tus ingresos y gastos y verás aquí cuánto te queda cada mes.</strong></p>
+            <p class="ca-muted">¿Quieres ver cómo funciona antes? Carga un mes de ejemplo y bórralo cuando quieras.</p>
+            <button type="button" class="ca-button secondary" (click)="cargarEjemplo()">Probar con un ejemplo</button>
+          </div>
+        }
+        @if (esEjemplo()) {
+          <ca-notice kind="aviso"
+            ><p>
+              Estás viendo un <strong>ejemplo inventado</strong>.
+              <button type="button" class="ca-button secondary" (click)="borrarEjemplo()">Borrar el ejemplo</button>
+            </p></ca-notice
+          >
+        }
         <label class="ca-field" style="max-width:16rem"
           ><span>Mes</span><input type="month" [value]="mes()" (change)="mes.set($any($event.target).value)"
         /></label>
         <div class="ca-grid" style="margin-top:.8rem">
           <ca-stat label="Ingresos del mes" [value]="eur(resumen()?.ingresos ?? 0)" />
           <ca-stat label="Gastos del mes" [value]="eur(resumen()?.gastos ?? 0)" />
-          <ca-stat label="Balance" [value]="eur(resumen()?.balance ?? 0)" [note]="notaAhorro()" kind="calculo" />
         </div>
         @if (porCategoria().length) {
           <ca-bar-chart title="Gastos por categoría" unit="Euros en el mes" [digits]="0" [items]="porCategoria()" />
@@ -131,6 +152,23 @@ export class HomePage {
       const lista = this.categorias().map((c) => c.value);
       if (!lista.includes(this.categoria())) this.categoria.set(lista[0]);
     });
+  }
+  /** Mes de ejemplo inventado, marcado para poder borrarlo sin tocar los datos reales. */
+  private static readonly EJEMPLO: Omit<Movimiento, 'fecha'>[] = [
+    { tipo: 'ingreso', categoria: 'Nómina', importe: 1800 },
+    { tipo: 'gasto', categoria: 'Vivienda', importe: 750 },
+    { tipo: 'gasto', categoria: 'Alimentación', importe: 350 },
+    { tipo: 'gasto', categoria: 'Suministros', importe: 120 },
+    { tipo: 'gasto', categoria: 'Transporte', importe: 80 },
+    { tipo: 'gasto', categoria: 'Ocio', importe: 100 },
+  ];
+  protected readonly esEjemplo = computed(() => this.movimientos().some((m) => m.ejemplo));
+  protected cargarEjemplo(): void {
+    const dia = this.mes() + '-01';
+    this.movimientos.update((m) => [...m, ...HomePage.EJEMPLO.map((e) => ({ ...e, fecha: dia, ejemplo: true }))]);
+  }
+  protected borrarEjemplo(): void {
+    this.movimientos.update((m) => m.filter((x) => !x.ejemplo));
   }
   protected anadir(): void {
     if (this.importe() <= 0 || !this.fecha()) return;

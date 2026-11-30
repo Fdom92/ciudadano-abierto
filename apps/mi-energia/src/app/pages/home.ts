@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { costeConsumo, simularAutoconsumo } from '@ca/calculators';
-import { CaNotice, CaNumber, CaPageHeader, CaStat } from '@ca/ui';
+import { CaMethod, CaNotice, CaNumber, CaPageHeader, CaResultHero, CaStat } from '@ca/ui';
 import { formatEur, formatNumber, formatPct } from '@ca/utilities';
 
 @Component({
   selector: 'ca-home',
-  imports: [CaPageHeader, CaNotice, CaNumber, CaStat],
+  imports: [CaPageHeader, CaNotice, CaNumber, CaStat, CaResultHero, CaMethod],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-page-header
@@ -22,13 +22,17 @@ import { formatEur, formatNumber, formatPct } from '@ca/utilities';
           unit="€/kWh"
           [min]="0"
           [(value)]="precio"
-          help="Coste total de la factura dividido entre los kWh consumidos, o el precio del término de energía."
+          help="Coste total de la factura dividido entre los kWh consumidos. Mi Factura lo calcula a partir de tu factura."
         />
       </section>
-      <div class="ca-grid" aria-live="polite">
-        <ca-stat label="Coste mensual estimado" [value]="eur(costeConsumo(kwhMes(), precio()))" kind="calculo" />
-        <ca-stat label="Consumo anual" [value]="num(kwhMes() * 12) + ' kWh'" />
-        <ca-stat label="Coste anual estimado" [value]="eur(costeConsumo(kwhMes() * 12, precio()))" kind="calculo" />
+      <div aria-live="polite">
+        <ca-result-hero
+          [value]="eur(costeConsumo(kwhMes(), precio()))"
+          label="al mes por la energía que consumes"
+          [note]="'Al año: ' + eur(costeConsumo(kwhMes() * 12, precio())) + ' por ' + num(kwhMes() * 12) + ' kWh.'"
+          kind="calculo"
+        />
+        <p class="ca-muted">¿No sabes tu precio por kWh? <a href="../mi-factura/">Calcúlalo con Mi Factura</a>.</p>
       </div>
     </div>
     <h2>Simulador básico de autoconsumo</h2>
@@ -40,7 +44,7 @@ import { formatEur, formatNumber, formatPct } from '@ca/utilities';
     >
     <div class="ca-split ca-result-first">
       <section class="ca-card ca-form" aria-label="Instalación">
-        <ca-number label="Potencia de la instalación" unit="kWp" [min]="0" [(value)]="kwp" />
+        <ca-number label="Potencia de la instalación" unit="kWp" [min]="0" [(value)]="kwp" help="Viene en el presupuesto del instalador." />
         <ca-number
           label="Producción anual por kWp"
           unit="kWh/kWp"
@@ -48,18 +52,47 @@ import { formatEur, formatNumber, formatPct } from '@ca/utilities';
           [(value)]="produccion"
           help="Depende de la ubicación, la orientación y la inclinación."
         />
-        <ca-number label="Parte de la producción que consumes en el momento" unit="%" [min]="0" [max]="100" [(value)]="autoconsumo" />
-        <ca-number label="Compensación por excedentes" unit="€/kWh" [min]="0" [(value)]="excedente" />
-        <ca-number label="Inversión" unit="€" [min]="0" [(value)]="inversion" />
+        <ca-number
+          label="Parte de la producción que consumes en el momento"
+          unit="%"
+          [min]="0"
+          [max]="100"
+          [(value)]="autoconsumo"
+          help="Es mayor si consumes de día (teletrabajo, electrodomésticos programados) y menor si casi no hay nadie en casa con sol."
+        />
+        <ca-number
+          label="Compensación por excedentes"
+          unit="€/kWh"
+          [min]="0"
+          [(value)]="excedente"
+          help="Lo que te descuenta tu comercializadora por cada kWh que viertes a la red."
+        />
+        <ca-number label="Inversión" unit="€" [min]="0" [(value)]="inversion" help="Precio final de la instalación, descontadas las ayudas si las tienes." />
         <ca-number label="Mantenimiento anual" unit="€" [min]="0" [(value)]="mantenimiento" />
       </section>
-      <div class="ca-grid" aria-live="polite">
-        <ca-stat label="Producción anual" [value]="num(s().produccionAnual) + ' kWh'" kind="simulacion" />
-        <ca-stat label="Consumo cubierto" [value]="pct(s().cobertura)" kind="simulacion" />
-        <ca-stat label="Ahorro anual estimado" [value]="eur(s().ahorroAnual)" kind="simulacion" />
-        <ca-stat label="Años para recuperar la inversión" [value]="anios(s().amortizacionAnios)" kind="simulacion" />
+      <div aria-live="polite">
+        <ca-result-hero
+          [value]="s().amortizacionAnios === null ? 'No' : num(s().amortizacionAnios ?? 0, 1) + ' años'"
+          [label]="s().amortizacionAnios === null ? 'se recupera la inversión con estos supuestos' : 'para recuperar la inversión con estos supuestos'"
+          [note]="'Ahorro estimado: ' + eur(s().ahorroAnual) + ' al año.'"
+          kind="simulacion"
+        />
+        <div class="ca-grid">
+          <ca-stat label="Producción anual" [value]="num(s().produccionAnual) + ' kWh'" kind="simulacion" />
+          <ca-stat label="Consumo cubierto" [value]="pct(s().cobertura)" kind="simulacion" />
+          <ca-stat label="Ahorro anual estimado" [value]="eur(s().ahorroAnual)" kind="simulacion" />
+        </div>
       </div>
     </div>
+    <ca-method [sources]="fuentes">
+      <ul>
+        <li>Coste de la energía = kWh × precio medio por kWh. No separa potencia, impuestos ni alquiler del contador: para eso, usa Mi Factura.</li>
+        <li>Producción anual = potencia (kWp) × producción por kWp.</li>
+        <li>Energía autoconsumida = producción × parte que consumes en el momento, sin superar tu consumo anual. El resto son excedentes.</li>
+        <li>Ahorro anual = autoconsumida × precio de compra + excedentes × compensación − mantenimiento.</li>
+        <li>Años para recuperar la inversión = inversión ÷ ahorro anual (sin descontar el valor del dinero en el tiempo).</li>
+      </ul>
+    </ca-method>
   `,
 })
 export class HomePage {
@@ -87,5 +120,5 @@ export class HomePage {
   protected eur = (v: number) => formatEur(v);
   protected num = (v: number, d = 0) => formatNumber(v, d);
   protected pct = (v: number) => formatPct(v);
-  protected anios = (v: number | null) => (v === null ? 'No se recupera' : formatNumber(v, 1));
+  protected readonly fuentes = [{ label: 'Cálculo propio con los supuestos que introduces (código abierto en libs/calculators)' }];
 }

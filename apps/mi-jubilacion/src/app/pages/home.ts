@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { simularJubilacion } from '@ca/calculators';
-import { CaLineChart, CaNotice, CaNumber, CaPageHeader } from '@ca/ui';
+import { CaLineChart, CaMethod, CaNotice, CaNumber, CaPageHeader, CaResultHero } from '@ca/ui';
 import { formatEur } from '@ca/utilities';
 
 @Component({
   selector: 'ca-home',
-  imports: [CaPageHeader, CaNotice, CaNumber, CaLineChart],
+  imports: [CaPageHeader, CaNotice, CaNumber, CaLineChart, CaResultHero, CaMethod],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-page-header
@@ -35,6 +35,22 @@ import { formatEur } from '@ca/utilities';
         </details>
       </section>
       <section aria-live="polite">
+        @if (intermedio(); as e) {
+          <ca-result-hero
+            [value]="eur(e.capitalFinalReal)"
+            [label]="'en euros de hoy a los ' + edadObjetivo() + ' años, con una rentabilidad del ' + e.rentabilidadAnual + ' % anual'"
+            [note]="
+              'Habrás aportado ' +
+              eur(e.totalAportado) +
+              '. Entre ' +
+              eur(prudente()?.capitalFinalReal ?? 0) +
+              ' y ' +
+              eur(optimista()?.capitalFinalReal ?? 0) +
+              ' según el escenario.'
+            "
+            kind="simulacion"
+          />
+        }
         <div class="ca-scroll">
           <table class="ca-table">
             <thead>
@@ -69,6 +85,16 @@ import { formatEur } from '@ca/utilities';
         />
       </section>
     </div>
+    <ca-method [sources]="fuentes">
+      <p>
+        Cada mes se suma la aportación y el capital crece con la rentabilidad anual dividida entre 12 (interés compuesto con capitalización mensual). Los «euros
+        de hoy» descuentan la inflación supuesta: capital final ÷ (1 + inflación)<sup>años</sup>.
+      </p>
+      <p>
+        No incluye la pensión pública. Para ver cómo evolucionan la pensión media y los salarios, consulta el
+        <a href="../observatorio-espana/#/pensiones">pilar de Pensiones del Observatorio España</a>.
+      </p>
+    </ca-method>
   `,
 })
 export class HomePage {
@@ -103,5 +129,9 @@ export class HomePage {
       points: e.evolucion.map((p) => ({ label: String(Math.round(this.edad() + p.anio)), value: p.capitalReal })),
     })),
   );
+  protected readonly prudente = computed(() => this.escenarios()[0]);
+  protected readonly intermedio = computed(() => this.escenarios()[1]);
+  protected readonly optimista = computed(() => this.escenarios()[2]);
+  protected readonly fuentes = [{ label: 'Cálculo propio de interés compuesto (código abierto en libs/calculators)' }];
   protected eur = (v: number) => formatEur(v, 0);
 }

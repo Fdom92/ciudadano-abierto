@@ -24,6 +24,6 @@ export default defineConfig(() => ({
     coverage: {
       reportsDirectory: '../../coverage/apps/mi-poder-adquisitivo',
       provider: 'v8' as const,
-    }
+    },
   },
 }));

@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { simularEscenarios } from '@ca/calculators';
-import { CaLineChart, CaNotice, CaNumber, CaPageHeader, CaStat } from '@ca/ui';
+import { CaLineChart, CaMethod, CaNotice, CaNumber, CaPageHeader, CaStat } from '@ca/ui';
 import { formatEur } from '@ca/utilities';
 
 @Component({
   selector: 'ca-home',
-  imports: [CaPageHeader, CaNotice, CaNumber, CaStat, CaLineChart],
+  imports: [CaPageHeader, CaNotice, CaNumber, CaStat, CaLineChart, CaMethod],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-page-header
@@ -41,9 +41,16 @@ import { formatEur } from '@ca/utilities';
       Cada mes, el capital crece en la rentabilidad anual dividida entre 12 y se suma la aportación. Con una rentabilidad <em>r</em> constante, un capital
       <em>C</em> se convierte en <em>C</em> × (1 + <em>r</em>/12)<sup>12·años</sup>.
     </p>
+    <ca-method [sources]="fuentes">
+      <p>
+        Interés compuesto con capitalización mensual: cada mes, el capital crece con la rentabilidad anual ÷ 12 y se suma la aportación. Los intereses de cada
+        mes se calculan sobre el capital acumulado, incluidos los intereses anteriores. Rentabilidad neta: descuenta tú comisiones e impuestos.
+      </p>
+    </ca-method>
   `,
 })
 export class HomePage {
+  protected readonly fuentes = [{ label: 'Cálculo propio con fórmulas financieras estándar (código abierto en libs/calculators)' }];
   protected readonly inicial = signal(1000);
   protected readonly mensual = signal(100);
   protected readonly anios = signal(20);

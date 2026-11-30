@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { amortizar, AmortizacionAnticipada, resumenAnual } from '@ca/calculators';
-import { CaCheckbox, CaLineChart, CaNotice, CaNumber, CaPageHeader, CaSelect, CaStat, Option } from '@ca/ui';
+import { CaCheckbox, CaLineChart, CaMethod, CaNotice, CaNumber, CaPageHeader, CaSelect, CaStat, Option } from '@ca/ui';
 import { formatEur } from '@ca/utilities';
 
 @Component({
   selector: 'ca-home',
-  imports: [CaPageHeader, CaNotice, CaNumber, CaSelect, CaCheckbox, CaStat, CaLineChart],
+  imports: [CaPageHeader, CaNotice, CaNumber, CaSelect, CaCheckbox, CaStat, CaLineChart, CaMethod],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-page-header
@@ -94,9 +94,20 @@ import { formatEur } from '@ca/utilities';
         </table>
       </div>
     </details>
+    <ca-method [sources]="fuentes">
+      <p>
+        Préstamo de cuota constante (sistema francés). Cuota = C × i ÷ (1 − (1 + i)<sup>−n</sup>), donde C es el capital, i el tipo de interés anual ÷ 12 y n el
+        número de cuotas. Cada mes, intereses = capital pendiente × i, y el resto de la cuota amortiza capital.
+      </p>
+      <p>
+        Una amortización anticipada resta capital pendiente: si reduce cuota, se recalcula la cuota con los meses que quedan; si reduce plazo, se mantiene la
+        cuota y el préstamo termina antes. No incluye comisiones, seguros, vinculaciones ni gastos de constitución, ni cambios del tipo en préstamos variables.
+      </p>
+    </ca-method>
   `,
 })
 export class HomePage {
+  protected readonly fuentes = [{ label: 'Cálculo propio con fórmulas financieras estándar (código abierto en libs/calculators)' }];
   protected readonly capital = signal(150000);
   protected readonly tipo = signal(3);
   protected readonly anios = signal(30);

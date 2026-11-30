@@ -44,6 +44,13 @@ import { buscarMunicipios, DeudaMunicipal, ParoMunicipal, puntos, RentaMunicipal
       </ul>
     } @else if (q().trim().length > 1 && territorios.hasValue()) {
       <p class="ca-muted">No hay municipios con ese nombre.</p>
+    } @else if (!municipio() && masPoblados().length) {
+      <p class="ca-muted" style="margin-bottom:.3rem">Para empezar, prueba con uno de los municipios más poblados:</p>
+      <p class="ca-questions" style="gap:.4rem;border:0;padding:0">
+        @for (t of masPoblados(); track t.key) {
+          <button type="button" class="ca-button secondary" (click)="elegir(t.key)">{{ t.name }}</button>
+        }
+      </p>
     }
 
     @if (municipio(); as m) {
@@ -133,6 +140,15 @@ export class HomePage {
   });
   private readonly porClave = computed(() => new Map((this.territorios.value() ?? []).map((t) => [t.key, t])));
   protected readonly resultados = computed(() => buscarMunicipios(this.territorios.value() ?? [], this.q()));
+  /** Seis municipios con más población según el último censo: atajos para quien llega sin un municipio en mente. */
+  protected readonly masPoblados = computed(() =>
+    (this.territorios.value() ?? [])
+      .filter((t) => t.level === 'Municipio')
+      .map((t) => ({ t, p: ultimo(t.population)?.[1] ?? 0 }))
+      .sort((a, b) => b.p - a.p)
+      .slice(0, 6)
+      .map(({ t }) => t),
+  );
   protected readonly municipio = computed(() => {
     const k = this.m();
     return k ? this.porClave().get(k) : undefined;

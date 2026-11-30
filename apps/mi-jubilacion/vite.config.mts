@@ -24,6 +24,6 @@ export default defineConfig(() => ({
     coverage: {
       reportsDirectory: '../../coverage/apps/mi-jubilacion',
       provider: 'v8' as const,
-    }
+    },
   },
 }));

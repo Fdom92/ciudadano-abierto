@@ -86,6 +86,54 @@ export class CaSources {
   protected readonly date = formatDate;
 }
 
+/**
+ * Resultado principal de una herramienta: una sola cifra grande con la frase que la explica.
+ * Va lo primero en la columna de resultados para que se vea sin desplazarse.
+ */
+@Component({
+  selector: 'ca-result-hero',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="ca-hero" role="status">
+      <div class="ca-hero-value">{{ value() }}</div>
+      <div>
+        <p class="ca-hero-label">{{ label() }}</p>
+        @if (note()) {
+          <p class="ca-muted" style="margin:0">{{ note() }}</p>
+        }
+        @if (kind()) {
+          <span class="ca-tag ca-kind" [class.warn]="kind() !== 'oficial' && kind() !== 'calculo'">{{ kindLabel[kind()!] }}</span>
+        }
+      </div>
+    </div>
+  `,
+})
+export class CaResultHero {
+  readonly value = input.required<string>();
+  readonly label = input.required<string>();
+  readonly note = input('');
+  readonly kind = input<ValueKind | undefined>(undefined);
+  protected readonly kindLabel = VALUE_KIND_LABEL;
+}
+
+/** «Cómo se calcula»: método en un bloque plegable, seguido de las fuentes. El contenido se proyecta. */
+@Component({
+  selector: 'ca-method',
+  imports: [CaSources],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <details class="ca-card ca-method">
+      <summary><strong>Cómo se calcula y de dónde salen los datos</strong></summary>
+      <ng-content />
+      <ca-sources [sources]="sources()" [updated]="updated()" />
+    </details>
+  `,
+})
+export class CaMethod {
+  readonly sources = input<(Omit<SourceRef, 'url'> & { url?: string })[]>([]);
+  readonly updated = input('');
+}
+
 /** Tarjeta de indicador con minigráfica de los últimos datos (V10, `card`). */
 @Component({
   selector: 'ca-spark-card',
