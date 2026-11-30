@@ -1,114 +1,125 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { amortizar, AmortizacionAnticipada, resumenAnual } from '@ca/calculators';
-import { CaCheckbox, CaLineChart, CaMethod, CaNotice, CaNumber, CaPageHeader, CaSelect, CaStat, Option } from '@ca/ui';
+import { CaCheckbox, CaEspera, CaLineChart, CaNumber, CaResultHero, CaSelect, CaSiguiente, CaSources, CaTool, Option, Paso } from '@ca/ui';
 import { formatEur } from '@ca/utilities';
 
 @Component({
   selector: 'ca-home',
-  imports: [CaPageHeader, CaNotice, CaNumber, CaSelect, CaCheckbox, CaStat, CaLineChart, CaMethod],
+  imports: [CaTool, CaEspera, CaSiguiente, CaResultHero, CaSources, CaNumber, CaSelect, CaCheckbox, CaLineChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header
-      eyebrow="Préstamo de cuota constante"
-      title="¿Cuánto me costará la hipoteca?"
-      intro="Calcula la cuota mensual, los intereses totales y cómo se amortiza el préstamo mes a mes. Puedes simular una amortización anticipada."
-    />
-    <ca-notice kind="estimacion"
-      ><p>
-        Simulación con tipo fijo durante todo el plazo. No incluye comisiones, seguros, gastos de compraventa ni revisiones de un tipo variable.
-      </p></ca-notice
+    <ca-tool
+      titulo="¿Cuánto me costará la hipoteca?"
+      intro="Escribe cuánto te prestan, el interés y el plazo que te ofrece el banco."
+      afinar="Afinar: amortizar antes de tiempo"
+      detalle="Cuadro de amortización y cómo se calcula"
+      [nota]="listo() ? 'Con tipo fijo. Sin comisiones, seguros ni gastos de compraventa.' : ''"
     >
-    <div class="ca-split ca-result-first">
-      <section class="ca-card ca-form" aria-label="Datos del préstamo">
-        <ca-number label="Importe del préstamo" unit="€" [min]="0" [(value)]="capital" />
-        <ca-number label="Tipo de interés nominal anual" unit="%" [min]="0" [max]="30" [(value)]="tipo" />
+      <ng-container caCampos>
+        <ca-number label="Importe del préstamo" unit="€" [min]="0" [vacio]="true" placeholder="Por ejemplo, 150000" [(value)]="capital" />
+        <ca-number label="Tipo de interés anual" unit="%" [min]="0" [max]="30" [(value)]="tipo" />
         <ca-number label="Plazo" unit="años" [min]="1" [max]="50" [(value)]="anios" />
-        <ca-checkbox label="Simular una amortización anticipada" [(value)]="anticipar" />
+      </ng-container>
+      <ng-container caAfinar>
+        <ca-checkbox label="Simular que adelanto dinero un año" [(value)]="anticipar" />
         @if (anticipar()) {
-          <ca-number label="Año en que amortizas" [min]="1" [max]="anios()" [(value)]="anioAnticipo" />
+          <ca-number label="Año en que adelantas" [min]="1" [max]="anios()" [(value)]="anioAnticipo" />
           <ca-number label="Importe que adelantas" unit="€" [min]="0" [(value)]="importeAnticipo" />
           <ca-select label="Qué quieres reducir" [options]="modos" [(value)]="modo" />
         }
-      </section>
-      <section aria-live="polite">
-        <div class="ca-grid">
-          <ca-stat label="Cuota mensual" [value]="eur(r().cuota)" kind="calculo" />
-          <ca-stat label="Intereses totales" [value]="eur(r().totalIntereses)" kind="calculo" />
-          <ca-stat label="Total pagado" [value]="eur(r().totalPagado)" [note]="r().meses + ' cuotas'" kind="calculo" />
+      </ng-container>
+      <ng-container caResultado>
+        @if (!listo()) {
+          <ca-espera><p>Escribe el importe del préstamo y aquí verás tu cuota mensual y cuánto pagarás en intereses.</p></ca-espera>
+        } @else {
+          <ca-result-hero
+            [value]="eur(r().cuota)"
+            label="de cuota al mes"
+            [note]="'En ' + r().meses + ' cuotas pagarás ' + eur(r().totalPagado) + ', de ellos ' + eur(r().totalIntereses) + ' en intereses.'"
+            kind="calculo"
+          />
           @if (anticipar()) {
-            <ca-stat label="Ahorro de intereses por adelantar" [value]="eur(sinAnticipo().totalIntereses - r().totalIntereses)" kind="calculo" />
+            <p style="margin:0">
+              Adelantando {{ eur(importeAnticipo()) }} el año {{ anioAnticipo() }} te ahorras
+              <strong>{{ eur(sinAnticipo().totalIntereses - r().totalIntereses) }}</strong> en intereses.
+            </p>
           }
-        </div>
-        <ca-line-chart title="Capital pendiente al final de cada año" unit="Euros" [digits]="0" [includeZero]="true" [series]="serie()" />
-      </section>
-    </div>
-    <h2>Resumen por años</h2>
-    <div class="ca-scroll">
-      <table class="ca-table">
-        <thead>
-          <tr>
-            <th>Año</th>
-            <th class="num">Intereses</th>
-            <th class="num">Capital amortizado</th>
-            <th class="num">Pendiente</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (a of anual(); track a.anio) {
-            <tr>
-              <td>{{ a.anio }}</td>
-              <td class="num">{{ eur(a.intereses) }}</td>
-              <td class="num">{{ eur(a.amortizacion) }}</td>
-              <td class="num">{{ eur(a.pendiente) }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-    <details>
-      <summary>Ver la tabla de amortización mensual completa</summary>
-      <div class="ca-scroll">
-        <table class="ca-table">
-          <thead>
-            <tr>
-              <th>Mes</th>
-              <th class="num">Cuota</th>
-              <th class="num">Intereses</th>
-              <th class="num">Amortización</th>
-              <th class="num">Anticipada</th>
-              <th class="num">Pendiente</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (f of r().tabla; track f.mes) {
-              <tr>
-                <td>{{ f.mes }}</td>
-                <td class="num">{{ eur(f.cuota) }}</td>
-                <td class="num">{{ eur(f.intereses) }}</td>
-                <td class="num">{{ eur(f.amortizacion) }}</td>
-                <td class="num">{{ f.anticipada ? eur(f.anticipada) : '' }}</td>
-                <td class="num">{{ eur(f.pendiente) }}</td>
-              </tr>
-            }
-          </tbody>
-        </table>
+        }
+      </ng-container>
+      <div caDetalle>
+        @if (listo()) {
+          <ca-line-chart title="Lo que te queda por pagar al final de cada año" unit="Euros" [digits]="0" [includeZero]="true" [series]="serie()" />
+          <h3>Resumen por años</h3>
+          <div class="ca-scroll">
+            <table class="ca-table">
+              <thead>
+                <tr>
+                  <th>Año</th>
+                  <th class="num">Intereses</th>
+                  <th class="num">Capital amortizado</th>
+                  <th class="num">Pendiente</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (a of anual(); track a.anio) {
+                  <tr>
+                    <td>{{ a.anio }}</td>
+                    <td class="num">{{ eur(a.intereses) }}</td>
+                    <td class="num">{{ eur(a.amortizacion) }}</td>
+                    <td class="num">{{ eur(a.pendiente) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <details>
+            <summary>Ver todas las cuotas, mes a mes</summary>
+            <div class="ca-scroll">
+              <table class="ca-table">
+                <thead>
+                  <tr>
+                    <th>Mes</th>
+                    <th class="num">Cuota</th>
+                    <th class="num">Intereses</th>
+                    <th class="num">Amortización</th>
+                    <th class="num">Anticipada</th>
+                    <th class="num">Pendiente</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (f of r().tabla; track f.mes) {
+                    <tr>
+                      <td>{{ f.mes }}</td>
+                      <td class="num">{{ eur(f.cuota) }}</td>
+                      <td class="num">{{ eur(f.intereses) }}</td>
+                      <td class="num">{{ eur(f.amortizacion) }}</td>
+                      <td class="num">{{ f.anticipada ? eur(f.anticipada) : '' }}</td>
+                      <td class="num">{{ eur(f.pendiente) }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </details>
+        }
+        <p class="ca-muted">
+          Préstamo de cuota constante (sistema francés): cuota = C × i ÷ (1 − (1 + i)<sup>−n</sup>), con C el capital, i el interés anual ÷ 12 y n el número de
+          cuotas. Al adelantar dinero, o se recalcula la cuota con los meses que quedan o se mantiene la cuota y se acaba antes.
+        </p>
+        <ca-sources [sources]="fuentes" />
       </div>
-    </details>
-    <ca-method [sources]="fuentes">
-      <p>
-        Préstamo de cuota constante (sistema francés). Cuota = C × i ÷ (1 − (1 + i)<sup>−n</sup>), donde C es el capital, i el tipo de interés anual ÷ 12 y n el
-        número de cuotas. Cada mes, intereses = capital pendiente × i, y el resto de la cuota amortiza capital.
-      </p>
-      <p>
-        Una amortización anticipada resta capital pendiente: si reduce cuota, se recalcula la cuota con los meses que quedan; si reduce plazo, se mantiene la
-        cuota y el préstamo termina antes. No incluye comisiones, seguros, vinculaciones ni gastos de constitución, ni cambios del tipo en préstamos variables.
-      </p>
-    </ca-method>
+      <ca-siguiente caSiguiente [pasos]="siguiente" />
+    </ca-tool>
   `,
 })
 export class HomePage {
   protected readonly fuentes = [{ label: 'Cálculo propio con fórmulas financieras estándar (código abierto en libs/calculators)' }];
-  protected readonly capital = signal(150000);
+  protected readonly capital = signal(0);
+  protected readonly listo = computed(() => this.capital() > 0);
+  protected readonly siguiente: Paso[] = [
+    { texto: 'Comparar dos hipotecas', href: '#/comparar' },
+    { texto: '¿Cuánto cobro al mes?', href: '../mi-nomina/' },
+  ];
   protected readonly tipo = signal(3);
   protected readonly anios = signal(30);
   protected readonly anticipar = signal(false);
