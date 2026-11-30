@@ -53,7 +53,7 @@ Lista de comprobación para la 0.1.0 (y siguientes). Los pasos marcados con (R) 
 2. **Datos al día**: ejecutar «Actualizar datos» (o los scripts de `scripts/data/`) y revisar la página «Estado de los datos».
 3. **Revisión antes de abrir el repositorio** (R):
    - El historial de git muestra el nombre y el correo de cada autor de commit.
-   - `data/podcast.json` es un índice de palabras por minuto de un pódcast de terceros (heredado de la V10); decidir si se publica.
+   - Los ficheros de `data/` y `docs/fuentes/` deben poder publicarse (datos oficiales o contenido propio).
 4. **Fusionar la rama de trabajo en `main`** (R), por pull request.
 5. **Hacer público el repositorio** (R): Settings → General → Danger Zone → Change visibility.
 6. **Activar Pages** (R): Settings → Pages → Source: **GitHub Actions**; Settings → Secrets and variables → Actions → Variables:

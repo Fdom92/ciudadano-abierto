@@ -138,7 +138,6 @@ Clases de fuente: **oficial** (organismo productor), **secundaria** (recopilaci�
 | `programas.json` | Propuestas seleccionadas de los programas del 29-N | Programas de las candidaturas |
 | `paginas.json` | Índice de palabras por página de los programas | Programas de las candidaturas (PDF) |
 | `localizadores.json` | Correspondencia de páginas de los programas | Programas de las candidaturas (PDF) |
-| `podcast.json` | Transcripción del pódcast del debate por fragmentos | Grabación aportada |
 
 ## Parámetros normativos
 Las cifras legales (IRPF, cotizaciones, RETA, IVA, SMI, permisos…) están en `docs/PARAMETROS-VERIFICADOS.md`, con su estado de verificación, y se usan desde `libs/calculators/src/lib/params-2026.ts`.

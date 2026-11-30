@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, resource, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { CaNotice, CaPageHeader, CaSelect, Option } from '@ca/ui';
 import { fold } from '@ca/utilities';
 import { ObservatorioStore } from '../core/data';
@@ -9,16 +9,6 @@ import { useData } from '../core/use-data';
 
 /** Candidaturas del debate y sus portavoces (observatorio.js, `partyNames`). */
 export const CANDIDATOS: Record<string, string> = { PSOE: 'Pedro Sánchez', PP: 'Alberto Núñez Feijóo', Vox: 'Santiago Abascal', 'Frente Amplio': 'Ada Colau' };
-
-/** Fragmentos del pódcast que contienen todos los términos como prefijo (observatorio.js, `bindDebate`). */
-export function buscarFragmentos(podcast: [string, string[]][], q: string): string[] {
-  const terms = fold(q)
-    .trim()
-    .split(/\s+/)
-    .filter((x) => x.length > 1);
-  if (!terms.length) return [];
-  return podcast.filter(([, words]) => terms.every((t) => words.some((w) => w.startsWith(t)))).map(([min]) => min);
-}
 
 @Component({
   selector: 'ca-debate',
@@ -70,13 +60,6 @@ export class DebatePage {
       };
     }),
   );
-  protected readonly transcripcion = signal(false);
-  protected readonly qPod = signal('');
-  protected readonly podcast = resource({
-    params: () => (this.transcripcion() ? true : undefined),
-    loader: () => this.store.load<[string, string[]][]>('podcast'),
-  });
-  protected readonly fragmentos = computed(() => buscarFragmentos(this.podcast.value() ?? [], this.qPod()));
   protected refs = (v: Verificacion) => resolveRefs(v.refs, this.fuentes());
   protected cls = statusClass;
 }

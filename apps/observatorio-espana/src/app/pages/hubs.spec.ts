@@ -51,21 +51,6 @@ describe('simulador presupuestario', () => {
   });
 });
 
-import { buscarFragmentos } from './debate';
-
-describe('transcripción del debate', () => {
-  it('localiza fragmentos con todos los términos como prefijo', () => {
-    const p: [string, string[]][] = [
-      ['0:10', ['pensiones', 'cotizaciones']],
-      ['0:20', ['pensiones']],
-    ];
-    expect(buscarFragmentos(p, 'Pensión cotiza')).toEqual(['0:10']);
-    expect(buscarFragmentos(p, 'pension cotiza')).toEqual(['0:10']);
-    expect(buscarFragmentos(p, 'pensi')).toEqual(['0:10', '0:20']);
-    expect(buscarFragmentos(p, 'a')).toEqual([]);
-  });
-});
-
 import { buscarTerritorios } from './territorios';
 
 describe('buscador de territorios', () => {

@@ -124,7 +124,6 @@ export const EDITORIAL_DATASETS = [
   'programas',
   'compromisos',
   'localizadores',
-  'podcast',
   'detalle-gasto',
   'indicadores-madrid',
   'mapa-provincias',

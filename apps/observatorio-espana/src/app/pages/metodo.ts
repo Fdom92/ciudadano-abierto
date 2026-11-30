@@ -108,7 +108,6 @@ export class MetodoPage {
     'programas',
     'compromisos',
     'localizadores',
-    'podcast',
     'territorios',
     'renta-municipal',
     'deuda-municipal',

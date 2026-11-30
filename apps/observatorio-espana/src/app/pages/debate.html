@@ -8,8 +8,8 @@
 } @else if (data.hasValue()) {
 <p>
   @if (debateUrl(); as u) {
-  <a [href]="u" target="_blank" rel="noopener">Ver el debate íntegro</a> · } Los minutos corresponden al pódcast aportado, que comienza antes de la emisión. Los
-  enunciados son paráfrasis.
+  <a [href]="u" target="_blank" rel="noopener">Ver el debate íntegro</a> · } Los minutos corresponden a la grabación usada para verificar, que comienza antes de
+  la emisión. Los enunciados son paráfrasis.
 </p>
 <div class="ca-grid">
   <label class="ca-field"
@@ -43,24 +43,6 @@
       }
     </tbody>
   </table>
-</details>
-<details class="ca-card" style="margin-bottom: 1rem" (toggle)="transcripcion.set($any($event.target).open)">
-  <summary>Localizar una intervención en toda la transcripción</summary>
-  <p>
-    Busca términos en los fragmentos temporales del pódcast. La retransmisión alterna candidatos, moderación y comentarios: cada coincidencia sin ficha necesita
-    identificar la voz y contrastarla con el vídeo.
-  </p>
-  <label class="ca-field"
-    ><span>Palabras del fragmento</span><input type="search" placeholder="Ej.: cotizaciones" (input)="qPod.set($any($event.target).value)"
-  /></label>
-  @if (podcast.hasValue()) {
-  <p class="ca-muted" aria-live="polite">
-    {{ fragmentos().length }} coincidencias en {{ podcast.value()!.length }} fragmentos @if (fragmentos().length) { · {{ fragmentos().slice(0, 100).join(' · ')
-    }} }
-  </p>
-  } @else if (transcripcion()) {
-  <p role="status">Cargando la transcripción…</p>
-  }
 </details>
 <p class="ca-muted">{{ lista().length }} fichas en la selección</p>
 <div class="ca-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))">
