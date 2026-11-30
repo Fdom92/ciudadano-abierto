@@ -63,7 +63,7 @@ export function applySavedTheme(): Theme {
     </main>
     <footer class="ca-footer">
       <div class="ca-footer-inner">
-        <span>Ciudadano Abierto · herramientas públicas, gratuitas y de código abierto</span>
+        <span>Ciudadano Abierto · herramientas públicas, gratuitas y de código abierto · código AGPL-3.0, contenidos CC BY 4.0</span>
         <span>Sin cuentas ni seguimiento: tus datos se quedan en este navegador</span>
         <span>Información general; no sustituye el asesoramiento profesional ni a la administración</span>
       </div>

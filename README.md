@@ -42,4 +42,7 @@ service worker para usarla sin conexión). Con Pages activado, cada cambio en `m
 se proponen cada semana en una pull request. Ambos están apagados hasta activarlos: ver `docs/DEPLOYMENT.md`.
 
 ## Licencia
-Pendiente de decidir (software libre).
+- **Código**: [GNU AGPL v3.0 o posterior](LICENSE). Puedes usarlo, estudiarlo, modificarlo y redistribuirlo; si publicas una
+  versión modificada, también como servicio web, debes compartir su código con la misma licencia.
+- **Contenidos** (textos, análisis, documentación y gráficas): [CC BY 4.0](LICENSE-CONTENIDOS). Reutilízalos citando «Ciudadano Abierto».
+- **Datos** de `data/`: los publica cada organismo oficial con sus propias condiciones de reutilización; cada serie indica su fuente.

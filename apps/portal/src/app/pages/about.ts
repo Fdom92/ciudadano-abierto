@@ -47,6 +47,12 @@ import { CaNotice, CaPageHeader } from '@ca/ui';
       La información es general y orientativa: no sustituye el asesoramiento profesional ni la información de la administración competente. Las simulaciones
       dependen de los supuestos que introduces.
     </p>
+    <h2>Licencia</h2>
+    <p>
+      El código es software libre con licencia GNU AGPL v3.0 o posterior: puedes usarlo, estudiarlo, modificarlo y compartirlo, y quien publique una versión
+      modificada debe compartir también su código. Los textos, análisis y gráficas se publican con licencia Creative Commons Atribución 4.0: puedes
+      reutilizarlos citando «Ciudadano Abierto». Los datos pertenecen a los organismos oficiales que los publican, citados en cada cifra.
+    </p>
   `,
 })
 export class AboutPage {
