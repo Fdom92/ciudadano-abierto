@@ -4,7 +4,7 @@
 - Workspace Nx + Angular con el portal y 15 herramientas; librerías compartidas con tests.
 - Calculadoras: IRPF (algoritmo AEAT 2026), nómina, préstamos, ahorro, inflación, agua, presupuesto, energía, factura y autónomo.
 - Observatorio España migrado de la V10 (12 rutas, buscador con sus 27 consultas, cuaderno `oe-records`) y reorganizado en 8 pilares.
-- 24 análisis interpretativos (biblioteca visual por categorías) con contraste entre fuentes y matices; gráficas al estilo infografía, exportables.
+- 30 análisis interpretativos (biblioteca visual por categorías) con contraste entre fuentes y matices; gráficas al estilo infografía, exportables.
 - Formularios simplificados y resultado primero en móvil.
 - Sitio conjunto para GitHub Pages, PWA por app y workflows de comprobación, publicación y datos (con interruptores).
 - Observatorio por pilares; página «Estado de los datos»; descarga automática de la EPA desde la API del INE.
