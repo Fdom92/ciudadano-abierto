@@ -9,21 +9,20 @@ import { DERECHOS } from './derechos';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-page-header
-      eyebrow="Derechos laborales"
+      eyebrow="Trabajo, alquiler y consumo"
       title="¿Qué dice la ley sobre mi trabajo, mi alquiler y mis compras?"
       intro="Respuestas breves con el artículo exacto de la ley (Estatuto de los Trabajadores, Ley de Arrendamientos Urbanos y Ley de Consumidores) para que puedas comprobarlo."
     />
-    <ca-notice kind="aviso"
-      ><p>
-        <strong>Información general, no asesoramiento jurídico.</strong> En el trabajo, tu convenio colectivo o tu contrato pueden mejorar estos mínimos, y en
-        el alquiler el contrato puede tener cláusulas propias. Ante un caso concreto, consulta con un sindicato o una asesoría laboral, la Inspección de Trabajo
-        o una oficina de información al consumidor.
-      </p></ca-notice
-    >
     <label class="ca-field" style="max-width:36rem">
       <span>Busca por tu necesidad</span>
       <input type="search" placeholder="Ej.: vacaciones, me suben el alquiler, devolver una compra" [value]="q()" (input)="q.set($any($event.target).value)" />
     </label>
+    <ca-notice kind="aviso"
+      ><p>
+        <strong>Información general, no asesoramiento jurídico.</strong> Tu convenio o tu contrato pueden mejorar estos mínimos. Ante un caso concreto, consulta
+        con un sindicato, una asesoría, la Inspección de Trabajo o una oficina de consumo.
+      </p></ca-notice
+    >
     <p class="ca-muted" aria-live="polite">{{ lista().length }} {{ lista().length === 1 ? 'respuesta' : 'respuestas' }}</p>
     @for (tema of temas(); track tema) {
       <h2>{{ tema }}</h2>

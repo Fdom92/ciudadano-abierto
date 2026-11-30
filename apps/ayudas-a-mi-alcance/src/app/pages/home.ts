@@ -9,7 +9,7 @@ const INICIAL: Situacion = {
   menores3a5: 0,
   menores6a17: 0,
   monoparental: false,
-  ingresosMes: 600,
+  ingresosMes: 1200,
   patrimonio: 0,
   residenciaUnAnio: true,
   nacimiento: false,
@@ -34,12 +34,11 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
     />
     <ca-notice kind="estimacion"
       ><p>
-        <strong>Orientación, no una resolución.</strong> El organismo comprueba muchos más requisitos (ingresos de cada miembro, tipo de convivencia, otras
-        prestaciones…). Que aquí salga «podría corresponderte» no garantiza la concesión, y que salga «no» tampoco te impide pedirla. Tus respuestas no salen de
-        tu navegador.
+        <strong>Orientación, no una resolución:</strong> el organismo comprueba más requisitos, así que no garantiza la concesión. Tus respuestas no salen de tu
+        navegador.
       </p></ca-notice
     >
-    <div class="ca-split ca-result-first">
+    <div class="ca-split">
       <div class="ca-form">
         <h2>Tu situación</h2>
         <ca-number label="Tu edad" unit="años" [min]="16" [max]="100" [value]="s().edad" (valueChange)="set('edad', $event)" />
@@ -98,9 +97,8 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
       </div>
       <div>
         <h2>Resultado</h2>
-        <p class="ca-muted" aria-live="polite">
-          {{ posibles() }} de 4 ayudas {{ posibles() === 1 ? 'podría corresponderte' : 'podrían corresponderte' }} según tus respuestas.
-        </p>
+        <p class="ca-muted">Cambia tus datos y el resultado se actualiza al momento.</p>
+        <p aria-live="polite">{{ posibles() }} de 4 ayudas {{ posibles() === 1 ? 'podría corresponderte' : 'podrían corresponderte' }} según tus respuestas.</p>
         @for (r of resultados(); track r.id) {
           <article class="ca-card" style="margin-bottom:.8rem">
             <p style="margin:0">

@@ -15,8 +15,8 @@ import { formatEur, formatNumber } from '@ca/utilities';
     />
     <ca-notice kind="estimacion"
       ><p>
-        <strong>Orientativo.</strong> Calcula la cuota normal por tramos: no aplica la cuota reducida de inicio («tarifa plana»; ver abajo), otras
-        bonificaciones ni gastos de difícil justificación. La reserva para IRPF es un porcentaje que eliges tú; el impuesto real depende de tu declaración.
+        <strong>Orientativo.</strong> Calcula la cuota normal, sin la tarifa plana de inicio (explicada abajo) ni otras bonificaciones. El IRPF real depende de
+        tu declaración.
       </p></ca-notice
     >
     <div class="ca-split ca-result-first">
