@@ -29,6 +29,7 @@
   </footer>
 </section>
 @if (pilarDef(); as p) {
+<ca-percepcion [pilar]="p.id" />
 <ca-hallazgos [pilar]="p" [data]="data.value()!" />
 <ca-verificaciones [pilar]="p.id" />
 }

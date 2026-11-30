@@ -5,6 +5,7 @@ import { VALUE_KIND_LABEL, ValueKind } from '@ca/utilities';
 import { candidatos, DATOS_ANALISIS, PILARES, Sentido } from '@ca/observatorio';
 import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
+import { PercepcionView } from '../core/percepcion-view';
 
 interface Resumen {
   id: string;
@@ -21,7 +22,7 @@ interface Resumen {
 /** Portada: una cifra y una frase por pilar, con acceso directo a cada pestaña. */
 @Component({
   selector: 'ca-inicio',
-  imports: [CaPageHeader, CaNotice, RouterLink],
+  imports: [CaPageHeader, CaNotice, RouterLink, PercepcionView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-page-header
@@ -63,6 +64,7 @@ interface Resumen {
           <span class="ca-pillar-go">Abrir el Observatorio Municipal →</span>
         </a>
       </div>
+      <div style="margin-top:1.2rem"><ca-percepcion [portada]="true" /></div>
       <p class="ca-sources-row" style="margin-top:1.2rem">
         <a routerLink="/analisis">Galería de todos los análisis</a> <a routerLink="/datos">Todos los indicadores</a>
         <a routerLink="/metodo">Fuentes y cobertura</a> <a routerLink="/estado-datos">Estado de los datos</a> <a routerLink="/cuaderno">Mi cuaderno</a>

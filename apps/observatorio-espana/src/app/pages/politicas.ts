@@ -9,10 +9,11 @@ import * as modelo from '@ca/observatorio';
 import { useData } from '../core/use-data';
 import { HallazgosView } from '../core/hallazgos-view';
 import { VerificacionesView } from '../core/verificaciones-view';
+import { PercepcionView } from '../core/percepcion-view';
 
 @Component({
   selector: 'ca-politicas',
-  imports: [CaBarChart, ObsQuestions, CaPageHeader, CaNotice, CaSelect, CaCheckbox, RouterLink, HallazgosView, VerificacionesView],
+  imports: [CaBarChart, ObsQuestions, CaPageHeader, CaNotice, CaSelect, CaCheckbox, RouterLink, HallazgosView, VerificacionesView, PercepcionView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './politicas.html',
 })

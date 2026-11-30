@@ -5,6 +5,7 @@
 } @else if (!data.hasValue()) {
 <p role="status">Cargando…</p>
 } @else {
+<ca-percepcion [pilar]="p.id" />
 <ca-hallazgos [pilar]="p" [data]="data.value()!" />
 <ca-verificaciones [pilar]="p.id" />
 @for (a of pendientes(); track a.id) {

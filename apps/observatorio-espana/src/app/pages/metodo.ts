@@ -138,6 +138,7 @@ export class MetodoPage {
     'cuentas',
     'detalle-gasto',
     'verificaciones',
+    'percepcion',
     'paginas',
   ];
   protected readonly inventario = computed(() => Object.values(modelo.fuentesContraste(this.data.value())));

@@ -127,4 +127,5 @@ export const EDITORIAL_DATASETS = [
   'detalle-gasto',
   'paginas',
   'verificaciones',
+  'percepcion',
 ] as const;

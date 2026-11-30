@@ -29,6 +29,7 @@ const DATOS_APP = {
     'cuentas',
     'detalle-gasto',
     'verificaciones',
+    'percepcion',
   ],
   'observatorio-municipal': ['territorios', 'paro-municipal', 'deuda-municipal', 'renta-municipal'],
   'mi-poder-adquisitivo': ['historico'],
