@@ -3,10 +3,10 @@
 Entender la situación del país con datos oficiales, sin interpretaciones partidistas.
 
 ## Qué hace
-- Ocho pilares: Tu bolsillo, Trabajo, Vivienda, Pensiones, Servicios públicos, Dinero público, Gobierno y elecciones, Tu territorio
+- Siete pilares: Tu bolsillo, Trabajo, Vivienda, Pensiones, Servicios públicos, Dinero público, Gobierno y elecciones
 - Análisis que relacionan varios indicadores, con contraste entre fuentes, matices y datos de origen
 - Indicadores históricos con periodo, índice, comparación UE, hitos y descarga CSV
-- Dinero público detallado, promesas, programas, verificaciones del debate y territorios
+- Dinero público detallado, promesas, programas y verificaciones del debate
 - Buscador ciudadano de la V10 y cuaderno personal (clave `oe-records`)
 
 ## De dónde salen los datos

@@ -77,6 +77,9 @@ Ver `docs/ROADMAP.md`.
 - Datos una sola vez en `<sitio>/datos/`; el build añade `<meta name="ca-datos" content="../datos/">` (en desarrollo, `datos/` de la app).
 
 ## Decisiones tomadas
+- Tras la auditoría (30/11/2026): diseño común en tres niveles (inmediato, personalizado, detallado); fusiones Mi Luz y Ahorrar con cabeza;
+  Observatorio España en dos niveles dentro de la misma herramienta; portal por necesidades (Mi dinero, Mi casa, Mi vida, Mi país);
+  «¿Qué hago si…?» con prioridad muy alta; nuevas calculadoras solo si están justificadas; publicar como beta; pruebas con usuarios reales. Plan en `docs/ROADMAP.md`.
 - Licencia AGPL-3.0-or-later para el código y CC BY 4.0 para los contenidos (30/11/2026).
 - Ayudas y Trámites se publican solo con contenido verificado en la fuente oficial (30/11/2026).
 - GitHub Pages con repositorio privado exige un plan de pago de GitHub; con repositorio público es gratis.
