@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, signal } from '@angular/core';
 import { balancePorMes, gastosPorCategoria, Movimiento, progresoObjetivo } from '@ca/calculators';
-import { CaBarChart, CaNotice, CaNumber, CaPageHeader, CaResultHero, CaSelect, CaStat, Option } from '@ca/ui';
+import { CaBarChart, CaNotice, CaNumber, CaResultHero, CaSelect, CaStat, Option } from '@ca/ui';
 import { formatEur, formatPct } from '@ca/utilities';
 import { CATEGORIAS_GASTO, CATEGORIAS_INGRESO, cargarMovimientos, cargarObjetivo, guardarMovimientos, guardarObjetivo, Objetivo } from './store';
 
@@ -8,16 +8,14 @@ const hoy = () => new Date().toISOString().slice(0, 10);
 
 @Component({
   selector: 'ca-home',
-  imports: [CaPageHeader, CaNotice, CaNumber, CaSelect, CaStat, CaBarChart, CaResultHero],
+  imports: [CaNotice, CaNumber, CaSelect, CaStat, CaBarChart, CaResultHero],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-page-header
-      eyebrow="Tus cuentas"
-      title="¿Llego a fin de mes? ¿Cuánto puedo ahorrar?"
-      intro="Apunta ingresos y gastos. Verás el balance de cada mes y en qué se va el dinero."
-    />
-    <ca-notice><p>Tus datos se guardan solo en este navegador: no hay cuentas ni servidor. Haz copias en «Mis datos».</p></ca-notice>
-    <div class="ca-split ca-result-first">
+    <header class="ca-tool-head">
+      <h1>¿Llego a fin de mes? ¿Cuánto puedo ahorrar?</h1>
+      <p class="ca-muted">Apunta tus ingresos y gastos. Se guardan solo en este navegador.</p>
+    </header>
+    <div class="ca-split">
       <section class="ca-card ca-form" aria-label="Nuevo movimiento">
         <h2 style="margin:0">Nuevo movimiento</h2>
         <ca-select label="Tipo" [options]="tipos" [(value)]="tipo" />
