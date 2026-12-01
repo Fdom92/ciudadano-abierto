@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { searchItems } from '@ca/search';
-import { TRAMITES } from './tramites';
+import { TRAMITES } from '@ca/data-access';
 
 @Component({
   selector: 'ca-home',

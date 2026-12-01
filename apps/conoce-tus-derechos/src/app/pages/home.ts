@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { searchItems } from '@ca/search';
 import { CaSources } from '@ca/ui';
-import { DERECHOS } from './derechos';
+import { DERECHOS } from '@ca/data-access';
 
 @Component({
   selector: 'ca-home',

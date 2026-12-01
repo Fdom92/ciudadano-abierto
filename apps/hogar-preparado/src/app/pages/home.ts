@@ -3,7 +3,7 @@ import { AGUA_EMERGENCIA, reservaAgua } from '@ca/calculators';
 import { readLocal, writeLocal } from '@ca/storage';
 import { CaEdicion, CaNumber, CaSources, CaStat } from '@ca/ui';
 import { ageInDays, formatDate, formatNumber } from '@ca/utilities';
-import { KIT, KIT_FUENTE } from './kit';
+import { KIT, KIT_FUENTE } from '@ca/data-access';
 
 const isStringArray = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
 const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v === '' || /^\d{4}-\d{2}-\d{2}$/.test(v));
