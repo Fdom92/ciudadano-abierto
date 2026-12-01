@@ -18,7 +18,7 @@ export const TARIFA_INICIAL: Tarifa = {
   precioKwh: 0.13,
   potenciaKw: 4.6,
   precioKwDia: 0.1,
-  /** Tipo general (Ley 38/1992, art. 99). Si la factura dice otro (0,5 % en algunos meses de 2026), se cambia en «Afinar». */
+  /** Tipo general del impuesto eléctrico. Si la factura dice otro (por ejemplo, durante una rebaja temporal), se cambia en «Afinar». */
   impuestoElectricoPct: IMPUESTO_ELECTRICIDAD.tipoGeneral,
   alquilerContador: 0.8,
   ivaPct: 21,

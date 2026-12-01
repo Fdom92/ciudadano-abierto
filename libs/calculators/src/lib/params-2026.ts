@@ -170,12 +170,10 @@ export const RETA_GASTOS_GENERICOS = {
 } as const;
 
 /**
- * Impuesto Especial sobre la Electricidad (Ley 38/1992, arts. 97 y 99). Tipo general 5,11269632 % sobre la base del IVA (energía y
- * potencia, sin el propio impuesto), con un mínimo de 1 € por MWh en usos no industriales (0,5 € en industriales).
- * En 2026 hubo rebajas temporales al 0,5 % (mismo mínimo): del 22/03 al 31/05 (Real Decreto-ley 7/2026, art. 40; en junio no se aplicó).
- * Agosto (RDL 18/2026, art. 12), noviembre y diciembre (RDL 25/2026, arts. 20 y 21) quedan al 0,5 % solo si el IPC de la electricidad
- * de dos meses antes supera en más de un 15 % el del año anterior; septiembre no tuvo rebaja. Por eso la app usa el tipo general y
- * pide copiar el de la factura si es otro.
+ * Impuesto Especial sobre la Electricidad (Ley 38/1992, arts. 97 y 99): un porcentaje sobre la base del IVA de la electricidad (energía
+ * y potencia, sin el propio impuesto), con una cuota mínima por MWh. El Gobierno puede rebajar el tipo temporalmente por real
+ * decreto-ley; como esas rebajas dependen de la fecha, las herramientas usan el tipo general y dejan copiar el de la factura.
+ * Periodos con rebaja leídos en el BOE: `docs/PARAMETROS-VERIFICADOS.md`.
  */
 export const IMPUESTO_ELECTRICIDAD = {
   fuente: {
@@ -185,8 +183,6 @@ export const IMPUESTO_ELECTRICIDAD = {
     consultado: '2026-12-01',
   } satisfies FuenteParametros,
   tipoGeneral: 5.11269632,
-  /** Rebaja temporal de 2026 (RDL 7/2026, art. 40), del 22/03 al 31/05; condicionada al IPC en agosto, noviembre y diciembre. */
-  tipoReducido2026: 0.5,
   /** Cuota mínima en euros por MWh: usos no industriales (vivienda) e industriales. */
   minimoEurMwh: { otrosUsos: 1, industrial: 0.5 },
 } as const;

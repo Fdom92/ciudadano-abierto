@@ -1,5 +1,5 @@
 /** Catálogo de herramientas de Ciudadano Abierto (especificación §5 y §6). */
-/** Necesidades del ciudadano (0.3): agrupan las herramientas por lo que resuelven, no por su tema técnico. */
+/** Necesidades del ciudadano: agrupan las herramientas por lo que resuelven, no por su tema técnico. */
 export type Category = 'dinero' | 'casa' | 'vida' | 'pais';
 
 export const CATEGORY_LABEL: Record<Category, string> = {

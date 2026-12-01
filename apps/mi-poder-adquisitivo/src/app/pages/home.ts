@@ -61,8 +61,8 @@ import { formatEur, formatPct } from '@ca/utilities';
       <div caDetalle>
         <p class="ca-muted">
           Se encadenan las tasas medias anuales de inflación de cada año del intervalo: compara precios medios del año, no de un mes concreto. Datos de
-          {{ primerAnio() }} a {{ ultimoAnio() }}. Eurostat publica esas tasas con un decimal y el redondeo se acumula: si divides directamente sus índices
-          puede salir alguna centésima distinta (de 2015 a 2025, 26,65 % con el índice frente a 26,69 % aquí).
+          {{ primerAnio() }} a {{ ultimoAnio() }}. Eurostat publica esas tasas con un decimal y el redondeo se acumula: si divides directamente sus índices de
+          precios puede salir alguna centésima distinta.
         </p>
         @if (serie(); as s) {
           <p class="ca-muted">{{ s.note }}</p>

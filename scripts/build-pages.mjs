@@ -207,7 +207,7 @@ writeFileSync(
 `,
 );
 writeFileSync(join(SITE, '404.html'), redir('/'));
-// Herramientas fusionadas (0.3): sus direcciones antiguas llevan a la nueva, para no romper enlaces compartidos.
+// Herramientas fusionadas en otras: sus direcciones antiguas llevan a la nueva, para no romper enlaces compartidos.
 const REDIRECCIONES = {
   'mi-factura': '../mi-luz/',
   'mi-energia': '../mi-luz/#/placas',
