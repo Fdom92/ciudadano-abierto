@@ -32,7 +32,10 @@ Commits pequeños: el repositorio debe compilar después de cada uno.
   Plantillas de más de unas 60 líneas, en un fichero `.html` aparte.
 - **Datos**: lee los ficheros de `data/` con funciones tipadas (en el Observatorio, `libs/observatorio/src/lib/modelos.ts`), nunca con `data['…']`.
 - **Estilo visual**: usa los componentes y las clases de `@ca/ui` (`docs/DESIGN-SYSTEM.md`); evita estilos sueltos.
-- **Comentarios**: explican el porqué o la fuente de una regla; el código debe explicar el qué.
+- **Comentarios**: explican qué hace una función y por qué (la regla, su fuente), en términos generales. La historia de un cambio
+  («antes daba X, ahora Y») va en el mensaje del commit, no en el código. Los casos concretos con cifras van en los tests.
+- **Documentación**: cada app y cada librería tiene un README con la misma estructura (qué hace, cómo funciona, dónde está el código,
+  datos y fuentes, límites). Si cambias cómo funciona algo, actualiza su README en el mismo commit.
 
 ## Mapa rápido
 | Quiero cambiar… | Está en |
@@ -80,7 +83,8 @@ pestaña o calculadora de esa (receta anterior).
 4. Genera su imagen al compartir y súbela con el resto del cambio: `node scripts/og/generar-og.mjs`
    (`docs/DEPLOYMENT.md`, «Vista previa al compartir»).
 5. Si lee ficheros de `data/`, añádelos a `DATOS_APP` en `scripts/build-pages.mjs` para que funcione sin conexión.
-6. Escribe su `README.md` (qué hace, fuentes y límites) y su `ROADMAP.md`, y añádela a la tabla del `README.md` raíz.
+6. Escribe su `README.md` con la estructura común (copia el de otra app: qué hace, cómo funciona, dónde está el código, datos y
+   fuentes, límites) y su `ROADMAP.md`, y añádela a la tabla del `README.md` raíz.
 7. `npm run build:pages && npm run serve:pages` y revísala en móvil y escritorio, en tema claro y oscuro.
 
 ### Añadir una herramienta al servidor MCP

@@ -6,66 +6,97 @@ sus derechos y los datos públicos de su país. Sin cuentas, sin publicidad y si
 **Una pregunta, una respuesta comprensible y todas las evidencias necesarias para comprobarla.**
 
 ## Herramientas
+Cada una responde a una pregunta. Su README explica cómo funciona, dónde está su código y de dónde salen sus datos.
 
-| Necesidad | Herramientas |
-|-----------|--------------|
-| Mi dinero | Mi Nómina · Mi Poder Adquisitivo · Economía Familiar · Mi Autónomo · Ahorrar con cabeza |
-| Mi casa | Mi Hipoteca · Mi Luz · Hogar Preparado |
-| Mi vida | Ayudas a mi Alcance · Conoce tus Derechos · Trámites Fácil |
-| Mi país | Observatorio España · Observatorio Municipal |
+| Necesidad | Herramienta | Pregunta |
+|-----------|-------------|----------|
+| Mi dinero | [Mi Nómina](apps/mi-nomina/README.md) | ¿Cuánto voy a cobrar al mes? |
+| | [Mi Poder Adquisitivo](apps/mi-poder-adquisitivo/README.md) | ¿Cuánto vale hoy mi dinero de entonces? |
+| | [Economía Familiar](apps/economia-familiar/README.md) | ¿Llego a fin de mes? ¿Cuánto puedo ahorrar? |
+| | [Mi Autónomo](apps/mi-autonomo/README.md) | ¿Cuánto me queda de verdad como autónomo? |
+| | [Ahorrar con cabeza](apps/ahorrar-con-cabeza/README.md) | ¿Cuánto debería ahorrar y cuánto me cuesta una deuda? |
+| Mi casa | [Mi Hipoteca](apps/mi-hipoteca/README.md) | ¿Cuánto me costará la hipoteca? |
+| | [Mi Luz](apps/mi-luz/README.md) | ¿Qué pago exactamente en mi factura de la luz? |
+| | [Hogar Preparado](apps/hogar-preparado/README.md) | ¿Qué necesito si hay un apagón o una emergencia? |
+| Mi vida | [Ayudas a mi Alcance](apps/ayudas-a-mi-alcance/README.md) | ¿Qué ayudas públicas podrían corresponderme? |
+| | [Conoce tus Derechos](apps/conoce-tus-derechos/README.md) | ¿Qué dice la ley sobre mi trabajo, mi alquiler y mis compras? |
+| | [Trámites Fácil](apps/tramites-facil/README.md) | ¿Cómo hago este trámite? |
+| Mi país | [Observatorio España](apps/observatorio-espana/README.md) | ¿Cómo va España? |
+| | [Observatorio Municipal](apps/observatorio-municipal/README.md) | ¿Cómo está mi municipio? |
 
-Todas siguen la misma estructura en tres niveles: primero tus datos esenciales y la respuesta; después «Afinar» para tu caso;
-al final, el método y las fuentes. El Observatorio España abre cada tema con un vistazo de una pantalla y deja el resto en «A fondo».
-
-Cada app tiene su `README.md` (qué hace, fuentes y límites) y su `ROADMAP.md` en `apps/<app>/`. La hoja de ruta general está en
-`docs/ROADMAP.md` y el estado del trabajo en `docs/ESTADO.md`.
-
-**Servidor MCP** (`apps/mcp`): permite que asistentes como Claude consulten los indicadores, los análisis y las calculadoras, con sus fuentes. Ver `apps/mcp/README.md`.
+Además: el [portal](apps/portal/README.md), que reúne y busca las herramientas, y un [servidor MCP](apps/mcp/README.md) para que
+asistentes como Claude usen los mismos cálculos y datos, con sus fuentes.
 
 ## Principios
 - **Fuentes oficiales** con fecha de revisión; nada inventado ni rellenado. Las cifras normativas, solo las de `docs/PARAMETROS-VERIFICADOS.md`.
 - **Tipo de cifra visible**: dato oficial, cálculo propio, estimación, proyección o simulación.
 - **Neutralidad**: sin orientación del voto, sin recomendaciones de productos y sin atribuir automáticamente los cambios al gobierno de turno.
-- **Privacidad por diseño**: los datos personales no salen del navegador.
+- **Privacidad por diseño**: los datos personales no salen del navegador; lo que se guarda, se guarda solo en él.
 - **Accesible**: revisado con axe-core (WCAG 2.1 AA), en tema claro y oscuro, en móvil y escritorio.
 
-## Desarrollo
+## Cómo funciona
+```
+Fuentes oficiales (BOE, AEAT, Seguridad Social, INE, Eurostat…)
+ ├─ cifras de la ley ─▶ docs/PARAMETROS-VERIFICADOS.md ─▶ libs/calculators/src/lib/params-2026.ts
+ └─ series de datos  ─▶ scripts/data/ (actualización)  ─▶ data/*.json
+                                    │
+libs/  @ca/*: cálculos, análisis y búsqueda en funciones puras, con tests (sin interfaz)
+                                    │
+apps/<herramienta>: pantallas Angular hechas con los componentes de @ca/ui
+                                    │
+scripts/build-pages.mjs ─▶ dist/site/: sitio estático, una app instalable por herramienta ─▶ GitHub Pages
+apps/mcp ─▶ las mismas librerías, para asistentes compatibles con MCP
+```
+- Las **cifras de la ley** (tipos, tramos, mínimos) se leen en la fuente, se anotan en `docs/PARAMETROS-VERIFICADOS.md` y se usan desde
+  `params-2026.ts`, cada una con su fuente y fecha de consulta.
+- Las **series de datos** (inflación, paro, vivienda…) se descargan con los scripts de `scripts/data/` y se guardan en `data/`, con su
+  fuente y fecha. Las apps las leen como ficheros estáticos: no hay servidor.
+- Cada herramienta sigue el mismo **marco en tres niveles** (`ca-tool` de `@ca/ui`): tus datos y la respuesta; «Afinar» para tu caso;
+  y «Cómo lo calculamos», con el método y las fuentes.
+
+## Estructura del repositorio
+```
+apps/           una carpeta por herramienta, más portal y mcp. Las apps no dependen entre sí.
+libs/           código compartido (@ca/*), cada librería con su README:
+  calculators/    fórmulas y parámetros legales (nómina, IRPF, préstamos, inflación, luz, autónomo…)
+  observatorio/   análisis, pilares y modelos de datos del Observatorio España
+  analysis/       motor de análisis: transformaciones de series y reglas de rigor
+  search/         catálogo de herramientas y buscadores
+  data-access/    carga de los ficheros de data/ y frescura de cada serie
+  ui/             tema, marco de herramienta, campos, gráficas, iconos y PWA
+  storage/        guardar, exportar e importar datos en el navegador
+  utilities/      formato español (números, euros, fechas) y tipos comunes
+data/           conjuntos de datos JSON compartidos
+scripts/        build-pages.mjs (publicación), og/ (imágenes al compartir) y data/ (actualización de datos, Python)
+docs/           parámetros verificados, arquitectura, fuentes de datos, despliegue, hoja de ruta y estado
+```
+Más detalle en `docs/ARCHITECTURE.md` (librerías y patrones) y `docs/DATA-SOURCES.md` (de dónde sale cada serie).
+
+## Empezar
 ```bash
 npm ci                                       # instalar
-npx nx serve portal                          # una app en local (cambia «portal» por cualquier otra)
-npx nx run-many -t lint test build           # comprobación completa
+npx nx serve mi-nomina                       # una app en local (cualquier carpeta de apps/)
+npx nx run-many -t lint typecheck test build # comprobación completa
 npm run format:check                         # formato
 npm run build:pages && npm run serve:pages   # sitio completo en http://localhost:4300
 ```
 
-Estructura: Nx + Angular (componentes independientes, señales, sin zone.js).
-- `apps/`: el portal y las herramientas. Las apps no dependen entre sí.
-- `libs/`: `@ca/ui` (diseño, marco común de herramienta y gráficas), `@ca/calculators`, `@ca/analysis`, `@ca/observatorio`
-  (dominio del Observatorio), `@ca/search`, `@ca/data-access`, `@ca/storage`, `@ca/utilities`.
-- `data/`: conjuntos de datos compartidos; `scripts/data/`: scripts de actualización (Python, solo biblioteca estándar).
-- `docs/`: hoja de ruta, estado, parámetros verificados, arquitectura, despliegue y documentación del Observatorio.
-
 ## Cómo aportar
 Toda ayuda suma: corregir un dato, aclarar un texto, añadir un análisis, una calculadora o una herramienta. Las reglas son pocas y
-estrictas: todo en español, **nada de datos, URLs ni requisitos legales inventados** (las cifras normativas, solo las de
-`docs/PARAMETROS-VERIFICADOS.md`), neutralidad y privacidad.
+estrictas: todo en español, **nada de datos, URLs ni requisitos legales inventados**, neutralidad y privacidad.
 
-- **Has visto un error** (un dato, un cálculo, un texto confuso): abre una incidencia en GitHub con la herramienta, lo que esperabas
-  y la fuente oficial que lo respalda.
-- **Quieres programar**: [`CONTRIBUTING.md`](CONTRIBUTING.md) tiene un mapa de dónde está cada cosa y recetas paso a paso para añadir
+- **Has visto un error** (un dato, un cálculo, un texto confuso): abre una incidencia con la herramienta, lo que esperabas y la fuente
+  oficial que lo respalda.
+- **Quieres programar**: [`CONTRIBUTING.md`](CONTRIBUTING.md) tiene el mapa de dónde está cada cosa y recetas paso a paso para añadir
   un análisis, una serie de datos, una calculadora, una herramienta nueva o una herramienta del servidor MCP.
-- La lógica va en `libs/` con tests; las apps solo componen la interfaz con los componentes de `@ca/ui`. Antes de la pull request:
-  `npm run format` y `npx nx run-many -t lint typecheck test build`.
 
 ## Publicación
-`npm run build:pages` genera `dist/site/` con todas las apps, los datos una sola vez y una PWA por app (manifiesto y
-service worker para usarla sin conexión). Las direcciones de herramientas fusionadas (`mi-factura`, `mi-energia`,
-`mi-jubilacion`, `aprende-finanzas`) redirigen a las nuevas.
+`npm run build:pages` genera `dist/site/` con todas las apps, los datos una sola vez, una PWA por app (para usarla sin conexión) y la
+vista previa al compartir de cada herramienta. Las direcciones de herramientas fusionadas redirigen a las nuevas.
 
 Dos automatismos de GitHub Actions, apagados hasta activarlos con variables del repositorio (ver `docs/DEPLOYMENT.md`):
 - **Publicación** (`pages.yml`): cada cambio en `main` se publica en GitHub Pages si `PUBLICAR_PAGES` vale `true`.
-- **Datos** (`datos.yml`): cada lunes actualiza Eurostat, INE, pensiones de la Seguridad Social, Fotocasa, el barómetro del CIS
-  y las verificaciones independientes, y propone los cambios en una pull request, si `DATOS_AUTOMATICOS` vale `true`.
+- **Datos** (`datos.yml`): cada lunes actualiza las series y propone los cambios en una pull request si `DATOS_AUTOMATICOS` vale `true`.
 
 ## Licencia
 - **Código**: [GNU AGPL v3.0 o posterior](LICENSE). Puedes usarlo, estudiarlo, modificarlo y redistribuirlo; si publicas una
