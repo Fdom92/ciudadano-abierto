@@ -1,7 +1,12 @@
 /**
- * Iconos de línea (24 × 24, trazo 1,8) de cada herramienta del catálogo. Dibujados para el portal; sin dependencias.
- * Cada entrada es el contenido de un <svg viewBox="0 0 24 24">.
+ * Iconos de línea (24 × 24) de Ciudadano Abierto y de cada herramienta del catálogo, dibujados para el proyecto y sin
+ * dependencias. Cada entrada es el contenido de un <svg viewBox="0 0 24 24">. Los usan la cabecera (CaShell), el portal,
+ * el icono de cada app (scripts/build-pages.mjs) y las imágenes de vista previa (scripts/og/generar-og.mjs).
  */
+
+/** Logo de Ciudadano Abierto: monograma «ca» dentro de un círculo, con la «a» abierta. */
+export const LOGO = '<circle cx="12" cy="12" r="9"/><path d="M11 9.6a2.8 2.8 0 1 0 0 4.8"/><path d="M16.6 9.6v4.8"/><path d="M16.6 12a2.4 2.4 0 1 1-2.4-2.4"/>';
+
 export const ICONOS: Record<string, string> = {
   // Gráfica de barras con eje.
   'observatorio-espana': '<path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V6"/><path d="M17 16v-8"/>',

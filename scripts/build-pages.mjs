@@ -57,6 +57,20 @@ const ficheros = (dir) =>
     .filter((f) => statSync(join(dir, f)).isFile());
 
 const leer = (html, re) => html.match(re)?.[1]?.trim() ?? '';
+/** Iconos de línea (libs/ui/src/lib/iconos.ts) y necesidad de cada herramienta (catálogo), para el icono de cada app. */
+const iconosTs = readFileSync(join(ROOT, 'libs/ui/src/lib/iconos.ts'), 'utf8');
+const ICONOS = Object.fromEntries([...iconosTs.matchAll(/'([a-z-]+)':\s*'([^']+)'/g)].map(([, id, svg]) => [id, svg]));
+const LOGO = iconosTs.match(/export const LOGO = '([^']+)'/)?.[1] ?? '';
+const catalogo = readFileSync(join(ROOT, 'libs/search/src/lib/catalog.ts'), 'utf8');
+const NECESIDAD = Object.fromEntries([...catalogo.matchAll(/id: '([^']+)',\s*name: '[^']+',\s*category: '([^']+)'/g)].map(([, id, c]) => [id, c]));
+/** Colores del tema oscuro (libs/ui/src/styles/theme.css): legibles sobre el fondo azul noche del icono. */
+const COLOR_ICONO = { dinero: '#f0b45a', casa: '#6fcdb3', vida: '#b89ae0', pais: '#7fb3dd' };
+/** Icono de la app: su dibujo de línea sobre azul noche; el portal, el logo en dorado. */
+const iconoApp = (app) => {
+  const dibujo = ICONOS[app] ?? LOGO;
+  const color = ICONOS[app] ? (COLOR_ICONO[NECESIDAD[app]] ?? '#e9bc67') : '#e9bc67';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#12283c"/><svg x="96" y="96" width="320" height="320" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${dibujo}</svg></svg>`;
+};
 /** Pregunta de cada herramienta para el título al compartir («Mi Nómina — ¿cuánto voy a cobrar al mes?»). */
 const TEXTOS = JSON.parse(readFileSync(join(ROOT, 'scripts/og/textos.json'), 'utf8'));
 /** «¿Cuánto voy…?» → «¿cuánto voy…?»; «Herramientas…» → «herramientas…»; sin el punto final. */
@@ -100,11 +114,9 @@ for (const app of APPS) {
   const titulo = tituloCompleto.split(' · ')[0];
   const descripcion = leer(html, /<meta name="description" content="([^"]*)"/);
 
-  // Manifiesto e icono (marca «CA» del tema común).
-  writeFileSync(
-    join(destino, 'icon.svg'),
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#12283c"/><rect x="96" y="160" width="320" height="192" rx="40" fill="#e9bc67"/><text x="256" y="300" font-family="system-ui,sans-serif" font-size="140" font-weight="900" text-anchor="middle" fill="#14283c">CA</text></svg>',
-  );
+  // Manifiesto e icono (el de la herramienta, o el logo en el portal).
+  writeFileSync(join(destino, 'icon.svg'), iconoApp(app));
+
   writeFileSync(
     join(destino, 'manifest.webmanifest'),
     JSON.stringify(
@@ -157,6 +169,8 @@ self.addEventListener('fetch', (e) => {
 `,
   );
 
+  // Favicon: el icono propio de la app.
+  html = html.replace(/<link rel="icon"[^>]*>/, '<link rel="icon" type="image/svg+xml" href="icon.svg" />');
   // Base relativa, ubicación de los datos compartidos y enlace al manifiesto.
   html = html.replace(/<base href="[^"]*"\s*\/?>/, '<base href="./" />');
   html = html.replace(

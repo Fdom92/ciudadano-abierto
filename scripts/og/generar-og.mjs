@@ -8,7 +8,7 @@
  * instalado no es el de la versión de Playwright del repositorio, indica su ruta: CHROMIUM=/ruta/a/chromium node scripts/og/generar-og.mjs
  *
  * Textos e iconos salen del catálogo (`libs/search/src/lib/catalog.ts`) y de los iconos del portal
- * (`apps/portal/src/app/pages/iconos.ts`). Sin escudos, banderas ni nada que parezca una web oficial.
+ * (`libs/ui/src/lib/iconos.ts`). Sin escudos, banderas ni nada que parezca una web oficial.
  */
 import { createRequire } from 'node:module';
 import { existsSync, readFileSync } from 'node:fs';
@@ -20,7 +20,8 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
 const catalogo = readFileSync(join(ROOT, 'libs/search/src/lib/catalog.ts'), 'utf8');
-const iconosTs = readFileSync(join(ROOT, 'apps/portal/src/app/pages/iconos.ts'), 'utf8');
+const iconosTs = readFileSync(join(ROOT, 'libs/ui/src/lib/iconos.ts'), 'utf8');
+const LOGO = iconosTs.match(/export const LOGO = '([^']+)'/)?.[1] ?? '';
 
 /** Herramientas del catálogo: id, nombre, frase y necesidad. */
 const herramientas = [...catalogo.matchAll(/id: '([^']+)',\s*name: '([^']+)',\s*category: '([^']+)',[\s\S]*?problem: '([^']+)'/g)].map(
@@ -82,7 +83,7 @@ function paginaHerramienta(h) {
 
 function paginaGeneral() {
   return tarjeta({
-    simbolo: '<div class="ca">CA</div>',
+    simbolo: `<svg viewBox="0 0 24 24" width="150" height="150" fill="none" stroke="${C.marca}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${LOGO}</svg>`,
     nombre: 'Ciudadano Abierto',
     gancho: TEXTOS.portal.pregunta,
     incluye: TEXTOS.portal.incluye,
@@ -96,7 +97,7 @@ const pagina = await navegador.newPage({ viewport: { width: 1200, height: 630 },
 const destinos = [{ ruta: join(ROOT, 'apps/portal/public/og.png'), html: paginaGeneral() }];
 for (const h of herramientas) {
   if (!existsSync(join(ROOT, 'apps', h.id, 'src/index.html'))) throw new Error(`El catálogo cita ${h.id}, que no existe en apps/`);
-  if (!iconos[h.id]) throw new Error(`Falta el icono de ${h.id} en apps/portal/src/app/pages/iconos.ts`);
+  if (!iconos[h.id]) throw new Error(`Falta el icono de ${h.id} en libs/ui/src/lib/iconos.ts`);
   if (!TEXTOS[h.id]) throw new Error(`Falta la pregunta y lo que incluye ${h.id} en scripts/og/textos.json`);
   destinos.push({ ruta: join(ROOT, 'apps', h.id, 'public/og.png'), html: paginaHerramienta(h) });
 }

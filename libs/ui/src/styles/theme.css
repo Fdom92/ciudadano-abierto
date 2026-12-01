@@ -327,12 +327,17 @@ details > summary {
   font-weight: 700;
 }
 .ca-brand-mark {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.35rem;
   background: var(--ca-brand);
-  color: #14283c;
-  font-weight: 900;
-  border-radius: 8px;
-  padding: 0.35rem 0.5rem;
-  font-size: 0.85rem;
+  border-radius: 9px;
+  fill: none;
+  stroke: #14283c;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .ca-icon-btn {
   display: inline-grid;

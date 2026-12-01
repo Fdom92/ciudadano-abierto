@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal, computed, inject } from '@angular/core';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { ICONOS, LOGO } from './iconos';
 import { readLocal, writeLocal } from '@ca/storage';
 
 export interface NavLink {
@@ -35,7 +37,7 @@ export function applySavedTheme(): Theme {
           </a>
         }
         <a class="ca-brand" [attr.href]="isPortal() ? null : portalHref()" [routerLink]="isPortal() ? '/' : null">
-          <span class="ca-brand-mark" aria-hidden="true">CA</span>
+          <svg class="ca-brand-mark" viewBox="0 0 24 24" aria-hidden="true" [innerHTML]="marca()"></svg>
           <span>{{ appName() }}</span>
         </a>
         <button
@@ -87,6 +89,11 @@ export class CaShell {
   readonly tagline = input('Ciudadano Abierto');
   readonly links = input<NavLink[]>([]);
   readonly isPortal = input(false);
+  /** Identificador de la herramienta (el de su carpeta en apps/): su icono va junto al nombre. Sin él, el logo. */
+  readonly herramienta = input('');
+  private readonly sanitizer = inject(DomSanitizer);
+  /** Los iconos son constantes del propio código (iconos.ts), no contenido externo. */
+  protected readonly marca = computed((): SafeHtml => this.sanitizer.bypassSecurityTrustHtml(ICONOS[this.herramienta()] ?? LOGO));
   /** Enlace a la portada del ecosistema. Las apps se publican como hermanas: `/<repo>/<app>/`. */
   readonly portalHref = input('../portal/');
 
