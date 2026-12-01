@@ -49,6 +49,12 @@ describe('poder adquisitivo', () => {
     expect(factorPrecios(tasas, 2022, 2020)).toBeCloseTo(1 / (1.03 * 1.083), 10);
     expect(factorPrecios(tasas, 2021, 2021)).toBe(1);
   });
+  it('2015-2025 da 26,69 % con las tasas publicadas a un decimal (el índice de Eurostat da 26,65 %: diferencia por redondeo)', () => {
+    // Eurostat prc_hicp_aind, CP00, ES, RCH_A_AVG, publicado el 06/02/2026. El índice INX_A_AVG (2015 = 100) vale 126,65 en 2025.
+    const es = { '2016': -0.3, '2017': 2, '2018': 1.7, '2019': 0.8, '2020': -0.3, '2021': 3, '2022': 8.3, '2023': 3.4, '2024': 2.9, '2025': 2.7 };
+    expect(poderAdquisitivo(es, 1000, 2015, 2025)?.inflacionAcumulada).toBe(26.69);
+    expect(Math.abs(26.69 - (126.65 / 100 - 1) * 100)).toBeLessThan(0.05);
+  });
   it('no rellena años sin dato', () => {
     expect(factorPrecios(tasas, 2023, 2025)).toBeNull();
     expect(poderAdquisitivo({ '2021': 3, '2023': 2 }, 100, 2020, 2023)).toBeNull();

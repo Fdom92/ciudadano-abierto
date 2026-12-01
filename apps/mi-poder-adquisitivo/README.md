@@ -12,6 +12,8 @@ Inflación armonizada media anual de Eurostat (`data/historico.json`).
 
 ## Límites
 - Media de toda la cesta; no rellena años sin dato
+- Encadena tasas anuales publicadas con un decimal: puede diferir en centésimas del cociente de índices de Eurostat
+  (2015-2025: 26,69 % frente a 26,65 % con `INX_A_AVG`). Misma base (2015 = 100); la diferencia es de redondeo
 
 ## Privacidad
 Todo se calcula en el navegador. No hay cuentas, cookies de seguimiento ni analítica. Lo que se guarda, se guarda solo en este navegador.

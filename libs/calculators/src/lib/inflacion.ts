@@ -9,6 +9,10 @@ export type SerieAnual = Record<string, number | null | undefined>;
 /**
  * Factor de precios entre el año `desde` y el año `hasta`: producto de (1 + tasa) de los años `desde + 1` a `hasta`.
  * Es decir, compara niveles medios de precios de ambos años.
+ *
+ * Las tasas se publican redondeadas a un decimal (Eurostat, RCH_A_AVG), y al encadenarlas el redondeo se acumula: de 2015 a 2025
+ * salen 26,69 %, mientras que el cociente de índices de Eurostat (INX_A_AVG, 126,65 / 100) da 26,65 %. La base es la misma
+ * (2015 = 100); la diferencia es solo de redondeo y queda por debajo de 0,05 puntos en ese periodo.
  */
 export function factorPrecios(tasas: SerieAnual, desde: number, hasta: number): number | null {
   if (desde === hasta) return 1;
