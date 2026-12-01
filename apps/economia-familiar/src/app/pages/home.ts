@@ -94,9 +94,16 @@ const hoy = () => new Date().toISOString().slice(0, 10);
     <section class="ca-card ca-split">
       <div class="ca-form">
         <label class="ca-field"><span>Objetivo</span><input [value]="objetivo().nombre" (change)="obj('nombre', $any($event.target).value)" /></label>
-        <ca-number label="Importe objetivo" unit="€" [min]="0" [value]="objetivo().importe" (valueChange)="obj('importe', $event)" />
-        <ca-number label="Ahorrado hasta ahora" unit="€" [min]="0" [value]="objetivo().ahorrado" (valueChange)="obj('ahorrado', $event)" />
-        <ca-number label="Ahorro mensual previsto" unit="€" [min]="0" [value]="objetivo().ahorroMensual" (valueChange)="obj('ahorroMensual', $event)" />
+        <ca-number label="Importe objetivo" unit="€" [min]="0" [inmediato]="false" [value]="objetivo().importe" (valueChange)="obj('importe', $event)" />
+        <ca-number label="Ahorrado hasta ahora" unit="€" [min]="0" [inmediato]="false" [value]="objetivo().ahorrado" (valueChange)="obj('ahorrado', $event)" />
+        <ca-number
+          label="Ahorro mensual previsto"
+          unit="€"
+          [min]="0"
+          [inmediato]="false"
+          [value]="objetivo().ahorroMensual"
+          (valueChange)="obj('ahorroMensual', $event)"
+        />
       </div>
       <div>
         <p>

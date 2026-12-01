@@ -5,3 +5,4 @@ export * from './lib/charts';
 export * from './lib/fields';
 export * from './lib/pwa';
 export * from './lib/tool';
+export * from './lib/iconos';

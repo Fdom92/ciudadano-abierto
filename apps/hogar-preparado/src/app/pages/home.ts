@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, effect, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { AGUA_EMERGENCIA, reservaAgua } from '@ca/calculators';
 import { readLocal, writeLocal } from '@ca/storage';
-import { CaNumber, CaSources, CaStat } from '@ca/ui';
+import { CaEdicion, CaNumber, CaSources, CaStat } from '@ca/ui';
 import { ageInDays, formatDate, formatNumber } from '@ca/utilities';
 import { KIT, KIT_FUENTE } from './kit';
 
@@ -12,6 +12,7 @@ const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v ==
   selector: 'ca-home',
   imports: [CaNumber, CaStat, CaSources],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [CaEdicion],
   template: `
     <header class="ca-tool-head">
       <h1>¿Qué necesito si hay un apagón o una emergencia?</h1>
@@ -25,7 +26,7 @@ const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v ==
         <ca-number label="Días de autonomía" [min]="1" [max]="30" [(value)]="dias" help="La UE fija como objetivo 72 horas (3 días) de autosuficiencia." />
         <ca-number label="Capacidad de cada garrafa o botella" unit="litros" [min]="0.25" [max]="50" [(value)]="envase" />
       </section>
-      <div class="ca-grid" aria-live="polite">
+      <div class="ca-grid" [class.ca-tool-pendiente]="edicion.pendiente()" [attr.aria-live]="edicion.escribiendo() ? 'off' : 'polite'">
         <ca-stat
           label="Agua para beber"
           [value]="num(agua().litrosTotales) + ' litros'"
@@ -74,6 +75,8 @@ const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v ==
   `,
 })
 export class HomePage {
+  /** Estado de edición de los campos: sin anunciar en cada tecla ni dar por bueno un dato a medias. */
+  protected readonly edicion = inject(CaEdicion);
   protected readonly adultos = signal(2);
   protected readonly ninos = signal(1);
   protected readonly dias = signal<number>(AGUA_EMERGENCIA.diasAutosuficienciaUE);

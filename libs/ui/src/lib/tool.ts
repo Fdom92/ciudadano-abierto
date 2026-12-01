@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, ElementRef, inject, input, signal, viewChild } from '@angular/core';
+import { CaEdicion } from './fields';
 
 /**
  * Marco común de una herramienta en tres niveles (docs/ROADMAP.md, «Regla de diseño común»):
@@ -10,6 +11,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 @Component({
   selector: 'ca-tool',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [CaEdicion],
   template: `
     <header class="ca-tool-head">
       <h1>{{ titulo() }}</h1>
@@ -27,12 +29,24 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
           </details>
         }
       </section>
-      <section class="ca-tool-resultado" aria-live="polite" aria-label="Resultado">
-        <ng-content select="[caResultado]" />
-        @if (nota()) {
-          <p class="ca-tool-nota">{{ nota() }}</p>
+      <section
+        #resultado
+        class="ca-tool-resultado"
+        [class.ca-tool-pendiente]="edicion.pendiente()"
+        [attr.aria-live]="edicion.escribiendo() ? 'off' : 'polite'"
+        aria-label="Resultado"
+      >
+        @if (edicion.pendiente()) {
+          <p class="ca-tool-pendiente-aviso">Termina de escribir el dato para ver el resultado.</p>
         }
+        <div class="ca-tool-resultado-cuerpo">
+          <ng-content select="[caResultado]" />
+          @if (nota()) {
+            <p class="ca-tool-nota">{{ nota() }}</p>
+          }
+        </div>
       </section>
+      <p class="ca-sr" aria-live="polite">{{ anuncio() }}</p>
     </div>
     @if (detalle()) {
       <details class="ca-tool-detalle">
@@ -54,6 +68,22 @@ export class CaTool {
   readonly afinar = input('');
   /** Texto del desplegable de detalle; vacío = sin nivel detallado. */
   readonly detalle = input('Cómo lo calculamos y fuentes');
+  protected readonly edicion = inject(CaEdicion);
+  private readonly resultado = viewChild.required<ElementRef<HTMLElement>>('resultado');
+  /** Lo que leen los lectores de pantalla al confirmar un dato (al salir del campo), en lugar de en cada tecla. */
+  protected readonly anuncio = signal('');
+
+  constructor() {
+    effect(() => {
+      if (!this.edicion.confirmaciones()) return;
+      // Tras pintar el resultado nuevo, se copia su texto a la región que se anuncia.
+      setTimeout(() => {
+        const el = this.resultado().nativeElement;
+        // innerText respeta los saltos entre bloques («1.352,69 € netos al mes»); textContent los pega.
+        this.anuncio.set((el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 300));
+      });
+    });
+  }
 }
 
 /** Lo que se ve en lugar del resultado mientras faltan tus datos: qué escribir y qué obtendrás. */

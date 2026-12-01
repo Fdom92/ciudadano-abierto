@@ -82,24 +82,24 @@ import {
         </div>
         @if (comparacion().length) {
           <div class="ca-card" style="margin:1rem 0">
-            <h3 style="margin-top:0">Comparado con su provincia y con España</h3>
+            <h3 style="margin-top:0">Comparado con la provincia de {{ provincia() }} y con España</h3>
             <div class="ca-scroll">
-              <table class="ca-table">
+              <table class="ca-table ca-tabla-compacta">
                 <thead>
                   <tr>
                     <th scope="col">Por habitante</th>
-                    <th scope="col">{{ m.name }}</th>
-                    <th scope="col">Media de {{ provincia() }}</th>
-                    <th scope="col">Media de España</th>
+                    <th scope="col" class="num">Aquí</th>
+                    <th scope="col" class="num">Provincia</th>
+                    <th scope="col" class="num">España</th>
                   </tr>
                 </thead>
                 <tbody>
                   @for (c of comparacion(); track c.nombre) {
                     <tr>
                       <th scope="row">{{ c.nombre }}</th>
-                      <td>{{ eurOr(c.municipio) }}</td>
-                      <td>{{ eurOr(c.provincia ?? undefined) }}</td>
-                      <td>{{ eurOr(c.espana ?? undefined) }}</td>
+                      <td class="num">{{ eurOr(c.municipio) }}</td>
+                      <td class="num">{{ eurOr(c.provincia ?? undefined) }}</td>
+                      <td class="num">{{ eurOr(c.espana ?? undefined) }}</td>
                     </tr>
                   }
                 </tbody>
@@ -236,7 +236,7 @@ export class HomePage {
     if (r) {
       const provincia = rentaMedia(prov, o.renta, r[0]);
       const espana = rentaMedia(es, o.renta, r[0]);
-      filas.push({ nombre: `Renta neta media (${r[0]})`, municipio: r[1], provincia, espana, frase: this.frase('La renta media', r[1], provincia, espana) });
+      filas.push({ nombre: `Renta media (${r[0]})`, municipio: r[1], provincia, espana, frase: this.frase('La renta media', r[1], provincia, espana) });
     }
     const d = this.deudaUlt();
     const h = this.deudaHab();
@@ -244,7 +244,7 @@ export class HomePage {
       const provincia = deudaPorHabitante(prov, o.deuda, d[0]);
       const espana = deudaPorHabitante(es, o.deuda, d[0]);
       filas.push({
-        nombre: `Deuda del ayuntamiento (${d[0]})`,
+        nombre: `Deuda municipal (${d[0]})`,
         municipio: h,
         provincia,
         espana,

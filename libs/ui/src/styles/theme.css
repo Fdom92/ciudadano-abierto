@@ -316,7 +316,8 @@ details > summary {
   display: flex;
   align-items: center;
   gap: 1rem;
-  flex-wrap: wrap;
+  /* Una sola fila: volver, marca y tema. Un nombre largo se parte en dos líneas en lugar de empujar el botón del tema. */
+  flex-wrap: nowrap;
 }
 .ca-brand {
   display: flex;
@@ -325,14 +326,35 @@ details > summary {
   color: #fff;
   text-decoration: none;
   font-weight: 700;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ca-brand > span {
+  min-width: 0;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 400px) {
+  .ca-header-inner {
+    gap: 0.6rem;
+    padding: 0.7rem 0.9rem;
+  }
+  .ca-brand {
+    gap: 0.5rem;
+  }
 }
 .ca-brand-mark {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.35rem;
   background: var(--ca-brand);
-  color: #14283c;
-  font-weight: 900;
-  border-radius: 8px;
-  padding: 0.35rem 0.5rem;
-  font-size: 0.85rem;
+  border-radius: 9px;
+  fill: none;
+  stroke: #14283c;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .ca-icon-btn {
   display: inline-grid;
@@ -360,6 +382,10 @@ details > summary {
 }
 .ca-theme {
   margin-left: auto;
+}
+.ca-icon-btn,
+.ca-brand-mark {
+  flex-shrink: 0;
 }
 .ca-nav {
   background: var(--ca-nav);
@@ -984,5 +1010,104 @@ a.ca-card.ca-pillar,
 @media (min-width: 1000px) {
   .ca-vistazo-grid {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+
+/* Mientras un dato está a medias o fuera de rango, el resultado anterior se atenúa y se avisa (libs/ui/src/lib/fields.ts). */
+.ca-tool-pendiente .ca-tool-resultado-cuerpo {
+  opacity: 0.35;
+}
+.ca-tool-resultado-cuerpo {
+  display: grid;
+  gap: 0.8rem;
+}
+.ca-tool-pendiente-aviso {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ca-warn);
+}
+.ca-field-aviso {
+  color: var(--ca-warn);
+}
+/* Zonas de resultado fuera de ca-tool (Hogar Preparado, Observatorio): mismo atenuado mientras un dato está a medias. */
+.ca-grid.ca-tool-pendiente,
+div.ca-tool-pendiente:not(.ca-tool-resultado) {
+  opacity: 0.35;
+}
+
+/* Con pocas pestañas (hasta 4), en el móvil pasan a otra fila en lugar de quedar cortadas; con más, se desplazan. */
+@media (max-width: 600px) {
+  .ca-nav-pocas ul {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    column-gap: 0;
+  }
+  .ca-nav-pocas a {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+}
+
+/* Selector de archivo con texto en español (el control nativo usa el idioma del navegador). */
+.ca-archivo input[type='file'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.ca-archivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.ca-archivo:focus-within .ca-button {
+  outline: 3px solid var(--ca-accent);
+  outline-offset: 2px;
+}
+
+/* Buscador del Observatorio: análisis que responde a la pregunta. */
+.ca-respuesta-analisis {
+  display: grid;
+  gap: 0.2rem;
+  margin-bottom: 0.6rem;
+  color: var(--ca-text);
+  text-decoration: none;
+}
+.ca-respuesta-analisis:hover {
+  border-color: var(--ca-accent);
+}
+.ca-respuesta-analisis > span {
+  display: block;
+}
+.ca-respuesta-cifra {
+  margin-top: 0.3rem;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--ca-accent);
+  line-height: 1.1;
+}
+
+/* Tablas pequeñas que deben caber en el móvil sin desplazarse. */
+@media (max-width: 480px) {
+  .ca-tabla-compacta {
+    font-size: 0.82rem;
+  }
+  .ca-tabla-compacta th,
+  .ca-tabla-compacta td {
+    padding: 0.4rem 0.35rem;
+  }
+  .ca-nav-pocas a {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+}
+@media (max-width: 360px) {
+  .ca-tabla-compacta {
+    font-size: 0.74rem;
+  }
+  .ca-tabla-compacta th,
+  .ca-tabla-compacta td {
+    padding: 0.35rem 0.2rem;
   }
 }

@@ -6,7 +6,7 @@ import { CaShell, NavLink } from '@ca/ui';
   selector: 'ca-root',
   imports: [RouterOutlet, CaShell],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ca-shell appName="Mi Autónomo" tagline="Lo que te queda de verdad" [links]="links"><router-outlet /></ca-shell>`,
+  template: `<ca-shell herramienta="mi-autonomo" appName="Mi Autónomo" tagline="Lo que te queda de verdad" [links]="links"><router-outlet /></ca-shell>`,
 })
 export class App {
   protected readonly links: NavLink[] = [];

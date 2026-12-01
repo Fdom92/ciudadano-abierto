@@ -43,6 +43,17 @@ export class ObservatorioStore {
 }
 
 /** Convierte una ruta de la V10 (`#datos?id=x`) en ruta y parámetros del enrutador. */
+/**
+ * Enlaces de la V10 a la antigua pestaña de territorios: los municipios tienen ahora su propia herramienta,
+ * el Observatorio Municipal (`../observatorio-municipal/`). Devuelve su dirección, o `null` si el enlace es interno.
+ */
+export function enlaceMunicipal(href: string): string | null {
+  const [page, q] = href.replace(/^#\/?/, '').split('?');
+  if (page !== 'territorios') return null;
+  const id = new URLSearchParams(q ?? '').get('id');
+  return '../observatorio-municipal/' + (id?.startsWith('MU-') ? '#/?m=' + encodeURIComponent(id) : '');
+}
+
 export function legacyLink(href: string): { path: string; query: Record<string, string> } {
   const [page, q] = href.replace(/^#\/?/, '').split('?');
   const path = !page || page === 'inicio' ? '/' : '/' + page;

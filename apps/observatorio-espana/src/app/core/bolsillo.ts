@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
-import { CaNumber, CaSelect, Option } from '@ca/ui';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { CaEdicion, CaNumber, CaSelect, Option } from '@ca/ui';
 import { formatNumber } from '@ca/utilities';
 import { Serie } from './data';
 
@@ -28,6 +28,7 @@ export function cambioReal(a: Paga, b: Paga, inflacion: Record<string, number | 
   selector: 'ca-bolsillo',
   imports: [CaNumber, CaSelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [CaEdicion],
   template: `
     <section class="ca-card" id="bolsillo">
       <h2 style="margin-top:0">¿Cuánto ha cambiado mi sueldo de verdad?</h2>
@@ -43,7 +44,7 @@ export function cambioReal(a: Paga, b: Paga, inflacion: Record<string, number | 
           </fieldset>
         }
       </div>
-      <div aria-live="polite">
+      <div [class.ca-tool-pendiente]="edicion.pendiente()" [attr.aria-live]="edicion.escribiendo() ? 'off' : 'polite'">
         @if (r(); as x) {
           @if (typeof x === 'string') {
             <p>{{ x }}</p>
@@ -108,6 +109,8 @@ export function cambioReal(a: Paga, b: Paga, inflacion: Record<string, number | 
   `,
 })
 export class Bolsillo {
+  /** Estado de edición de los campos: sin anunciar en cada tecla ni dar por bueno un dato a medias. */
+  protected readonly edicion = inject(CaEdicion);
   readonly ipca = input<Serie | undefined>();
   protected readonly anios = computed<Option<number>[]>(() => (this.ipca()?.labels ?? []).map((y) => ({ value: +y, label: y })));
   private readonly ult = computed(() => +(this.ipca()?.labels.at(-1) ?? 2025));

@@ -12,7 +12,7 @@ export const salariosInflacion: AnalysisDefinition<D> = {
   category: 'Economía y poder adquisitivo',
   featured: true,
   datasets: ['historico', 'calidad'],
-  keywords: ['salarios', 'inflacion', 'sueldo real', 'poder adquisitivo', 'cobro mas', 'precios'],
+  keywords: ['salarios', 'inflacion', 'sueldo real', 'poder adquisitivo', 'cobro mas', 'cobro de verdad', 'cuanto cobro', 'sueldo de verdad', 'precios'],
   method:
     'Salario mediano y medio mensual bruto del empleo principal (INE, EPA). El nivel de precios se obtiene encadenando la inflación media anual armonizada de Eurostat desde 2020. El salario en euros de 2025 es la serie publicada en el proyecto (salario × inflación acumulada hasta 2025).',
   limitations: [

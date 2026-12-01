@@ -1,15 +1,12 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { formatDate, SourceRef, VALUE_KIND_LABEL, ValueKind } from '@ca/utilities';
 
-/** Encabezado de página: antetítulo, título y entradilla. */
+/** Encabezado de página: título y entradilla (como el marco común `ca-tool`). `eyebrow` se mantiene por compatibilidad, pero ya no se muestra. */
 @Component({
   selector: 'ca-page-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <header>
-      @if (eyebrow()) {
-        <span class="ca-eyebrow">{{ eyebrow() }}</span>
-      }
+    <header class="ca-tool-head">
       <h1>{{ title() }}</h1>
       @if (intro()) {
         <p class="ca-muted">{{ intro() }}</p>

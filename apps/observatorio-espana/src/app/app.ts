@@ -8,7 +8,7 @@ import { PILARES } from '@ca/observatorio';
   imports: [RouterOutlet, CaShell],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ca-shell appName="Observatorio España" tagline="Datos públicos explicados" [links]="links">
+    <ca-shell herramienta="observatorio-espana" appName="Observatorio España" tagline="Datos públicos explicados" [links]="links">
       <router-outlet />
     </ca-shell>
   `,

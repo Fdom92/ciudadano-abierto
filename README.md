@@ -45,6 +45,18 @@ Estructura: Nx + Angular (componentes independientes, señales, sin zone.js).
 - `data/`: conjuntos de datos compartidos; `scripts/data/`: scripts de actualización (Python, solo biblioteca estándar).
 - `docs/`: hoja de ruta, estado, parámetros verificados, arquitectura, despliegue y documentación del Observatorio.
 
+## Cómo aportar
+Toda ayuda suma: corregir un dato, aclarar un texto, añadir un análisis, una calculadora o una herramienta. Las reglas son pocas y
+estrictas: todo en español, **nada de datos, URLs ni requisitos legales inventados** (las cifras normativas, solo las de
+`docs/PARAMETROS-VERIFICADOS.md`), neutralidad y privacidad.
+
+- **Has visto un error** (un dato, un cálculo, un texto confuso): abre una incidencia en GitHub con la herramienta, lo que esperabas
+  y la fuente oficial que lo respalda.
+- **Quieres programar**: [`CONTRIBUTING.md`](CONTRIBUTING.md) tiene un mapa de dónde está cada cosa y recetas paso a paso para añadir
+  un análisis, una serie de datos, una calculadora, una herramienta nueva o una herramienta del servidor MCP.
+- La lógica va en `libs/` con tests; las apps solo componen la interfaz con los componentes de `@ca/ui`. Antes de la pull request:
+  `npm run format` y `npx nx run-many -t lint typecheck test build`.
+
 ## Publicación
 `npm run build:pages` genera `dist/site/` con todas las apps, los datos una sola vez y una PWA por app (manifiesto y
 service worker para usarla sin conexión). Las direcciones de herramientas fusionadas (`mi-factura`, `mi-energia`,

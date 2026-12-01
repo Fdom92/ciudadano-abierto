@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
+import { ICONOS } from '@ca/ui';
 import { CATEGORIES, Category, CATEGORY_DESC, CATEGORY_LABEL, searchTools, Tool, TOOLS } from '@ca/search';
-import { ICONOS } from './iconos';
 
 /** Color de cada categoría (paleta categórica del tema): el color del icono dice a qué grupo pertenece la herramienta. */
 const COLOR: Record<Category, string> = {

@@ -60,3 +60,12 @@ Lista de comprobación para la 0.1.0 (y siguientes). Los pasos marcados con (R) 
    `PUBLICAR_PAGES = true` y, para la actualización semanal, `DATOS_AUTOMATICOS = true`.
 7. **Etiqueta y notas de la versión** (R): etiqueta `v0.1.0` sobre `main` y release con el apartado 0.1.0 de `CHANGELOG.md`.
 8. **Comprobar el sitio publicado**: `https://<usuario>.github.io/<repositorio>/portal/`, instalación como app y uso sin conexión.
+
+## Vista previa al compartir (Open Graph)
+- `scripts/build-pages.mjs` añade a la raíz y a cada app las etiquetas Open Graph y Twitter con URL absolutas y la canonical.
+  La dirección pública se define en un solo sitio, la constante `SITIO` (o la variable de entorno `SITIO_URL`).
+- Las imágenes (PNG de 1200 × 630) están versionadas en `apps/<app>/public/og.png`; la de la raíz es la del portal. Se regeneran a mano
+  cuando cambia el nombre, la frase del catálogo o el icono de una herramienta: `node scripts/og/generar-og.mjs`
+  (con Playwright; si su Chromium no es el instalado, `CHROMIUM=/ruta/a/chromium node scripts/og/generar-og.mjs`).
+- El build comprueba que todas las páginas llevan las etiquetas y su imagen, y falla si falta algo.
+- Para ver cómo queda un enlace antes de publicarlo en LinkedIn: su Post Inspector (necesita la página ya publicada).
