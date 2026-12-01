@@ -1,0 +1,61 @@
+name: Error en un dato o un cálculo
+description: Una cifra, un cálculo o un texto que no coincide con la fuente oficial.
+title: "[Dato] "
+labels: ["dato"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por avisar. Para corregirlo necesitamos comprobarlo en la fuente oficial: sin fuente no se cambia ninguna cifra.
+        No escribas datos personales (tu sueldo real, tu DNI…): basta con un ejemplo.
+  - type: dropdown
+    id: herramienta
+    attributes:
+      label: Herramienta
+      options:
+        - Observatorio España
+        - Observatorio Municipal
+        - Mi Nómina
+        - Mi Hipoteca
+        - Mi Poder Adquisitivo
+        - Economía Familiar
+        - Mi Autónomo
+        - Ahorrar con cabeza
+        - Hogar Preparado
+        - Mi Luz
+        - Ayudas a mi Alcance
+        - Conoce tus Derechos
+        - Trámites Fácil
+        - Portal (página de inicio)
+        - Servidor MCP
+        - Otra o varias
+    validations:
+      required: true
+  - type: textarea
+    id: que-ves
+    attributes:
+      label: Qué ves
+      description: La cifra o el texto que aparece, y los datos que escribiste para llegar a ella (un ejemplo, no tus datos reales).
+      placeholder: "Con 2.900 € de facturación y 400 € de gastos, la cuota sale 427,21 €."
+    validations:
+      required: true
+  - type: textarea
+    id: que-esperabas
+    attributes:
+      label: Qué esperabas
+      placeholder: "Según el art. 308 de la LGSS debería ser 401,47 €."
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: Fuente oficial
+      description: Enlace a la norma, la sede o la estadística oficial (BOE, AEAT, Seguridad Social, INE, Eurostat…), y el artículo o la tabla si los sabes.
+      placeholder: "https://www.boe.es/buscar/act.php?id=…"
+    validations:
+      required: true
+  - type: textarea
+    id: mas
+    attributes:
+      label: Algo más
+      description: Capturas, navegador o móvil, o cualquier detalle útil.

@@ -1,22 +1,24 @@
 # Ciudadano Abierto (portal)
+> ¿Qué necesitas resolver?
 
-Encontrar la herramienta adecuada para cada problema.
+Página de entrada: presenta el proyecto, busca la herramienta adecuada escribiendo la necesidad en lenguaje natural y muestra el catálogo
+por necesidades (Mi dinero, Mi casa, Mi vida, Mi país).
 
-## Qué hace
-- Presentación del proyecto y buscador de herramientas por lenguaje natural
-- Catálogo por categorías con versión y estado
-- Acerca del proyecto, privacidad, principios y borrado de todos los datos locales
+## Cómo funciona
+1. El catálogo (nombre, necesidad, frase y palabras de búsqueda de cada herramienta) vive en `@ca/search`.
+2. El buscador compara lo que escribes con esas palabras, tolerando erratas y tildes.
+3. «Acerca» explica el proyecto, la privacidad y los principios, y permite borrar todo lo guardado en el navegador.
 
-## De dónde salen los datos
-Catálogo y buscador de `@ca/search` (sin servidor).
+## Dónde está el código
+| Qué | Dónde |
+|-----|-------|
+| Portada, buscador y catálogo | `src/app/pages/home.ts` |
+| Acerca y borrado de datos | `src/app/pages/about.ts` |
+| Catálogo y buscador | `libs/search/src/lib/catalog.ts`, `search.ts` |
+| Iconos | `libs/ui/src/lib/iconos.ts` |
 
-## Límites
-- Ninguna conocida.
-
-## Privacidad
-Todo se calcula en el navegador. No hay cuentas, cookies de seguimiento ni analítica. Lo que se guarda, se guarda solo en este navegador.
+## Datos y fuentes
+El catálogo del propio proyecto.
 
 ## Desarrollo
-- Servidor local: `npx nx serve portal`
-- Tests: `npx nx test portal`
-- Build: `npx nx build portal` (el sitio completo: `npm run build:pages`)
+`npx nx serve portal` · `npx nx test portal` · sitio completo: `npm run build:pages`. Hoja de ruta: [`ROADMAP.md`](ROADMAP.md).

@@ -28,15 +28,8 @@ Para activar la publicación: Settings → Pages → Source: **GitHub Actions**,
 Con repositorio privado, Pages exige un plan de pago; con repositorio público, Pages y Actions son gratuitos.
 
 ## Qué se actualiza solo y qué a mano
-| Fuente | Ficheros | Cómo |
-|--------|----------|------|
-| Eurostat | `historico.json` | Automático: `scripts/data/actualizar-series.py` |
-| INE · EPA (paro, ocupación, horas) | `calidad.json` | Automático: `scripts/data/actualizar-ine.py` |
-| Seguridad Social · pensiones | `calidad.json` | Automático: `scripts/data/actualizar-pensiones.py` |
-| Inventario de fuentes | `docs/DATA-SOURCES.md` | Automático: `scripts/data/inventario-fuentes.mjs` |
-| INE · censo y Atlas de renta; SEPE; Hacienda | `territorios.json`, `renta-municipal.json`, `paro-municipal.json`, `deuda-municipal.json` | Una vez al año, con los scripts de `scripts/data/` y los ficheros publicados |
-| Banco de España, MIVAU, OIReScon, IGAE (informes en PDF) | `vivienda.json`, `detalle-gasto.json` | A mano |
-| Contenido editorial y parámetros legales | `contrastes.json`, `compromisos.json`, `auditoria.json`, `docs/PARAMETROS-VERIFICADOS.md` | A mano, con fecha de revisión |
+Todo está en la capa de datos, `data/`. Qué fichero se actualiza solo (workflow «Actualizar datos»), cuál una vez al año con los scripts
+de `scripts/data/` y cuál a mano tras leer la fuente oficial: tabla en [`data/README.md`](../data/README.md).
 
 La página **Estado de los datos** del Observatorio (`#/estado-datos`) señala las series que llevan más tiempo del habitual sin actualizarse.
 

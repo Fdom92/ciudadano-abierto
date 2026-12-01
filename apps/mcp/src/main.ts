@@ -3,6 +3,7 @@
  * los indicadores, los análisis del Observatorio y las calculadoras, siempre con sus fuentes.
  * Solo lectura: no guarda nada ni envía datos personales a ningún sitio.
  */
+import { VERSION } from '@ca/utilities';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
@@ -10,7 +11,7 @@ import { crearCargador, origenDatos } from './datos';
 import * as h from './herramientas';
 
 const datos = crearCargador();
-const servidor = new McpServer({ name: 'ciudadano-abierto', version: '0.1.0' });
+const servidor = new McpServer({ name: 'ciudadano-abierto', version: VERSION });
 const soloLectura = { readOnlyHint: true, openWorldHint: false } as const;
 
 /** Respuesta MCP: el resultado como JSON legible. */

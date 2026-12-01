@@ -1,0 +1,27 @@
+{
+  "id": "iva",
+  "titulo": "IVA",
+  "descripcion": "Tipo general y tipo reducido temporal de la electricidad, en %.",
+  "campos": {
+    "electricidadReducido": "Tipo reducido de la electricidad con potencia contratada hasta potenciaMaximaKw, solo entre desde y hasta"
+  },
+  "periodos": [
+    {
+      "ejercicio": 2026,
+      "fuente": {
+        "titulo": "AEAT. Tipos impositivos en el IVA 2026 (copia en docs/fuentes/aeat-tipos-iva-2026.txt)",
+        "estado": "fuente-leida",
+        "consultado": "2026-11-27"
+      },
+      "valores": {
+        "general": 21,
+        "electricidadReducido": {
+          "tipo": 10,
+          "desde": "2026-03-22",
+          "hasta": "2026-05-31",
+          "potenciaMaximaKw": 10
+        }
+      }
+    }
+  ]
+}

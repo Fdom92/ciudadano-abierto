@@ -1,0 +1,48 @@
+name: Propuesta de herramienta o mejora
+description: Una pregunta que la web aún no responde, o una mejora de una herramienta.
+title: "[Propuesta] "
+labels: ["propuesta"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cada herramienta responde a **una pregunta** con datos oficiales. Antes de proponer una nueva, mira si encaja como mejora de
+        una existente (por ejemplo, una pestaña más en Mi Luz).
+  - type: input
+    id: pregunta
+    attributes:
+      label: Qué pregunta respondería
+      placeholder: "¿Cuánto me queda de pensión si me jubilo a los 63?"
+    validations:
+      required: true
+  - type: textarea
+    id: para-quien
+    attributes:
+      label: Para quién y por qué
+      description: Quién la usaría y qué problema le resuelve.
+    validations:
+      required: true
+  - type: textarea
+    id: fuentes
+    attributes:
+      label: Fuentes oficiales
+      description: De dónde saldrían los datos o las reglas (normas, estadísticas, sedes oficiales). Sin fuente oficial no se publica.
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Qué es
+      options:
+        - Una herramienta nueva
+        - Una mejora de una herramienta existente
+        - Un análisis nuevo del Observatorio
+        - Una serie de datos nueva
+    validations:
+      required: true
+  - type: checkboxes
+    id: ayuda
+    attributes:
+      label: Colaboración
+      options:
+        - label: Me gustaría trabajar en ella (ver CONTRIBUTING.md)

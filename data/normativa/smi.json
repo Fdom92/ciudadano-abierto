@@ -1,0 +1,24 @@
+{
+  "id": "smi",
+  "titulo": "Salario mínimo interprofesional",
+  "descripcion": "Salario mínimo en euros al mes (14 pagas) y su cuantía anual mínima.",
+  "periodos": [
+    {
+      "ejercicio": 2026,
+      "vigencia": {
+        "desde": "2026-01-01",
+        "hasta": "2026-12-31"
+      },
+      "fuente": {
+        "titulo": "Real Decreto 126/2026 del salario mínimo interprofesional (BOE-A-2026-3815), artículos 1 y 3",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-3815",
+        "estado": "fuente-leida",
+        "consultado": "2026-11-30"
+      },
+      "valores": {
+        "mensual14Pagas": 1221,
+        "anual": 17094
+      }
+    }
+  ]
+}

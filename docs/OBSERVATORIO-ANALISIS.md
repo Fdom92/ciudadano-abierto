@@ -1,7 +1,6 @@
 # Observatorio España: análisis visuales interpretativos
 
-Encargo de la persona responsable (29/11/2026). Amplía la migración de Observatorio España (paso 4 de `docs/ESTADO.md`):
-además de consultar estadísticas, la herramienta ha de **interpretar** varios indicadores oficiales a la vez para responder
+Además de consultar estadísticas, el Observatorio España **interpreta** varios indicadores oficiales a la vez para responder
 preguntas concretas, sin orientar políticamente.
 
 ## 1. Requisitos
@@ -116,7 +115,7 @@ las imágenes tampoco se guardan en el repositorio, porque son de terceros.
 ### Series que piden estos ejemplos (no están en `data/`)
 INE ETCL (salario y coste laboral trimestral), IPC general, ECH/ECP y proyecciones de hogares, EPA, Contabilidad Nacional
 (productividad y horas), pensión media (Seguridad Social), Eurostat `gov_10a_taxag` (recaudación por impuesto) y parámetros
-de IRPF y cotización de años anteriores. Todas necesitan acceso de red a las fuentes oficiales (véase «Bloqueos» en `docs/ESTADO.md`).
+de IRPF y cotización de años anteriores. Todas necesitan descargar sus series de las fuentes oficiales.
 
 ## 5. Catálogo completo de la biblioteca visual (estado al 30/11/2026, tras la descarga de datos)
 

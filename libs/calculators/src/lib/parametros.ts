@@ -1,0 +1,121 @@
+/**
+ * Cifras de la ley que usan los cálculos y las herramientas, leídas de la capa de datos (`data/normativa/`). Es el único punto
+ * del código que lee esos ficheros: las apps importan estas constantes, nunca el JSON.
+ *
+ * Cada fichero de `data/normativa/` es un tema (IRPF, cotización, IVA…) con una lista de periodos; cada periodo trae su ejercicio,
+ * su vigencia si la fuente la indica, la fuente con su estado y fecha de consulta, y los valores. Aquí solo se elige el periodo vigente
+ * (el último de la lista) y se adaptan los tipos: los cálculos nunca llevan cifras legales escritas a mano.
+ *
+ * Para actualizar una cifra o añadir un año nuevo se edita el JSON (ver `data/README.md`), no este fichero.
+ */
+import agua from '@ca/datos/normativa/agua-emergencia.json';
+import cotizacion from '@ca/datos/normativa/cotizacion-general.json';
+import electricidad from '@ca/datos/normativa/impuesto-electricidad.json';
+import imv from '@ca/datos/normativa/ingreso-minimo-vital.json';
+import irpf from '@ca/datos/normativa/irpf-retenciones.json';
+import iva from '@ca/datos/normativa/iva.json';
+import nacimiento from '@ca/datos/normativa/nacimiento-cuidado-menor.json';
+import desempleo from '@ca/datos/normativa/prestacion-desempleo.json';
+import gastosGenericos from '@ca/datos/normativa/reta-gastos-genericos.json';
+import reta from '@ca/datos/normativa/reta.json';
+import retencionProfesional from '@ca/datos/normativa/retencion-profesional.json';
+import smi from '@ca/datos/normativa/smi.json';
+import tarifaPlana from '@ca/datos/normativa/tarifa-plana-autonomos.json';
+
+/**
+ * Estado de verificación de una fuente:
+ * - `fuente-leida`: leído directamente en la fuente oficial.
+ * - `pendiente-recomprobar`: transcrito literalmente por un agente; hay que recomprobarlo antes de publicar.
+ */
+export type EstadoVerificacion = 'fuente-leida' | 'pendiente-recomprobar';
+
+export interface FuenteParametros {
+  titulo: string;
+  /** Solo si la dirección está verificada; si no, basta la referencia del título. */
+  url?: string;
+  estado: EstadoVerificacion;
+  /** Fecha (ISO) de la consulta. */
+  consultado: string;
+}
+
+/** Forma de un fichero de `data/normativa/`. */
+export interface FicheroNormativa<V> {
+  id: string;
+  titulo: string;
+  descripcion: string;
+  /** Qué significa cada valor, cuando no es evidente por su nombre. */
+  campos?: Record<string, string>;
+  periodos: {
+    ejercicio?: number;
+    vigencia?: { desde?: string; hasta?: string };
+    fuente: { titulo: string; url?: string; estado: string; consultado: string };
+    nota?: string;
+    valores: V;
+  }[];
+}
+
+/** Valores del periodo vigente, con su fuente y su ejercicio. */
+export type Vigente<V> = V & { fuente: FuenteParametros; ejercicio?: number; vigencia?: { desde?: string; hasta?: string } };
+
+/** Periodo vigente de un fichero: el último de la lista. Falla si el fichero no tiene periodos o su fuente no es válida. */
+export function vigente<V>(f: FicheroNormativa<V>): Vigente<V> {
+  const p = f.periodos.at(-1);
+  if (!p) throw new Error(`data/normativa/${f.id}.json no tiene periodos`);
+  if (p.fuente.estado !== 'fuente-leida' && p.fuente.estado !== 'pendiente-recomprobar') {
+    throw new Error(`data/normativa/${f.id}.json: estado de la fuente no válido («${p.fuente.estado}»)`);
+  }
+  return { ...p.valores, fuente: p.fuente as FuenteParametros, ejercicio: p.ejercicio, vigencia: p.vigencia };
+}
+
+/** En JSON no existe «infinito»: `null` en el límite de un tramo significa «sin límite». */
+const sinLimite = (v: number | null): number => (v === null ? Infinity : v);
+
+/** Retenciones del IRPF sobre el trabajo (algoritmo de la AEAT). */
+export const IRPF_RETENCIONES = vigente(irpf);
+
+/** Ejercicio de las cifras de retención vigentes; sirve para calcular edades y años de los descendientes. */
+export const EJERCICIO = IRPF_RETENCIONES.ejercicio ?? new Date().getFullYear();
+
+const cot = vigente(cotizacion);
+/** Cotización del trabajador por cuenta ajena: tipos, bases y solidaridad. */
+export const COTIZACION_GENERAL = { ...cot, solidaridad: cot.solidaridad.map(([hasta, tipo]) => [sinLimite(hasta), tipo as number] as const) };
+
+/** Salario mínimo interprofesional. */
+export const SMI = vigente(smi);
+
+const r = vigente(reta);
+/** Cotización de autónomos: tramos por rendimiento neto mensual y tipo total. */
+export const RETA = { ...r, tramos: r.tramos.map(([hasta, min, max]) => [sinLimite(hasta), min as number, max as number] as const) };
+
+/** Deducción por gastos genéricos para elegir el tramo del RETA (general y societarios). */
+export const RETA_GASTOS_GENERICOS = vigente(gastosGenericos);
+
+/** Impuesto Especial sobre la Electricidad: tipo general y cuota mínima por MWh. */
+export const IMPUESTO_ELECTRICIDAD = vigente(electricidad);
+
+/** IVA: tipo general y tipo reducido temporal de la electricidad. */
+export const IVA = vigente(iva);
+
+/** Retención sobre actividades profesionales. */
+export const RETENCION_PROFESIONAL = vigente(retencionProfesional);
+
+/** Reserva de agua de emergencia. */
+export const AGUA_EMERGENCIA = vigente(agua);
+
+/** Cuota reducida de inicio de los autónomos: duración y cuantía (`cuantiaMensual` null si no está publicada). */
+export const TARIFA_PLANA_AUTONOMOS = vigente(tarifaPlana);
+
+/** Ingreso Mínimo Vital, con el Complemento de Ayuda para la Infancia (`complementoInfancia`). */
+export const INGRESO_MINIMO_VITAL = vigente(imv);
+
+/** Prestación por nacimiento y cuidado de menor: cotización mínima según la edad y semanas de permiso. */
+export const NACIMIENTO_CUIDADO_MENOR = vigente(nacimiento);
+
+/** Prestación contributiva por desempleo. */
+export const PRESTACION_DESEMPLEO = vigente(desempleo);
+
+/** Referencia para mostrar una fuente de parámetros, con su estado de verificación en el texto. */
+export function referenciaFuente(f: FuenteParametros): { label: string; url?: string } {
+  const estado = f.estado === 'pendiente-recomprobar' ? ' (pendiente de recomprobar)' : '';
+  return { label: f.titulo + estado, url: f.url };
+}

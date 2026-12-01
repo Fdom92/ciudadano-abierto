@@ -1,0 +1,19 @@
+{
+  "id": "reta-gastos-genericos",
+  "titulo": "Deducción por gastos genéricos para cotizar como autónomo",
+  "descripcion": "Porcentaje que se resta al rendimiento para elegir el tramo del RETA: general y societarios (art. 305.2 b y e LGSS), que además no pueden cotizar por debajo de la base mínima del grupo 7 del Régimen General.",
+  "periodos": [
+    {
+      "fuente": {
+        "titulo": "Ley General de la Seguridad Social (BOE-A-2015-11724), artículo 308.1.c), regla 2.ª, y 308.1.a), regla 4.ª",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "estado": "fuente-leida",
+        "consultado": "2026-12-01"
+      },
+      "valores": {
+        "general": 7,
+        "societario": 3
+      }
+    }
+  ]
+}

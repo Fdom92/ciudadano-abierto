@@ -1,5 +1,5 @@
 import { searchItems } from '@ca/search';
-import { DERECHOS } from './derechos';
+import { DERECHOS } from '@ca/data-access';
 
 const buscar = (q: string) =>
   searchItems(

@@ -1,24 +1,27 @@
 # Economía Familiar
+> ¿Llego a fin de mes? ¿Cuánto puedo ahorrar?
 
-Organizar ingresos y gastos de casa y saber cuánto se puede ahorrar.
+Registro sencillo de ingresos y gastos de casa, con el balance de cada mes, el gasto por categoría y un objetivo de ahorro.
 
-## Qué hace
-- Registro de movimientos por categoría
-- Balance y tasa de ahorro mensual
-- Gráfica de gastos por categoría
-- Objetivo de ahorro
-- Exportar, importar y borrar los datos
+## Cómo funciona
+1. Cada movimiento (fecha, tipo, categoría, importe) se guarda **solo en tu navegador**.
+2. Agrupa los movimientos por mes para el balance y la tasa de ahorro, y por categoría para ver a dónde va el dinero.
+3. Con el objetivo y lo que ahorras al mes, estima cuánto te falta y en cuántos meses llegas.
+4. La pestaña «Mis datos» exporta, importa (copia JSON) y borra lo guardado.
 
-## De dónde salen los datos
-Cálculo local; datos guardados solo en el navegador.
+## Dónde está el código
+| Qué | Dónde |
+|-----|-------|
+| Pantallas: «Mis cuentas» y «Mis datos» | `src/app/pages/home.ts`, `src/app/pages/data.ts` |
+| Qué se guarda y con qué claves | `src/app/pages/store.ts` |
+| Balance, categorías y objetivo | `libs/calculators/src/lib/presupuesto.ts` |
+| Guardar, exportar e importar | `libs/storage` |
+
+## Datos y fuentes
+Solo los que introduces. No hay parámetros legales.
 
 ## Límites
-- Sin sincronización entre dispositivos (se usa la exportación)
-
-## Privacidad
-Todo se calcula en el navegador. No hay cuentas, cookies de seguimiento ni analítica. Lo que se guarda, se guarda solo en este navegador.
+- Sin sincronización entre dispositivos: para llevar los datos a otro, exporta e importa la copia.
 
 ## Desarrollo
-- Servidor local: `npx nx serve economia-familiar`
-- Tests: `npx nx test economia-familiar`
-- Build: `npx nx build economia-familiar` (el sitio completo: `npm run build:pages`)
+`npx nx serve economia-familiar` · `npx nx test economia-familiar` · sitio completo: `npm run build:pages`. Hoja de ruta: [`ROADMAP.md`](ROADMAP.md).

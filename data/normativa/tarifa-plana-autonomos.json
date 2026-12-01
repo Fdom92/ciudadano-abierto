@@ -1,0 +1,42 @@
+{
+  "id": "tarifa-plana-autonomos",
+  "titulo": "Cuota reducida de inicio de los autónomos («tarifa plana»)",
+  "descripcion": "Duración de la cuota reducida y su cuantía. La cuantía de cada año la fija la Ley de Presupuestos; si no está publicada, cuantiaMensual es null y las herramientas no la aplican.",
+  "campos": {
+    "meses": "Meses de cuota reducida",
+    "mesesAdicionales": "Meses más si los rendimientos son inferiores al SMI anual",
+    "mesesColectivosProtegidos": "Duración con discapacidad igual o superior a discapacidadMinima, víctimas de violencia de género o de terrorismo",
+    "discapacidadMinima": "Grado de discapacidad, en %",
+    "aniosSinAlta": "Años sin estar de alta para volver a tener derecho (3 si ya se disfrutó)",
+    "cuantiaMensual": "Euros al mes; null si no está publicada",
+    "cuantiaAnterior": "Última cuantía conocida y sus años"
+  },
+  "periodos": [
+    {
+      "ejercicio": 2026,
+      "fuente": {
+        "titulo": "Ley 20/2007 del Estatuto del Trabajo Autónomo, art. 38 ter, y Real Decreto-ley 13/2022, disposición transitoria quinta",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-13409",
+        "estado": "fuente-leida",
+        "consultado": "2026-11-30"
+      },
+      "nota": "Cuantía 2026 no encontrada: presupuestos prorrogados; no está en la Orden PJC/297/2026 ni en el RDL 3/2026.",
+      "valores": {
+        "meses": 12,
+        "mesesAdicionales": 12,
+        "mesesColectivosProtegidos": [
+          24,
+          36
+        ],
+        "discapacidadMinima": 33,
+        "aniosSinAlta": 2,
+        "cuantiaMensual": null,
+        "cuantiaAnterior": {
+          "importe": 80,
+          "desde": 2023,
+          "hasta": 2025
+        }
+      }
+    }
+  ]
+}

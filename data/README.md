@@ -1,0 +1,73 @@
+# Capa de datos
+
+Todos los datos que muestran y usan las herramientas están aquí, en `data/`. Las apps (la capa visual) no llevan cifras escritas:
+leen esta carpeta a través de las librerías y solo la presentan.
+
+```
+data/                         ◀── se actualiza aquí: a mano o con «Actualizar datos» (GitHub Actions)
+ ├─ *.json                    series y colecciones con fuente (Eurostat, INE, Hacienda, CIS…)
+ ├─ normativa/                cifras de la ley, un fichero por tema (IRPF, cotización, IVA, ayudas…)
+ ├─ contenido/                fichas leídas en fuentes oficiales (derechos, trámites, kit de emergencia)
+ └─ cifras-editoriales.json   cifras del Observatorio sin API (OCDE, AEAT, AIReF, Comisión Europea…)
+        │
+        ▼  solo las librerías leen data/ (alias @ca/datos/*); el lint impide que lo haga una app
+libs/  @ca/calculators (parametros.ts) · @ca/data-access (fetchDataset, contenido.ts) · @ca/observatorio (modelos.ts, editorial.ts)
+        │
+        ▼  cálculos, análisis y textos a partir de esos datos
+apps/  pantallas: gráficas, cifras y explicaciones
+```
+
+## Qué hay en cada sitio y quién lo actualiza
+| Ficheros | Qué contienen | Quién los actualiza | Cómo lo leen las apps |
+|----------|---------------|---------------------|-----------------------|
+| `historico.json` | Series de Eurostat de España y la UE-27 | **Automático**: `scripts/data/actualizar-series.py` | `fetchDataset` (al usarse) |
+| `calidad.json` | EPA del INE y pensiones de la Seguridad Social | **Automático**: `actualizar-ine.py`, `actualizar-pensiones.py` | `fetchDataset` |
+| `vivienda.json` | Precios y vivienda (Fotocasa automático; Banco de España y MIVAU a mano) | **Automático** en parte: `actualizar-fotocasa.py` | `fetchDataset` |
+| `percepcion.json`, `verificaciones.json` | Barómetro del CIS y verificaciones de medios independientes | **Automático**: `actualizar-cis.py`, `actualizar-verificaciones.py` | `fetchDataset` |
+| `territorios.json`, `renta-municipal.json`, `paro-municipal.json`, `deuda-municipal.json` | Municipios: población, renta, paro y deuda | Una vez al año, con `territorios.py` y `finanzas-territoriales.py` | `fetchDataset` |
+| `cuentas.json`, `detalle-gasto.json`, `contrastes.json`, `auditoria.json`, `programas.json`, `compromisos.json`, `localizadores.json`, `paginas.json` | Cuentas públicas, contrastes entre fuentes, programas y promesas | A mano, con fecha de revisión | `fetchDataset` |
+| `cifras-editoriales.json` | Cifras del Observatorio sin API, cada bloque con su fuente | A mano | `@ca/observatorio` (`editorial.ts`), al compilar |
+| `normativa/*.json` | Cifras de la ley con su vigencia y fuente | A mano, tras leer la fuente oficial | `@ca/calculators` (`parametros.ts`), al compilar |
+| `contenido/*.json` | Derechos, trámites y kit de emergencia | A mano, tras leer la fuente oficial | `@ca/data-access` (`contenido.ts`), al compilar |
+
+- **Automático** = lo descarga el workflow «Actualizar datos» (`.github/workflows/datos.yml`) cada lunes y lo propone en una pull request
+  para revisarlo; nunca escribe directamente en `main`.
+- **Al usarse**: las series se descargan en el navegador desde `datos/` del sitio publicado (y quedan guardadas para usarlas sin conexión).
+  **Al compilar**: normativa, contenido y cifras editoriales se incluyen en la app, porque los cálculos los necesitan al instante.
+- El sitio publica toda esta carpeta en `datos/`, así que también sirve como datos abiertos (y el servidor MCP puede leerla con `CA_DATOS`).
+
+## Formato de `normativa/`
+Un fichero por tema, no por año. Cada uno tiene una lista de periodos; el vigente es el último.
+```json
+{
+  "id": "smi",
+  "titulo": "Salario mínimo interprofesional",
+  "descripcion": "Qué contiene y en qué unidades.",
+  "campos": { "anual": "Qué significa un valor cuyo nombre no lo dice todo" },
+  "periodos": [
+    {
+      "ejercicio": 2026,
+      "vigencia": { "desde": "2026-01-01", "hasta": "2026-12-31" },
+      "fuente": { "titulo": "Real Decreto 126/2026…", "url": "https://www.boe.es/…", "estado": "fuente-leida", "consultado": "2026-11-30" },
+      "nota": "Opcional: matices de la fuente",
+      "valores": { "mensual14Pagas": 1221, "anual": 17094 }
+    }
+  ]
+}
+```
+- `vigencia` solo si la fuente la indica; `ejercicio` si la cifra es de un año concreto.
+- `estado`: `fuente-leida` (leído en la fuente oficial) o `pendiente-recomprobar` (hay que volver a leerlo antes de publicar).
+- En una tabla de tramos, `null` en el límite significa «sin límite».
+- Cada cifra debe estar también en `docs/PARAMETROS-VERIFICADOS.md`, el registro de lo que se leyó, dónde y cuándo.
+
+## Cómo actualizar o añadir datos
+- **Un año nuevo de una cifra legal**: lee la norma, anótala en `docs/PARAMETROS-VERIFICADOS.md` y añade un periodo al final de su fichero
+  de `normativa/`. No hace falta tocar código: las herramientas usan el último periodo.
+- **Una cifra legal nueva**: añádela a `valores` (y a `campos` si su nombre no lo explica) y úsala desde `parametros.ts`.
+  Un tema nuevo es un fichero nuevo, que se lee en `parametros.ts` con `vigente(…)`.
+- **Una serie nueva**: amplía el script de `scripts/data/` correspondiente (con su prueba sin red) para que la descargue con su fuente,
+  unidad, nota y fecha; si una app debe usarla sin conexión, añádela a `DATOS_APP` en `scripts/build-pages.mjs`.
+- **Una ficha de contenido** (un derecho, un trámite): léela en la fuente oficial y añádela a `elementos` de su fichero de `contenido/`.
+
+`npx nx test calculators` valida la forma de todos los ficheros de `normativa/` y `contenido/` (fuente, fechas, periodos, identificadores).
+De dónde sale cada serie: `docs/DATA-SOURCES.md`.

@@ -1,4 +1,7 @@
-# Parámetros y fuentes verificadas (consulta: 27 de noviembre de 2026; cotizaciones, SMI, RETA, leyes y ayudas: 30 de noviembre de 2026)
+# Parámetros y fuentes verificadas (consulta: 27 de noviembre de 2026; cotizaciones, SMI, RETA, leyes y ayudas: 30 de noviembre de 2026; gastos genéricos del RETA e impuesto eléctrico: 1 de diciembre de 2026)
+
+Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las herramientas están en `data/normativa/` (y las fichas, en
+`data/contenido/`); cada cifra de allí debe estar anotada aquí con su fuente.
 
 ## Leído directamente en la fuente
 - **Retenciones IRPF 2026** — algoritmo AEAT desde el 10/09/2026: `docs/fuentes/aeat-algoritmo-retenciones-2026-desde-10sep.txt`
@@ -29,6 +32,15 @@
   ≤3.620: 1.519,61/3.620 · ≤4.050: 1.601,31/4.050 · ≤6.000: 1.732,03/5.101,20 · >6.000: 1.928,10/5.101,20.
   Tipos: contingencias comunes 28,30 %; profesionales 1,30 %; cese de actividad 0,90 %; formación profesional 0,10 %; MEI 0,90 % (suma: 31,50 %, cálculo propio).
   Rendimiento neto para cotizar en estimación directa: casilla 0224 + 0186 (AEAT, sistema de cotización de autónomos; pendiente de releer).
+  Numeración (art. 18.1): **tabla reducida, tramos 1 a 3** (≤670; >670 y ≤900; >900 y <1.166,70) y **tabla general, tramos 1 a 12**
+  (≥1.166,70 y ≤1.300 … >6.000). Cada tabla empieza en el tramo 1.
+- **Deducción por gastos genéricos del RETA** — LGSS, texto consolidado actualizado el 25/11/2026 (https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724),
+  leído el 01/12/2026. Art. 308.1.c), regla 2.ª: a los rendimientos computables se les aplica una deducción por gastos genéricos del **7 %**, salvo los
+  incluidos por el art. 305.2 b) (administradores o consejeros con control efectivo de una sociedad de capital; al menos la mitad del capital) y e)
+  (socios trabajadores de sociedades laborales con al menos el 50 % junto con familiares convivientes), en que es del **3 %**; basta con 90 días de alta
+  en esos supuestos. En estimación directa, el rendimiento computable es el rendimiento neto más las cuotas de la Seguridad Social del titular
+  (308.1.c), regla 1.ª). Art. 308.1.a), regla 4.ª: los de las letras b) y e) del 305.2 (y los familiares del 305.2.k) no pueden elegir una base inferior
+  a la base mínima de contingencias comunes del grupo 7 del Régimen General (**1.424,40 €/mes** en 2026, ver arriba).
 
 - **Estatuto de los Trabajadores, más artículos** (texto consolidado, actualizado el 25/11/2026, leído el 30/11/2026): 34 jornada máxima 40 h
   semanales de promedio anual, máximo 9 h ordinarias diarias salvo convenio, 12 h entre jornadas, descanso de 15 min si la jornada continuada
@@ -74,6 +86,15 @@
   24 y 36 meses con discapacidad ≥33 %, violencia de género o terrorismo; se pide al darse de alta; excluye familiares hasta 2.º grado.
   Cuantía: RDL 13/2022, DT 5.ª (BOE-A-2022-12482): 80 €/mes en 2023–2025; desde 2026, la que fije la LPGE. **2026: no encontrada** (presupuestos
   prorrogados; no está en la Orden PJC/297/2026 ni en el RDL 3/2026). No publicar cifra para 2026.
+- **Impuesto Especial sobre la Electricidad** — Ley 38/1992 de Impuestos Especiales (https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741,
+  texto consolidado actualizado el 30/09/2026, leído el 01/12/2026). Art. 97: base = la del IVA sin las cuotas del propio impuesto. Art. 99: tipo
+  **5,11269632 %**; cuota mínima **1 €/MWh** en usos no industriales y **0,5 €/MWh** en industriales (alta tensión, plantas industriales, riego en baja
+  tensión). Rebajas de 2026 al **0,5 %** con los mismos mínimos, leídas en el BOE el 01/12/2026: Real Decreto-ley 7/2026 (BOE-A-2026-6544, BOE de
+  21/03/2026, en vigor el 22/03), art. 40, desde su entrada en vigor hasta el 30/06/2026, con junio condicionado al IPC de abril; según el preámbulo del
+  Real Decreto-ley 18/2026 (BOE-A-2026-14112), en junio no se aplicó. RDL 18/2026, arts. 12 y 13: agosto y septiembre al 0,5 % solo si el IPC de la
+  electricidad de junio y de julio supera en más de un 15 % el del año anterior; según el preámbulo del RDL 25/2026 (BOE-A-2026-20265), en septiembre no
+  se aplicó. RDL 25/2026, arts. 20 y 21: lo mismo para noviembre y diciembre, con el IPC de septiembre y de octubre. **Sin verificar**: si se aplicó en
+  agosto, noviembre o diciembre (depende de datos del INE no leídos).
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
@@ -81,7 +102,7 @@ Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 ET 37.9, 48 bis; LAU 10.3, 20; bono social (MITECO).
 
 ## Sin verificar: no usar
-Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación (IRPF y 7 %/3 % RETA); Impuesto Especial sobre la Electricidad;
-deducción por maternidad; Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; documentos y pasos de certificado digital,
+Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación del IRPF;
+deducción por maternidad; tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; documentos y pasos de certificado digital,
 Cl@ve, vida laboral y antecedentes penales; frecuencia de revisión del kit; URL de ITSS. Protección Civil estatal no ofrecía lista de kit en las páginas probadas.
 La UE solo fija el objetivo de 72 h de autosuficiencia (https://commission.europa.eu/topics/preparedness_en).

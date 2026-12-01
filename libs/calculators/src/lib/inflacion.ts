@@ -9,6 +9,9 @@ export type SerieAnual = Record<string, number | null | undefined>;
 /**
  * Factor de precios entre el año `desde` y el año `hasta`: producto de (1 + tasa) de los años `desde + 1` a `hasta`.
  * Es decir, compara niveles medios de precios de ambos años.
+ *
+ * Las tasas oficiales se publican redondeadas (Eurostat: un decimal) y al encadenarlas el redondeo se acumula, así que el resultado
+ * puede diferir en alguna centésima del cociente directo de los índices de precios.
  */
 export function factorPrecios(tasas: SerieAnual, desde: number, hasta: number): number | null {
   if (desde === hasta) return 1;

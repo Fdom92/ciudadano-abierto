@@ -1,5 +1,5 @@
 import { searchItems } from '@ca/search';
-import { porId, TRAMITES } from './tramites';
+import { tramitePorId as porId, TRAMITES } from '@ca/data-access';
 
 describe('guías de trámites', () => {
   it('tienen id único, pasos, fuentes oficiales y fecha de revisión', () => {

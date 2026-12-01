@@ -1,5 +1,5 @@
 /**
- * Pilares del Observatorio (docs/OBSERVATORIO-REVISION.md): cada pestaña responde a una preocupación ciudadana.
+ * Pilares del Observatorio: cada pestaña responde a una preocupación ciudadana.
  * Primero, las gráficas clave (análisis); después, como detalle, los indicadores y los contrastes de donde proceden.
  */
 export interface Pilar {

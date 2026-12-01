@@ -1,6 +1,6 @@
 {
   "name": "ciudadano-abierto",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "scripts": {
     "start": "nx serve portal",
     "test": "nx run-many -t test",
@@ -9,9 +9,14 @@
     "build:pages": "node scripts/build-pages.mjs",
     "serve:pages": "node scripts/serve-pages.mjs",
     "format": "prettier --write \"apps/**/*.{ts,html,css}\" \"libs/**/*.{ts,html,css}\" \"scripts/*.mjs\"",
-    "format:check": "prettier --check \"apps/**/*.{ts,html,css}\" \"libs/**/*.{ts,html,css}\" \"scripts/*.mjs\""
+    "format:check": "prettier --check \"apps/**/*.{ts,html,css}\" \"libs/**/*.{ts,html,css}\" \"scripts/*.mjs\"",
+    "nueva-herramienta": "node scripts/nueva-herramienta.mjs"
   },
   "private": true,
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0",
+    "npm": ">=10"
+  },
   "dependencies": {
     "@angular-devkit/build-angular": "~22.2.0",
     "@angular/common": "~22.2.0",

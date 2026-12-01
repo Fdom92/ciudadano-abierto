@@ -48,8 +48,11 @@ if (!process.argv.includes('--skip-build')) {
 rmSync(SITE, { recursive: true, force: true });
 mkdirSync(SITE, { recursive: true });
 
-// Datos compartidos, una sola vez.
-cpSync(join(ROOT, 'data'), join(SITE, 'datos'), { recursive: true, filter: (p) => statSync(p).isDirectory() || p.endsWith('.json') });
+// La capa de datos se publica entera en datos/ (series, normativa y contenido), salvo la ficha de proyecto de Nx.
+cpSync(join(ROOT, 'data'), join(SITE, 'datos'), {
+  recursive: true,
+  filter: (p) => statSync(p).isDirectory() || (p.endsWith('.json') && !p.endsWith('project.json')),
+});
 
 const ficheros = (dir) =>
   readdirSync(dir, { recursive: true })
@@ -207,7 +210,7 @@ writeFileSync(
 `,
 );
 writeFileSync(join(SITE, '404.html'), redir('/'));
-// Herramientas fusionadas (0.3): sus direcciones antiguas llevan a la nueva, para no romper enlaces compartidos.
+// Herramientas fusionadas en otras: sus direcciones antiguas llevan a la nueva, para no romper enlaces compartidos.
 const REDIRECCIONES = {
   'mi-factura': '../mi-luz/',
   'mi-energia': '../mi-luz/#/placas',

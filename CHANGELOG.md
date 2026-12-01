@@ -1,5 +1,35 @@
 # Cambios
 
+## 0.5.0 · lista para compartir y para aportar (01/12/2026)
+
+### Herramientas
+- **Marco común en tres niveles** en todas: tus datos y la respuesta; «Afinar»; «Cómo lo calculamos» con método y fuentes. Sin resultados
+  de ejemplo: se pide el dato y se muestra la respuesta. Primer campo visible en el móvil sin desplazarse.
+- **El resultado se actualiza mientras escribes**, sin salir del campo; con un dato a medias se marca como pendiente.
+- **13 herramientas por necesidades** (Mi dinero, Mi casa, Mi vida, Mi país): Mi Luz une Mi Factura y Mi Energía; Ahorrar con cabeza une
+  Mi Jubilación y Aprende Finanzas. Las direcciones antiguas redirigen a las nuevas.
+- **Mi Autónomo**: el tramo se elige tras la deducción por gastos genéricos del 7 % (3 % para societarios) de la LGSS, y se nombra como en
+  la Orden de cotización (tabla reducida y general); tarifa por hora corregida en los cambios de tramo.
+- **Mi Luz**: impuesto eléctrico al tipo general por defecto, con sus rebajas de 2026 explicadas; el resultado dice qué impuestos incluye.
+- **Mi Nómina**: retención contrastada con el simulador de la AEAT. **Mi Hipoteca**: adelantos una vez, cada mes o cada año.
+- **Observatorio España** en dos niveles («De un vistazo» y «A fondo»); su buscador responde con análisis y enlaza al Observatorio Municipal.
+- Comparar salarios, hipotecas y tarifas con el mismo marco; Conoce tus Derechos plegado por temas.
+
+### Al compartir
+- Vista previa propia para cada herramienta (Open Graph, imagen de 1200 × 630) y títulos «Nombre — pregunta».
+- Icono propio para Ciudadano Abierto y para cada herramienta, en la cabecera, la app instalable y la vista previa.
+- Versión visible en el pie de cada página.
+
+### Para aportar
+- **Capa de datos única** (`data/`): series, cifras de la ley por tema y con su vigencia (`data/normativa/`), fichas de contenido
+  (`data/contenido/`) y cifras editoriales. Las apps no llevan cifras escritas ni leen `data/` directamente (lo comprueba el lint), y un
+  test valida todos los ficheros.
+- README con la misma estructura en cada app y librería; `CONTRIBUTING.md` con mapa, decisiones del proyecto y recetas;
+  `docs/` solo con lo vigente.
+- `npm run nueva-herramienta`: esqueleto completo de una herramienta en un paso.
+- Plantillas de GitHub para avisar de un error en un dato, proponer una herramienta y abrir una pull request.
+- Node fijado en `.nvmrc`; servidor MCP probado con un cliente real y con instrucciones para conectarlo.
+
 ## 0.1.0 · primera versión pública (preparada el 30/11/2026)
 
 ### Herramientas

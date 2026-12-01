@@ -1,0 +1,52 @@
+{
+  "id": "impuesto-electricidad",
+  "titulo": "Impuesto Especial sobre la Electricidad",
+  "descripcion": "Tipo general (%) sobre la base del IVA de la electricidad, cuota mínima en euros por MWh y rebajas temporales por real decreto-ley.",
+  "campos": {
+    "minimoEurMwh": "Cuota mínima: otros usos (vivienda) e industrial",
+    "rebajas": "Rebajas temporales confirmadas: tipo (%) entre desde y hasta, con la norma que la fija",
+    "rebajasCondicionadas": "Meses en que el tipo reducido solo se aplica si se cumple la condición de la norma (IPC de la electricidad); sin confirmar"
+  },
+  "periodos": [
+    {
+      "fuente": {
+        "titulo": "Ley 38/1992 de Impuestos Especiales (BOE-A-1992-28741), arts. 97 y 99; Reales Decretos-leyes 7/2026, 18/2026 y 25/2026",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+        "estado": "fuente-leida",
+        "consultado": "2026-12-01"
+      },
+      "valores": {
+        "tipoGeneral": 5.11269632,
+        "minimoEurMwh": {
+          "otrosUsos": 1,
+          "industrial": 0.5
+        },
+        "rebajas": [
+          {
+            "tipo": 0.5,
+            "desde": "2026-03-22",
+            "hasta": "2026-05-31",
+            "norma": "Real Decreto-ley 7/2026, art. 40"
+          }
+        ],
+        "rebajasCondicionadas": [
+          {
+            "tipo": 0.5,
+            "mes": "2026-08",
+            "norma": "Real Decreto-ley 18/2026, art. 12"
+          },
+          {
+            "tipo": 0.5,
+            "mes": "2026-11",
+            "norma": "Real Decreto-ley 25/2026, art. 20"
+          },
+          {
+            "tipo": 0.5,
+            "mes": "2026-12",
+            "norma": "Real Decreto-ley 25/2026, art. 21"
+          }
+        ]
+      }
+    }
+  ]
+}

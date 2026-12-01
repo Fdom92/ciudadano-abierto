@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { compararFacturas } from '@ca/calculators';
 import { CaEspera, CaNumber, CaResultHero, CaTool } from '@ca/ui';
-import { formatEur } from '@ca/utilities';
+import { formatEur, formatNumber } from '@ca/utilities';
 import { aFactura, Tarifa, TARIFA_INICIAL } from './tarifa';
 
 /** Con el mismo consumo, ¿cuánto se pagaría con cada oferta? */
@@ -15,7 +15,7 @@ import { aFactura, Tarifa, TARIFA_INICIAL } from './tarifa';
       intro="Escribe tu consumo y los precios de las dos ofertas."
       afinar="Afinar: potencia contratada y días"
       [detalle]="''"
-      [nota]="listo() ? 'El ahorro anual extrapola el periodo a 365 días; compara facturas de varias estaciones.' : ''"
+      [nota]="listo() ? nota : ''"
     >
       <ng-container caCampos>
         <ca-number label="Consumo" unit="kWh" [min]="0" [vacio]="true" placeholder="Por ejemplo, 270" [(value)]="kwh" />
@@ -64,6 +64,9 @@ export class ComparePage {
   protected set(s: typeof this.a, k: keyof Tarifa, v: number): void {
     s.update((t) => ({ ...t, [k]: v }));
   }
+  protected readonly nota =
+    `Con impuesto eléctrico del ${formatNumber(TARIFA_INICIAL.impuestoElectricoPct, 2)} % e IVA del ${formatNumber(TARIFA_INICIAL.ivaPct, 0)} % en las dos. ` +
+    'El ahorro anual extrapola el periodo a 365 días; compara facturas de varias estaciones.';
   protected abs = Math.abs;
   protected eur = (v: number) => formatEur(v);
 }

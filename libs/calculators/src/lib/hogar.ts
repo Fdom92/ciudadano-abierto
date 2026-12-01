@@ -1,5 +1,5 @@
 import { round2 } from '@ca/utilities';
-import { AGUA_EMERGENCIA } from './params-2026';
+import { AGUA_EMERGENCIA } from './parametros';
 
 export interface EntradaAgua {
   adultos: number;

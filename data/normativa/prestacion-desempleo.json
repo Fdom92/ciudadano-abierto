@@ -1,0 +1,32 @@
+{
+  "id": "prestacion-desempleo",
+  "titulo": "Prestación contributiva por desempleo",
+  "descripcion": "Cotización mínima, porcentajes de la base reguladora y plazo de solicitud.",
+  "campos": {
+    "diasCotizados6": "Días cotizados en los 6 años anteriores",
+    "porcentajePrimeros": "% de la base reguladora los primeros días",
+    "diasPrimerTramo": "Días con el primer porcentaje",
+    "porcentajeResto": "% de la base reguladora después",
+    "plazoDiasHabiles": "Días hábiles para solicitarla",
+    "solicitud": "Dirección oficial para solicitarla"
+  },
+  "periodos": [
+    {
+      "ejercicio": 2026,
+      "fuente": {
+        "titulo": "SEPE · Prestación contributiva por desempleo",
+        "url": "https://www.sepe.es/HomeSepe/prestaciones-desempleo/prestacion-contributiva/prestacion-contributiva-mas-de-un-anyo.html",
+        "estado": "fuente-leida",
+        "consultado": "2026-11-30"
+      },
+      "valores": {
+        "diasCotizados6": 360,
+        "porcentajePrimeros": 70,
+        "porcentajeResto": 60,
+        "diasPrimerTramo": 180,
+        "plazoDiasHabiles": 15,
+        "solicitud": "https://sede.sepe.gob.es/portalSede/procedimientos-y-servicios/personas/proteccion-por-desempleo/solicitud-de-prestaciones.html"
+      }
+    }
+  ]
+}

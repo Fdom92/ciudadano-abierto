@@ -3,7 +3,7 @@ import { AGUA_EMERGENCIA, reservaAgua } from '@ca/calculators';
 import { readLocal, writeLocal } from '@ca/storage';
 import { CaEdicion, CaNumber, CaSources, CaStat } from '@ca/ui';
 import { ageInDays, formatDate, formatNumber } from '@ca/utilities';
-import { KIT, KIT_FUENTE } from './kit';
+import { KIT, KIT_FUENTE } from '@ca/data-access';
 
 const isStringArray = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
 const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v === '' || /^\d{4}-\d{2}-\d{2}$/.test(v));
@@ -23,7 +23,13 @@ const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v ==
       <section class="ca-card ca-form">
         <ca-number label="Personas adultas" [min]="0" [max]="30" [(value)]="adultos" />
         <ca-number label="Niñas y niños" [min]="0" [max]="30" [(value)]="ninos" />
-        <ca-number label="Días de autonomía" [min]="1" [max]="30" [(value)]="dias" help="La UE fija como objetivo 72 horas (3 días) de autosuficiencia." />
+        <ca-number
+          label="Días de autonomía"
+          [min]="1"
+          [max]="30"
+          [(value)]="dias"
+          [help]="'La UE fija como objetivo ' + horasUE + ' horas (' + diasUE + ' días) de autosuficiencia.'"
+        />
         <ca-number label="Capacidad de cada garrafa o botella" unit="litros" [min]="0.25" [max]="50" [(value)]="envase" />
       </section>
       <div class="ca-grid" [class.ca-tool-pendiente]="edicion.pendiente()" [attr.aria-live]="edicion.escribiendo() ? 'off' : 'polite'">
@@ -77,6 +83,8 @@ const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v ==
 export class HomePage {
   /** Estado de edición de los campos: sin anunciar en cada tecla ni dar por bueno un dato a medias. */
   protected readonly edicion = inject(CaEdicion);
+  protected readonly diasUE = AGUA_EMERGENCIA.diasAutosuficienciaUE;
+  protected readonly horasUE = AGUA_EMERGENCIA.diasAutosuficienciaUE * 24;
   protected readonly adultos = signal(2);
   protected readonly ninos = signal(1);
   protected readonly dias = signal<number>(AGUA_EMERGENCIA.diasAutosuficienciaUE);

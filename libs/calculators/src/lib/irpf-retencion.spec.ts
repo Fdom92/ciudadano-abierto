@@ -97,3 +97,15 @@ describe('tipo de retención', () => {
     expect(truncar2(16.42)).toBe(16.42);
   });
 });
+
+describe('contrastado con el simulador de retenciones de la AEAT (2026)', () => {
+  it('24.000 € brutos, nacido en 1992, situación 3, sin hijos: base 20.440, mínimo 5.550, tipo 13,51 %, retención 3.242,40 €', () => {
+    const r = calcularRetencion({ retribucion: 24000, cotizaciones: 1560, anioNacimiento: 1992, situacionFamiliar: 3 });
+    expect(r.otrosGastos).toBe(2000);
+    expect(r.reduccionTrabajo).toBe(0);
+    expect(r.base).toBe(20440);
+    expect(r.minimoPersonalFamiliar).toBe(5550);
+    expect(r.tipo).toBe(13.51);
+    expect(r.importe).toBeCloseTo(3242.4, 2);
+  });
+});

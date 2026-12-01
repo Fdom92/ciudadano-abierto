@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { formatDate, SourceRef, VALUE_KIND_LABEL, ValueKind } from '@ca/utilities';
 
-/** Encabezado de página: título y entradilla (como el marco común `ca-tool`). `eyebrow` se mantiene por compatibilidad, pero ya no se muestra. */
+/** Encabezado de página: título y entradilla (como el marco común `ca-tool`). `eyebrow` se acepta para no romper usos existentes, pero no se muestra. */
 @Component({
   selector: 'ca-page-header',
   changeDetection: ChangeDetectionStrategy.OnPush,

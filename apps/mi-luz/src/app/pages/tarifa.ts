@@ -1,4 +1,4 @@
-import { EntradaFactura } from '@ca/calculators';
+import { EntradaFactura, IMPUESTO_ELECTRICIDAD } from '@ca/calculators';
 
 /** Datos de una factura tal como aparecen en el recibo. */
 export interface Tarifa {
@@ -18,7 +18,8 @@ export const TARIFA_INICIAL: Tarifa = {
   precioKwh: 0.13,
   potenciaKw: 4.6,
   precioKwDia: 0.1,
-  impuestoElectricoPct: 0,
+  /** Tipo general del impuesto eléctrico. Si la factura dice otro (por ejemplo, durante una rebaja temporal), se cambia en «Afinar». */
+  impuestoElectricoPct: IMPUESTO_ELECTRICIDAD.tipoGeneral,
   alquilerContador: 0.8,
   ivaPct: 21,
 };

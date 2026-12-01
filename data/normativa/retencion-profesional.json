@@ -1,0 +1,23 @@
+{
+  "id": "retencion-profesional",
+  "titulo": "Retención sobre rendimientos de actividades profesionales",
+  "descripcion": "Tipo general y tipo en el año de inicio de la actividad y los dos siguientes, en %.",
+  "campos": {
+    "inicioActividad": "En el año de inicio de la actividad y en los dos siguientes"
+  },
+  "periodos": [
+    {
+      "ejercicio": 2026,
+      "fuente": {
+        "titulo": "AEAT. Cuadro de tipos de retención 2026",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/Retenciones.shtml",
+        "estado": "fuente-leida",
+        "consultado": "2026-11-27"
+      },
+      "valores": {
+        "general": 15,
+        "inicioActividad": 7
+      }
+    }
+  ]
+}

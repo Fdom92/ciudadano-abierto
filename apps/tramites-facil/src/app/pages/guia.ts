@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CaCheckbox, CaSources } from '@ca/ui';
-import { porId } from './tramites';
+import { tramitePorId as porId } from '@ca/data-access';
 
 @Component({
   selector: 'ca-guia',

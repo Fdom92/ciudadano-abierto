@@ -1,0 +1,47 @@
+{
+  "id": "cotizacion-general",
+  "titulo": "Cotización del trabajador por cuenta ajena (Régimen General)",
+  "descripcion": "Tipos a cargo del trabajador (%), base máxima y bases mínimas verificadas (euros/mes) y cotización de solidaridad.",
+  "campos": {
+    "solidaridad": "Cotización de solidaridad: [hasta retribución mensual (null = sin límite), tipo %]",
+    "baseMinimaGrupo1": "Solo las bases mínimas verificadas"
+  },
+  "periodos": [
+    {
+      "ejercicio": 2026,
+      "vigencia": {
+        "desde": "2026-01-01"
+      },
+      "fuente": {
+        "titulo": "Orden PJC/297/2026 (BOE-A-2026-7296), artículos 2, 3, 4, 33 y cotización adicional de solidaridad",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-7296",
+        "estado": "fuente-leida",
+        "consultado": "2026-11-30"
+      },
+      "valores": {
+        "contingenciasComunes": 4.7,
+        "desempleoIndefinido": 1.55,
+        "desempleoTemporal": 1.6,
+        "formacionProfesional": 0.1,
+        "mei": 0.15,
+        "baseMaximaMensual": 5101.2,
+        "solidaridad": [
+          [
+            5611.32,
+            0.19
+          ],
+          [
+            7651.8,
+            0.21
+          ],
+          [
+            null,
+            0.24
+          ]
+        ],
+        "baseMinimaGrupo1": 1989.3,
+        "baseMinimaGrupo7": 1424.4
+      }
+    }
+  ]
+}
