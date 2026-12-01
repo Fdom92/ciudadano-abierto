@@ -1,4 +1,4 @@
-# Parámetros y fuentes verificadas (consulta: 27 de noviembre de 2026; cotizaciones, SMI, RETA, leyes y ayudas: 30 de noviembre de 2026)
+# Parámetros y fuentes verificadas (consulta: 27 de noviembre de 2026; cotizaciones, SMI, RETA, leyes y ayudas: 30 de noviembre de 2026; gastos genéricos del RETA: 1 de diciembre de 2026)
 
 ## Leído directamente en la fuente
 - **Retenciones IRPF 2026** — algoritmo AEAT desde el 10/09/2026: `docs/fuentes/aeat-algoritmo-retenciones-2026-desde-10sep.txt`
@@ -29,6 +29,15 @@
   ≤3.620: 1.519,61/3.620 · ≤4.050: 1.601,31/4.050 · ≤6.000: 1.732,03/5.101,20 · >6.000: 1.928,10/5.101,20.
   Tipos: contingencias comunes 28,30 %; profesionales 1,30 %; cese de actividad 0,90 %; formación profesional 0,10 %; MEI 0,90 % (suma: 31,50 %, cálculo propio).
   Rendimiento neto para cotizar en estimación directa: casilla 0224 + 0186 (AEAT, sistema de cotización de autónomos; pendiente de releer).
+  Numeración (art. 18.1): **tabla reducida, tramos 1 a 3** (≤670; >670 y ≤900; >900 y <1.166,70) y **tabla general, tramos 1 a 12**
+  (≥1.166,70 y ≤1.300 … >6.000). Cada tabla empieza en el tramo 1.
+- **Deducción por gastos genéricos del RETA** — LGSS, texto consolidado actualizado el 25/11/2026 (https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724),
+  leído el 01/12/2026. Art. 308.1.c), regla 2.ª: a los rendimientos computables se les aplica una deducción por gastos genéricos del **7 %**, salvo los
+  incluidos por el art. 305.2 b) (administradores o consejeros con control efectivo de una sociedad de capital; al menos la mitad del capital) y e)
+  (socios trabajadores de sociedades laborales con al menos el 50 % junto con familiares convivientes), en que es del **3 %**; basta con 90 días de alta
+  en esos supuestos. En estimación directa, el rendimiento computable es el rendimiento neto más las cuotas de la Seguridad Social del titular
+  (308.1.c), regla 1.ª). Art. 308.1.a), regla 4.ª: los de las letras b) y e) del 305.2 (y los familiares del 305.2.k) no pueden elegir una base inferior
+  a la base mínima de contingencias comunes del grupo 7 del Régimen General (**1.424,40 €/mes** en 2026, ver arriba).
 
 - **Estatuto de los Trabajadores, más artículos** (texto consolidado, actualizado el 25/11/2026, leído el 30/11/2026): 34 jornada máxima 40 h
   semanales de promedio anual, máximo 9 h ordinarias diarias salvo convenio, 12 h entre jornadas, descanso de 15 min si la jornada continuada
@@ -81,7 +90,7 @@ Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 ET 37.9, 48 bis; LAU 10.3, 20; bono social (MITECO).
 
 ## Sin verificar: no usar
-Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación (IRPF y 7 %/3 % RETA); Impuesto Especial sobre la Electricidad;
+Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación del IRPF; Impuesto Especial sobre la Electricidad;
 deducción por maternidad; Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; documentos y pasos de certificado digital,
 Cl@ve, vida laboral y antecedentes penales; frecuencia de revisión del kit; URL de ITSS. Protección Civil estatal no ofrecía lista de kit en las páginas probadas.
 La UE solo fija el objetivo de 72 h de autosuficiencia (https://commission.europa.eu/topics/preparedness_en).

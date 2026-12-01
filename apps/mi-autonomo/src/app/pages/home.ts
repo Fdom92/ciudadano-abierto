@@ -1,17 +1,28 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { calcularAutonomo, IVA_2026, RETA_2026, RETENCION_PROFESIONAL_2026, referenciaFuente, salarioEquivalente, tarifaHoraria } from '@ca/calculators';
-import { CaBarChart, CaEspera, CaNumber, CaResultHero, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
+import {
+  calcularAutonomo,
+  COTIZACION_GENERAL_2026,
+  IVA_2026,
+  RETA_2026,
+  RETA_GASTOS_GENERICOS,
+  RETENCION_PROFESIONAL_2026,
+  referenciaFuente,
+  salarioEquivalente,
+  tarifaHoraria,
+  TramoReta,
+} from '@ca/calculators';
+import { CaBarChart, CaEspera, CaNumber, CaResultHero, CaSelect, CaSiguiente, CaSources, CaTool, Option, Paso } from '@ca/ui';
 import { formatEur, formatNumber } from '@ca/utilities';
 
 @Component({
   selector: 'ca-home',
-  imports: [CaTool, CaEspera, CaSiguiente, CaResultHero, CaNumber, CaSources, CaBarChart],
+  imports: [CaTool, CaEspera, CaSiguiente, CaResultHero, CaNumber, CaSelect, CaSources, CaBarChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-tool
       titulo="¿Cuánto me queda de verdad como autónomo?"
       intro="Escribe lo que facturas y tus gastos al mes, sin IVA."
-      afinar="Afinar: IRPF, IVA y horas facturables"
+      afinar="Afinar: tipo de autónomo, IRPF, IVA y horas facturables"
       detalle="Reparto, tarifa plana, cómo se calcula y fuentes"
       [nota]="listo() ? 'Orientativo: cuota normal por tramos, sin tarifa plana ni bonificaciones.' : ''"
     >
@@ -20,6 +31,12 @@ import { formatEur, formatNumber } from '@ca/utilities';
         <ca-number label="Gastos de la actividad al mes, sin IVA" unit="€" [min]="0" [(value)]="gastos" />
       </ng-container>
       <ng-container caAfinar>
+        <ca-select
+          label="Para elegir tu tramo se descuenta un"
+          [options]="deducciones"
+          [(value)]="deduccion"
+          help="La ley resta este porcentaje de gastos genéricos a tu rendimiento solo para elegir el tramo de cotización (art. 308 LGSS). Es el 3 % si eres administrador o socio con control de una sociedad, o socio de una sociedad laboral con al menos el 50 % en familia; en el resto de casos, el 7 %."
+        />
         <ca-number
           label="Reserva para IRPF sobre el beneficio"
           unit="%"
@@ -39,7 +56,7 @@ import { formatEur, formatNumber } from '@ca/utilities';
           <ca-result-hero
             [value]="eur(r().netoMensual)"
             label="te quedan al mes"
-            [note]="'Cuota de autónomos: ' + eur(r().cuotaAutonomo) + ' (tramo ' + r().tramo.indice + '). IVA a ingresar: ' + eur(r().ivaAIngresar) + '.'"
+            [note]="'Cuota de autónomos: ' + eur(r().cuotaAutonomo) + ' (' + tramo(r().tramo) + '). IVA a ingresar: ' + eur(r().ivaAIngresar) + '.'"
             kind="simulacion"
           />
           <p style="margin:0">
@@ -52,6 +69,22 @@ import { formatEur, formatNumber } from '@ca/utilities';
         @if (listo()) {
           <ca-bar-chart title="A dónde va lo que facturas al mes" unit="Euros al mes" [digits]="0" [items]="reparto()" />
         }
+        @if (listo()) {
+          <h3>Cómo se elige tu tramo</h3>
+          <p>
+            Facturas {{ eur(r().facturacion) }} y gastas {{ eur(r().gastos) }}: tu rendimiento es de {{ eur(r().rendimientoNeto) }} al mes. Para elegir el
+            tramo, la Seguridad Social le resta un {{ r().deduccionGastosGenericosPct }} % por gastos genéricos y se queda en
+            {{ eur(r().rendimientoComputable) }}, que cae en el {{ tramo(r().tramo) }}: {{ rango(r().tramo) }}. Cotizas por la base mínima de ese tramo,
+            {{ eur(r().baseCotizacion) }}, al {{ tipoReta }} %. Ese descuento solo sirve para elegir el tramo: lo que te queda se calcula con tu rendimiento
+            real.
+          </p>
+          @if (r().deduccionGastosGenericosPct === 3) {
+            <p class="ca-muted">
+              Como socio o administrador con control de una sociedad, la ley no te deja cotizar por menos de {{ eur(baseGrupo7) }} al mes (la base mínima del
+              grupo 7 del Régimen General), aunque tu tramo tenga una base mínima más baja.
+            </p>
+          }
+        }
         <h3>¿Empiezas? La tarifa plana</h3>
         <p>
           Si te das de alta por primera vez o llevas dos años sin estar de alta, pagas una cuota reducida los 12 primeros meses, y otros 12 si ganas menos del
@@ -59,8 +92,9 @@ import { formatEur, formatNumber } from '@ca/utilities';
           alta. No hemos encontrado su importe para 2026 en el BOE (de 2023 a 2025 fue de 80 € al mes): confírmalo con la Seguridad Social.
         </p>
         <p class="ca-muted">
-          La cuota sale de la tabla de tramos por rendimiento neto de 2026; el IVA cobrado a tus clientes no es ingreso tuyo; la reserva de IRPF es el
-          porcentaje que eliges, no el impuesto final. El salario equivalente supone 14 pagas y sin hijos, y no incluye vacaciones pagadas ni indemnizaciones.
+          La cuota sale de la tabla de tramos por rendimiento neto de 2026, tras el descuento por gastos genéricos; el IVA cobrado a tus clientes no es ingreso
+          tuyo; la reserva de IRPF es el porcentaje que eliges, no el impuesto final. El salario equivalente supone 14 pagas y sin hijos, y no incluye
+          vacaciones pagadas ni indemnizaciones.
         </p>
         <ca-sources [sources]="fuentes" updated="2026-11-30" />
       </div>
@@ -80,6 +114,13 @@ export class HomePage {
   protected readonly iva = signal<number>(IVA_2026.general);
   protected readonly provision = signal(20);
   protected readonly horas = signal(100);
+  protected readonly deduccion = signal<7 | 3>(RETA_GASTOS_GENERICOS.general);
+  protected readonly deducciones: Option<7 | 3>[] = [
+    { value: RETA_GASTOS_GENERICOS.general, label: '7 %: autónomo persona física (lo general)' },
+    { value: RETA_GASTOS_GENERICOS.societario, label: '3 %: socio o administrador con control de una sociedad' },
+  ];
+  protected readonly tipoReta = formatNumber(RETA_2026.tipoTotal, 2);
+  protected readonly baseGrupo7 = COTIZACION_GENERAL_2026.baseMinimaGrupo7;
   protected readonly retGeneral = RETENCION_PROFESIONAL_2026.general;
   protected readonly retInicio = RETENCION_PROFESIONAL_2026.inicioActividad;
   protected readonly r = computed(() =>
@@ -89,9 +130,10 @@ export class HomePage {
       ivaSoportadoMensual: this.ivaSoportado(),
       ivaPct: this.iva(),
       provisionIrpfPct: this.provision(),
+      deduccionGastosGenericosPct: this.deduccion(),
     }),
   );
-  protected readonly tarifa = computed(() => tarifaHoraria(this.r().netoMensual, this.gastos(), this.provision(), this.horas()));
+  protected readonly tarifa = computed(() => tarifaHoraria(this.r().netoMensual, this.gastos(), this.provision(), this.horas(), this.deduccion()));
   protected readonly equivalente = computed(() =>
     salarioEquivalente(this.r().netoAnual, { pagas: 14, duracion: 'indefinido', anioNacimiento: 1990, situacionFamiliar: 3 }),
   );
@@ -102,11 +144,19 @@ export class HomePage {
     { label: 'Reserva para IRPF', value: this.r().provisionIrpf, kind: 'simulacion' as const },
   ]);
   protected readonly fuentes = [
-    ...[RETA_2026.fuente, IVA_2026.fuente, RETENCION_PROFESIONAL_2026.fuente].map(referenciaFuente),
+    ...[RETA_2026.fuente, RETA_GASTOS_GENERICOS.fuente, IVA_2026.fuente, RETENCION_PROFESIONAL_2026.fuente].map(referenciaFuente),
     { label: 'BOE · Ley 20/2007 del Estatuto del Trabajo Autónomo, art. 38 ter', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2007-13409#a3-5' },
     { label: 'BOE · Real Decreto-ley 13/2022, disposición transitoria quinta', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2022-12482#dt-5' },
   ];
   protected eur = (v: number) => formatEur(v);
   protected eurOr = (v: number | null) => (v === null ? '—' : formatEur(v));
   protected num = (v: number) => formatNumber(v, 0);
+  /** Como lo nombra la Orden de cotización: cada tabla numera sus tramos desde 1. */
+  protected tramo = (t: TramoReta) => `tramo ${t.numero} de la tabla ${t.tabla}`;
+  /** Rango del tramo con los mismos signos que la Orden: el primero de la tabla general empieza en 1.166,70 incluido. */
+  protected rango = (t: TramoReta) => {
+    if (t.desde === 0) return `hasta ${formatEur(t.hasta)} al mes`;
+    const desde = t.tabla === 'general' && t.numero === 1 ? `desde ${formatEur(t.desde)}` : `de más de ${formatEur(t.desde)}`;
+    return Number.isFinite(t.hasta) ? `${desde} hasta ${formatEur(t.hasta)} al mes` : `más de ${formatEur(t.desde)} al mes`;
+  };
 }

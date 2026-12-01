@@ -146,8 +146,27 @@ export const RETA_2026 = {
     [6000, 1732.03, 5101.2],
     [Infinity, 1928.1, 5101.2],
   ] as const,
+  /** Los tres primeros tramos forman la «tabla reducida»; los doce siguientes, la «tabla general» (cada una numerada desde 1). */
+  tramosTablaReducida: 3,
   /** Suma de contingencias comunes 28,30 + profesionales 1,30 + cese 0,90 + FP 0,10 + MEI 0,90. */
   tipoTotal: 31.5,
+} as const;
+
+/**
+ * Deducción por gastos genéricos al calcular el rendimiento para cotizar en el RETA (LGSS, art. 308.1.c), regla 2.ª):
+ * 7 % con carácter general; 3 % para los incluidos por el art. 305.2 b) (administradores o socios con control efectivo de una
+ * sociedad de capital) y e) (socios trabajadores de sociedades laborales con al menos el 50 % familiar), con 90 días de alta.
+ * Estos últimos, además, no pueden cotizar por debajo de la base mínima del grupo 7 del Régimen General (art. 308.1.a), regla 4.ª).
+ */
+export const RETA_GASTOS_GENERICOS = {
+  fuente: {
+    titulo: 'Ley General de la Seguridad Social (BOE-A-2015-11724), artículo 308.1.c), regla 2.ª, y 308.1.a), regla 4.ª',
+    url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724',
+    estado: 'fuente-leida',
+    consultado: '2026-12-01',
+  } satisfies FuenteParametros,
+  general: 7,
+  societario: 3,
 } as const;
 
 /** IVA 2026 (AEAT). */

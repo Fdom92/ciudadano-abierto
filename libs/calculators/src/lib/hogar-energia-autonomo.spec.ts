@@ -112,30 +112,53 @@ describe('energía y factura', () => {
 });
 
 describe('autónomo', () => {
-  it('elige el tramo del RETA y respeta sus fronteras', () => {
-    expect(tramoReta(-500).indice).toBe(1);
-    expect(tramoReta(670).indice).toBe(1);
-    expect(tramoReta(670.01).indice).toBe(2);
-    expect(tramoReta(1166.69).indice).toBe(3);
-    expect(tramoReta(1166.7).indice).toBe(4);
-    expect(tramoReta(6000).indice).toBe(14);
-    expect(tramoReta(1e7).indice).toBe(15);
+  it('numera los tramos como la Orden PJC/297/2026: tabla reducida 1-3 y tabla general 1-12', () => {
+    expect(tramoReta(-500)).toMatchObject({ tabla: 'reducida', numero: 1 });
+    expect(tramoReta(670)).toMatchObject({ tabla: 'reducida', numero: 1 });
+    expect(tramoReta(670.01)).toMatchObject({ tabla: 'reducida', numero: 2 });
+    expect(tramoReta(1166.69)).toMatchObject({ tabla: 'reducida', numero: 3 });
+    expect(tramoReta(1166.7)).toMatchObject({ tabla: 'general', numero: 1, desde: 1166.7, hasta: 1300 });
+    expect(tramoReta(2500)).toMatchObject({ tabla: 'general', numero: 7, desde: 2330, hasta: 2760 });
+    expect(tramoReta(6000)).toMatchObject({ tabla: 'general', numero: 11 });
+    expect(tramoReta(1e7)).toMatchObject({ tabla: 'general', numero: 12, hasta: Infinity });
   });
   it('ajusta la base elegida a los límites del tramo', () => {
     expect(cuotaReta(2500).base).toBe(1356.21);
     expect(cuotaReta(2500, 99999).base).toBe(2760);
     expect(cuotaReta(2500, 1).base).toBe(1356.21);
   });
+  it('elige el tramo tras restar el 7 % de gastos genéricos (LGSS art. 308.1.c regla 2.ª): 2.900 − 400 → 2.325 → tramo 6, 401,47 €', () => {
+    const r = calcularAutonomo({ facturacionMensual: 2900, gastosMensuales: 400, provisionIrpfPct: 20 });
+    expect(r.rendimientoNeto).toBe(2500);
+    expect(r.deduccionGastosGenericosPct).toBe(7);
+    expect(r.rendimientoComputable).toBe(2325);
+    expect(r.tramo).toMatchObject({ tabla: 'general', numero: 6, hasta: 2330 });
+    expect(r.cuotaAutonomo).toBe(401.47);
+    // El 7 % solo sirve para elegir el tramo: el beneficio es el rendimiento real menos la cuota.
+    expect(r.beneficio).toBe(2098.53);
+  });
+  it('con el 3 % (305.2 b y e) elige otro tramo y no baja de la base mínima del grupo 7 del Régimen General', () => {
+    const r = calcularAutonomo({ facturacionMensual: 2900, gastosMensuales: 400, provisionIrpfPct: 20, deduccionGastosGenericosPct: 3 });
+    expect(r.rendimientoComputable).toBe(2425);
+    expect(r.tramo).toMatchObject({ tabla: 'general', numero: 7 });
+    // La base mínima del tramo 7 (1.356,21) queda por debajo del suelo del grupo 7 (1.424,40): se cotiza por el suelo.
+    expect(r.baseCotizacion).toBe(1424.4);
+    expect(r.cuotaAutonomo).toBe(448.69);
+    const bajo = calcularAutonomo({ facturacionMensual: 1000, gastosMensuales: 0, provisionIrpfPct: 0, deduccionGastosGenericosPct: 3 });
+    expect(bajo.tramo).toMatchObject({ tabla: 'reducida', numero: 3 });
+    expect(bajo.baseCotizacion).toBe(1424.4);
+    expect(bajo.cuotaAutonomo).toBe(448.69);
+  });
   it('separa IVA, cuota, provisión y neto', () => {
     const r = calcularAutonomo({ facturacionMensual: 3000, gastosMensuales: 500, ivaSoportadoMensual: 50, provisionIrpfPct: 20 });
     expect(r.ivaRepercutido).toBe(630);
     expect(r.ivaAIngresar).toBe(580);
-    expect(r.tramo.indice).toBe(10);
-    expect(r.cuotaAutonomo).toBe(427.21);
-    expect(r.beneficio).toBe(2072.79);
-    expect(r.provisionIrpf).toBe(414.56);
-    expect(r.netoMensual).toBe(1658.23);
-    expect(r.netoAnual).toBe(19898.78); // sin redondear el neto mensual
+    expect(r.tramo).toMatchObject({ tabla: 'general', numero: 6 });
+    expect(r.cuotaAutonomo).toBe(401.47);
+    expect(r.beneficio).toBe(2098.53);
+    expect(r.provisionIrpf).toBe(419.71);
+    expect(r.netoMensual).toBe(1678.82);
+    expect(r.netoAnual).toBe(20145.89); // sin redondear el neto mensual
   });
   it('no provisiona IRPF con pérdidas', () => {
     const r = calcularAutonomo({ facturacionMensual: 500, gastosMensuales: 600, provisionIrpfPct: 20 });
@@ -143,8 +166,15 @@ describe('autónomo', () => {
     expect(r.netoMensual).toBeLessThan(0);
   });
   it('calcula la tarifa horaria necesaria', () => {
-    const t = tarifaHoraria(1658.23, 500, 20, 100);
+    const t = tarifaHoraria(1678.82, 500, 20, 100);
     expect(t).toBeCloseTo(30, 1);
+    // Con el 3 % la cuota es mayor y hace falta cobrar más por hora para el mismo neto.
+    expect(tarifaHoraria(1678.82, 500, 20, 100, 3)).toBeGreaterThan(t ?? 0);
+    // Justo por encima de una frontera de tramo el neto baja: la tarifa debe ser la mínima, no una posterior al salto.
+    for (const f of [2000, 2505, 2506, 3005, 3006, 3500, 4200]) {
+      const objetivo = calcularAutonomo({ facturacionMensual: f, gastosMensuales: 500, provisionIrpfPct: 20 }).netoMensual;
+      expect(tarifaHoraria(objetivo, 500, 20, 100)).toBeLessThanOrEqual(f / 100 + 0.01);
+    }
     expect(tarifaHoraria(1000, 0, 20, 0)).toBeNull();
     expect(tarifaHoraria(1000, 0, 100, 100)).toBeNull();
   });
