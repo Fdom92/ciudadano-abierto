@@ -1,57 +1,17 @@
+import { INGRESO_MINIMO_VITAL as IMV, NACIMIENTO_CUIDADO_MENOR as NACIMIENTO, PRESTACION_DESEMPLEO as PARO } from '@ca/calculators';
 import { formatEur } from '@ca/utilities';
 
 /**
- * Ayudas estatales con requisitos y cuantías leídos en la fuente oficial (docs/PARAMETROS-VERIFICADOS.md, 30/11/2026).
- * La evaluación es orientativa: indica si una ayuda *podría* corresponder y por qué; nunca garantiza la concesión.
+ * Evaluación orientativa de ayudas estatales: indica si una ayuda *podría* corresponder y por qué; nunca garantiza la concesión.
+ * Las cuantías y requisitos salen de la capa de datos (`data/normativa/`), cada uno con su fuente oficial; aquí solo está la lógica.
  */
 
-const SS = 'https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores';
-export const FUENTES = {
-  imv: { label: 'Seguridad Social · Ingreso Mínimo Vital', url: `${SS}/65850d68-8d06-4645-bde7-05374ee42ac7` },
-  nacimiento: { label: 'Seguridad Social · Nacimiento y cuidado de menor', url: `${SS}/6b96a085-4dc0-47af-b2cb-97e00716791e` },
-  paro: {
-    label: 'SEPE · Prestación contributiva por desempleo',
-    url: 'https://www.sepe.es/HomeSepe/prestaciones-desempleo/prestacion-contributiva/prestacion-contributiva-mas-de-un-anyo.html',
-  },
-} as const;
-export const SOLICITUD = {
-  imv: 'https://www.seg-social.es/wps/portal/wss/internet/Pensionistas/Servicios/34887/40968/7392fa45-b5db-43ce-b5fd-14f0ef6df73a/solicituddelingresominimovital',
-  paro: 'https://sede.sepe.gob.es/portalSede/procedimientos-y-servicios/personas/proteccion-por-desempleo/solicitud-de-prestaciones.html',
-} as const;
+/** Complemento de Ayuda para la Infancia: cuantías por menor y límites respecto al IMV. */
+const CAPI = IMV.complementoInfancia;
 
-/** Ingreso Mínimo Vital 2026 (Seguridad Social). */
-export const IMV_2026 = {
-  /** Renta garantizada mensual para un beneficiario individual. */
-  individual: 733.6,
-  /** +30 % por miembro adicional desde el segundo, hasta el 220 %. */
-  incrementoMiembro: 0.3,
-  maximo: 2.2,
-  /** Complemento de monoparentalidad: 22 % de la cuantía individual. */
-  monoparental: 0.22,
-  /** Patrimonio neto (sin vivienda habitual) a partir del cual no hay vulnerabilidad: 3 veces la cuantía individual, por la escala. */
-  patrimonioIndividual: 26409.6,
-  /** Escala del patrimonio: +0,4 por miembro adicional, hasta 2,6. */
-  escalaPatrimonio: 0.4,
-  escalaMaxima: 2.6,
-  edadMinimaTitular: 23,
-  /** Los ingresos deben quedar al menos 10 € por debajo de la renta garantizada. */
-  margen: 10,
-} as const;
-
-/** Complemento de Ayuda para la Infancia 2026: € al mes por menor según su edad, y límites respecto al IMV. */
-export const CAPI_2026 = { menor3: 115, de3a6: 80.5, de6a18: 57.5, ingresos: 3, patrimonio: 1.5 } as const;
-
-/** Nacimiento y cuidado de menor: cotización mínima según la edad (días en los 7 años anteriores o en toda la vida laboral). */
-export const NACIMIENTO = {
-  sinCotizacionHasta: 21,
-  tramo2: { hasta: 26, dias7: 90, diasVida: 180 },
-  tramo3: { dias7: 180, diasVida: 360 },
-  semanas: 20,
-  semanasMonoparental: 34,
-} as const;
-
-/** Prestación contributiva por desempleo (SEPE). */
-export const PARO = { diasCotizados6: 360, porcentajePrimeros: 70, porcentajeResto: 60, diasPrimerTramo: 180, plazoDiasHabiles: 15 } as const;
+const enlace = (f: { titulo: string; url?: string }) => ({ label: f.titulo, url: f.url ?? '' });
+export const FUENTES = { imv: enlace(IMV.fuente), nacimiento: enlace(NACIMIENTO.fuente), paro: enlace(PARO.fuente) };
+export const SOLICITUD = { imv: IMV.solicitud, paro: PARO.solicitud };
 
 export interface Situacion {
   edad: number;
@@ -96,15 +56,15 @@ const miembros = (s: Situacion) => Math.max(1, s.adultos) + menores(s);
 
 /** Renta garantizada mensual del IMV según el hogar. */
 export function rentaGarantizada(s: Situacion): number {
-  const factor = Math.min(IMV_2026.maximo, 1 + IMV_2026.incrementoMiembro * (miembros(s) - 1));
-  const mono = s.monoparental && s.adultos <= 1 && menores(s) > 0 ? IMV_2026.monoparental * IMV_2026.individual : 0;
-  return Math.round((IMV_2026.individual * factor + mono) * 100) / 100;
+  const factor = Math.min(IMV.maximo, 1 + IMV.incrementoMiembro * (miembros(s) - 1));
+  const mono = s.monoparental && s.adultos <= 1 && menores(s) > 0 ? IMV.monoparental * IMV.individual : 0;
+  return Math.round((IMV.individual * factor + mono) * 100) / 100;
 }
 
 /** Límite de patrimonio del IMV según el hogar. */
 export function limitePatrimonio(s: Situacion): number {
-  const escala = Math.min(IMV_2026.escalaMaxima, 1 + IMV_2026.escalaPatrimonio * (miembros(s) - 1));
-  return Math.round(IMV_2026.patrimonioIndividual * escala * 100) / 100;
+  const escala = Math.min(IMV.escalaMaxima, 1 + IMV.escalaPatrimonio * (miembros(s) - 1));
+  return Math.round(IMV.patrimonioIndividual * escala * 100) / 100;
 }
 
 function imv(s: Situacion): Resultado {
@@ -115,11 +75,11 @@ function imv(s: Situacion): Resultado {
     estado = 'no';
     motivos.push('Hace falta residencia legal y efectiva en España durante al menos el año anterior (con excepciones para menores y víctimas).');
   }
-  if (s.edad < IMV_2026.edadMinimaTitular) {
+  if (s.edad < IMV.edadMinimaTitular) {
     estado = estado === 'no' ? 'no' : 'revisar';
     motivos.push('La persona titular debe tener al menos 23 años, salvo excepciones (por ejemplo, con hijos a cargo).');
   }
-  if (s.ingresosMes > r - IMV_2026.margen) {
+  if (s.ingresosMes > r - IMV.margen) {
     estado = 'no';
     motivos.push(`Los ingresos del hogar (${eur(s.ingresosMes)} al mes) no quedan por debajo de la renta garantizada para tu hogar (${eur(r)}).`);
   }
@@ -146,9 +106,9 @@ function imv(s: Situacion): Resultado {
 
 function capi(s: Situacion): Resultado {
   const n = menores(s);
-  const importe = s.menores0a2 * CAPI_2026.menor3 + s.menores3a5 * CAPI_2026.de3a6 + s.menores6a17 * CAPI_2026.de6a18;
-  const limIngresos = rentaGarantizada(s) * CAPI_2026.ingresos;
-  const limPatrimonio = limitePatrimonio(s) * CAPI_2026.patrimonio;
+  const importe = s.menores0a2 * CAPI.menor3 + s.menores3a5 * CAPI.de3a6 + s.menores6a17 * CAPI.de6a18;
+  const limIngresos = rentaGarantizada(s) * CAPI.ingresos;
+  const limPatrimonio = limitePatrimonio(s) * CAPI.patrimonio;
   const motivos: string[] = [];
   let estado: Estado = 'podria';
   if (n === 0) {

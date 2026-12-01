@@ -48,8 +48,11 @@ if (!process.argv.includes('--skip-build')) {
 rmSync(SITE, { recursive: true, force: true });
 mkdirSync(SITE, { recursive: true });
 
-// Datos compartidos, una sola vez.
-cpSync(join(ROOT, 'data'), join(SITE, 'datos'), { recursive: true, filter: (p) => statSync(p).isDirectory() || p.endsWith('.json') });
+// La capa de datos se publica entera en datos/ (series, normativa y contenido), salvo la ficha de proyecto de Nx.
+cpSync(join(ROOT, 'data'), join(SITE, 'datos'), {
+  recursive: true,
+  filter: (p) => statSync(p).isDirectory() || (p.endsWith('.json') && !p.endsWith('project.json')),
+});
 
 const ficheros = (dir) =>
   readdirSync(dir, { recursive: true })

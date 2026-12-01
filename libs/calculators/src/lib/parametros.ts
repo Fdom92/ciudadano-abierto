@@ -1,5 +1,6 @@
 /**
- * Cifras de la ley que usan los cálculos, leídas de la capa de datos (`data/normativa/`).
+ * Cifras de la ley que usan los cálculos y las herramientas, leídas de la capa de datos (`data/normativa/`). Es el único punto
+ * del código que lee esos ficheros: las apps importan estas constantes, nunca el JSON.
  *
  * Cada fichero de `data/normativa/` es un tema (IRPF, cotización, IVA…) con una lista de periodos; cada periodo trae su ejercicio,
  * su vigencia si la fuente la indica, la fuente con su estado y fecha de consulta, y los valores. Aquí solo se elige el periodo vigente
@@ -10,8 +11,11 @@
 import agua from '@ca/datos/normativa/agua-emergencia.json';
 import cotizacion from '@ca/datos/normativa/cotizacion-general.json';
 import electricidad from '@ca/datos/normativa/impuesto-electricidad.json';
+import imv from '@ca/datos/normativa/ingreso-minimo-vital.json';
 import irpf from '@ca/datos/normativa/irpf-retenciones.json';
 import iva from '@ca/datos/normativa/iva.json';
+import nacimiento from '@ca/datos/normativa/nacimiento-cuidado-menor.json';
+import desempleo from '@ca/datos/normativa/prestacion-desempleo.json';
 import gastosGenericos from '@ca/datos/normativa/reta-gastos-genericos.json';
 import reta from '@ca/datos/normativa/reta.json';
 import retencionProfesional from '@ca/datos/normativa/retencion-profesional.json';
@@ -96,6 +100,15 @@ export const RETENCION_PROFESIONAL = vigente(retencionProfesional);
 
 /** Reserva de agua de emergencia. */
 export const AGUA_EMERGENCIA = vigente(agua);
+
+/** Ingreso Mínimo Vital, con el Complemento de Ayuda para la Infancia (`complementoInfancia`). */
+export const INGRESO_MINIMO_VITAL = vigente(imv);
+
+/** Prestación por nacimiento y cuidado de menor: cotización mínima según la edad y semanas de permiso. */
+export const NACIMIENTO_CUIDADO_MENOR = vigente(nacimiento);
+
+/** Prestación contributiva por desempleo. */
+export const PRESTACION_DESEMPLEO = vigente(desempleo);
 
 /** Referencia para mostrar una fuente de parámetros, con su estado de verificación en el texto. */
 export function referenciaFuente(f: FuenteParametros): { label: string; url?: string } {
