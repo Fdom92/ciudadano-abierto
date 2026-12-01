@@ -1,24 +1,31 @@
 # Mi Poder Adquisitivo
+> ¿Cuánto vale hoy mi dinero de entonces?
 
-Ver cuánto ha perdido o ganado tu dinero con la inflación.
+Calcula la inflación acumulada entre dos años, cuánto necesitarías hoy para comprar lo mismo que con un importe de entonces y si un
+sueldo ha subido más o menos que los precios.
 
-## Qué hace
-- Inflación acumulada entre dos años
-- Equivalencia de un importe
-- Variación real de un salario y subida necesaria
+## Cómo funciona
+1. Carga la serie de inflación media anual de España de `data/historico.json`.
+2. **Encadena las tasas anuales** de los años del intervalo: factor = (1 + tasa₁) × (1 + tasa₂) × … Compara precios medios de cada año,
+   no de un mes concreto.
+3. Con ese factor obtiene la inflación acumulada, el importe equivalente y, si das el importe final, la variación real.
 
-## De dónde salen los datos
-Inflación armonizada media anual de Eurostat (`data/historico.json`).
+Como Eurostat publica las tasas con un decimal, el resultado puede diferir en alguna centésima del que sale dividiendo directamente sus índices.
+
+## Dónde está el código
+| Qué | Dónde |
+|-----|-------|
+| Pantalla | `src/app/pages/home.ts` |
+| Cálculo | `libs/calculators/src/lib/inflacion.ts` (`factorPrecios`, `poderAdquisitivo`) |
+| Carga de la serie | `libs/data-access` (`fetchDataset`, `serieComoMapa`) |
+
+## Datos y fuentes
+Eurostat, índice armonizado de precios de consumo (`prc_hicp_aind`, cesta completa, media anual), serie `inflacion-armonizada`.
+Se actualiza con `scripts/data/` (ver `docs/DATA-SOURCES.md`).
 
 ## Límites
-- Media de toda la cesta; no rellena años sin dato
-- Encadena tasas anuales publicadas con un decimal: puede diferir en centésimas del cociente de índices de Eurostat
-  (2015-2025: 26,69 % frente a 26,65 % con `INX_A_AVG`). Misma base (2015 = 100); la diferencia es de redondeo
-
-## Privacidad
-Todo se calcula en el navegador. No hay cuentas, cookies de seguimiento ni analítica. Lo que se guarda, se guarda solo en este navegador.
+- Media de toda la cesta: la inflación de cada hogar depende de en qué gasta.
+- No rellena años sin dato.
 
 ## Desarrollo
-- Servidor local: `npx nx serve mi-poder-adquisitivo`
-- Tests: `npx nx test mi-poder-adquisitivo`
-- Build: `npx nx build mi-poder-adquisitivo` (el sitio completo: `npm run build:pages`)
+`npx nx serve mi-poder-adquisitivo` · `npx nx test mi-poder-adquisitivo` · sitio completo: `npm run build:pages`. Hoja de ruta: [`ROADMAP.md`](ROADMAP.md).

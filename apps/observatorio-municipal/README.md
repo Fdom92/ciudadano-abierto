@@ -1,24 +1,28 @@
 # Observatorio Municipal
+> ¿Cómo está mi municipio?
 
-Conocer la situación de cualquier municipio.
+Ficha de cualquier municipio con población, paro registrado, renta neta media y deuda del ayuntamiento, comparadas con su provincia y con España.
 
-## Qué hace
-- Buscador de municipios sin tildes
-- Ficha con población, paro registrado, renta neta media y deuda viva del ayuntamiento
-- Enlace compartible a cada ficha (`?m=MU-código INE`)
-- Comparación de la renta y la deuda por habitante con la media de la provincia y de España (cálculo propio, mismo año)
+## Cómo funciona
+1. Carga los ficheros municipales de `data/` y busca el municipio por nombre, sin importar tildes ni mayúsculas.
+2. La ficha muestra la última cifra de cada serie y su evolución.
+3. La renta y la deuda por habitante se comparan con la media de la provincia y de España del mismo año (cálculo propio).
+4. Cada ficha tiene un enlace para compartir (`#/?m=MU-código INE`).
 
-## De dónde salen los datos
-INE (censo anual y Atlas de renta), SEPE (paro por municipios) y Hacienda (deuda viva de los ayuntamientos).
+## Dónde está el código
+| Qué | Dónde |
+|-----|-------|
+| Pantalla | `src/app/pages/home.ts` |
+| Estructura de los ficheros, búsqueda y comparaciones | `src/app/pages/municipios.ts` (con tests en `municipios.spec.ts`) |
+| Carga de los ficheros | `libs/data-access` |
+
+## Datos y fuentes
+INE (población anual y Atlas de distribución de renta de los hogares), SEPE (paro registrado por municipios) y Hacienda (deuda viva de los ayuntamientos),
+en `data/territorios.json`, `paro-municipal.json`, `renta-municipal.json` y `deuda-municipal.json` (ver `docs/DATA-SOURCES.md`).
 
 ## Límites
-- Paro registrado, no tasa EPA; recuentos menores de 5 ocultos
-- Solo deuda financiera municipal
-
-## Privacidad
-Todo se calcula en el navegador. No hay cuentas, cookies de seguimiento ni analítica. Lo que se guarda, se guarda solo en este navegador.
+- Paro registrado, no tasa de paro de la EPA; los recuentos menores de 5 aparecen ocultos.
+- Solo deuda financiera del ayuntamiento.
 
 ## Desarrollo
-- Servidor local: `npx nx serve observatorio-municipal`
-- Tests: `npx nx test observatorio-municipal`
-- Build: `npx nx build observatorio-municipal` (el sitio completo: `npm run build:pages`)
+`npx nx serve observatorio-municipal` · `npx nx test observatorio-municipal` · sitio completo: `npm run build:pages`. Hoja de ruta: [`ROADMAP.md`](ROADMAP.md).

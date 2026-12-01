@@ -1,23 +1,26 @@
 # Hogar Preparado
+> ¿Qué necesito si hay un apagón o una emergencia?
 
-Preparar a la familia para una emergencia.
+Reserva de agua para tu familia, lista del kit de emergencia con progreso y un plan familiar de contacto para imprimir.
 
-## Qué hace
-- Reserva de agua por personas y días
-- Lista del kit de emergencia con progreso
-- Recordatorio de revisión
-- Plan familiar de contacto imprimible
+## Cómo funciona
+1. **Agua**: personas × días × litros por persona y día (mínimo de la fuente; por defecto, 3 días de autonomía).
+2. **Kit**: lista de la fuente oficial; lo que marcas y la fecha de revisión se guardan **solo en tu navegador**.
+3. **Plan familiar**: contactos y punto de encuentro, guardados en el navegador y listos para imprimir.
 
-## De dónde salen los datos
-Protecció Civil de la Generalitat de Catalunya (lista del kit) y objetivo de 72 horas de la UE.
+## Dónde está el código
+| Qué | Dónde |
+|-----|-------|
+| Pantallas: agua y kit, plan familiar | `src/app/pages/home.ts`, `src/app/pages/plan.ts` |
+| Lista del kit y su fuente | `src/app/pages/kit.ts` |
+| Reserva de agua | `libs/calculators/src/lib/hogar.ts` y `params-2026.ts` (`AGUA_EMERGENCIA`) |
+
+## Datos y fuentes
+Protecció Civil de la Generalitat de Catalunya (lista del kit y litros por persona) y objetivo de 72 horas de autosuficiencia de la UE
+(`docs/PARAMETROS-VERIFICADOS.md`).
 
 ## Límites
-- Fuente autonómica: Protección Civil estatal no publicaba lista en las páginas consultadas
-
-## Privacidad
-Todo se calcula en el navegador. No hay cuentas, cookies de seguimiento ni analítica. Lo que se guarda, se guarda solo en este navegador.
+- Fuente autonómica: Protección Civil estatal no publicaba una lista en las páginas consultadas.
 
 ## Desarrollo
-- Servidor local: `npx nx serve hogar-preparado`
-- Tests: `npx nx test hogar-preparado`
-- Build: `npx nx build hogar-preparado` (el sitio completo: `npm run build:pages`)
+`npx nx serve hogar-preparado` · `npx nx test hogar-preparado` · sitio completo: `npm run build:pages`. Hoja de ruta: [`ROADMAP.md`](ROADMAP.md).

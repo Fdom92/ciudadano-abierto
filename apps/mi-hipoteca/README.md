@@ -1,23 +1,25 @@
 # Mi Hipoteca
+> ¿Cuánto me costará la hipoteca?
 
-Conocer la cuota y el coste total de una hipoteca o préstamo.
+Cuota, intereses y total de un préstamo, su cuadro de amortización, el efecto de adelantar dinero y la comparación de dos ofertas.
 
-## Qué hace
-- Cuota, intereses y total pagado
-- Cuadro anual y mensual de amortización
-- Amortización anticipada reduciendo plazo o cuota
-- Comparación de dos ofertas
+## Cómo funciona
+1. **Cuota constante (sistema francés)**: cuota = capital × i / (1 − (1 + i)^−n), con i el tipo mensual y n el número de cuotas.
+2. **Cuadro de amortización**: mes a mes, intereses sobre lo pendiente y el resto de la cuota amortiza capital; resumido por años.
+3. **Adelantar dinero** (una vez o periódicamente): recalcula reduciendo el plazo o la cuota y muestra los intereses que te ahorras.
+4. **Comparar**: el mismo cálculo para dos ofertas.
 
-## De dónde salen los datos
-Fórmula del préstamo de cuota constante (sistema francés).
+## Dónde está el código
+| Qué | Dónde |
+|-----|-------|
+| Pantallas: hipoteca y comparar | `src/app/pages/home.ts`, `src/app/pages/compare.ts` |
+| Cuota, cuadro, aportaciones y resumen anual | `libs/calculators/src/lib/prestamo.ts` (`amortizar`, `efectoAportaciones`, `resumenAnual`) |
+
+## Datos y fuentes
+Fórmula del préstamo de cuota constante. No usa parámetros legales.
 
 ## Límites
-- Tipo fijo; sin comisiones, seguros ni gastos
-
-## Privacidad
-Todo se calcula en el navegador. No hay cuentas, cookies de seguimiento ni analítica. Lo que se guarda, se guarda solo en este navegador.
+- Tipo fijo; sin comisiones, seguros ni gastos de formalización.
 
 ## Desarrollo
-- Servidor local: `npx nx serve mi-hipoteca`
-- Tests: `npx nx test mi-hipoteca`
-- Build: `npx nx build mi-hipoteca` (el sitio completo: `npm run build:pages`)
+`npx nx serve mi-hipoteca` · `npx nx test mi-hipoteca` · sitio completo: `npm run build:pages`. Hoja de ruta: [`ROADMAP.md`](ROADMAP.md).

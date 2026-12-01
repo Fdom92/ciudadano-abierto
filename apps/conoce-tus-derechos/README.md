@@ -1,21 +1,28 @@
 # Conoce tus Derechos
+> ¿Qué dice la ley sobre mi trabajo, mi alquiler y mis compras?
 
-Saber qué dice la ley sobre el trabajo, el alquiler y las compras.
+Respuestas cortas con el artículo exacto de la ley: permisos, nacimiento y lactancia, jornada, vacaciones y horas extra, despido, alquiler
+de vivienda (duración, subidas, fianza, salida) y compras (devoluciones y garantía), con un buscador por necesidad.
 
-## Qué hace
-- 17 respuestas con el artículo exacto: permisos, nacimiento y lactancia, jornada, vacaciones y horas extra, despido, alquiler de vivienda (duración, subidas, fianza, salida) y compras (devoluciones y garantía)
-- Buscador por necesidad
+## Cómo funciona
+1. Cada derecho es una ficha con el tema, la pregunta, la respuesta, la norma y el artículo, el enlace al BOE y las palabras con las que se busca.
+2. Las fichas se agrupan por temas y el buscador las encuentra por palabras clave, tolerando erratas.
 
-## De dónde salen los datos
-Textos consolidados del BOE, leídos el 30/11/2026: Estatuto de los Trabajadores (arts. 34, 35, 37.3, 37.4, 38, 48.4, 53 y 56), Ley de Arrendamientos Urbanos (arts. 9, 10, 11, 18 y 36) y Ley General para la Defensa de los Consumidores y Usuarios (arts. 92, 102, 107 y 120).
+## Dónde está el código
+| Qué | Dónde |
+|-----|-------|
+| Pantalla | `src/app/pages/home.ts` |
+| Fichas de derechos | `src/app/pages/derechos.ts` (con tests en `derechos.spec.ts`) |
+| Buscador | `libs/search` (`searchItems`) |
+
+Para añadir un derecho: léelo en el texto consolidado del BOE, anótalo en `docs/PARAMETROS-VERIFICADOS.md` y añade su ficha a `derechos.ts`.
+
+## Datos y fuentes
+Textos consolidados del BOE: Estatuto de los Trabajadores, Ley de Arrendamientos Urbanos y Ley General para la Defensa de los
+Consumidores y Usuarios, con su fecha de lectura.
 
 ## Límites
-- Información general, no asesoramiento jurídico
-
-## Privacidad
-Todo se calcula en el navegador. No hay cuentas, cookies de seguimiento ni analítica. Lo que se guarda, se guarda solo en este navegador.
+- Información general, no asesoramiento jurídico.
 
 ## Desarrollo
-- Servidor local: `npx nx serve conoce-tus-derechos`
-- Tests: `npx nx test conoce-tus-derechos`
-- Build: `npx nx build conoce-tus-derechos` (el sitio completo: `npm run build:pages`)
+`npx nx serve conoce-tus-derechos` · `npx nx test conoce-tus-derechos` · sitio completo: `npm run build:pages`. Hoja de ruta: [`ROADMAP.md`](ROADMAP.md).
