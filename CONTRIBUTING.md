@@ -100,18 +100,20 @@ Commits pequeños: el repositorio debe compilar después de cada uno.
 ### Añadir una herramienta nueva
 Antes de empezar, comprueba que responde a **una pregunta que ninguna otra herramienta responde ya**; si es parte de otra, va como
 pestaña o calculadora de esa (receta anterior).
-1. Copia una app sencilla (por ejemplo, `apps/mi-luz`) a `apps/<id>` y cambia el nombre en `project.json`, `index.html`, rutas y
-   estilos. El sitio la detecta sola: `build-pages.mjs` publica toda carpeta de `apps/` con `src/index.html`.
-2. Añádela al catálogo (`libs/search/src/lib/catalog.ts`): nombre, necesidad, frase del problema y palabras de búsqueda. El portal y
-   el servidor MCP la muestran a partir de ahí.
-3. Dibuja su icono en `libs/ui/src/lib/iconos.ts` (trazos de 24 × 24, sin relleno) y escribe su pregunta y lo que incluye en
-   `scripts/og/textos.json`.
-4. Genera su imagen al compartir y súbela con el resto del cambio: `node scripts/og/generar-og.mjs`
-   (`docs/DEPLOYMENT.md`, «Vista previa al compartir»).
-5. Si lee ficheros de `data/`, añádelos a `DATOS_APP` en `scripts/build-pages.mjs` para que funcione sin conexión.
-6. Escribe su `README.md` con la estructura común (copia el de otra app: qué hace, cómo funciona, dónde está el código, datos y
-   fuentes, límites) y su `ROADMAP.md`, y añádela a la tabla del `README.md` raíz.
-7. `npm run build:pages && npm run serve:pages` y revísala en móvil y escritorio, en tema claro y oscuro.
+1. Crea el esqueleto con un comando:
+   ```bash
+   npm run nueva-herramienta -- mi-pension --nombre "Mi Pensión" --necesidad dinero --pregunta "¿Cuánto cobraré de pensión?"
+   ```
+   (`--necesidad`: `dinero`, `casa`, `vida` o `pais`; opcionales `--frase "…"` y `--palabras "a, b"`.) Crea `apps/<id>` con la cabecera
+   común, una pantalla con el marco `ca-tool` y su test, README y ROADMAP; y la registra en el catálogo (estado «en construcción»),
+   con un icono provisional, sus textos para compartir y una imagen provisional. Compila y se publica desde el primer momento.
+2. El cálculo, en `libs/` con sus tests; los datos y cifras legales, en `data/` con su fuente (`data/README.md`). La pantalla solo
+   recoge los datos y presenta la respuesta. Si lee series de `data/`, añádelas a `DATOS_APP` en `scripts/build-pages.mjs`.
+3. Dibuja su icono en `libs/ui/src/lib/iconos.ts` (trazos de 24 × 24, sin relleno), completa lo que incluye en `scripts/og/textos.json`
+   y genera su imagen al compartir: `node scripts/og/generar-og.mjs` (`docs/DEPLOYMENT.md`, «Vista previa al compartir»).
+4. Completa su `README.md` y su `ROADMAP.md`, y añádela a la tabla del `README.md` raíz.
+5. `npm run build:pages && npm run serve:pages` y revísala en móvil y escritorio, en tema claro y oscuro. Cuando esté lista, cambia su
+   estado a `disponible` en `libs/search/src/lib/catalog.ts`.
 
 ### Añadir una herramienta al servidor MCP
 Escribe la función en `apps/mcp/src/herramientas.ts` con su prueba en `herramientas.spec.ts` y regístrala en `main.ts` con su esquema

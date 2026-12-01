@@ -81,6 +81,7 @@ npx nx serve mi-nomina                       # una app en local (cualquier carpe
 npx nx run-many -t lint typecheck test build # comprobación completa
 npm run format:check                         # formato
 npm run build:pages && npm run serve:pages   # sitio completo en http://localhost:4300
+npm run nueva-herramienta -- mi-id --nombre "Mi Herramienta" --necesidad dinero --pregunta "¿…?"   # esqueleto de una herramienta nueva
 ```
 
 ## Cómo aportar
