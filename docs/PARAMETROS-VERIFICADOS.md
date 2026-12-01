@@ -95,6 +95,50 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   electricidad de junio y de julio supera en más de un 15 % el del año anterior; según el preámbulo del RDL 25/2026 (BOE-A-2026-20265), en septiembre no
   se aplicó. RDL 25/2026, arts. 20 y 21: lo mismo para noviembre y diciembre, con el IPC de septiembre y de octubre. **Sin verificar**: si se aplicó en
   agosto, noviembre o diciembre (depende de datos del INE no leídos).
+- **Hipotecas a tipo variable** — Ley 5/2019 de crédito inmobiliario (https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814, texto consolidado
+  actualizado el 25/11/2026, leído el 01/12/2026). Art. 21.1: el tipo no se modifica en perjuicio del prestatario salvo acuerdo; la variación se
+  ajusta, al alza o a la baja, a un índice de referencia objetivo. Art. 21.3: **no se puede fijar un límite a la baja** del tipo. Art. 21.4: el
+  interés remuneratorio **no puede ser negativo**.
+- **Euríbor a 12 meses** — Eurostat irt_st_m (zona del euro, 12 meses); según sus metadatos (irt_st_esms), son las medias mensuales del Euríbor.
+  Último dato leído el 01/12/2026: octubre de 2026, 3,239 %. Se actualiza cada semana (`scripts/data/actualizar-euribor.py`).
+- **Retribución flexible** — leído el 01/12/2026 en los textos consolidados actualizados el 25/11/2026. Ley 35/2006 del IRPF
+  (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764), art. 42.2.a: la formación exigida por el puesto no es renta en especie;
+  art. 42.3: exentos a) comedor y fórmulas indirectas (con el límite del reglamento), b) primer ciclo de educación infantil en centro
+  autorizado (sin límite en euros en la ley), c) seguro de enfermedad hasta **500 €/año por persona** (trabajador, cónyuge, descendientes) o
+  **1.500 €** con discapacidad, e) transporte público colectivo hasta **1.500 €/año**. Reglamento del IRPF (https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820):
+  art. 45.2, fórmulas indirectas de comida hasta **11 € por día hábil** (no acumulables, solo en hostelería, no los días con dietas); art. 46 bis,
+  tarjeta de transporte hasta **136,36 €/mes** con el límite de 1.500 €/año. LGSS art. 147: la base de cotización incluye la remuneración en
+  especie; solo se excluyen los conceptos del 147.2 (entre ellos, 147.2.d, los estudios exigidos por el puesto). ET art. 26.1: el salario en
+  especie no puede superar el **30 %** de las percepciones salariales ni rebajar en dinero el SMI.
+- **Pasaporte** (https://www.dnielectronico.es/PortalDNIe/PRF1_Cons02.action?pag=REF_1084, REF_1085, REF_1086 y REF_1089, versión del portal
+  05/05/2026, leído el 01/12/2026; RD 896/2003): en persona, DNI en vigor (físico o digital), foto 32×26 mm fondo blanco (no si se renovó el DNI
+  ese día), pasaporte en vigor que se inutiliza; menores sin DNI, certificación literal de nacimiento de ≤6 meses; consentimiento de todos los
+  titulares de la patria potestad o tutela; validez 2 años (<5), 5 (<30), 10 (≥30); renovación en los últimos 12 meses; tasa **30 €**,
+  gratis para familia numerosa; expedición en una única comparecencia.
+- **Certificado FNMT desde el móvil** (https://www.sede.fnmt.gob.es/certificados/persona-fisica/certificado-con-dispositivo-movil, leído el
+  01/12/2026): 4 pasos (app, solicitud, acreditación, descarga); acreditación por videoidentificación (unas 48 h hábiles; **2,99 € + impuestos**,
+  el certificado es gratis), en oficina (algunas con cita) o con DNIe y PIN; un único certificado de persona física por ciudadano (el nuevo revoca
+  el anterior); se puede instalar en otros dispositivos con la copia de seguridad.
+- **Mi Carpeta Ciudadana** (https://masinformacioncarpeta.carpetaciudadana.gob.es/infocc/, «¿Qué es?», «Mis datos» y «¿Qué necesito para
+  empezar?», leído el 01/12/2026): web y app; acceso con Cl@ve (DNIe, certificado reconocido, Cl@ve PIN o permanente); en «Mis datos», entre otros,
+  vida laboral, demanda y prestaciones de desempleo y sus certificados, prestaciones del INSS, antecedentes penales, familia numerosa, certificado
+  literal de nacimiento, DGT, Catastro, padrón, titulaciones y obligaciones tributarias; ayuda en el 060.
+- **Kit de emergencia estatal** — Protección Civil (Ministerio del Interior), Plan Familiar de Emergencias
+  (https://ficheros.proteccioncivil.es/unidadesFormativas/Plan_Familiar_Emergencias_Creacion_propia_UnidadPsicologiaDGPCYE.pdf, leído el 01/12/2026):
+  kit básico de emergencias de **72 horas** con cargador portátil, linterna, radio, pilas, agua embotellada, alimentos no perecederos y
+  medicamentos habituales; plan familiar con contactos, datos médicos, mascotas, vías de evacuación y punto de encuentro. Sin cantidades.
+- **Ayuda a la natalidad de la Comunidad de Madrid** (https://www.comunidad.madrid/asuntos-sociales/ayudas-economicas-natalidad, actualizada el
+  29/07/2026, leída el 01/12/2026): **500 €/mes** por hijo (más 500 € por cada hijo adicional en partos o embarazos múltiples) desde la
+  solicitud (embarazo desde la semana 21, nacimiento o adopción de menores de 18) hasta que el bebé cumple **24 meses** (adopción: 24 meses
+  desde la inscripción). Requisitos al solicitar: nacionalidad española o residencia legal; **30 años o menos**; empadronada en la Comunidad
+  de Madrid y residencia en ella al menos **5 de los últimos 10 años**, mantenida durante la ayuda; ingresos inferiores a **30.000 €**
+  (declaración individual) o **36.200 €** (conjunta); no estar en las prohibiciones del art. 13 de la Ley 38/2003. Documentos: certificado
+  (no volante) de empadronamiento, DNI/NIE, IRPF (o autorizar su consulta), informe médico de gestación, certificado de nacimiento en 3 meses.
+- **Deducción por maternidad** — Ley 35/2006 del IRPF, art. 81 (texto consolidado del 25/11/2026, leído el 01/12/2026): hasta **1.200 €/año**
+  por hijo menor de 3 años con derecho al mínimo por descendientes, para madres que al nacer el hijo cobren prestación o subsidio por
+  desempleo o que estén de alta en la Seguridad Social o mutualidad con al menos **30 días** cotizados (si el alta es posterior al nacimiento,
+  +**150 €** en el mes en que se completan); +hasta **1.000 €** por gastos de guardería o centro de educación infantil autorizados; proporcional
+  a los meses, sin contar aquellos en que se cobre el Complemento de Ayuda para la Infancia por ese hijo; abono anticipado a la AEAT (81.4).
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
@@ -103,6 +147,5 @@ ET 37.9, 48 bis; LAU 10.3, 20; bono social (MITECO).
 
 ## Sin verificar: no usar
 Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación del IRPF;
-deducción por maternidad; tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; documentos y pasos de certificado digital,
-Cl@ve, vida laboral y antecedentes penales; frecuencia de revisión del kit; URL de ITSS. Protección Civil estatal no ofrecía lista de kit en las páginas probadas.
+tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; antecedentes penales (salvo su consulta en Carpeta Ciudadana); frecuencia de revisión del kit; URL de ITSS. Cantidades de comida por persona: ninguna fuente oficial consultada las da (Protección Civil estatal y Generalitat solo indican el tipo de alimentos).
 La UE solo fija el objetivo de 72 h de autosuficiencia (https://commission.europa.eu/topics/preparedness_en).

@@ -13,5 +13,6 @@ export class App {
     { path: '/', label: 'Mi factura', exact: true },
     { path: '/comparar', label: 'Comparar tarifas' },
     { path: '/placas', label: 'Placas solares' },
+    { path: '/bateria', label: 'Batería' },
   ];
 }

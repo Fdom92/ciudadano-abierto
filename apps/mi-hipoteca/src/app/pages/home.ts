@@ -1,11 +1,22 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { amortizar, efectoAportaciones, resumenAnual } from '@ca/calculators';
+import { ChangeDetectionStrategy, Component, computed, linkedSignal, resource, signal } from '@angular/core';
+import {
+  amortizar,
+  amortizarHipoteca,
+  efectoAportaciones,
+  escenariosEuribor,
+  HIPOTECA_TIPO_VARIABLE,
+  referenciaFuente,
+  resumenAnual,
+  tiposHipoteca,
+} from '@ca/calculators';
+import { dataBaseUrl, fetchDataset, Historico } from '@ca/data-access';
 import { CaEspera, CaLineChart, CaNumber, CaResultHero, CaSelect, CaSiguiente, CaSources, CaTool, Option, Paso } from '@ca/ui';
-import { formatEur } from '@ca/utilities';
+import { formatEur, formatNumber } from '@ca/utilities';
+import { aCondiciones, CaCondiciones, CaEuribor, faltaDiferencial, TIPO_INICIAL, TipoHipoteca } from './condiciones';
 
 @Component({
   selector: 'ca-home',
-  imports: [CaTool, CaEspera, CaSiguiente, CaResultHero, CaSources, CaNumber, CaSelect, CaLineChart],
+  imports: [CaTool, CaEspera, CaSiguiente, CaResultHero, CaSources, CaNumber, CaSelect, CaLineChart, CaCondiciones, CaEuribor],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-tool
@@ -13,11 +24,14 @@ import { formatEur } from '@ca/utilities';
       intro="Para una hipoteca nueva o la que ya tienes: escribe lo que te queda por pagar, el interés y los años."
       afinar="Simular: ¿y si adelanto dinero?"
       detalle="Cuadro de amortización y cómo se calcula"
-      [nota]="listo() ? 'Con tipo fijo. Sin comisiones, seguros ni gastos de compraventa.' : ''"
+      [nota]="listo() ? nota() : ''"
     >
       <ng-container caCampos>
         <ca-number label="Lo que te prestan o te queda por pagar" unit="€" [min]="0" [vacio]="true" placeholder="Por ejemplo, 150000" [(value)]="capital" />
-        <ca-number label="Tipo de interés anual" unit="%" [min]="0" [max]="30" [(value)]="tipo" />
+        <ca-condiciones [(valor)]="tipo" />
+        @if (tipo().modalidad !== 'fija') {
+          <ca-euribor [(valor)]="euribor" [ultimo]="ultimoEuribor()" />
+        }
         <ca-number label="Años que quedan" [min]="1" [max]="50" [(value)]="anios" />
       </ng-container>
       <ng-container caAfinar>
@@ -29,11 +43,19 @@ import { formatEur } from '@ca/utilities';
       </ng-container>
       <ng-container caResultado>
         @if (!listo()) {
-          <ca-espera><p>Escribe el importe del préstamo y aquí verás tu cuota mensual y cuánto pagarás en intereses.</p></ca-espera>
+          <ca-espera>
+            <p>
+              {{
+                capital() > 0
+                  ? 'Escribe el diferencial que te ofrece el banco y aquí verás tu cuota antes y después de la revisión.'
+                  : 'Escribe el importe del préstamo y aquí verás tu cuota mensual y cuánto pagarás en intereses.'
+              }}
+            </p>
+          </ca-espera>
         } @else {
           <ca-result-hero
             [value]="eur(sinAnticipo().cuota)"
-            label="de cuota al mes"
+            [label]="etiquetaCuota()"
             [note]="
               'En ' +
               sinAnticipo().meses +
@@ -45,6 +67,23 @@ import { formatEur } from '@ca/utilities';
             "
             kind="calculo"
           />
+          @if (revision(); as rv) {
+            <p style="margin:0">
+              Desde el mes {{ rv.mes }}, con Euríbor {{ pct(euribor()) }} + {{ pct(tipo().diferencial) }} = {{ pct(rv.tipoAnual) }}:
+              <strong>{{ eur(rv.cuota) }} al mes</strong>.
+            </p>
+            @if (escenarios(); as es) {
+              <div class="ca-opciones">
+                @for (s of es; track s.variacion) {
+                  <article class="ca-card">
+                    <h3>Si el Euríbor {{ s.variacion > 0 ? 'sube' : 'baja' }} 1 punto</h3>
+                    <p class="ca-opcion-cifra">{{ eur(s.cuotaTrasRevision ?? 0) }} al mes</p>
+                    <p class="ca-muted">Tipo del {{ pct(s.tipoVariable ?? 0) }}; {{ eur(s.totalIntereses) }} de intereses en total.</p>
+                  </article>
+                }
+              </div>
+            }
+          }
           @if (ef(); as e) {
             <div class="ca-opciones">
               <article class="ca-card">
@@ -125,6 +164,11 @@ import { formatEur } from '@ca/utilities';
           Préstamo de cuota constante (sistema francés): cuota = C × i ÷ (1 − (1 + i)<sup>−n</sup>), con C el capital, i el interés anual ÷ 12 y n el número de
           cuotas. Al adelantar dinero, o se recalcula la cuota con los meses que quedan o se mantiene la cuota y se acaba antes.
         </p>
+        <p class="ca-muted">
+          En una hipoteca variable o mixta, al acabar el periodo a tipo fijo el interés pasa a ser el Euríbor más el diferencial, y la cuota se recalcula con lo
+          que queda por pagar. Aquí el Euríbor se mantiene igual hasta el final: es un escenario, no una previsión; en la realidad cambia en cada revisión que
+          fije tu contrato. Por ley, el interés no puede ser negativo y no se puede poner un límite a la baja (cláusula suelo).
+        </p>
         <ca-sources [sources]="fuentes" />
       </div>
       <ca-siguiente caSiguiente [pasos]="siguiente" />
@@ -132,14 +176,40 @@ import { formatEur } from '@ca/utilities';
   `,
 })
 export class HomePage {
-  protected readonly fuentes = [{ label: 'Cálculo propio con fórmulas financieras estándar (código abierto en libs/calculators)' }];
+  protected readonly fuentes = [
+    { label: 'Cálculo propio con fórmulas financieras estándar (código abierto en libs/calculators)' },
+    referenciaFuente(HIPOTECA_TIPO_VARIABLE.fuente),
+    { label: 'Eurostat · irt_st_m (Euríbor a 12 meses)', url: 'https://ec.europa.eu/eurostat/databrowser/view/irt_st_m/default/table' },
+  ];
   protected readonly capital = signal(0);
-  protected readonly listo = computed(() => this.capital() > 0);
+  protected readonly tipo = signal<TipoHipoteca>(TIPO_INICIAL);
+  /** Euríbor a 12 meses de la capa de datos (data/tipos-interes.json): el último mes publicado. */
+  private readonly datos = resource({ loader: () => fetchDataset<Historico>('tipos-interes', dataBaseUrl()) });
+  protected readonly ultimoEuribor = computed(() => {
+    const s = this.datos.value()?.series[0];
+    const mes = s?.labels.at(-1);
+    const valor = s?.values.at(-1);
+    return mes && typeof valor === 'number' ? { mes, valor } : null;
+  });
+  /** El Euríbor que se supone: parte del último dato oficial y se puede cambiar. */
+  protected readonly euribor = linkedSignal(() => this.ultimoEuribor()?.valor ?? 0);
+  protected readonly listo = computed(() => this.capital() > 0 && !faltaDiferencial(this.tipo()));
+  /** En variable o mixta, la cuota del principio solo dura el periodo a tipo fijo. */
+  protected readonly etiquetaCuota = computed(() => {
+    const rv = this.revision();
+    if (!rv) return 'de cuota al mes';
+    const meses = rv.mes - 1;
+    return meses % 12 === 0 ? `de cuota al mes los primeros ${meses / 12 === 1 ? 'año' : meses / 12 + ' años'}` : `de cuota al mes los primeros ${meses} meses`;
+  });
+  protected readonly nota = computed(() =>
+    this.tipo().modalidad === 'fija'
+      ? 'Con tipo fijo. Sin comisiones, seguros ni gastos de compraventa.'
+      : 'Supone el mismo Euríbor hasta el final. Sin comisiones, seguros ni gastos de compraventa.',
+  );
   protected readonly siguiente: Paso[] = [
     { texto: 'Comparar dos hipotecas', href: '#/comparar' },
     { texto: '¿Cuánto cobro al mes?', href: '../mi-nomina/' },
   ];
-  protected readonly tipo = signal(3);
   protected readonly anios = signal(30);
   protected readonly extra = signal(0);
   protected readonly frecuencia = signal<'una' | 'mes' | 'anio'>('anio');
@@ -149,8 +219,13 @@ export class HomePage {
     { value: 'mes', label: 'Cada mes' },
     { value: 'una', label: 'Una sola vez' },
   ];
-  private readonly entrada = computed(() => ({ capital: this.capital(), tipoAnual: this.tipo(), plazoMeses: Math.round(this.anios() * 12) }));
-  protected readonly sinAnticipo = computed(() => amortizar(this.entrada()));
+  private readonly condiciones = computed(() => aCondiciones(this.tipo(), this.euribor(), Math.round(this.anios() * 12)));
+  private readonly entrada = computed(() => ({ capital: this.capital(), plazoMeses: this.condiciones().plazoMeses, ...tiposHipoteca(this.condiciones()) }));
+  protected readonly sinAnticipo = computed(() => amortizarHipoteca(this.capital(), this.condiciones()));
+  /** Cambio a Euríbor + diferencial (variable o mixta). */
+  protected readonly revision = computed(() => this.sinAnticipo().revisiones[0] ?? null);
+  /** Euríbor un punto más bajo y un punto más alto. */
+  protected readonly escenarios = computed(() => (this.revision() ? escenariosEuribor(this.capital(), this.condiciones(), [-1, 1]) : null));
   /** Efecto de adelantar dinero, en las dos modalidades. */
   protected readonly ef = computed(() => {
     const e = this.entrada();
@@ -186,6 +261,7 @@ export class HomePage {
     return s;
   });
   protected eur = (v: number) => formatEur(v);
+  protected pct = (v: number) => formatNumber(v, 2) + ' %';
   protected tiempo(meses: number): string {
     const a = Math.floor(meses / 12);
     const m = meses % 12;

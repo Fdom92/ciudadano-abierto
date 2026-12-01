@@ -15,6 +15,11 @@ const base: Situacion = {
   diasCotizadosVida: 0,
   sinEmpleo: false,
   diasCotizadosParo6: 0,
+  comunidad: '',
+  madre: false,
+  bebe: false,
+  residenciaMadrid5de10: false,
+  altaOParo: false,
 };
 const de = (s: Partial<Situacion>, id: string) => evaluar({ ...base, ...s }).find((r) => r.id === id) as Resultado;
 
@@ -71,5 +76,49 @@ describe('evaluar', () => {
   });
   it('ordena primero las que podrían corresponder', () => {
     expect(evaluar({ ...base, sinEmpleo: true, diasCotizadosParo6: 400, ingresosMes: 2000 })[0].id).toBe('paro');
+  });
+});
+
+describe('ayudas por comunidad: natalidad de la Comunidad de Madrid', () => {
+  const madrid: Partial<Situacion> = { comunidad: 'madrid', edad: 28, madre: true, bebe: true, residenciaMadrid5de10: true, ingresosMes: 2000 };
+  it('solo aparece si vives en la Comunidad de Madrid', () => {
+    expect(evaluar({ ...base, ...madrid }).some((r) => r.id === 'natalidad-madrid')).toBe(true);
+    expect(evaluar({ ...base, ...madrid, comunidad: 'andalucia' }).some((r) => r.id === 'natalidad-madrid')).toBe(false);
+    expect(evaluar({ ...base, ...madrid, comunidad: '' }).some((r) => r.id === 'natalidad-madrid')).toBe(false);
+  });
+  it('500 € al mes si cumples edad, residencia y renta', () => {
+    const r = de(madrid, 'natalidad-madrid');
+    expect(r.estado).toBe('podria');
+    expect(r.ambito).toBe('Comunidad de Madrid');
+    expect(r.cuantia).toMatch(/500\s€/);
+  });
+  it('no corresponde con más de 30 años, sin 5 de los últimos 10 años en Madrid o sin bebé', () => {
+    expect(de({ ...madrid, edad: 31 }, 'natalidad-madrid').estado).toBe('no');
+    expect(de({ ...madrid, residenciaMadrid5de10: false }, 'natalidad-madrid').estado).toBe('no');
+    expect(de({ ...madrid, bebe: false }, 'natalidad-madrid').estado).toBe('no');
+  });
+  it('renta: sola, por debajo de 30.000 €; con pareja, revisar entre 30.000 y 36.200 € según la declaración', () => {
+    expect(de({ ...madrid, ingresosMes: 2600 }, 'natalidad-madrid').estado).toBe('no'); // 31.200 € con un adulto
+    expect(de({ ...madrid, adultos: 2, ingresosMes: 2600 }, 'natalidad-madrid').estado).toBe('revisar');
+    expect(de({ ...madrid, adultos: 2, ingresosMes: 2400 }, 'natalidad-madrid').estado).toBe('podria');
+  });
+});
+
+describe('deducción por maternidad (IRPF, estatal)', () => {
+  const madre: Partial<Situacion> = { madre: true, menores0a2: 1, altaOParo: true };
+  it('100 € al mes por hijo menor de 3 años si trabajas de alta o cobrabas el paro', () => {
+    const r = de(madre, 'maternidad');
+    expect(r.estado).toBe('podria');
+    expect(r.ambito).toBe('Estatal');
+    expect(r.cuantia).toMatch(/100\s€/);
+    expect(de({ ...madre, menores0a2: 2 }, 'maternidad').cuantia).toMatch(/200\s€/);
+  });
+  it('no corresponde sin hijos menores de 3, sin ser la madre o sin alta ni paro', () => {
+    expect(de({ ...madre, menores0a2: 0 }, 'maternidad').estado).toBe('no');
+    expect(de({ ...madre, madre: false }, 'maternidad').estado).toBe('no');
+    expect(de({ ...madre, altaOParo: false }, 'maternidad').estado).toBe('no');
+  });
+  it('avisa de que no cuenta los meses con complemento de infancia', () => {
+    expect(de({ ...madre, ingresosMes: 0 }, 'maternidad').motivos.join(' ')).toContain('Complemento de Ayuda para la Infancia');
   });
 });

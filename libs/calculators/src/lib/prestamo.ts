@@ -1,11 +1,20 @@
 import { round2 } from '@ca/utilities';
+import { HIPOTECA_TIPO_VARIABLE } from './parametros';
 
 /** Préstamo con cuota constante (sistema francés), como la mayoría de hipotecas y préstamos personales. */
 export interface EntradaPrestamo {
   capital: number;
-  /** Tipo de interés nominal anual, en %. */
+  /** Tipo de interés nominal anual, en %, desde el primer mes. */
   tipoAnual: number;
   plazoMeses: number;
+  /** Cambios de tipo (hipotecas variables y mixtas): desde ese mes se aplica el nuevo tipo y se recalcula la cuota. */
+  tramos?: TramoTipo[];
+}
+
+export interface TramoTipo {
+  desdeMes: number;
+  /** Tipo nominal anual, en %. */
+  tipoAnual: number;
 }
 
 export interface FilaAmortizacion {
@@ -24,6 +33,8 @@ export interface ResultadoPrestamo {
   totalIntereses: number;
   meses: number;
   tabla: FilaAmortizacion[];
+  /** Cada cambio de tipo: mes, tipo nuevo y cuota resultante. */
+  revisiones: { mes: number; tipoAnual: number; cuota: number }[];
 }
 
 /** Cuota mensual constante. Con interés 0, capital / plazo. */
@@ -41,18 +52,44 @@ export interface AmortizacionAnticipada {
   modo: 'plazo' | 'cuota';
 }
 
-/** Cuadro de amortización completo, con amortizaciones anticipadas opcionales. */
+/**
+ * Meses que faltan para devolver `pendiente` pagando `cuota` a un tipo dado. Sirve para conservar el plazo acortado por un adelanto
+ * cuando después cambia el tipo.
+ */
+function mesesParaDevolver(pendiente: number, tipoAnual: number, cuota: number): number {
+  const i = tipoAnual / 100 / 12;
+  if (cuota <= 0) return Infinity;
+  if (i === 0) return Math.ceil(pendiente / cuota - 1e-9);
+  const x = 1 - (pendiente * i) / cuota;
+  return x <= 0 ? Infinity : Math.ceil(-Math.log(x) / Math.log(1 + i) - 1e-9);
+}
+
+/**
+ * Cuadro de amortización completo, con amortizaciones anticipadas y cambios de tipo opcionales.
+ * En cada cambio de tipo la cuota se recalcula con el capital pendiente y los meses que quedan (como en la revisión de una hipoteca
+ * variable); si un adelanto ya había acortado el plazo, se conserva ese plazo más corto.
+ */
 export function amortizar(e: EntradaPrestamo, anticipadas: AmortizacionAnticipada[] = []): ResultadoPrestamo {
-  const tipo = Math.max(0, e.tipoAnual);
-  const i = tipo / 100 / 12;
+  let tipo = Math.max(0, e.tipoAnual);
+  let i = tipo / 100 / 12;
   const plazo = Math.max(0, Math.round(e.plazoMeses));
+  const cambios = new Map((e.tramos ?? []).filter((t) => t.desdeMes > 1 && t.desdeMes <= plazo).map((t) => [Math.round(t.desdeMes), Math.max(0, t.tipoAnual)]));
   let pendiente = Math.max(0, e.capital);
   let cuota = cuotaMensual(pendiente, tipo, plazo);
   const cuotaInicial = cuota;
   const tabla: FilaAmortizacion[] = [];
+  const revisiones: ResultadoPrestamo['revisiones'] = [];
   let sumaIntereses = 0;
   let sumaPagado = 0;
   for (let mes = 1; mes <= plazo && pendiente > 0.005; mes++) {
+    const nuevo = cambios.get(mes);
+    if (nuevo !== undefined) {
+      const quedan = Math.min(plazo - mes + 1, mesesParaDevolver(pendiente, tipo, cuota));
+      tipo = nuevo;
+      i = tipo / 100 / 12;
+      cuota = cuotaMensual(pendiente, tipo, quedan);
+      revisiones.push({ mes, tipoAnual: tipo, cuota: round2(cuota) });
+    }
     const intereses = pendiente * i;
     let amortizacion = Math.min(cuota - intereses, pendiente);
     pendiente -= amortizacion;
@@ -78,7 +115,37 @@ export function amortizar(e: EntradaPrestamo, anticipadas: AmortizacionAnticipad
       pendiente: round2(Math.max(0, pendiente)),
     });
   }
-  return { cuota: round2(cuotaInicial), totalPagado: round2(sumaPagado), totalIntereses: round2(sumaIntereses), meses: tabla.length, tabla };
+  return { cuota: round2(cuotaInicial), totalPagado: round2(sumaPagado), totalIntereses: round2(sumaIntereses), meses: tabla.length, tabla, revisiones };
+}
+
+export type ModalidadHipoteca = 'fija' | 'variable' | 'mixta';
+
+export interface CondicionesHipoteca {
+  modalidad: ModalidadHipoteca;
+  /** Fija: el tipo de todo el préstamo. Variable: el tipo inicial. Mixta: el tipo de los años fijos. En %. */
+  tipoFijo: number;
+  /** Variable o mixta: meses al tipo fijo o inicial antes de pasar a Euríbor + diferencial. */
+  mesesFijos?: number;
+  /** Euríbor que se supone para el tramo variable, en % (se mantiene constante: es un escenario, no una previsión). */
+  euribor?: number;
+  /** Diferencial que se suma al Euríbor, en puntos. */
+  diferencial?: number;
+  plazoMeses: number;
+}
+
+/**
+ * Tipos de una hipoteca según su modalidad: el tipo de partida y, si es variable o mixta, el cambio a Euríbor + diferencial.
+ * El tipo resultante nunca es negativo (Ley 5/2019, art. 21.4), y no se aplica ningún suelo por encima de cero (art. 21.3).
+ */
+export function tiposHipoteca(c: CondicionesHipoteca): { tipoAnual: number; tramos: TramoTipo[] } {
+  const tipoAnual = Math.max(0, c.tipoFijo);
+  if (c.modalidad === 'fija') return { tipoAnual, tramos: [] };
+  const desdeMes = Math.max(1, Math.round(c.mesesFijos ?? 0)) + 1;
+  if (desdeMes > c.plazoMeses) return { tipoAnual, tramos: [] };
+  // Redondeo a seis decimales para evitar restos de coma flotante (3,2 + 0,6 = 3,8, no 3,8000000000000003).
+  const suma = Math.round(((c.euribor ?? 0) + (c.diferencial ?? 0)) * 1e6) / 1e6;
+  const variable = Math.max(HIPOTECA_TIPO_VARIABLE.interesMinimo, suma);
+  return { tipoAnual, tramos: [{ desdeMes, tipoAnual: variable }] };
 }
 
 /** Totales por año natural del préstamo (año 1 = meses 1 a 12). */
@@ -134,4 +201,29 @@ export function efectoAportaciones(e: EntradaPrestamo, importe: number, cadaMese
     plazo: { ...p, mesesAhorrados: sin.meses - p.meses, interesesAhorrados: round2(sin.totalIntereses - p.totalIntereses) },
     cuota: { ...c, cuotaTras12: fila13 ? fila13.cuota : c.cuota, interesesAhorrados: round2(sin.totalIntereses - c.totalIntereses) },
   };
+}
+
+/** Cuadro de una hipoteca a partir de sus condiciones (fija, variable o mixta), con adelantos opcionales. */
+export function amortizarHipoteca(capital: number, c: CondicionesHipoteca, anticipadas: AmortizacionAnticipada[] = []): ResultadoPrestamo {
+  return amortizar({ capital, plazoMeses: c.plazoMeses, ...tiposHipoteca(c) }, anticipadas);
+}
+
+export interface EscenarioEuribor {
+  /** Puntos que se suman al Euríbor supuesto (−1, 0, +1…). */
+  variacion: number;
+  /** Tipo del tramo variable en ese escenario; `null` si la hipoteca es fija. */
+  tipoVariable: number | null;
+  /** Cuota tras la primera revisión; `null` si no hay revisión. */
+  cuotaTrasRevision: number | null;
+  totalIntereses: number;
+}
+
+/** Qué pasa con la cuota y los intereses si el Euríbor está unos puntos por encima o por debajo del supuesto. */
+export function escenariosEuribor(capital: number, c: CondicionesHipoteca, variaciones: number[]): EscenarioEuribor[] {
+  return variaciones.map((variacion) => {
+    const cv = { ...c, euribor: (c.euribor ?? 0) + variacion };
+    const r = amortizarHipoteca(capital, cv);
+    const tramo = tiposHipoteca(cv).tramos[0];
+    return { variacion, tipoVariable: tramo?.tipoAnual ?? null, cuotaTrasRevision: r.revisiones[0]?.cuota ?? null, totalIntereses: r.totalIntereses };
+  });
 }

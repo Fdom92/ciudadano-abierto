@@ -1,4 +1,10 @@
-import { INGRESO_MINIMO_VITAL as IMV, NACIMIENTO_CUIDADO_MENOR as NACIMIENTO, PRESTACION_DESEMPLEO as PARO } from '@ca/calculators';
+import {
+  DEDUCCION_MATERNIDAD as MATERNIDAD,
+  INGRESO_MINIMO_VITAL as IMV,
+  NACIMIENTO_CUIDADO_MENOR as NACIMIENTO,
+  NATALIDAD_COMUNIDAD_MADRID as NATALIDAD_MADRID,
+  PRESTACION_DESEMPLEO as PARO,
+} from '@ca/calculators';
 import { formatEur } from '@ca/utilities';
 
 /**
@@ -10,8 +16,40 @@ import { formatEur } from '@ca/utilities';
 const CAPI = IMV.complementoInfancia;
 
 const enlace = (f: { titulo: string; url?: string }) => ({ label: f.titulo, url: f.url ?? '' });
-export { IMV, NACIMIENTO, PARO, CAPI };
-export const FUENTES = { imv: enlace(IMV.fuente), nacimiento: enlace(NACIMIENTO.fuente), paro: enlace(PARO.fuente) };
+export { IMV, NACIMIENTO, PARO, CAPI, MATERNIDAD, NATALIDAD_MADRID };
+export const FUENTES = {
+  imv: enlace(IMV.fuente),
+  nacimiento: enlace(NACIMIENTO.fuente),
+  paro: enlace(PARO.fuente),
+  maternidad: enlace(MATERNIDAD.fuente),
+  natalidadMadrid: enlace(NATALIDAD_MADRID.fuente),
+};
+
+/** Comunidades y ciudades autónomas. Las ayudas autonómicas se muestran solo a quien vive en la suya. */
+export const COMUNIDADES = [
+  { value: '', label: 'Prefiero no decirlo' },
+  { value: 'andalucia', label: 'Andalucía' },
+  { value: 'aragon', label: 'Aragón' },
+  { value: 'asturias', label: 'Asturias' },
+  { value: 'baleares', label: 'Illes Balears' },
+  { value: 'canarias', label: 'Canarias' },
+  { value: 'cantabria', label: 'Cantabria' },
+  { value: 'castilla-leon', label: 'Castilla y León' },
+  { value: 'castilla-la-mancha', label: 'Castilla-La Mancha' },
+  { value: 'cataluna', label: 'Cataluña' },
+  { value: 'valenciana', label: 'Comunitat Valenciana' },
+  { value: 'extremadura', label: 'Extremadura' },
+  { value: 'galicia', label: 'Galicia' },
+  { value: 'madrid', label: 'Comunidad de Madrid' },
+  { value: 'murcia', label: 'Región de Murcia' },
+  { value: 'navarra', label: 'Navarra' },
+  { value: 'pais-vasco', label: 'País Vasco' },
+  { value: 'rioja', label: 'La Rioja' },
+  { value: 'ceuta', label: 'Ceuta' },
+  { value: 'melilla', label: 'Melilla' },
+];
+/** Comunidades cuyas ayudas ya están revisadas en la fuente oficial. */
+export const COMUNIDADES_REVISADAS = [NATALIDAD_MADRID.ambito];
 export const SOLICITUD = { imv: IMV.solicitud, paro: PARO.solicitud };
 
 export interface Situacion {
@@ -36,12 +74,24 @@ export interface Situacion {
   /** Ha perdido el empleo (despido, fin de contrato…). */
   sinEmpleo: boolean;
   diasCotizadosParo6: number;
+  /** Comunidad autónoma donde vive ('' si no lo dice). */
+  comunidad: string;
+  /** Es la madre (para las ayudas a la maternidad). */
+  madre: boolean;
+  /** Está embarazada (desde la semana 21), tiene un bebé de menos de 2 años o ha adoptado. */
+  bebe: boolean;
+  /** Ha vivido en la Comunidad de Madrid al menos 5 de los últimos 10 años. */
+  residenciaMadrid5de10: boolean;
+  /** Trabaja de alta (o trabajó al menos 30 días tras el nacimiento) o cobraba el paro cuando nació el hijo. */
+  altaOParo: boolean;
 }
 
 export type Estado = 'podria' | 'no' | 'revisar';
 export interface Resultado {
-  id: 'imv' | 'capi' | 'nacimiento' | 'paro';
+  id: 'imv' | 'capi' | 'nacimiento' | 'paro' | 'maternidad' | 'natalidad-madrid';
   nombre: string;
+  /** «Estatal» o el nombre de la comunidad autónoma. */
+  ambito: string;
   organismo: string;
   estado: Estado;
   /** Una frase con la estimación o la cuantía de referencia. */
@@ -96,6 +146,7 @@ function imv(s: Situacion): Resultado {
   return {
     id: 'imv',
     nombre: 'Ingreso Mínimo Vital',
+    ambito: 'Estatal',
     organismo: 'Seguridad Social',
     estado,
     cuantia:
@@ -136,6 +187,7 @@ function capi(s: Situacion): Resultado {
   return {
     id: 'capi',
     nombre: 'Complemento de Ayuda para la Infancia',
+    ambito: 'Estatal',
     organismo: 'Seguridad Social',
     estado,
     cuantia: n
@@ -168,6 +220,7 @@ function nacimiento(s: Situacion): Resultado {
   return {
     id: 'nacimiento',
     nombre: 'Prestación por nacimiento y cuidado de menor',
+    ambito: 'Estatal',
     organismo: 'Seguridad Social',
     estado,
     cuantia: `El ${NACIMIENTO.porcentajeBaseReguladora} % de tu base reguladora (tu base de cotización) durante el permiso: ${semanas} semanas${s.monoparental ? ' en familias monoparentales' : ''}.`,
@@ -194,6 +247,7 @@ function paro(s: Situacion): Resultado {
   return {
     id: 'paro',
     nombre: 'Prestación contributiva por desempleo (paro)',
+    ambito: 'Estatal',
     organismo: 'SEPE',
     estado,
     cuantia: `El ${PARO.porcentajePrimeros} % de tu base reguladora los primeros ${PARO.diasPrimerTramo} días y el ${PARO.porcentajeResto} % después, con un mínimo y un máximo legales. La duración depende de lo cotizado.`,
@@ -204,7 +258,84 @@ function paro(s: Situacion): Resultado {
 }
 
 /** Las cuatro ayudas, primero las que podrían corresponder. */
+function maternidad(s: Situacion): Resultado {
+  const motivos: string[] = [];
+  let estado: Estado = 'podria';
+  if (!s.madre) {
+    estado = 'no';
+    motivos.push('Es para la madre (o, si ella falta o el padre tiene la custodia exclusiva, para el padre o tutor).');
+  } else if (s.menores0a2 === 0) {
+    estado = 'no';
+    motivos.push(`Hace falta un hijo menor de ${MATERNIDAD.edadHijoMaxima} años (o adoptado o acogido en los últimos ${MATERNIDAD.edadHijoMaxima}).`);
+  } else if (!s.altaOParo) {
+    estado = 'no';
+    motivos.push(
+      `Tienes que trabajar de alta (con al menos ${MATERNIDAD.diasCotizados} días cotizados) o haber cobrado el paro (prestación o subsidio) cuando nació tu hijo.`,
+    );
+  } else {
+    motivos.push('Tienes, según tus respuestas, un hijo menor de 3 años y trabajas de alta o cobrabas el paro al nacer.');
+    motivos.push(`Hasta ${eur(MATERNIDAD.guarderiaAnual)} más al año si pagas guardería o un centro de educación infantil autorizado.`);
+    motivos.push('Los meses en que se cobre el Complemento de Ayuda para la Infancia por ese hijo no cuentan.');
+    motivos.push('Puedes pedir a la Agencia Tributaria cobrarla por adelantado cada mes, o aplicarla en la declaración de la renta.');
+  }
+  return {
+    id: 'maternidad',
+    nombre: 'Deducción por maternidad',
+    ambito: 'Estatal',
+    organismo: 'Agencia Tributaria',
+    estado,
+    cuantia: `${eur(MATERNIDAD.importeMensual * Math.max(1, s.menores0a2))} al mes (${eur(MATERNIDAD.importeAnual)} al año por cada hijo menor de 3 años).`,
+    motivos,
+    fuente: FUENTES.maternidad,
+  };
+}
+
+function natalidadMadrid(s: Situacion): Resultado {
+  const N = NATALIDAD_MADRID;
+  const motivos: string[] = [];
+  let estado: Estado = 'podria';
+  const rentaAnual = s.ingresosMes * 12;
+  if (!s.madre || !s.bebe) {
+    estado = 'no';
+    motivos.push(`Es para madres embarazadas (desde la semana ${N.semanaEmbarazoDesde}), con un bebé de menos de ${N.mesesHasta} meses o que han adoptado.`);
+  } else if (s.edad > N.edadMaxima) {
+    estado = 'no';
+    motivos.push(`Hay que tener ${N.edadMaxima} años o menos al pedirla.`);
+  } else if (!s.residenciaMadrid5de10) {
+    estado = 'no';
+    motivos.push(`Hay que haber vivido en la Comunidad de Madrid al menos ${N.aniosResidencia} de los últimos ${N.aniosVentana} años y estar empadronada.`);
+  } else if (rentaAnual >= N.rentaConjunta || (s.adultos <= 1 && rentaAnual >= N.rentaIndividual)) {
+    estado = 'no';
+    motivos.push(`Los ingresos deben ser inferiores a ${eur(N.rentaIndividual)} (declaración individual) o ${eur(N.rentaConjunta)} (conjunta).`);
+  } else if (rentaAnual >= N.rentaIndividual) {
+    estado = 'revisar';
+    motivos.push(
+      `Con declaración conjunta el límite es ${eur(N.rentaConjunta)}; con declaración individual, ${eur(N.rentaIndividual)} y cuentan solo tus ingresos.`,
+    );
+  } else {
+    motivos.push('Cumples, según tus respuestas, la edad, la residencia y el límite de ingresos.');
+  }
+  if (estado !== 'no') {
+    motivos.push(
+      'Necesitas certificado (no volante) de empadronamiento, DNI o NIE, la declaración de la renta (o autorizar su consulta) y, si estás embarazada, un informe médico.',
+    );
+    motivos.push('Se cobra desde el mes en que la pides: cuanto antes, más meses.');
+  }
+  return {
+    id: 'natalidad-madrid',
+    nombre: 'Ayuda a la natalidad',
+    ambito: 'Comunidad de Madrid',
+    organismo: 'Comunidad de Madrid',
+    estado,
+    cuantia: `${eur(N.importeMensual)} al mes por hijo, desde que la pides hasta que cumple ${N.mesesHasta} meses.`,
+    motivos,
+    fuente: FUENTES.natalidadMadrid,
+    solicitud: N.solicitud,
+  };
+}
+
 export function evaluar(s: Situacion): Resultado[] {
   const orden: Record<Estado, number> = { podria: 0, revisar: 1, no: 2 };
-  return [imv(s), capi(s), nacimiento(s), paro(s)].sort((a, b) => orden[a.estado] - orden[b.estado]);
+  const autonomicas = s.comunidad === NATALIDAD_MADRID.ambito ? [natalidadMadrid(s)] : [];
+  return [imv(s), capi(s), nacimiento(s), paro(s), maternidad(s), ...autonomicas].sort((a, b) => orden[a.estado] - orden[b.estado]);
 }

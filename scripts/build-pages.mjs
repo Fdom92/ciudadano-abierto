@@ -38,6 +38,7 @@ const DATOS_APP = {
   ],
   'observatorio-municipal': ['territorios', 'paro-municipal', 'deuda-municipal', 'renta-municipal'],
   'mi-poder-adquisitivo': ['historico'],
+  'mi-hipoteca': ['tipos-interes'],
 };
 const CON_DATOS = Object.keys(DATOS_APP);
 

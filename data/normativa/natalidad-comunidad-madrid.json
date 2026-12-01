@@ -1,0 +1,39 @@
+{
+  "id": "natalidad-comunidad-madrid",
+  "titulo": "Ayuda económica a la natalidad de la Comunidad de Madrid",
+  "descripcion": "500 € al mes por hijo desde la solicitud (embarazo desde la semana 21, nacimiento o adopción) hasta los 24 meses, para madres de 30 años o menos con residencia en la Comunidad de Madrid y renta limitada.",
+  "campos": {
+    "importeMensual": "Euros al mes por cada hijo (más la misma cantidad por cada hijo adicional en embarazos o partos múltiples)",
+    "mesesHasta": "Se cobra hasta que el bebé cumple estos meses (en adopción, hasta 24 meses desde la inscripción en el Registro Civil)",
+    "semanaEmbarazoDesde": "Semana de embarazo desde la que se puede pedir",
+    "edadMaxima": "Edad máxima de la madre en la solicitud (incluida)",
+    "aniosResidencia": "Años de residencia en la Comunidad de Madrid dentro de los últimos aniosVentana",
+    "aniosVentana": "Ventana de años para la residencia",
+    "rentaIndividual": "Ingresos máximos (no incluidos) con declaración de la renta individual",
+    "rentaConjunta": "Ingresos máximos con declaración conjunta con la pareja",
+    "solicitud": "Página oficial con la solicitud",
+    "ambito": "Comunidad autónoma en la que se aplica"
+  },
+  "periodos": [
+    {
+      "fuente": {
+        "titulo": "Comunidad de Madrid · Ayudas económicas a la natalidad (actualizada el 29/07/2026)",
+        "url": "https://www.comunidad.madrid/asuntos-sociales/ayudas-economicas-natalidad",
+        "estado": "fuente-leida",
+        "consultado": "2026-12-01"
+      },
+      "valores": {
+        "ambito": "madrid",
+        "importeMensual": 500,
+        "mesesHasta": 24,
+        "semanaEmbarazoDesde": 21,
+        "edadMaxima": 30,
+        "aniosResidencia": 5,
+        "aniosVentana": 10,
+        "rentaIndividual": 30000,
+        "rentaConjunta": 36200,
+        "solicitud": "https://www.comunidad.madrid/asuntos-sociales/ayudas-economicas-natalidad"
+      }
+    }
+  ]
+}

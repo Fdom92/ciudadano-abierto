@@ -1,4 +1,4 @@
-# Actualización semanal de la capa de datos (data/) desde las fuentes con API: Eurostat, INE, Seguridad Social, Fotocasa, CIS y
+# Actualización semanal de la capa de datos (data/) desde las fuentes con API: Eurostat (también el Euríbor), INE, Seguridad Social, Fotocasa, CIS y
 # verificaciones de medios. Mapa de qué se actualiza solo y qué a mano: data/README.md.
 # Propone los cambios en una pull request para revisarlos; al fusionarla, «Publicar en GitHub Pages» publica la web.
 # Nunca sobrescribe la rama principal directamente.
@@ -41,6 +41,8 @@ jobs:
         run: python scripts/data/actualizar-ine.py data/calidad.json
       - name: Seguridad Social (pensiones)
         run: python scripts/data/actualizar-pensiones.py data/calidad.json
+      - name: Eurostat (Euríbor a 12 meses)
+        run: python scripts/data/actualizar-euribor.py data/tipos-interes.json
       - name: Fotocasa (precios de oferta de vivienda)
         run: python scripts/data/actualizar-fotocasa.py data/vivienda.json
       - name: CIS (principales problemas)

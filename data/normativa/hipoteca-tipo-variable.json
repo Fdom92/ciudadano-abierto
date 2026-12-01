@@ -1,0 +1,23 @@
+{
+  "id": "hipoteca-tipo-variable",
+  "titulo": "Hipotecas a tipo variable: límites del tipo de interés",
+  "descripcion": "Reglas de la Ley 5/2019 de crédito inmobiliario para el tipo variable: sin límite a la baja (cláusula suelo) y sin interés negativo.",
+  "campos": {
+    "interesMinimo": "Tipo de interés mínimo aplicable, en % (art. 21.4: el interés no puede ser negativo)",
+    "limiteBajaPermitido": "Si se puede pactar un límite a la baja del tipo (art. 21.3: no)"
+  },
+  "periodos": [
+    {
+      "fuente": {
+        "titulo": "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (BOE-A-2019-3814), artículo 21.3 y 21.4",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+        "estado": "fuente-leida",
+        "consultado": "2026-12-01"
+      },
+      "valores": {
+        "interesMinimo": 0,
+        "limiteBajaPermitido": false
+      }
+    }
+  ]
+}

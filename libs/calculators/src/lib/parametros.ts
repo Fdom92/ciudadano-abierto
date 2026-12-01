@@ -11,13 +11,17 @@
 import agua from '@ca/datos/normativa/agua-emergencia.json';
 import cotizacion from '@ca/datos/normativa/cotizacion-general.json';
 import electricidad from '@ca/datos/normativa/impuesto-electricidad.json';
+import hipotecaVariable from '@ca/datos/normativa/hipoteca-tipo-variable.json';
 import imv from '@ca/datos/normativa/ingreso-minimo-vital.json';
 import irpf from '@ca/datos/normativa/irpf-retenciones.json';
 import iva from '@ca/datos/normativa/iva.json';
 import nacimiento from '@ca/datos/normativa/nacimiento-cuidado-menor.json';
+import natalidadMadrid from '@ca/datos/normativa/natalidad-comunidad-madrid.json';
+import deduccionMaternidad from '@ca/datos/normativa/deduccion-maternidad.json';
 import desempleo from '@ca/datos/normativa/prestacion-desempleo.json';
 import gastosGenericos from '@ca/datos/normativa/reta-gastos-genericos.json';
 import reta from '@ca/datos/normativa/reta.json';
+import retribucionFlexible from '@ca/datos/normativa/retribucion-flexible.json';
 import retencionProfesional from '@ca/datos/normativa/retencion-profesional.json';
 import smi from '@ca/datos/normativa/smi.json';
 import tarifaPlana from '@ca/datos/normativa/tarifa-plana-autonomos.json';
@@ -105,6 +109,12 @@ export const AGUA_EMERGENCIA = vigente(agua);
 /** Cuota reducida de inicio de los autónomos: duración y cuantía (`cuantiaMensual` null si no está publicada). */
 export const TARIFA_PLANA_AUTONOMOS = vigente(tarifaPlana);
 
+/** Hipotecas a tipo variable: interés mínimo (no puede ser negativo) y prohibición de cláusula suelo. */
+export const HIPOTECA_TIPO_VARIABLE = vigente(hipotecaVariable);
+
+/** Retribución flexible: límites exentos de IRPF, qué cotiza y tope del salario en especie. */
+export const RETRIBUCION_FLEXIBLE = vigente(retribucionFlexible);
+
 /** Ingreso Mínimo Vital, con el Complemento de Ayuda para la Infancia (`complementoInfancia`). */
 export const INGRESO_MINIMO_VITAL = vigente(imv);
 
@@ -113,6 +123,12 @@ export const NACIMIENTO_CUIDADO_MENOR = vigente(nacimiento);
 
 /** Prestación contributiva por desempleo. */
 export const PRESTACION_DESEMPLEO = vigente(desempleo);
+
+/** Ayuda económica a la natalidad de la Comunidad de Madrid (500 € al mes hasta los 24 meses del bebé). */
+export const NATALIDAD_COMUNIDAD_MADRID = vigente(natalidadMadrid);
+
+/** Deducción por maternidad del IRPF (100 € al mes por hijo menor de 3 años). */
+export const DEDUCCION_MATERNIDAD = vigente(deduccionMaternidad);
 
 /** Referencia para mostrar una fuente de parámetros, con su estado de verificación en el texto. */
 export function referenciaFuente(f: FuenteParametros): { label: string; url?: string } {

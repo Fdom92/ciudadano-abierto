@@ -23,6 +23,7 @@ apps/  pantallas: gráficas, cifras y explicaciones
 | `historico.json` | Series de Eurostat de España y la UE-27 | **Automático**: `scripts/data/actualizar-series.py` | `fetchDataset` (al usarse) |
 | `calidad.json` | EPA del INE y pensiones de la Seguridad Social | **Automático**: `actualizar-ine.py`, `actualizar-pensiones.py` | `fetchDataset` |
 | `vivienda.json` | Precios y vivienda (Fotocasa automático; Banco de España y MIVAU a mano) | **Automático** en parte: `actualizar-fotocasa.py` | `fetchDataset` |
+| `tipos-interes.json` | Euríbor a 12 meses (media mensual), para las hipotecas variables y mixtas | **Automático**: `actualizar-euribor.py` | `fetchDataset` |
 | `percepcion.json`, `verificaciones.json` | Barómetro del CIS y verificaciones de medios independientes | **Automático**: `actualizar-cis.py`, `actualizar-verificaciones.py` | `fetchDataset` |
 | `territorios.json`, `renta-municipal.json`, `paro-municipal.json`, `deuda-municipal.json` | Municipios: población, renta, paro y deuda | Una vez al año, con `territorios.py` y `finanzas-territoriales.py` | `fetchDataset` |
 | `cuentas.json`, `detalle-gasto.json`, `contrastes.json`, `auditoria.json`, `programas.json`, `compromisos.json`, `localizadores.json`, `paginas.json` | Cuentas públicas, contrastes entre fuentes, programas y promesas | A mano, con fecha de revisión | `fetchDataset` |

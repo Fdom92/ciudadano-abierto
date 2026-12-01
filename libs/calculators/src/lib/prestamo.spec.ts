@@ -1,4 +1,14 @@
-import { amortizar, aportacionesPeriodicas, cuotaMensual, efectoAportaciones, ratioEndeudamiento, resumenAnual } from './prestamo';
+import {
+  amortizar,
+  amortizarHipoteca,
+  aportacionesPeriodicas,
+  cuotaMensual,
+  efectoAportaciones,
+  escenariosEuribor,
+  ratioEndeudamiento,
+  resumenAnual,
+  tiposHipoteca,
+} from './prestamo';
 
 const suma = (xs: number[]): number => xs.reduce((a, b) => a + b, 0);
 
@@ -78,5 +88,76 @@ describe('aportaciones periódicas', () => {
     const r = efectoAportaciones(e, 100, 1);
     const capitalPagado = r.plazo.tabla.reduce((s, f) => s + f.amortizacion + f.anticipada, 0);
     expect(capitalPagado).toBeCloseTo(150000, 0);
+  });
+});
+
+/** Capital pendiente tras k cuotas c a un tipo mensual i (fórmula cerrada, para contrastar el cuadro). */
+const pendienteTras = (p: number, i: number, c: number, k: number) => p * Math.pow(1 + i, k) - (c * (Math.pow(1 + i, k) - 1)) / i;
+
+describe('hipoteca fija, variable o mixta', () => {
+  it('fija: un solo tipo, igual que el préstamo de siempre', () => {
+    const t = tiposHipoteca({ modalidad: 'fija', tipoFijo: 3, plazoMeses: 360 });
+    expect(t).toEqual({ tipoAnual: 3, tramos: [] });
+    expect(amortizar({ capital: 150000, plazoMeses: 360, ...t }).cuota).toBe(632.41);
+  });
+
+  it('mixta: 5 años al 2 % y después Euríbor 2,5 + 0,5 = 3 %; la cuota se recalcula con lo que queda', () => {
+    const t = tiposHipoteca({ modalidad: 'mixta', tipoFijo: 2, mesesFijos: 60, euribor: 2.5, diferencial: 0.5, plazoMeses: 300 });
+    expect(t).toEqual({ tipoAnual: 2, tramos: [{ desdeMes: 61, tipoAnual: 3 }] });
+    const r = amortizar({ capital: 200000, plazoMeses: 300, ...t });
+    const c1 = cuotaMensual(200000, 2, 300);
+    const p60 = pendienteTras(200000, 0.02 / 12, c1, 60);
+    expect(r.cuota).toBeCloseTo(c1, 2);
+    expect(r.tabla[60].cuota).toBeCloseTo(cuotaMensual(p60, 3, 240), 1);
+    expect(r.revisiones).toEqual([{ mes: 61, tipoAnual: 3, cuota: expect.closeTo(cuotaMensual(p60, 3, 240), 1) }]);
+    expect(r.meses).toBe(300);
+    expect(r.tabla.at(-1)?.pendiente).toBe(0);
+  });
+
+  it('variable: tipo inicial los primeros meses y después Euríbor + diferencial', () => {
+    const t = tiposHipoteca({ modalidad: 'variable', tipoFijo: 1.9, mesesFijos: 12, euribor: 3.2, diferencial: 0.6, plazoMeses: 360 });
+    expect(t.tipoAnual).toBe(1.9);
+    expect(t.tramos).toEqual([{ desdeMes: 13, tipoAnual: 3.8 }]);
+  });
+
+  it('el interés nunca es negativo (Ley 5/2019, art. 21.4), sin suelo por encima de cero', () => {
+    const t = tiposHipoteca({ modalidad: 'variable', tipoFijo: 1, mesesFijos: 12, euribor: -0.5, diferencial: 0.3, plazoMeses: 240 });
+    expect(t.tramos[0].tipoAnual).toBe(0);
+    const t2 = tiposHipoteca({ modalidad: 'variable', tipoFijo: 1, mesesFijos: 12, euribor: -0.2, diferencial: 0.5, plazoMeses: 240 });
+    expect(t2.tramos[0].tipoAnual).toBeCloseTo(0.3, 10);
+  });
+
+  it('si el tramo variable empieza con el plazo ya acabado, la hipoteca es fija en la práctica', () => {
+    const t = tiposHipoteca({ modalidad: 'mixta', tipoFijo: 2, mesesFijos: 360, euribor: 3, diferencial: 1, plazoMeses: 240 });
+    expect(t.tramos).toEqual([]);
+  });
+
+  it('con un adelanto para acortar plazo, la revisión de tipo mantiene el plazo acortado', () => {
+    const base = { capital: 150000, plazoMeses: 300, tipoAnual: 2, tramos: [{ desdeMes: 61, tipoAnual: 4 }] };
+    const sin = amortizar(base, [{ mes: 24, importe: 20000, modo: 'plazo' }]);
+    const sinAdelanto = amortizar(base);
+    expect(sin.meses).toBeLessThan(sinAdelanto.meses);
+    expect(sin.tabla.at(-1)?.pendiente).toBe(0);
+  });
+});
+
+describe('escenarios de Euríbor', () => {
+  const cond = { modalidad: 'mixta' as const, tipoFijo: 2, mesesFijos: 60, euribor: 2.5, diferencial: 0.5, plazoMeses: 300 };
+  it('amortizarHipoteca aplica los tipos de la modalidad', () => {
+    const r = amortizarHipoteca(200000, cond);
+    expect(r.revisiones[0].tipoAnual).toBe(3);
+  });
+  it('un punto más de Euríbor sube la cuota tras la revisión y los intereses; uno menos los baja', () => {
+    const [baja, base, sube] = escenariosEuribor(200000, cond, [-1, 0, 1]);
+    expect(base.cuotaTrasRevision).toBeCloseTo(amortizarHipoteca(200000, cond).revisiones[0].cuota, 2);
+    expect(sube.cuotaTrasRevision).toBeGreaterThan(base.cuotaTrasRevision ?? 0);
+    expect(baja.cuotaTrasRevision).toBeLessThan(base.cuotaTrasRevision ?? 0);
+    expect(sube.totalIntereses).toBeGreaterThan(base.totalIntereses);
+    expect(sube.tipoVariable).toBe(4);
+  });
+  it('en una hipoteca fija no hay revisión', () => {
+    const [e] = escenariosEuribor(150000, { modalidad: 'fija', tipoFijo: 3, plazoMeses: 360 }, [1]);
+    expect(e.cuotaTrasRevision).toBeNull();
+    expect(e.tipoVariable).toBeNull();
   });
 });

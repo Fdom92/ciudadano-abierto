@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
-import { AGUA_EMERGENCIA, reservaAgua } from '@ca/calculators';
+import { AGUA_EMERGENCIA, reservaAgua, reservaComida } from '@ca/calculators';
 import { readLocal, writeLocal } from '@ca/storage';
 import { CaEdicion, CaNumber, CaSources, CaStat } from '@ca/ui';
 import { ageInDays, formatDate, formatNumber } from '@ca/utilities';
-import { KIT, KIT_FUENTE } from '@ca/data-access';
+import { KIT, KIT_FUENTES } from '@ca/data-access';
 
 const isStringArray = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
 const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v === '' || /^\d{4}-\d{2}-\d{2}$/.test(v));
@@ -16,9 +16,9 @@ const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v ==
   template: `
     <header class="ca-tool-head">
       <h1>¿Qué necesito si hay un apagón o una emergencia?</h1>
-      <p class="ca-muted">Cuánta agua guardar y una lista para revisar. Funciona sin conexión.</p>
+      <p class="ca-muted">Cuánta agua y comida guardar y una lista para revisar. Funciona sin conexión.</p>
     </header>
-    <h2>Reserva de agua</h2>
+    <h2>Reserva de agua y comida</h2>
     <div class="ca-split">
       <section class="ca-card ca-form">
         <ca-number label="Personas adultas" [min]="0" [max]="30" [(value)]="adultos" />
@@ -40,10 +40,19 @@ const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v ==
           kind="calculo"
         />
         <ca-stat label="Envases necesarios" [value]="'' + (agua().envases ?? '—')" [note]="'De ' + num(envase()) + ' litros'" kind="calculo" />
+        <ca-stat
+          label="Comida"
+          [value]="num(comida().diasPersona) + (comida().diasPersona === 1 ? ' día de comida' : ' días de comida')"
+          [note]="'Para ' + num(comida().personas) + ' personas y ' + num(comida().dias) + ' días: alimentos no perecederos que no necesiten cocinarse'"
+          kind="calculo"
+        />
       </div>
     </div>
     <h2>Kit de emergencia</h2>
-    <p class="ca-tool-nota">Lista de Protecció Civil de la Generalitat de Catalunya. Añade lo que necesiten bebés, mayores, mascotas o medicación.</p>
+    <p class="ca-tool-nota">
+      Lista de Protecció Civil de la Generalitat de Catalunya, que coincide con el kit básico de 72 horas de Protección Civil estatal. Añade lo que necesiten
+      bebés, mayores, mascotas o medicación.
+    </p>
     <div class="ca-grid">
       <section class="ca-card">
         <h3>Para quedarse en casa</h3>
@@ -77,7 +86,7 @@ const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v ==
       </p>
       <button type="button" class="ca-button" (click)="revisadoHoy()">He revisado el kit hoy</button>
     </section>
-    <ca-sources [sources]="[kitFuente]" updated="2026-11-27" />
+    <ca-sources [sources]="kitFuentes" updated="2026-12-01" />
   `,
 })
 export class HomePage {
@@ -89,13 +98,14 @@ export class HomePage {
   protected readonly ninos = signal(1);
   protected readonly dias = signal<number>(AGUA_EMERGENCIA.diasAutosuficienciaUE);
   protected readonly envase = signal(5);
+  protected readonly comida = computed(() => reservaComida({ adultos: this.adultos(), ninos: this.ninos(), dias: this.dias() }));
   protected readonly agua = computed(() => reservaAgua({ adultos: this.adultos(), ninos: this.ninos(), dias: this.dias(), litrosEnvase: this.envase() }));
   protected readonly casa = KIT.filter((i) => i.grupo === 'casa');
   protected readonly evacuacion = KIT.filter((i) => i.grupo === 'evacuacion');
   protected readonly total = KIT.length;
   protected readonly hecho = signal<string[]>(readLocal('hogar:kit', isStringArray, []));
   protected readonly revision = signal<string>(readLocal('hogar:revision', isIsoOrEmpty, ''));
-  protected readonly kitFuente = KIT_FUENTE;
+  protected readonly kitFuentes = KIT_FUENTES;
   constructor() {
     effect(() => writeLocal('hogar:kit', this.hecho()));
     effect(() => writeLocal('hogar:revision', this.revision()));

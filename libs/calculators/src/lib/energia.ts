@@ -140,3 +140,43 @@ export function ivaElectricidad2026(fechaIso: string, potenciaKw: number): numbe
   const f = fechaIso.slice(0, 10);
   return potenciaKw <= r.potenciaMaximaKw && f >= r.desde && f <= r.hasta ? r.tipo : IVA.general;
 }
+
+/** Datos del tejado y de la placa elegida (los de la placa vienen en su ficha técnica). */
+export interface EntradaTejado {
+  /** Superficie del tejado donde se pueden poner placas (orientada al sol y sin sombras), en m². */
+  superficieUtilM2: number;
+  /** Superficie de una placa, en m². */
+  superficiePlacaM2: number;
+  /** Potencia de una placa, en vatios pico. */
+  potenciaPlacaW: number;
+}
+
+/**
+ * Cuántas placas enteras caben en la superficie útil y qué potencia suman. Estimación por superficie: no tiene en cuenta la forma del
+ * tejado, las separaciones entre filas ni las normas de la comunidad. `null` si falta algún dato.
+ */
+export function placasQueCaben(e: EntradaTejado): { placas: number; potenciaKwp: number } | null {
+  if (e.superficieUtilM2 <= 0 || e.superficiePlacaM2 <= 0 || e.potenciaPlacaW <= 0) return null;
+  const placas = Math.floor(e.superficieUtilM2 / e.superficiePlacaM2 + 1e-9);
+  return { placas, potenciaKwp: round2((placas * e.potenciaPlacaW) / 1000) };
+}
+
+export interface EntradaBateria {
+  /** Potencia de lo imprescindible encendido a la vez (nevera, luces, router…), en vatios. */
+  consumoW: number;
+  /** Horas que se quiere cubrir sin red. */
+  horas: number;
+  /** Parte de la capacidad que se puede usar sin dañar la batería (en su ficha técnica), en %. Por defecto, 100. */
+  descargaUtilPct?: number;
+}
+
+/**
+ * Batería para cubrir lo imprescindible durante un corte (modo respaldo o isla): energía necesaria, capacidad de batería teniendo en
+ * cuenta la descarga útil, y potencia mínima que debe dar el inversor en ese modo.
+ */
+export function bateriaRespaldo(e: EntradaBateria): { energiaKwh: number; capacidadKwh: number; potenciaInversorW: number } {
+  const w = Math.max(0, e.consumoW);
+  const energia = (w * Math.max(0, e.horas)) / 1000;
+  const util = Math.min(100, Math.max(1, e.descargaUtilPct ?? 100)) / 100;
+  return { energiaKwh: round2(energia), capacidadKwh: round2(energia / util), potenciaInversorW: Math.round(w) };
+}

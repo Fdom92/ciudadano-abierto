@@ -64,13 +64,14 @@
     "incluye": [
       "Tu factura",
       "Comparar tarifas",
-      "Placas solares"
+      "Placas solares",
+      "Batería"
     ]
   },
   "hogar-preparado": {
     "pregunta": "¿Qué necesito si hay un apagón o una emergencia?",
     "incluye": [
-      "Agua",
+      "Agua y comida",
       "Kit de emergencia",
       "Plan familiar"
     ]
@@ -79,9 +80,10 @@
     "pregunta": "¿Qué ayudas públicas podrían corresponderme?",
     "incluye": [
       "Ingreso Mínimo Vital",
-      "Infancia",
+      "Infancia y maternidad",
       "Nacimiento",
-      "Paro"
+      "Paro",
+      "Tu comunidad"
     ]
   },
   "conoce-tus-derechos": {
@@ -97,10 +99,10 @@
   "tramites-facil": {
     "pregunta": "¿Cómo hago este trámite?",
     "incluye": [
-      "Renovar el DNI",
+      "DNI y pasaporte",
       "Cl@ve",
-      "Vida laboral",
-      "Certificado digital"
+      "Certificado digital",
+      "Carpeta Ciudadana"
     ]
   },
   "observatorio-municipal": {

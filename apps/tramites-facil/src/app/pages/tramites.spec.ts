@@ -22,6 +22,9 @@ describe('guías de trámites', () => {
     expect(buscar('dias cotizados')).toBe('vida-laboral');
     expect(buscar('firma electronica')).toBe('certificado-digital');
     expect(buscar('clave pin')).toBe('clave');
+    expect(buscar('renovar pasaporte')).toBe('renovar-pasaporte');
+    expect(buscar('certificado movil')).toBe('certificado-digital-movil');
+    expect(buscar('puntos del carne')).toBe('carpeta-ciudadana');
   });
   it('porId', () => {
     expect(porId('clave')?.titulo).toBe('Registrarse en Cl@ve');

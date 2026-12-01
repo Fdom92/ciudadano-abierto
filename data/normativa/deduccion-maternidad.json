@@ -1,0 +1,32 @@
+{
+  "id": "deduccion-maternidad",
+  "titulo": "Deducción por maternidad (IRPF)",
+  "descripcion": "Deducción de hasta 1.200 € al año por hijo menor de 3 años para madres que trabajan de alta o cobraban el paro al nacer el hijo, ampliable con gastos de guardería; se puede cobrar por adelantado cada mes.",
+  "campos": {
+    "importeAnual": "Euros al año por hijo menor de 3 años (proporcional a los meses con derecho)",
+    "importeMensual": "Lo mismo al mes, si se cobra por adelantado",
+    "guarderiaAnual": "Incremento máximo por gastos de guardería o centro de educación infantil autorizado (con el límite del gasto no subvencionado)",
+    "diasCotizados": "Días cotizados mínimos si se da de alta después del nacimiento",
+    "incrementoAlta": "Incremento único en el mes en que se completan esos días",
+    "edadHijoMaxima": "El hijo debe ser menor de esta edad (en adopción o acogimiento, los 3 años siguientes a la inscripción)"
+  },
+  "periodos": [
+    {
+      "fuente": {
+        "titulo": "Ley 35/2006 del IRPF (BOE-A-2006-20764), artículo 81",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+        "estado": "fuente-leida",
+        "consultado": "2026-12-01"
+      },
+      "nota": "Los meses en que cualquiera de los progenitores cobre el Complemento de Ayuda para la Infancia por ese hijo no cuentan (art. 81.3). Abono anticipado: art. 81.4.",
+      "valores": {
+        "importeAnual": 1200,
+        "importeMensual": 100,
+        "guarderiaAnual": 1000,
+        "diasCotizados": 30,
+        "incrementoAlta": 150,
+        "edadHijoMaxima": 3
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "id": "kit-emergencia",
   "titulo": "Kit de emergencia",
-  "descripcion": "Lista del kit para quedarse en casa y para evacuar. Fuente autonómica: Protección Civil estatal no ofrecía una lista en las páginas consultadas.",
+  "descripcion": "Lista del kit para quedarse en casa y para evacuar (Protecció Civil de la Generalitat de Catalunya), contrastada con el kit básico de 72 horas de Protección Civil estatal (cargador, linterna, radio, pilas, agua, alimentos no perecederos y medicación habitual).",
   "fuente": {
     "titulo": "Protecció Civil (Generalitat de Catalunya) · Equipo de emergencias",
     "url": "https://interior.gencat.cat/es/arees_dactuacio/proteccio_civil/consells_autoproteccio_emergencia/preparat_per_les_emergencies/equip_emergencies/",
@@ -63,6 +63,14 @@
       "id": "llaves",
       "texto": "Llaves de casa",
       "grupo": "evacuacion"
+    }
+  ],
+  "fuentesAdicionales": [
+    {
+      "titulo": "Protección Civil (Ministerio del Interior) · Plan Familiar de Emergencias, kit básico de 72 horas",
+      "url": "https://ficheros.proteccioncivil.es/unidadesFormativas/Plan_Familiar_Emergencias_Creacion_propia_UnidadPsicologiaDGPCYE.pdf",
+      "estado": "fuente-leida",
+      "consultado": "2026-12-01"
     }
   ]
 }
