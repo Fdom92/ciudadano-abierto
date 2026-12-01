@@ -1,0 +1,42 @@
+{
+  "id": "retribucion-flexible",
+  "titulo": "Retribución flexible: qué está exento de IRPF y qué cotiza",
+  "descripcion": "Límites de las retribuciones en especie exentas de IRPF (comida, transporte, seguro médico, guardería, formación), si cotizan a la Seguridad Social y el tope del salario en especie.",
+  "campos": {
+    "comidaDiariaExenta": "Tarjeta o vale comida: euros por día hábil exentos (RIRPF art. 45.2); el exceso tributa",
+    "transporteMensualExento": "Tarjeta de transporte público colectivo: euros al mes exentos (RIRPF art. 46 bis)",
+    "transporteAnualExento": "Tope anual del transporte exento (LIRPF art. 42.3.e)",
+    "seguroPersonaExento": "Seguro de enfermedad: euros al año exentos por persona cubierta (trabajador, cónyuge, descendientes) (LIRPF art. 42.3.c)",
+    "seguroDiscapacidadExento": "Lo mismo por persona con discapacidad",
+    "guarderiaSinLimite": "Primer ciclo de educación infantil en centro autorizado: exento sin límite en euros en la ley (LIRPF art. 42.3.b)",
+    "especieMaximoPct": "El salario en especie no puede superar este % de las percepciones salariales ni rebajar el SMI en dinero (ET art. 26.1)",
+    "cotizan": "Si cada concepto forma parte de la base de cotización (LGSS art. 147: cotiza todo salvo las excepciones del 147.2; la formación exigida por el puesto está excluida, 147.2.d)"
+  },
+  "periodos": [
+    {
+      "fuente": {
+        "titulo": "Ley 35/2006 del IRPF (BOE-A-2006-20764), art. 42; Reglamento del IRPF (BOE-A-2007-6820), arts. 44, 45, 46 y 46 bis; LGSS art. 147; Estatuto de los Trabajadores art. 26.1",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+        "estado": "fuente-leida",
+        "consultado": "2026-12-01"
+      },
+      "nota": "Reglamento: https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820 · LGSS: https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724 · ET: https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430. Textos consolidados actualizados el 25/11/2026.",
+      "valores": {
+        "comidaDiariaExenta": 11,
+        "transporteMensualExento": 136.36,
+        "transporteAnualExento": 1500,
+        "seguroPersonaExento": 500,
+        "seguroDiscapacidadExento": 1500,
+        "guarderiaSinLimite": true,
+        "especieMaximoPct": 30,
+        "cotizan": {
+          "comida": true,
+          "transporte": true,
+          "seguro": true,
+          "guarderia": true,
+          "formacion": false
+        }
+      }
+    }
+  ]
+}

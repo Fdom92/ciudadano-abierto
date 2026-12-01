@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { calcularNomina, COTIZACION_GENERAL, IRPF_RETENCIONES, referenciaFuente, ResultadoNomina } from '@ca/calculators';
-import { CaBarChart, CaCheckbox, CaEspera, CaNumber, CaResultHero, CaSelect, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
+import { calcularNomina, COTIZACION_GENERAL, IRPF_RETENCIONES, referenciaFuente, ResultadoNomina, RETRIBUCION_FLEXIBLE } from '@ca/calculators';
+import { CaBarChart, CaCheckbox, CaEspera, CaNotice, CaNumber, CaResultHero, CaSelect, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
 import { formatEur, formatNumber, formatPct } from '@ca/utilities';
+import { CaFlexible, resumenFlexible } from './flexible';
 import { aEntrada, DISCAPACIDAD, DURACION, PAGAS, Persona, PERSONA_INICIAL, SITUACION } from './person';
 
 export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string } {
@@ -14,13 +15,13 @@ export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string 
 
 @Component({
   selector: 'ca-home',
-  imports: [CaTool, CaEspera, CaSiguiente, CaResultHero, CaSources, CaBarChart, CaNumber, CaSelect, CaCheckbox],
+  imports: [CaTool, CaEspera, CaSiguiente, CaResultHero, CaSources, CaBarChart, CaNumber, CaSelect, CaCheckbox, CaFlexible, CaNotice],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-tool
       titulo="¿Cuánto voy a cobrar al mes?"
       intro="Escribe tu salario bruto anual: lo encontrarás en tu contrato."
-      afinar="Afinar: hijos, edad, contrato…"
+      afinar="Afinar: hijos, edad, contrato, retribución flexible…"
       detalle="Desglose y fuentes"
       [nota]="listo() ? 'Estimación: la renta puede salir a pagar o a devolver.' : ''"
     >
@@ -61,6 +62,11 @@ export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string 
           [value]="p().movilidadGeografica"
           (valueChange)="set('movilidadGeografica', $event)"
         />
+        <details [open]="(resultadoOk()?.flexible?.total ?? 0) > 0">
+          <summary>Retribución flexible: comida, transporte, seguro médico…</summary>
+          <p class="ca-muted">Parte de tu bruto que la empresa paga en especie. Escribe solo lo que tengas.</p>
+          <ca-flexible [valor]="p().flexible" (valorChange)="set('flexible', $event)" />
+        </details>
       </ng-container>
       <ng-container caResultado>
         @if (!listo()) {
@@ -69,11 +75,10 @@ export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string 
           @if ('ok' in r) {
             <ca-result-hero
               [value]="eur(r.ok.netoPagaOrdinaria)"
-              [label]="p().pagas === 14 ? 'netos al mes, en 14 pagas' : 'netos al mes, en 12 pagas'"
+              [label]="(r.ok.flexible.total > 0 ? 'netos al mes en dinero, en ' : 'netos al mes, en ') + p().pagas + ' pagas'"
               [note]="
-                r.ok.netoPagaExtra !== null
-                  ? 'Cada paga extra: ' + eur(r.ok.netoPagaExtra) + '. Al año: ' + eur(r.ok.netoAnual) + '.'
-                  : 'Al año: ' + eur(r.ok.netoAnual) + '.'
+                (r.ok.netoPagaExtra !== null ? 'Cada paga extra: ' + eur(r.ok.netoPagaExtra) + '. ' : '') +
+                (r.ok.flexible.total > 0 ? 'Al año en dinero: ' + eur(r.ok.netoDinerarioAnual) + '.' : 'Al año: ' + eur(r.ok.netoAnual) + '.')
               "
               kind="simulacion"
             />
@@ -81,6 +86,19 @@ export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string 
               De cada 100 € brutos te llegan <strong>{{ num((r.ok.netoAnual / r.ok.brutoAnual) * 100) }} €</strong>. Retención de IRPF:
               {{ pct(r.ok.retencion.tipo) }}.
             </p>
+            @if (r.ok.flexible.total > 0) {
+              <p style="margin:0">
+                Con retribución flexible: {{ resumenFlexible(r.ok.flexible) }}. En dinero cobras {{ eur(r.ok.netoDinerarioAnual) }} al año; con lo que recibes
+                en especie, {{ eur(r.ok.netoAnual) }}.
+              </p>
+              @if (r.ok.flexible.superaTope) {
+                <ca-notice kind="aviso"
+                  ><p>
+                    Lo que cobras en especie pasa del {{ topeEspecie }} % de tu salario, el máximo que permite el Estatuto de los Trabajadores (art. 26.1).
+                  </p></ca-notice
+                >
+              }
+            }
           } @else {
             <ca-espera
               ><p>{{ r.error }}</p></ca-espera
@@ -117,8 +135,21 @@ export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string 
                       <td class="num">{{ eur(c.anual / 12) }}</td>
                     </tr>
                   }
+                  @if (r.ok.flexible.total > 0) {
+                    <tr>
+                      <td>− Cobrado en especie (retribución flexible)</td>
+                      <td></td>
+                      <td class="num">{{ eur(r.ok.flexible.total) }}</td>
+                      <td class="num">{{ eur(r.ok.flexible.total / 12) }}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" colspan="2">Neto en dinero</th>
+                      <th class="num">{{ eur(r.ok.netoDinerarioAnual) }}</th>
+                      <th class="num">{{ eur(r.ok.netoDinerarioAnual / 12) }}</th>
+                    </tr>
+                  }
                   <tr>
-                    <th scope="row" colspan="2">Salario neto</th>
+                    <th scope="row" colspan="2">{{ r.ok.flexible.total > 0 ? 'Neto total (dinero y especie)' : 'Salario neto' }}</th>
                     <th class="num">{{ eur(r.ok.netoAnual) }}</th>
                     <th class="num">{{ eur(r.ok.netoMensualMedio) }}</th>
                   </tr>
@@ -132,8 +163,9 @@ export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string 
           }
         }
         <p class="ca-muted">
-          Cotizaciones y retención de IRPF con el algoritmo oficial de la Agencia Tributaria para 2026. No incluye horas extra, pluses, retribución en especie
-          ni regularizaciones.
+          Cotizaciones y retención de IRPF con el algoritmo oficial de la Agencia Tributaria. No incluye horas extra, pluses ni regularizaciones. La retribución
+          flexible cotiza como el resto del sueldo (salvo la formación exigida por el puesto) y no tributa en IRPF hasta sus límites; la diferencia frente a
+          cobrarlo todo en dinero es solo de IRPF.
         </p>
         <ca-sources [sources]="fuentes" updated="2026-11-27" />
       </div>
@@ -158,12 +190,23 @@ export class HomePage {
     const r = this.resultado();
     if (!('ok' in r)) return [];
     return [
-      { label: 'Salario neto', value: r.ok.netoAnual },
+      ...(r.ok.flexible.total > 0
+        ? [
+            { label: 'Neto en dinero', value: r.ok.netoDinerarioAnual },
+            { label: 'En especie', value: r.ok.flexible.total },
+          ]
+        : [{ label: 'Salario neto', value: r.ok.netoAnual }]),
       { label: 'Cotizaciones', value: r.ok.cotizacionAnual },
       { label: 'Retención de IRPF', value: r.ok.retencion.importe },
     ];
   });
-  protected readonly fuentes = [IRPF_RETENCIONES.fuente, COTIZACION_GENERAL.fuente].map(referenciaFuente);
+  protected readonly fuentes = [IRPF_RETENCIONES.fuente, COTIZACION_GENERAL.fuente, RETRIBUCION_FLEXIBLE.fuente].map(referenciaFuente);
+  protected readonly resultadoOk = computed(() => {
+    const r = this.resultado();
+    return 'ok' in r ? r.ok : null;
+  });
+  protected readonly resumenFlexible = resumenFlexible;
+  protected readonly topeEspecie = RETRIBUCION_FLEXIBLE.especieMaximoPct;
   protected set<K extends keyof Persona>(k: K, v: Persona[K]): void {
     this.p.update((p) => ({ ...p, [k]: k === 'hijos' || k === 'hijosMenores3' ? Math.round(v as number) : v }));
   }

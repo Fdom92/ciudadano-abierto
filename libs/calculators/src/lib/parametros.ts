@@ -19,6 +19,7 @@ import nacimiento from '@ca/datos/normativa/nacimiento-cuidado-menor.json';
 import desempleo from '@ca/datos/normativa/prestacion-desempleo.json';
 import gastosGenericos from '@ca/datos/normativa/reta-gastos-genericos.json';
 import reta from '@ca/datos/normativa/reta.json';
+import retribucionFlexible from '@ca/datos/normativa/retribucion-flexible.json';
 import retencionProfesional from '@ca/datos/normativa/retencion-profesional.json';
 import smi from '@ca/datos/normativa/smi.json';
 import tarifaPlana from '@ca/datos/normativa/tarifa-plana-autonomos.json';
@@ -108,6 +109,9 @@ export const TARIFA_PLANA_AUTONOMOS = vigente(tarifaPlana);
 
 /** Hipotecas a tipo variable: interés mínimo (no puede ser negativo) y prohibición de cláusula suelo. */
 export const HIPOTECA_TIPO_VARIABLE = vigente(hipotecaVariable);
+
+/** Retribución flexible: límites exentos de IRPF, qué cotiza y tope del salario en especie. */
+export const RETRIBUCION_FLEXIBLE = vigente(retribucionFlexible);
 
 /** Ingreso Mínimo Vital, con el Complemento de Ayuda para la Infancia (`complementoInfancia`). */
 export const INGRESO_MINIMO_VITAL = vigente(imv);

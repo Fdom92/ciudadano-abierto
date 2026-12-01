@@ -101,6 +101,15 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   interés remuneratorio **no puede ser negativo**.
 - **Euríbor a 12 meses** — Eurostat irt_st_m (zona del euro, 12 meses); según sus metadatos (irt_st_esms), son las medias mensuales del Euríbor.
   Último dato leído el 01/12/2026: octubre de 2026, 3,239 %. Se actualiza cada semana (`scripts/data/actualizar-euribor.py`).
+- **Retribución flexible** — leído el 01/12/2026 en los textos consolidados actualizados el 25/11/2026. Ley 35/2006 del IRPF
+  (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764), art. 42.2.a: la formación exigida por el puesto no es renta en especie;
+  art. 42.3: exentos a) comedor y fórmulas indirectas (con el límite del reglamento), b) primer ciclo de educación infantil en centro
+  autorizado (sin límite en euros en la ley), c) seguro de enfermedad hasta **500 €/año por persona** (trabajador, cónyuge, descendientes) o
+  **1.500 €** con discapacidad, e) transporte público colectivo hasta **1.500 €/año**. Reglamento del IRPF (https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820):
+  art. 45.2, fórmulas indirectas de comida hasta **11 € por día hábil** (no acumulables, solo en hostelería, no los días con dietas); art. 46 bis,
+  tarjeta de transporte hasta **136,36 €/mes** con el límite de 1.500 €/año. LGSS art. 147: la base de cotización incluye la remuneración en
+  especie; solo se excluyen los conceptos del 147.2 (entre ellos, 147.2.d, los estudios exigidos por el puesto). ET art. 26.1: el salario en
+  especie no puede superar el **30 %** de las percepciones salariales ni rebajar en dinero el SMI.
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 

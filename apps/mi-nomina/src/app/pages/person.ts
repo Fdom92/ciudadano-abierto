@@ -1,4 +1,4 @@
-import { Descendiente, Discapacidad, EJERCICIO, EntradaNomina, SituacionFamiliar } from '@ca/calculators';
+import { Descendiente, Discapacidad, EJERCICIO, EntradaNomina, RetribucionFlexible, SituacionFamiliar } from '@ca/calculators';
 import { Option } from '@ca/ui';
 
 /** Datos simplificados del formulario; se traducen a la entrada del algoritmo AEAT. */
@@ -13,6 +13,8 @@ export interface Persona {
   hijosCompartidos: boolean;
   discapacidad: Discapacidad;
   movilidadGeografica: boolean;
+  /** Parte del bruto que se cobra en especie (vacío: todo en dinero). */
+  flexible: RetribucionFlexible;
 }
 
 export const PERSONA_INICIAL: Persona = {
@@ -26,6 +28,7 @@ export const PERSONA_INICIAL: Persona = {
   hijosCompartidos: false,
   discapacidad: 'ninguna',
   movilidadGeografica: false,
+  flexible: {},
 };
 
 export const PAGAS: Option<12 | 14>[] = [
@@ -63,5 +66,6 @@ export function aEntrada(p: Persona): EntradaNomina {
     descendientes,
     discapacidad: p.discapacidad,
     movilidadGeografica: p.movilidadGeografica,
+    flexible: p.flexible,
   };
 }

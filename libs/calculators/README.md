@@ -27,7 +27,7 @@ Los cálculos intermedios conservan toda la precisión; los importes se redondea
 
 ## Límites conocidos
 - La retención no es la cuota final del IRPF; no se modelan regularizaciones, rendimientos irregulares ni anualidades.
-- Nómina: retribución fija, sin horas extra ni conceptos exentos.
+- Nómina: retribución fija, sin horas extra; la retribución flexible no comprueba los requisitos de cada concepto.
 - Autónomo: sin tarifa plana (cuantía del año no publicada) ni bonificaciones; la reserva de IRPF es un supuesto.
 
 ## Tests
