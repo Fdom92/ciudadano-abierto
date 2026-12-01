@@ -12,7 +12,7 @@ Dominio del Observatorio España, sin interfaz: análisis, pilares, hallazgos, c
 | `hallazgos.ts` | Elige y ordena los datos más relevantes de cada pilar (`docs/OBSERVATORIO-RELEVANCIA.md`) |
 | `buscar-analisis.ts` | Encuentra el análisis que responde a una pregunta escrita |
 | `percepcion.ts` | Barómetro del CIS: preocupaciones y principales problemas |
-| `editorial.ts` | Cifras editoriales con su fuente (comparativas, recaudación, escenarios, hitos) |
+| `editorial.ts` | Tipos de las cifras editoriales de `data/cifras-editoriales.json` (comparativas, recaudación, escenarios, hitos) y `PRIORIDAD` |
 | `modelos.ts` | Tipos de los ficheros de `data/` y funciones para leerlos (`series(d)`, `contrastes(d)`…) |
 
 ## Cómo añadir un análisis

@@ -30,7 +30,8 @@ Commits pequeños: el repositorio debe compilar después de cada uno.
   (`computed`, `input`, `ChangeDetectionStrategy`).
 - **Componentes**: independientes, `OnPush`, estado con señales (`signal`, `computed`, `resource`, `input`, `model`).
   Plantillas de más de unas 60 líneas, en un fichero `.html` aparte.
-- **Datos**: lee los ficheros de `data/` con funciones tipadas (en el Observatorio, `libs/observatorio/src/lib/modelos.ts`), nunca con `data['…']`.
+- **Datos**: todo dato (serie, cifra de la ley, ficha) vive en `data/` con su fuente y fecha, nunca escrito en una app. Las apps lo
+  reciben de una librería (`@ca/calculators`, `@ca/data-access`, `@ca/observatorio`); el lint impide que lean `data/` directamente.
 - **Estilo visual**: usa los componentes y las clases de `@ca/ui` (`docs/DESIGN-SYSTEM.md`); evita estilos sueltos.
 - **Comentarios**: explican qué hace una función y por qué (la regla, su fuente), en términos generales. La historia de un cambio
   («antes daba X, ahora Y») va en el mensaje del commit, no en el código. Los casos concretos con cifras van en los tests.
@@ -40,7 +41,9 @@ Commits pequeños: el repositorio debe compilar después de cada uno.
 ## Mapa rápido
 | Quiero cambiar… | Está en |
 |-----------------|---------|
-| Una fórmula (nómina, IRPF, hipoteca, inflación, luz…) | `libs/calculators/src/lib/` y sus parámetros en `params-2026.ts` |
+| Una cifra de la ley (tipo, tramo, cuantía, plazo) | `data/normativa/` (un fichero por tema; ver `data/README.md`) |
+| Una serie de datos, una ficha de contenido o una cifra editorial | `data/` (series), `data/contenido/`, `data/cifras-editoriales.json` |
+| Una fórmula (nómina, IRPF, hipoteca, inflación, luz…) | `libs/calculators/src/lib/` (lee la normativa en `parametros.ts`) |
 | Un análisis del Observatorio o su pilar | `libs/observatorio/src/lib/analisis/` y `libs/observatorio/src/lib/pilares.ts` |
 | El nombre, la frase o las palabras de búsqueda de una herramienta | `libs/search/src/lib/catalog.ts` |
 | El icono de una herramienta o el logo | `libs/ui/src/lib/iconos.ts` |
@@ -59,13 +62,19 @@ Commits pequeños: el repositorio debe compilar después de cada uno.
    fuentes, sin limitaciones o con lenguaje causal). Si falta una serie oficial, publícalo como `pendiente` indicando la dependencia.
 4. El buscador del Observatorio y el servidor MCP lo encuentran solos por su pregunta y sus palabras de búsqueda.
 
+### Actualizar una cifra de la ley (o añadir un año nuevo)
+1. Léela en la fuente oficial y anótala en `docs/PARAMETROS-VERIFICADOS.md`.
+2. En su fichero de `data/normativa/`, añade un periodo al final (año nuevo) o cambia el valor (corrección), con su `fuente` y fecha.
+   Formato: `data/README.md`.
+3. `npx nx test calculators`: valida el fichero y recalcula los casos de prueba. Las herramientas usan el último periodo sin tocar código.
+
 ### Añadir o actualizar una serie de datos
 1. Si la fuente tiene API, amplía el script de `scripts/data/` correspondiente (con su prueba sin red en `test_*.py`).
 2. Cada serie debe llevar `sourceUrl`, `sourceLabel`, `unit`, `note` y `updated`. No rellenes huecos.
 3. La página «Estado de los datos» del Observatorio y la herramienta MCP `estado_datos` mostrarán su frescura automáticamente.
 
 ### Añadir una calculadora a una herramienta existente
-1. La fórmula, en `libs/calculators` con tests de casos límite; los parámetros legales, en `params-2026.ts` con su fuente y estado
+1. La fórmula, en `libs/calculators` con tests de casos límite; las cifras legales, en `data/normativa/` con su fuente y estado
    (y en `docs/PARAMETROS-VERIFICADOS.md`).
 2. La interfaz, en `apps/<app>/src/app/pages/`, dentro de `<ca-tool>` (pregunta, campos, resultado, «Afinar» y «Cómo lo calculamos»)
    con `ca-number`, `ca-select`, `ca-stat` y las gráficas de `@ca/ui`. `ca-number` ya actualiza el resultado mientras se escribe.

@@ -35,22 +35,23 @@ asistentes como Claude usen los mismos cálculos y datos, con sus fuentes.
 - **Accesible**: revisado con axe-core (WCAG 2.1 AA), en tema claro y oscuro, en móvil y escritorio.
 
 ## Cómo funciona
+Tres capas, cada una con su sitio:
 ```
-Fuentes oficiales (BOE, AEAT, Seguridad Social, INE, Eurostat…)
- ├─ cifras de la ley ─▶ docs/PARAMETROS-VERIFICADOS.md ─▶ libs/calculators/src/lib/params-2026.ts
- └─ series de datos  ─▶ scripts/data/ (actualización)  ─▶ data/*.json
-                                    │
-libs/  @ca/*: cálculos, análisis y búsqueda en funciones puras, con tests (sin interfaz)
-                                    │
-apps/<herramienta>: pantallas Angular hechas con los componentes de @ca/ui
-                                    │
-scripts/build-pages.mjs ─▶ dist/site/: sitio estático, una app instalable por herramienta ─▶ GitHub Pages
-apps/mcp ─▶ las mismas librerías, para asistentes compatibles con MCP
+1. DATOS     data/       todo lo que se muestra o se usa en un cálculo, con su fuente y fecha
+                         (series, cifras de la ley, fichas de contenido). Se actualiza aquí: a mano o con GitHub Actions.
+                │
+2. LÓGICA    libs/       leen data/ y calculan, analizan y buscan: funciones puras, con tests (sin interfaz)
+                │
+3. VISUAL    apps/       pantallas Angular hechas con @ca/ui: gráficas, cifras y explicaciones. No llevan cifras escritas
+                         ni leen data/ directamente (lo impide el lint).
+
+Publicación: scripts/build-pages.mjs ─▶ dist/site/ (una app instalable por herramienta y los datos en datos/) ─▶ GitHub Pages
+Asistentes:  apps/mcp usa las mismas librerías y datos para responder por MCP.
 ```
-- Las **cifras de la ley** (tipos, tramos, mínimos) se leen en la fuente, se anotan en `docs/PARAMETROS-VERIFICADOS.md` y se usan desde
-  `params-2026.ts`, cada una con su fuente y fecha de consulta.
-- Las **series de datos** (inflación, paro, vivienda…) se descargan con los scripts de `scripts/data/` y se guardan en `data/`, con su
-  fuente y fecha. Las apps las leen como ficheros estáticos: no hay servidor.
+- **Datos** (`data/`, ver su [README](data/README.md)): las series (inflación, paro, vivienda…) las descargan los scripts de
+  `scripts/data/`, y el workflow «Actualizar datos» las propone cada semana en una pull request. Las cifras de la ley (`data/normativa/`)
+  y las fichas (`data/contenido/`) se actualizan a mano tras leer la fuente oficial, y se registran en `docs/PARAMETROS-VERIFICADOS.md`.
+- **Lógica** (`libs/`): `@ca/calculators` lee la normativa, `@ca/data-access` las series y el contenido, y `@ca/observatorio` los análisis.
 - Cada herramienta sigue el mismo **marco en tres niveles** (`ca-tool` de `@ca/ui`): tus datos y la respuesta; «Afinar» para tu caso;
   y «Cómo lo calculamos», con el método y las fuentes.
 
@@ -66,7 +67,7 @@ libs/           código compartido (@ca/*), cada librería con su README:
   ui/             tema, marco de herramienta, campos, gráficas, iconos y PWA
   storage/        guardar, exportar e importar datos en el navegador
   utilities/      formato español (números, euros, fechas) y tipos comunes
-data/           conjuntos de datos JSON compartidos
+data/           la capa de datos: series, normativa/, contenido/ y cifras editoriales (ver data/README.md)
 scripts/        build-pages.mjs (publicación), og/ (imágenes al compartir) y data/ (actualización de datos, Python)
 docs/           parámetros verificados, arquitectura, fuentes de datos, despliegue, hoja de ruta y estado
 ```

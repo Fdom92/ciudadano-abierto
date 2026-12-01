@@ -18,7 +18,7 @@ Pasa del salario bruto anual al neto de cada paga, con el desglose de cotizacion
 | Datos personales del formulario → entrada del cálculo | `src/app/pages/person.ts` |
 | Cálculo de la nómina | `libs/calculators/src/lib/nomina.ts` (`calcularNomina`) |
 | Retención de IRPF | `libs/calculators/src/lib/irpf-retencion.ts` (`calcularRetencion`) |
-| Tipos, bases y tablas | `libs/calculators/src/lib/params-2026.ts` (`COTIZACION_GENERAL_2026`, `IRPF_RETENCIONES_2026`) |
+| Tipos, bases y tablas | `data/normativa/cotizacion-general.json` e `irpf-retenciones.json`, leídos en `libs/calculators/src/lib/parametros.ts` |
 
 ## Datos y fuentes
 Algoritmo de retenciones de la AEAT y Orden de cotización del año, anotados en `docs/PARAMETROS-VERIFICADOS.md`. Los tests

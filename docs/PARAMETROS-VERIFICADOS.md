@@ -1,5 +1,8 @@
 # Parámetros y fuentes verificadas (consulta: 27 de noviembre de 2026; cotizaciones, SMI, RETA, leyes y ayudas: 30 de noviembre de 2026; gastos genéricos del RETA e impuesto eléctrico: 1 de diciembre de 2026)
 
+Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las herramientas están en `data/normativa/` (y las fichas, en
+`data/contenido/`); cada cifra de allí debe estar anotada aquí con su fuente.
+
 ## Leído directamente en la fuente
 - **Retenciones IRPF 2026** — algoritmo AEAT desde el 10/09/2026: `docs/fuentes/aeat-algoritmo-retenciones-2026-desde-10sep.txt`
   (gastos, reducción art. 20, mínimos, tabla de exención, escala 19/24/30/37/45/47 %, límite del 43 % y tipos mínimos).

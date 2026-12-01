@@ -12,8 +12,8 @@ Reserva de agua para tu familia, lista del kit de emergencia con progreso y un p
 | Qué | Dónde |
 |-----|-------|
 | Pantallas: agua y kit, plan familiar | `src/app/pages/home.ts`, `src/app/pages/plan.ts` |
-| Lista del kit y su fuente | `src/app/pages/kit.ts` |
-| Reserva de agua | `libs/calculators/src/lib/hogar.ts` y `params-2026.ts` (`AGUA_EMERGENCIA`) |
+| Lista del kit y su fuente | `data/contenido/kit-emergencia.json` (leído en `@ca/data-access`) |
+| Reserva de agua | `libs/calculators/src/lib/hogar.ts` y `data/normativa/agua-emergencia.json` |
 
 ## Datos y fuentes
 Protecció Civil de la Generalitat de Catalunya (lista del kit y litros por persona) y objetivo de 72 horas de autosuficiencia de la UE

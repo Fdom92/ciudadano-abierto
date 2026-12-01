@@ -19,7 +19,7 @@ lo que te queda, la tarifa por hora necesaria y el salario por cuenta ajena equi
 |-----|-------|
 | Pantalla | `src/app/pages/home.ts` |
 | Tramo, cuota, neto, tarifa y salario equivalente | `libs/calculators/src/lib/autonomo.ts` |
-| Tablas del RETA, deducción por gastos genéricos, IVA y retención | `libs/calculators/src/lib/params-2026.ts` (`RETA_2026`, `RETA_GASTOS_GENERICOS`, `IVA_2026`, `RETENCION_PROFESIONAL_2026`) |
+| Tablas del RETA, deducción por gastos genéricos, IVA y retención | `data/normativa/` (`reta`, `reta-gastos-genericos`, `tarifa-plana-autonomos`, `iva`, `retencion-profesional`) |
 
 ## Datos y fuentes
 Orden de cotización del año (tramos y tipos), Ley General de la Seguridad Social (art. 308: deducción y base mínima de societarios), AEAT

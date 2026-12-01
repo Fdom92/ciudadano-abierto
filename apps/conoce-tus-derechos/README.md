@@ -12,10 +12,10 @@ de vivienda (duración, subidas, fianza, salida) y compras (devoluciones y garan
 | Qué | Dónde |
 |-----|-------|
 | Pantalla | `src/app/pages/home.ts` |
-| Fichas de derechos | `src/app/pages/derechos.ts` (con tests en `derechos.spec.ts`) |
+| Fichas de derechos | `data/contenido/derechos.json` (leído en `@ca/data-access`; tests en `src/app/pages/derechos.spec.ts`) |
 | Buscador | `libs/search` (`searchItems`) |
 
-Para añadir un derecho: léelo en el texto consolidado del BOE, anótalo en `docs/PARAMETROS-VERIFICADOS.md` y añade su ficha a `derechos.ts`.
+Para añadir un derecho: léelo en el texto consolidado del BOE, anótalo en `docs/PARAMETROS-VERIFICADOS.md` y añade su ficha a `data/contenido/derechos.json`.
 
 ## Datos y fuentes
 Textos consolidados del BOE: Estatuto de los Trabajadores, Ley de Arrendamientos Urbanos y Ley General para la Defensa de los

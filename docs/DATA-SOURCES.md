@@ -142,4 +142,4 @@ Clases de fuente: **oficial** (organismo productor), **secundaria** (recopilaci�
 | `localizadores.json` | Correspondencia de páginas de los programas | Programas de las candidaturas (PDF) |
 
 ## Parámetros normativos
-Las cifras legales (IRPF, cotizaciones, RETA, IVA, SMI, permisos…) están en `docs/PARAMETROS-VERIFICADOS.md`, con su estado de verificación, y se usan desde `libs/calculators/src/lib/params-2026.ts`.
+Las cifras legales (IRPF, cotizaciones, RETA, IVA, SMI, permisos…) están en `data/normativa/` y su lectura en la fuente, en `docs/PARAMETROS-VERIFICADOS.md`, con su estado de verificación; las lee `libs/calculators/src/lib/parametros.ts`. Mapa completo de la capa de datos: `data/README.md`.

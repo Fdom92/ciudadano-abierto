@@ -17,7 +17,7 @@ Desglosa una factura eléctrica con los datos de tu recibo, compara dos tarifas 
 | Pantallas: factura, comparar y placas | `src/app/pages/home.ts`, `compare.ts`, `placas.ts` |
 | Valores de partida y paso del formulario al cálculo | `src/app/pages/tarifa.ts` |
 | Factura, comparación y autoconsumo | `libs/calculators/src/lib/energia.ts` |
-| Impuesto eléctrico e IVA | `libs/calculators/src/lib/params-2026.ts` (`IMPUESTO_ELECTRICIDAD`, `IVA_2026`) |
+| Impuesto eléctrico (con sus rebajas) e IVA | `data/normativa/impuesto-electricidad.json` e `iva.json` |
 
 ## Datos y fuentes
 Los importes de tu factura y los supuestos que introduces. Impuesto Especial sobre la Electricidad (Ley 38/1992) e IVA de la electricidad

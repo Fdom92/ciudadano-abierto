@@ -1,8 +1,9 @@
-# Actualización semanal de las fuentes con API: Eurostat (data/historico.json) e INE (EPA en data/calidad.json).
+# Actualización semanal de la capa de datos (data/) desde las fuentes con API: Eurostat, INE, Seguridad Social, Fotocasa, CIS y
+# verificaciones de medios. Mapa de qué se actualiza solo y qué a mano: data/README.md.
 # Propone los cambios en una pull request para revisarlos; al fusionarla, «Publicar en GitHub Pages» publica la web.
 # Nunca sobrescribe la rama principal directamente.
 # INTERRUPTOR: la ejecución programada solo actúa si la variable del repositorio DATOS_AUTOMATICOS vale «true».
-# A mano (Run workflow) funciona siempre. Las colecciones anuales y editoriales se actualizan a mano (docs/DEPLOYMENT.md).
+# A mano (Run workflow) funciona siempre. La normativa, el contenido y las colecciones anuales y editoriales se actualizan a mano.
 name: Actualizar datos
 on:
   schedule:
