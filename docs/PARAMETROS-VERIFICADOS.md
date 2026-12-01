@@ -1,4 +1,4 @@
-# Parámetros y fuentes verificadas (consulta: 27 de noviembre de 2026; cotizaciones, SMI, RETA, leyes y ayudas: 30 de noviembre de 2026; gastos genéricos del RETA: 1 de diciembre de 2026)
+# Parámetros y fuentes verificadas (consulta: 27 de noviembre de 2026; cotizaciones, SMI, RETA, leyes y ayudas: 30 de noviembre de 2026; gastos genéricos del RETA e impuesto eléctrico: 1 de diciembre de 2026)
 
 ## Leído directamente en la fuente
 - **Retenciones IRPF 2026** — algoritmo AEAT desde el 10/09/2026: `docs/fuentes/aeat-algoritmo-retenciones-2026-desde-10sep.txt`
@@ -83,6 +83,15 @@
   24 y 36 meses con discapacidad ≥33 %, violencia de género o terrorismo; se pide al darse de alta; excluye familiares hasta 2.º grado.
   Cuantía: RDL 13/2022, DT 5.ª (BOE-A-2022-12482): 80 €/mes en 2023–2025; desde 2026, la que fije la LPGE. **2026: no encontrada** (presupuestos
   prorrogados; no está en la Orden PJC/297/2026 ni en el RDL 3/2026). No publicar cifra para 2026.
+- **Impuesto Especial sobre la Electricidad** — Ley 38/1992 de Impuestos Especiales (https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741,
+  texto consolidado actualizado el 30/09/2026, leído el 01/12/2026). Art. 97: base = la del IVA sin las cuotas del propio impuesto. Art. 99: tipo
+  **5,11269632 %**; cuota mínima **1 €/MWh** en usos no industriales y **0,5 €/MWh** en industriales (alta tensión, plantas industriales, riego en baja
+  tensión). Rebajas de 2026 al **0,5 %** con los mismos mínimos, leídas en el BOE el 01/12/2026: Real Decreto-ley 7/2026 (BOE-A-2026-6544, BOE de
+  21/03/2026, en vigor el 22/03), art. 40, desde su entrada en vigor hasta el 30/06/2026, con junio condicionado al IPC de abril; según el preámbulo del
+  Real Decreto-ley 18/2026 (BOE-A-2026-14112), en junio no se aplicó. RDL 18/2026, arts. 12 y 13: agosto y septiembre al 0,5 % solo si el IPC de la
+  electricidad de junio y de julio supera en más de un 15 % el del año anterior; según el preámbulo del RDL 25/2026 (BOE-A-2026-20265), en septiembre no
+  se aplicó. RDL 25/2026, arts. 20 y 21: lo mismo para noviembre y diciembre, con el IPC de septiembre y de octubre. **Sin verificar**: si se aplicó en
+  agosto, noviembre o diciembre (depende de datos del INE no leídos).
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
@@ -90,7 +99,7 @@ Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 ET 37.9, 48 bis; LAU 10.3, 20; bono social (MITECO).
 
 ## Sin verificar: no usar
-Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación del IRPF; Impuesto Especial sobre la Electricidad;
-deducción por maternidad; Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; documentos y pasos de certificado digital,
+Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación del IRPF;
+deducción por maternidad; tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; documentos y pasos de certificado digital,
 Cl@ve, vida laboral y antecedentes penales; frecuencia de revisión del kit; URL de ITSS. Protección Civil estatal no ofrecía lista de kit en las páginas probadas.
 La UE solo fija el objetivo de 72 h de autosuficiencia (https://commission.europa.eu/topics/preparedness_en).

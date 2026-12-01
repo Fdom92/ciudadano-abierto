@@ -9,10 +9,12 @@ sus direcciones antiguas redirigen aquí.
 - Placas solares: coste del consumo y simulador de autoconsumo con ahorro y años para recuperar la inversión
 
 ## De dónde salen los datos
-Los importes de tu propia factura y los supuestos que introduces. IVA de 2026 según la AEAT (`docs/PARAMETROS-VERIFICADOS.md`).
+Los importes de tu propia factura y los supuestos que introduces. IVA de 2026 según la AEAT e Impuesto Especial sobre la Electricidad
+según la Ley 38/1992, art. 99 (tipo general 5,11269632 % por defecto, con su mínimo de 1 €/MWh), ambos en `docs/PARAMETROS-VERIFICADOS.md`.
 
 ## Límites
 - No consulta ofertas de comercializadoras
+- No elige el tipo del impuesto eléctrico por la fecha: en 2026 hubo meses al 0,5 % (y otros condicionados al IPC); se copia el de la factura
 - Placas: sin degradación de paneles, cambios de precio ni subvenciones
 
 ## Privacidad

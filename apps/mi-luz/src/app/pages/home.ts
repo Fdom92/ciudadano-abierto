@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { calcularFactura, IVA_2026, referenciaFuente } from '@ca/calculators';
+import { calcularFactura, IMPUESTO_ELECTRICIDAD, IVA_2026, referenciaFuente } from '@ca/calculators';
 import { CaBarChart, CaEspera, CaNumber, CaResultHero, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
 import { formatEur, formatNumber } from '@ca/utilities';
 import { aFactura, Tarifa, TARIFA_INICIAL } from './tarifa';
@@ -31,7 +31,7 @@ import { aFactura, Tarifa, TARIFA_INICIAL } from './tarifa';
           [max]="100"
           [value]="t().impuestoElectricoPct"
           (valueChange)="set('impuestoElectricoPct', $event)"
-          help="Copia el porcentaje de tu factura."
+          help="El general es 5,11269632 %. Fue del 0,5 % del 22 de marzo al 31 de mayo de 2026, y puede serlo en agosto, noviembre o diciembre de 2026 si la luz sube mucho: copia el de tu factura. Pon 0 para verla sin este impuesto."
         />
         <ca-number label="Alquiler del contador y otros" unit="€" [value]="t().alquilerContador" (valueChange)="set('alquilerContador', $event)" />
         <ca-number
@@ -48,12 +48,7 @@ import { aFactura, Tarifa, TARIFA_INICIAL } from './tarifa';
         @if (!listo()) {
           <ca-espera><p>Escribe los kWh que has consumido y aquí verás el total y en qué se va cada euro.</p></ca-espera>
         } @else {
-          <ca-result-hero
-            [value]="eur(f().total)"
-            [label]="'de factura por ' + t().dias + ' días'"
-            [note]="f().costeMedioKwh === null ? '' : 'Te sale a ' + num(f().costeMedioKwh) + ' € cada kWh, todo incluido.'"
-            kind="calculo"
-          />
+          <ca-result-hero [value]="eur(f().total)" [label]="'de factura por ' + t().dias + ' días'" [note]="nota()" kind="calculo" />
           <p style="margin:0">
             La energía que gastas es <strong>{{ eur(f().energia) }}</strong>; la potencia contratada, {{ eur(f().potencia) }}; impuestos y otros, el resto.
           </p>
@@ -63,7 +58,11 @@ import { aFactura, Tarifa, TARIFA_INICIAL } from './tarifa';
         @if (listo()) {
           <ca-bar-chart title="Desglose de la factura" unit="Euros" [digits]="2" [items]="desglose()" />
         }
-        <ca-sources [sources]="[iva]" updated="2026-11-27" />
+        <p class="ca-muted">
+          El impuesto eléctrico se calcula sobre la energía y la potencia, y nunca baja de 1 € por cada 1.000 kWh. El IVA se aplica a todo lo demás, incluido el
+          impuesto eléctrico y el alquiler del contador.
+        </p>
+        <ca-sources [sources]="fuentes" updated="2026-12-01" />
       </div>
       <ca-siguiente caSiguiente [pasos]="siguiente" />
     </ca-tool>
@@ -87,7 +86,22 @@ export class HomePage {
     { label: 'Otros conceptos', value: this.f().otros },
     { label: 'IVA', value: this.f().iva },
   ]);
-  protected readonly iva = referenciaFuente(IVA_2026.fuente);
+  protected readonly fuentes = [IMPUESTO_ELECTRICIDAD.fuente, IVA_2026.fuente].map(referenciaFuente);
+  /** Qué incluye el total: «todo incluido» solo si lleva impuesto eléctrico e IVA. */
+  protected readonly nota = computed(() => {
+    const { costeMedioKwh } = this.f();
+    if (costeMedioKwh === null) return '';
+    const t = this.t();
+    const incluye =
+      t.impuestoElectricoPct > 0 && t.ivaPct > 0
+        ? `con impuesto eléctrico del ${formatNumber(t.impuestoElectricoPct, 2)} % e IVA del ${formatNumber(t.ivaPct, 0)} %`
+        : t.impuestoElectricoPct > 0
+          ? `con impuesto eléctrico del ${formatNumber(t.impuestoElectricoPct, 2)} %, sin IVA`
+          : t.ivaPct > 0
+            ? `sin impuesto eléctrico, con IVA del ${formatNumber(t.ivaPct, 0)} %`
+            : 'sin impuesto eléctrico ni IVA';
+    return `Te sale a ${this.num(costeMedioKwh)} € cada kWh, ${incluye}. Si tu factura dice otros tipos, cámbialos en «Afinar».`;
+  });
   protected eur = (v: number) => formatEur(v);
   protected num = (v: number | null) => formatNumber(v, 4);
 }

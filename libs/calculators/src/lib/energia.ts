@@ -1,5 +1,5 @@
 import { round2 } from '@ca/utilities';
-import { IVA_2026 } from './params-2026';
+import { IMPUESTO_ELECTRICIDAD, IVA_2026 } from './params-2026';
 
 /** Coste de un consumo a un precio medio por kWh. */
 export function costeConsumo(kwh: number, precioKwh: number): number {
@@ -73,7 +73,10 @@ export interface EntradaFactura {
   dias: number;
   energia: TerminoEnergia[];
   potencia: TerminoPotencia[];
-  /** Tipo del impuesto eléctrico en %, tal como figure en la factura. Configurable: no es un parámetro verificado. */
+  /**
+   * Tipo del impuesto eléctrico en %, tal como figure en la factura (el general es `IMPUESTO_ELECTRICIDAD.tipoGeneral`).
+   * Si es mayor que 0, se aplica el mínimo de 1 € por MWh de uso doméstico (Ley 38/1992, art. 99.2.b).
+   */
   impuestoElectricoPct?: number;
   /** Otros conceptos (alquiler de contador, bono social, descuentos negativos...). */
   otros?: OtroConcepto[];
@@ -99,11 +102,12 @@ export function calcularFactura(e: EntradaFactura): ResultadoFactura {
   const potencia = e.potencia.reduce((s, t) => s + Math.max(0, t.kw) * t.precioKwDia * dias, 0);
   const otros = e.otros ?? [];
   const baseIE = energia + potencia + otros.filter((o) => o.enBaseImpuestoElectrico).reduce((s, o) => s + o.importe, 0);
-  const impuestoElectrico = baseIE * ((e.impuestoElectricoPct ?? 0) / 100);
+  const kwh = e.energia.reduce((s, t) => s + Math.max(0, t.kwh), 0);
+  const tipoIE = e.impuestoElectricoPct ?? 0;
+  const impuestoElectrico = tipoIE > 0 ? Math.max(baseIE * (tipoIE / 100), (kwh / 1000) * IMPUESTO_ELECTRICIDAD.minimoEurMwh.otrosUsos) : 0;
   const otrosTotal = otros.reduce((s, o) => s + o.importe, 0);
   const base = energia + potencia + impuestoElectrico + otrosTotal;
   const iva = base * (e.ivaPct / 100);
-  const kwh = e.energia.reduce((s, t) => s + Math.max(0, t.kwh), 0);
   const total = round2(base + iva);
   return {
     energia: round2(energia),

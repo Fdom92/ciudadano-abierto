@@ -1,5 +1,6 @@
 import { calcularAutonomo, cuotaReta, salarioEquivalente, tarifaHoraria, tramoReta } from './autonomo';
 import { calcularFactura, compararFacturas, costeConsumo, EntradaFactura, ivaElectricidad2026, simularAutoconsumo } from './energia';
+import { IMPUESTO_ELECTRICIDAD } from './params-2026';
 import { reservaAgua } from './hogar';
 import { calcularNomina } from './nomina';
 import { balancePorMes, gastosPorCategoria, Movimiento, progresoObjetivo } from './presupuesto';
@@ -96,6 +97,27 @@ describe('energía y factura', () => {
     expect(r.baseImponible).toBe(54.68);
     expect(r.total).toBe(66.16);
     expect(calcularFactura({ ...factura, energia: [] }).costeMedioKwh).toBeNull();
+  });
+  it('impuesto eléctrico al tipo general (Ley 38/1992, art. 99): 270 kWh pasan de 60,14 € a 63,16 €', () => {
+    expect(IMPUESTO_ELECTRICIDAD.tipoGeneral).toBe(5.11269632);
+    const caso: EntradaFactura = {
+      dias: 30,
+      energia: [{ periodo: 'Energía', kwh: 270, precioKwh: 0.13 }],
+      potencia: [{ periodo: 'Potencia', kw: 4.6, precioKwDia: 0.1 }],
+      otros: [{ concepto: 'Alquiler del contador', importe: 0.8 }],
+      ivaPct: 21,
+    };
+    expect(calcularFactura({ ...caso, impuestoElectricoPct: 0 }).total).toBe(60.14);
+    const r = calcularFactura({ ...caso, impuestoElectricoPct: IMPUESTO_ELECTRICIDAD.tipoGeneral });
+    expect(r.impuestoElectrico).toBe(2.5);
+    expect(r.total).toBe(63.16);
+  });
+  it('el impuesto eléctrico no baja de 1 € por MWh en uso doméstico (art. 99.2.b)', () => {
+    const barata: EntradaFactura = { dias: 30, energia: [{ periodo: 'Energía', kwh: 1000, precioKwh: 0.01 }], potencia: [], ivaPct: 21 };
+    // 0,5 % de 10 € = 0,05 €, menos que 1 €/MWh × 1 MWh: se paga el mínimo.
+    expect(calcularFactura({ ...barata, impuestoElectricoPct: 0.5 }).impuestoElectrico).toBe(1);
+    // Con 0 % (la persona indica que su factura no lo lleva) no se aplica el mínimo.
+    expect(calcularFactura({ ...barata, impuestoElectricoPct: 0 }).impuestoElectrico).toBe(0);
   });
   it('compara dos tarifas y extrapola al año', () => {
     const c = compararFacturas(factura, { ...factura, energia: [{ periodo: 'Único', kwh: 250, precioKwh: 0.12 }] });
