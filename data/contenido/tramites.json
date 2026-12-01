@@ -2,7 +2,7 @@
   "id": "tramites",
   "titulo": "Guías de trámites",
   "descripcion": "Guías paso a paso leídas en la sede oficial de cada organismo. Solo se incluye lo que dice la fuente; cada guía lleva sus fuentes y su fecha de revisión.",
-  "consultado": "2026-11-30",
+  "consultado": "2026-12-01",
   "elementos": [
     {
       "id": "renovar-dni",
@@ -64,6 +64,70 @@
         "perdido",
         "robado",
         "duplicado"
+      ]
+    },
+    {
+      "id": "renovar-pasaporte",
+      "titulo": "Renovar el pasaporte",
+      "resumen": "Qué llevar, cuánto cuesta y cuánto dura el nuevo pasaporte.",
+      "organismo": "Policía Nacional (Ministerio del Interior)",
+      "queEs": [
+        "El pasaporte se pide en persona en una oficina de expedición de la Policía Nacional, con cita previa, y se entrega en la misma visita.",
+        "Puedes renovarlo en los últimos 12 meses de vigencia del que tienes."
+      ],
+      "quien": [
+        "La persona titular, en persona. Para menores de edad o personas con capacidad judicialmente complementada hace falta el consentimiento de todas las personas que tengan su patria potestad o tutela (en la oficina o ante notario)."
+      ],
+      "necesitas": [
+        "Tu DNI en vigor, físico o digital.",
+        "Una foto reciente en color de 32 × 26 mm, con fondo blanco liso, de frente y sin gafas oscuras. No hace falta si has renovado el DNI ese mismo día.",
+        "El pasaporte que vas a renovar, si sigue en vigor y no lo has perdido: se inutiliza en el momento.",
+        "Si un menor no tiene DNI: certificación literal de nacimiento del Registro Civil de los últimos 6 meses, expedida para obtener el pasaporte.",
+        "La tasa: 30 €, en efectivo o con tarjeta en la oficina, o por internet al pedir cita."
+      ],
+      "pasos": [
+        "Pide cita previa en la web oficial de cita del DNI y del pasaporte. Puedes pagar la tasa en ese momento.",
+        "Acude a la oficina de expedición con la documentación.",
+        "Se expide en unos minutos, en esa misma visita."
+      ],
+      "aTener": [
+        "Es gratis para familia numerosa, con el título o carné en vigor.",
+        "Validez: 2 años si tienes menos de 5; 5 años si tienes menos de 30; 10 años desde los 30.",
+        "Si lo pierdes o te lo roban, el primer duplicado vale hasta la fecha del perdido; los siguientes pueden limitarse a 6 meses."
+      ],
+      "enlaces": [
+        {
+          "label": "Pedir cita previa del pasaporte",
+          "url": "https://www.citapreviadnie.es"
+        }
+      ],
+      "fuentes": [
+        {
+          "label": "Pasaporte · Requisitos para la obtención",
+          "url": "https://www.dnielectronico.es/PortalDNIe/PRF1_Cons02.action?pag=REF_1084"
+        },
+        {
+          "label": "Pasaporte · Validez",
+          "url": "https://www.dnielectronico.es/PortalDNIe/PRF1_Cons02.action?pag=REF_1085"
+        },
+        {
+          "label": "Pasaporte · Tasas",
+          "url": "https://www.dnielectronico.es/PortalDNIe/PRF1_Cons02.action?pag=REF_1086"
+        },
+        {
+          "label": "Pasaporte · Trámites en la oficina de expedición",
+          "url": "https://www.dnielectronico.es/PortalDNIe/PRF1_Cons02.action?pag=REF_1089"
+        }
+      ],
+      "revisado": "2026-12-01",
+      "palabras": [
+        "pasaporte",
+        "renovar pasaporte",
+        "sacar pasaporte",
+        "viajar",
+        "viaje al extranjero",
+        "pasaporte caducado",
+        "pasaporte menor"
       ]
     },
     {
@@ -152,7 +216,8 @@
         "Si no tienes identificación electrónica, en Importass elige «Recibir informe en mi domicilio» y te llegará por correo."
       ],
       "aTener": [
-        "En la misma sección puedes pedir el informe de bases de cotización o un informe de situación a una fecha concreta."
+        "En la misma sección puedes pedir el informe de bases de cotización o un informe de situación a una fecha concreta.",
+        "También puedes consultarlo en Mi Carpeta Ciudadana («Mis datos», «Trabajo y prestaciones»), identificándote con Cl@ve."
       ],
       "enlaces": [
         {
@@ -168,9 +233,13 @@
         {
           "label": "Sede de la Seguridad Social · Informes y certificados",
           "url": "https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/informes+y+certificados/01informes+y+certificados"
+        },
+        {
+          "label": "Mi Carpeta Ciudadana · Mis datos",
+          "url": "https://masinformacioncarpeta.carpetaciudadana.gob.es/infocc/masInformacion/mis-datos"
         }
       ],
-      "revisado": "2026-11-30",
+      "revisado": "2026-12-01",
       "palabras": [
         "vida laboral",
         "informe vida laboral",
@@ -206,7 +275,8 @@
       ],
       "aTener": [
         "Si no puedes ir en persona, puede ir otra persona en tu nombre, pero hace falta legitimar tu firma ante notario (no vale un poder notarial).",
-        "Desde el 2 de abril de 2026 las oficinas deben aceptar también el DNI digital para identificarte."
+        "Desde el 2 de abril de 2026 las oficinas deben aceptar también el DNI digital para identificarte.",
+        "Si prefieres no ir a una oficina, puedes pedirlo desde el móvil con la app de la FNMT (guía «Certificado digital desde el móvil»)."
       ],
       "enlaces": [
         {
@@ -228,7 +298,7 @@
           "url": "https://www.sede.fnmt.gob.es/certificados/persona-fisica/obtener-certificado-software/acreditar-identidad"
         }
       ],
-      "revisado": "2026-11-30",
+      "revisado": "2026-12-01",
       "palabras": [
         "certificado digital",
         "certificado electronico",
@@ -236,6 +306,111 @@
         "firma electronica",
         "firmar",
         "persona fisica"
+      ]
+    },
+    {
+      "id": "certificado-digital-movil",
+      "titulo": "Certificado digital desde el móvil",
+      "resumen": "Pedir el certificado de la FNMT con su app, sin pasar por una oficina.",
+      "organismo": "Fábrica Nacional de Moneda y Timbre (FNMT)",
+      "queEs": [
+        "Con la app de la FNMT puedes pedir y descargar el certificado digital de persona física en el propio móvil.",
+        "Para acreditar tu identidad tienes tres opciones: videoidentificación desde la app, ir a una oficina o usar tu DNI electrónico con su PIN."
+      ],
+      "quien": [
+        "Las personas físicas que quieran el certificado de ciudadano de la FNMT."
+      ],
+      "necesitas": [
+        "La app de la FNMT, descargada de la tienda de tu móvil.",
+        "Para la videoidentificación, tu DNI. Este servicio cuesta 2,99 € más impuestos; el certificado es gratis.",
+        "O bien tu DNI electrónico con certificados en vigor y su PIN, o acudir a una oficina de acreditación con tu código de solicitud."
+      ],
+      "pasos": [
+        "Descarga la app de la FNMT desde la tienda de tu móvil.",
+        "Solicita el certificado en la app: obtendrás un código de solicitud.",
+        "Acredita tu identidad: por videoidentificación (se revisa en unas 48 horas hábiles y te llega un correo), en una oficina (algunas piden cita previa) o con tu DNI electrónico.",
+        "Descarga el certificado en la app."
+      ],
+      "aTener": [
+        "Solo puedes tener un certificado de persona física de la FNMT: si pides otro, el anterior se revoca.",
+        "Con la copia de seguridad del certificado puedes instalarlo también en tu ordenador u otro dispositivo."
+      ],
+      "enlaces": [
+        {
+          "label": "Obtener el certificado con el móvil (FNMT)",
+          "url": "https://www.sede.fnmt.gob.es/certificados/persona-fisica/certificado-con-dispositivo-movil"
+        }
+      ],
+      "fuentes": [
+        {
+          "label": "Sede de la FNMT · Obtener certificado con dispositivo móvil",
+          "url": "https://www.sede.fnmt.gob.es/certificados/persona-fisica/certificado-con-dispositivo-movil"
+        }
+      ],
+      "revisado": "2026-12-01",
+      "palabras": [
+        "certificado digital",
+        "certificado movil",
+        "app fnmt",
+        "certificado electronico movil",
+        "videoidentificacion",
+        "certificado sin ir a la oficina"
+      ]
+    },
+    {
+      "id": "carpeta-ciudadana",
+      "titulo": "Consultar tus datos en Mi Carpeta Ciudadana",
+      "resumen": "Tus datos de varias administraciones en un solo sitio: vida laboral, paro, puntos del carné, padrón…",
+      "organismo": "Agencia Estatal de Administración Digital",
+      "queEs": [
+        "Mi Carpeta Ciudadana reúne en un solo sitio los datos que tienen de ti las administraciones, tus expedientes, citas y notificaciones. Hay web y app para iOS y Android.",
+        "Entre otros datos: vida laboral, demanda de empleo y prestaciones por desempleo (y sus certificados), prestaciones del INSS, antecedentes penales, título de familia numerosa, certificado literal de nacimiento, puntos del carné y vehículos (DGT), inmuebles (Catastro), padrón, titulaciones y si estás al corriente con Hacienda."
+      ],
+      "quien": [
+        "Cualquier persona con una identificación electrónica de Cl@ve."
+      ],
+      "necesitas": [
+        "Identificarte con Cl@ve: DNI electrónico, un certificado electrónico reconocido, Cl@ve PIN o Cl@ve permanente."
+      ],
+      "pasos": [
+        "Entra en la web de Mi Carpeta Ciudadana o en su app.",
+        "Identifícate con Cl@ve.",
+        "En «Mis datos» elige la materia (por ejemplo, «Trabajo y prestaciones» para la vida laboral)."
+      ],
+      "aTener": [
+        "No guarda datos propios: los consulta en cada administración, y desde ahí te lleva a la unidad que gestiona cada trámite.",
+        "Si aún no tienes Cl@ve, mira la guía «Registrarse en Cl@ve». Ayuda por teléfono en el 060."
+      ],
+      "enlaces": [
+        {
+          "label": "Mi Carpeta Ciudadana",
+          "url": "https://carpetaciudadana.gob.es"
+        }
+      ],
+      "fuentes": [
+        {
+          "label": "Mi Carpeta Ciudadana · ¿Qué es?",
+          "url": "https://masinformacioncarpeta.carpetaciudadana.gob.es/infocc/"
+        },
+        {
+          "label": "Mi Carpeta Ciudadana · Mis datos",
+          "url": "https://masinformacioncarpeta.carpetaciudadana.gob.es/infocc/masInformacion/mis-datos"
+        },
+        {
+          "label": "Mi Carpeta Ciudadana · ¿Qué necesito para empezar?",
+          "url": "https://masinformacioncarpeta.carpetaciudadana.gob.es/infocc/preguntas-frecuentes/que-necesito-para-empezar"
+        }
+      ],
+      "revisado": "2026-12-01",
+      "palabras": [
+        "carpeta ciudadana",
+        "mis datos",
+        "vida laboral",
+        "puntos del carne",
+        "padron",
+        "antecedentes penales",
+        "certificado de nacimiento",
+        "notificaciones"
       ]
     }
   ]

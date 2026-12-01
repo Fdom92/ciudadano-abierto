@@ -98,10 +98,10 @@
   "tramites-facil": {
     "pregunta": "¿Cómo hago este trámite?",
     "incluye": [
-      "Renovar el DNI",
+      "DNI y pasaporte",
       "Cl@ve",
-      "Vida laboral",
-      "Certificado digital"
+      "Certificado digital",
+      "Carpeta Ciudadana"
     ]
   },
   "observatorio-municipal": {

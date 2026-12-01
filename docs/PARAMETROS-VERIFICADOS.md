@@ -110,6 +110,19 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   tarjeta de transporte hasta **136,36 €/mes** con el límite de 1.500 €/año. LGSS art. 147: la base de cotización incluye la remuneración en
   especie; solo se excluyen los conceptos del 147.2 (entre ellos, 147.2.d, los estudios exigidos por el puesto). ET art. 26.1: el salario en
   especie no puede superar el **30 %** de las percepciones salariales ni rebajar en dinero el SMI.
+- **Pasaporte** (https://www.dnielectronico.es/PortalDNIe/PRF1_Cons02.action?pag=REF_1084, REF_1085, REF_1086 y REF_1089, versión del portal
+  05/05/2026, leído el 01/12/2026; RD 896/2003): en persona, DNI en vigor (físico o digital), foto 32×26 mm fondo blanco (no si se renovó el DNI
+  ese día), pasaporte en vigor que se inutiliza; menores sin DNI, certificación literal de nacimiento de ≤6 meses; consentimiento de todos los
+  titulares de la patria potestad o tutela; validez 2 años (<5), 5 (<30), 10 (≥30); renovación en los últimos 12 meses; tasa **30 €**,
+  gratis para familia numerosa; expedición en una única comparecencia.
+- **Certificado FNMT desde el móvil** (https://www.sede.fnmt.gob.es/certificados/persona-fisica/certificado-con-dispositivo-movil, leído el
+  01/12/2026): 4 pasos (app, solicitud, acreditación, descarga); acreditación por videoidentificación (unas 48 h hábiles; **2,99 € + impuestos**,
+  el certificado es gratis), en oficina (algunas con cita) o con DNIe y PIN; un único certificado de persona física por ciudadano (el nuevo revoca
+  el anterior); se puede instalar en otros dispositivos con la copia de seguridad.
+- **Mi Carpeta Ciudadana** (https://masinformacioncarpeta.carpetaciudadana.gob.es/infocc/, «¿Qué es?», «Mis datos» y «¿Qué necesito para
+  empezar?», leído el 01/12/2026): web y app; acceso con Cl@ve (DNIe, certificado reconocido, Cl@ve PIN o permanente); en «Mis datos», entre otros,
+  vida laboral, demanda y prestaciones de desempleo y sus certificados, prestaciones del INSS, antecedentes penales, familia numerosa, certificado
+  literal de nacimiento, DGT, Catastro, padrón, titulaciones y obligaciones tributarias; ayuda en el 060.
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
@@ -118,6 +131,5 @@ ET 37.9, 48 bis; LAU 10.3, 20; bono social (MITECO).
 
 ## Sin verificar: no usar
 Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación del IRPF;
-deducción por maternidad; tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; documentos y pasos de certificado digital,
-Cl@ve, vida laboral y antecedentes penales; frecuencia de revisión del kit; URL de ITSS. Protección Civil estatal no ofrecía lista de kit en las páginas probadas.
+deducción por maternidad; tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; antecedentes penales (salvo su consulta en Carpeta Ciudadana); frecuencia de revisión del kit; URL de ITSS. Protección Civil estatal no ofrecía lista de kit en las páginas probadas.
 La UE solo fija el objetivo de 72 h de autosuficiencia (https://commission.europa.eu/topics/preparedness_en).
