@@ -316,7 +316,8 @@ details > summary {
   display: flex;
   align-items: center;
   gap: 1rem;
-  flex-wrap: wrap;
+  /* Una sola fila: volver, marca y tema. Un nombre largo se parte en dos líneas en lugar de empujar el botón del tema. */
+  flex-wrap: nowrap;
 }
 .ca-brand {
   display: flex;
@@ -325,6 +326,22 @@ details > summary {
   color: #fff;
   text-decoration: none;
   font-weight: 700;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ca-brand > span {
+  min-width: 0;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 400px) {
+  .ca-header-inner {
+    gap: 0.6rem;
+    padding: 0.7rem 0.9rem;
+  }
+  .ca-brand {
+    gap: 0.5rem;
+  }
 }
 .ca-brand-mark {
   flex: none;
@@ -365,6 +382,10 @@ details > summary {
 }
 .ca-theme {
   margin-left: auto;
+}
+.ca-icon-btn,
+.ca-brand-mark {
+  flex-shrink: 0;
 }
 .ca-nav {
   background: var(--ca-nav);
