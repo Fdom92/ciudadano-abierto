@@ -8,7 +8,7 @@
  * instalado no es el de la versión de Playwright del repositorio, indica su ruta: CHROMIUM=/ruta/a/chromium node scripts/og/generar-og.mjs
  *
  * Textos e iconos salen del catálogo (`libs/search/src/lib/catalog.ts`) y de los iconos del portal
- * (`apps/portal/src/app/pages/iconos.ts`). Estilo sobrio, con los colores del portal; sin escudos ni banderas.
+ * (`apps/portal/src/app/pages/iconos.ts`). Sin escudos, banderas ni nada que parezca una web oficial.
  */
 import { createRequire } from 'node:module';
 import { existsSync, readFileSync } from 'node:fs';
@@ -28,61 +28,81 @@ const herramientas = [...catalogo.matchAll(/id: '([^']+)',\s*name: '([^']+)',\s*
 );
 const iconos = Object.fromEntries([...iconosTs.matchAll(/'([a-z-]+)':\s*'([^']+)'/g)].map(([, id, svg]) => [id, svg]));
 
-/** Colores del tema (libs/ui/src/styles/theme.css): fondo, texto, marca y paleta categórica. */
-const C = { fondo: '#f2f5f8', texto: '#172536', gris: '#55687a', borde: '#d8e1e9', oscuro: '#12283c', marca: '#e9bc67' };
-const COLOR = { dinero: '#d08a1e', casa: '#2e8b74', vida: '#7a5aa6', pais: '#245d88' };
+/**
+ * Estilo común con los demás proyectos del autor (Azimut, Cerberus): fondo oscuro, franja de color arriba, icono de línea
+ * centrado, nombre en mayúsculas espaciadas, una frase gancho, qué incluye y una línea final en el color de acento.
+ * Colores del tema oscuro de Ciudadano Abierto (libs/ui/src/styles/theme.css).
+ */
+const C = { fondo: '#0f1a24', texto: '#e6edf3', gris: '#9fb2c3', marca: '#e9bc67' };
+const COLOR = { dinero: '#f0b45a', casa: '#6fcdb3', vida: '#b89ae0', pais: '#7fb3dd' };
+
+/** Pregunta que responde cada herramienta (su título) y qué incluye, solo con lo que ya hace. */
+const GANCHO = {
+  'mi-nomina': ['¿Cuánto voy a cobrar al mes?', ['Neto mensual', 'Pagas extra', 'Retención de IRPF', 'Comparar dos salarios']],
+  'mi-poder-adquisitivo': ['¿Cuánto vale hoy mi dinero de entonces?', ['Inflación acumulada', 'Tu sueldo frente a los precios', 'Datos oficiales']],
+  'economia-familiar': ['¿Llego a fin de mes? ¿Cuánto puedo ahorrar?', ['Ingresos y gastos', 'Balance del mes', 'Objetivo de ahorro']],
+  'mi-autonomo': ['¿Cuánto me queda de verdad como autónomo?', ['Cuota', 'IVA', 'IRPF', 'Tarifa por hora']],
+  'ahorrar-con-cabeza': ['¿Cuánto debería ahorrar y cuánto me cuesta una deuda?', ['Fondo de emergencia', 'Jubilación', 'Deudas', 'Interés compuesto']],
+  'mi-hipoteca': ['¿Cuánto me costará la hipoteca?', ['Cuota e intereses', 'Adelantar dinero', 'Comparar ofertas']],
+  'mi-luz': ['¿Qué pago exactamente en mi factura de la luz?', ['Tu factura', 'Comparar tarifas', 'Placas solares']],
+  'hogar-preparado': ['¿Qué necesito si hay un apagón o una emergencia?', ['Agua', 'Kit de emergencia', 'Plan familiar']],
+  'ayudas-a-mi-alcance': ['¿Qué ayudas públicas podrían corresponderme?', ['Ingreso Mínimo Vital', 'Infancia', 'Nacimiento', 'Paro']],
+  'conoce-tus-derechos': ['¿Qué dice la ley sobre mi trabajo, mi alquiler y mis compras?', ['Permisos', 'Vacaciones', 'Despido', 'Alquiler', 'Compras']],
+  'tramites-facil': ['¿Cómo hago este trámite?', ['Renovar el DNI', 'Cl@ve', 'Vida laboral', 'Certificado digital']],
+  'observatorio-municipal': ['¿Cómo está mi municipio?', ['Población', 'Paro', 'Renta', 'Deuda del ayuntamiento']],
+  'observatorio-espana': ['¿Cómo va España? Los datos, explicados.', ['Tu bolsillo', 'Trabajo', 'Vivienda', 'Pensiones', 'Dinero público']],
+};
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const icono = (id, color, tam) =>
-  `<svg viewBox="0 0 24 24" width="${tam}" height="${tam}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${iconos[id] ?? ''}</svg>`;
+  `<svg viewBox="0 0 24 24" width="${tam}" height="${tam}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${iconos[id] ?? ''}</svg>`;
 
-const base = (cuerpo, acento) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+function tarjeta({ simbolo, nombre, gancho, incluye, pie, acento }) {
+  const largo = nombre.length > 16;
+  const ganchoLargo = gancho.length > 60;
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
   * { box-sizing: border-box; margin: 0; }
   body { width: 1200px; height: 630px; font-family: Inter, system-ui, sans-serif; background: ${C.fondo}; color: ${C.texto};
-         display: flex; flex-direction: column; padding: 64px 72px 0; position: relative; overflow: hidden; }
-  .marca { display: flex; align-items: center; gap: 18px; font-size: 30px; font-weight: 700; color: ${C.oscuro}; }
-  .ca { background: ${C.marca}; color: #14283c; font-weight: 900; font-size: 24px; border-radius: 12px; padding: 10px 14px; letter-spacing: .02em; }
-  .cuerpo { flex: 1; display: flex; align-items: center; gap: 56px; }
-  .textos { flex: 1; }
-  h1 { font-size: 84px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 800; }
-  p { margin-top: 26px; font-size: 34px; line-height: 1.3; color: ${C.gris}; max-width: 760px; }
-  .pie { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.borde}; padding: 22px 0 26px;
-         font-size: 22px; color: ${C.gris}; }
-  .barra { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: ${acento}; }
-  .tile { flex: none; display: grid; place-items: center; border-radius: 40px; }
-</style></head><body>${cuerpo}<div class="barra"></div></body></html>`;
-
-const pie = `<div class="pie"><span>Gratis · sin cuentas · sin publicidad · código abierto</span><span>fdom92.github.io/ciudadano-abierto</span></div>`;
+         display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 70px;
+         border-top: 8px solid ${acento}; }
+  .simbolo { height: 150px; display: grid; place-items: center; margin-bottom: 34px; }
+  h1 { font-size: ${largo ? 62 : 76}px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.05; margin-right: -0.16em; }
+  .gancho { margin-top: 26px; font-size: ${ganchoLargo ? 29 : 32}px; line-height: 1.3; }
+  .incluye { margin-top: 18px; font-size: 25px; color: ${C.gris}; }
+  .pie { margin-top: 26px; font-size: 25px; color: ${acento}; }
+  .ca { display: grid; place-items: center; width: 150px; height: 108px; border: 5px solid ${C.marca}; border-radius: 26px;
+        color: ${C.marca}; font-size: 54px; font-weight: 900; letter-spacing: 0.04em; }
+</style></head><body>
+  <div class="simbolo">${simbolo}</div>
+  <h1>${esc(nombre)}</h1>
+  <p class="gancho">${esc(gancho)}</p>
+  <p class="incluye">${incluye.map(esc).join(' · ')}</p>
+  <p class="pie">${esc(pie)}</p>
+</body></html>`;
+}
 
 function paginaHerramienta(h) {
   const color = COLOR[h.categoria] ?? COLOR.pais;
-  return base(
-    `<div class="marca"><span class="ca">CA</span>Ciudadano Abierto</div>
-     <div class="cuerpo">
-       <div class="textos"><h1>${esc(h.nombre)}</h1><p>${esc(h.frase)}</p></div>
-       <div class="tile" style="width:300px;height:300px;background:${color}1f">${icono(h.id, color, 190)}</div>
-     </div>${pie}`,
-    color,
-  );
+  const [gancho, incluye] = GANCHO[h.id] ?? [h.frase, []];
+  return tarjeta({
+    simbolo: icono(h.id, color, 150),
+    nombre: h.nombre,
+    gancho,
+    incluye,
+    pie: 'Ciudadano Abierto · Gratis · Sin cuentas · Nada sale de tu navegador',
+    acento: color,
+  });
 }
 
 function paginaGeneral() {
-  const muestra = [
-    ['mi-nomina', COLOR.dinero],
-    ['mi-luz', COLOR.casa],
-    ['tramites-facil', COLOR.vida],
-    ['observatorio-espana', COLOR.pais],
-  ];
-  return base(
-    `<div class="marca"><span class="ca">CA</span>Ciudadano Abierto</div>
-     <div class="cuerpo">
-       <div class="textos"><h1 style="font-size:70px">Herramientas públicas para entender tu dinero, tus derechos y tu país</h1></div>
-       <div style="display:grid;grid-template-columns:repeat(2,150px);gap:20px;flex:none">
-         ${muestra.map(([id, c]) => `<div class="tile" style="width:150px;height:150px;border-radius:28px;background:${c}1f">${icono(id, c, 96)}</div>`).join('')}
-       </div>
-     </div>${pie}`,
-    `linear-gradient(90deg, ${COLOR.dinero} 0 25%, ${COLOR.casa} 25% 50%, ${COLOR.vida} 50% 75%, ${COLOR.pais} 75%)`,
-  );
+  return tarjeta({
+    simbolo: '<div class="ca">CA</div>',
+    nombre: 'Ciudadano Abierto',
+    gancho: 'Herramientas públicas para entender tu dinero, tus derechos y tu país.',
+    incluye: ['Mi dinero', 'Mi casa', 'Mi vida', 'Mi país'],
+    pie: 'Datos oficiales · Sin cuentas · Nada sale de tu navegador · Gratis',
+    acento: C.marca,
+  });
 }
 
 const navegador = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
@@ -91,6 +111,7 @@ const destinos = [{ ruta: join(ROOT, 'apps/portal/public/og.png'), html: paginaG
 for (const h of herramientas) {
   if (!existsSync(join(ROOT, 'apps', h.id, 'src/index.html'))) throw new Error(`El catálogo cita ${h.id}, que no existe en apps/`);
   if (!iconos[h.id]) throw new Error(`Falta el icono de ${h.id} en apps/portal/src/app/pages/iconos.ts`);
+  if (!GANCHO[h.id]) throw new Error(`Falta la pregunta y lo que incluye ${h.id} en GANCHO`);
   destinos.push({ ruta: join(ROOT, 'apps', h.id, 'public/og.png'), html: paginaHerramienta(h) });
 }
 for (const d of destinos) {
