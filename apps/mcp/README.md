@@ -20,6 +20,7 @@ Cada respuesta indica la **clase de dato** (oficial, cálculo propio, estimació
 
 ## Uso
 ```bash
+npm ci                    # una vez, en el repositorio
 npx nx build mcp          # genera dist/apps/mcp/main.mjs (un único fichero, Node 20 o posterior)
 ```
 
@@ -36,6 +37,9 @@ Claude Desktop (`claude_desktop_config.json`):
   }
 }
 ```
+
+Para comprobar que está conectado: en Claude Code, `claude mcp list` debe mostrarlo como conectado; después basta con preguntar,
+por ejemplo, «¿cuánto cobraría en neto con 30.000 € brutos?» o «¿han subido los salarios más que los precios?».
 
 ## Origen de los datos
 Por defecto lee `data/` del repositorio. Con la variable de entorno `CA_DATOS` puede leer otra carpeta o la carpeta `datos/` del sitio
