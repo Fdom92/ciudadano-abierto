@@ -986,3 +986,25 @@ a.ca-card.ca-pillar,
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   }
 }
+
+/* Mientras un dato está a medias o fuera de rango, el resultado anterior se atenúa y se avisa (libs/ui/src/lib/fields.ts). */
+.ca-tool-pendiente .ca-tool-resultado-cuerpo {
+  opacity: 0.35;
+}
+.ca-tool-resultado-cuerpo {
+  display: grid;
+  gap: 0.8rem;
+}
+.ca-tool-pendiente-aviso {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ca-warn);
+}
+.ca-field-aviso {
+  color: var(--ca-warn);
+}
+/* Zonas de resultado fuera de ca-tool (Hogar Preparado, Observatorio): mismo atenuado mientras un dato está a medias. */
+.ca-grid.ca-tool-pendiente,
+div.ca-tool-pendiente:not(.ca-tool-resultado) {
+  opacity: 0.35;
+}
