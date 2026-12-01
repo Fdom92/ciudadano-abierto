@@ -80,9 +80,10 @@
     "pregunta": "¿Qué ayudas públicas podrían corresponderme?",
     "incluye": [
       "Ingreso Mínimo Vital",
-      "Infancia",
+      "Infancia y maternidad",
       "Nacimiento",
-      "Paro"
+      "Paro",
+      "Tu comunidad"
     ]
   },
   "conoce-tus-derechos": {

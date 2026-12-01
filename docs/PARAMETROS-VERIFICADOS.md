@@ -127,6 +127,18 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   (https://ficheros.proteccioncivil.es/unidadesFormativas/Plan_Familiar_Emergencias_Creacion_propia_UnidadPsicologiaDGPCYE.pdf, leído el 01/12/2026):
   kit básico de emergencias de **72 horas** con cargador portátil, linterna, radio, pilas, agua embotellada, alimentos no perecederos y
   medicamentos habituales; plan familiar con contactos, datos médicos, mascotas, vías de evacuación y punto de encuentro. Sin cantidades.
+- **Ayuda a la natalidad de la Comunidad de Madrid** (https://www.comunidad.madrid/asuntos-sociales/ayudas-economicas-natalidad, actualizada el
+  29/07/2026, leída el 01/12/2026): **500 €/mes** por hijo (más 500 € por cada hijo adicional en partos o embarazos múltiples) desde la
+  solicitud (embarazo desde la semana 21, nacimiento o adopción de menores de 18) hasta que el bebé cumple **24 meses** (adopción: 24 meses
+  desde la inscripción). Requisitos al solicitar: nacionalidad española o residencia legal; **30 años o menos**; empadronada en la Comunidad
+  de Madrid y residencia en ella al menos **5 de los últimos 10 años**, mantenida durante la ayuda; ingresos inferiores a **30.000 €**
+  (declaración individual) o **36.200 €** (conjunta); no estar en las prohibiciones del art. 13 de la Ley 38/2003. Documentos: certificado
+  (no volante) de empadronamiento, DNI/NIE, IRPF (o autorizar su consulta), informe médico de gestación, certificado de nacimiento en 3 meses.
+- **Deducción por maternidad** — Ley 35/2006 del IRPF, art. 81 (texto consolidado del 25/11/2026, leído el 01/12/2026): hasta **1.200 €/año**
+  por hijo menor de 3 años con derecho al mínimo por descendientes, para madres que al nacer el hijo cobren prestación o subsidio por
+  desempleo o que estén de alta en la Seguridad Social o mutualidad con al menos **30 días** cotizados (si el alta es posterior al nacimiento,
+  +**150 €** en el mes en que se completan); +hasta **1.000 €** por gastos de guardería o centro de educación infantil autorizados; proporcional
+  a los meses, sin contar aquellos en que se cobre el Complemento de Ayuda para la Infancia por ese hijo; abono anticipado a la AEAT (81.4).
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
@@ -135,5 +147,5 @@ ET 37.9, 48 bis; LAU 10.3, 20; bono social (MITECO).
 
 ## Sin verificar: no usar
 Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación del IRPF;
-deducción por maternidad; tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; antecedentes penales (salvo su consulta en Carpeta Ciudadana); frecuencia de revisión del kit; URL de ITSS. Cantidades de comida por persona: ninguna fuente oficial consultada las da (Protección Civil estatal y Generalitat solo indican el tipo de alimentos).
+tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; antecedentes penales (salvo su consulta en Carpeta Ciudadana); frecuencia de revisión del kit; URL de ITSS. Cantidades de comida por persona: ninguna fuente oficial consultada las da (Protección Civil estatal y Generalitat solo indican el tipo de alimentos).
 La UE solo fija el objetivo de 72 h de autosuficiencia (https://commission.europa.eu/topics/preparedness_en).

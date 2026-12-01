@@ -16,6 +16,8 @@ import imv from '@ca/datos/normativa/ingreso-minimo-vital.json';
 import irpf from '@ca/datos/normativa/irpf-retenciones.json';
 import iva from '@ca/datos/normativa/iva.json';
 import nacimiento from '@ca/datos/normativa/nacimiento-cuidado-menor.json';
+import natalidadMadrid from '@ca/datos/normativa/natalidad-comunidad-madrid.json';
+import deduccionMaternidad from '@ca/datos/normativa/deduccion-maternidad.json';
 import desempleo from '@ca/datos/normativa/prestacion-desempleo.json';
 import gastosGenericos from '@ca/datos/normativa/reta-gastos-genericos.json';
 import reta from '@ca/datos/normativa/reta.json';
@@ -121,6 +123,12 @@ export const NACIMIENTO_CUIDADO_MENOR = vigente(nacimiento);
 
 /** Prestación contributiva por desempleo. */
 export const PRESTACION_DESEMPLEO = vigente(desempleo);
+
+/** Ayuda económica a la natalidad de la Comunidad de Madrid (500 € al mes hasta los 24 meses del bebé). */
+export const NATALIDAD_COMUNIDAD_MADRID = vigente(natalidadMadrid);
+
+/** Deducción por maternidad del IRPF (100 € al mes por hijo menor de 3 años). */
+export const DEDUCCION_MATERNIDAD = vigente(deduccionMaternidad);
 
 /** Referencia para mostrar una fuente de parámetros, con su estado de verificación en el texto. */
 export function referenciaFuente(f: FuenteParametros): { label: string; url?: string } {

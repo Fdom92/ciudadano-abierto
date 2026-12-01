@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { CaCheckbox, CaEspera, CaNumber, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
+import { CaCheckbox, CaEspera, CaNumber, CaSelect, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
 import { formatEur } from '@ca/utilities';
-import { CAPI, evaluar, FUENTES, IMV, NACIMIENTO, PARO, Situacion } from './ayudas';
+import { CAPI, COMUNIDADES, COMUNIDADES_REVISADAS, evaluar, FUENTES, IMV, MATERNIDAD, NACIMIENTO, NATALIDAD_MADRID, PARO, Situacion } from './ayudas';
 
 const INICIAL: Situacion = {
   edad: 35,
@@ -18,6 +18,11 @@ const INICIAL: Situacion = {
   diasCotizadosVida: 0,
   sinEmpleo: false,
   diasCotizadosParo6: 0,
+  comunidad: '',
+  madre: false,
+  bebe: false,
+  residenciaMadrid5de10: false,
+  altaOParo: false,
 };
 
 const ETIQUETA = { podria: 'Podría corresponderte', revisar: 'Revisa los requisitos', no: 'No parece corresponderte' } as const;
@@ -25,17 +30,24 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
 
 @Component({
   selector: 'ca-home',
-  imports: [CaTool, CaEspera, CaSiguiente, CaNumber, CaCheckbox, CaSources],
+  imports: [CaTool, CaEspera, CaSiguiente, CaNumber, CaCheckbox, CaSelect, CaSources],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-tool
       titulo="¿Qué ayudas públicas podrían corresponderme?"
-      intro="Responde lo básico y verás, para cuatro ayudas estatales, si podrían corresponderte y cuánto serían."
-      afinar="Más preguntas: patrimonio, residencia, trabajo, un bebé…"
+      intro="Responde lo básico y verás qué ayudas del Estado y de tu comunidad podrían corresponderte y cuánto serían."
+      afinar="Más preguntas: patrimonio, residencia, trabajo, maternidad…"
       detalle="Cómo lo calculamos y fuentes"
       [nota]="tocado() ? 'Orientación, no una resolución: el organismo comprueba más requisitos.' : ''"
     >
       <ng-container caCampos>
+        <ca-select
+          label="Dónde vives"
+          [options]="comunidades"
+          [value]="s().comunidad"
+          (valueChange)="set('comunidad', $event)"
+          help="Para añadir las ayudas de tu comunidad autónoma, si ya las tenemos revisadas."
+        />
         <ca-number label="Tu edad" unit="años" [min]="16" [max]="100" [value]="s().edad" (valueChange)="set('edad', $event)" />
         <ca-number label="Adultos en casa, contándote" [min]="1" [max]="10" [value]="s().adultos" (valueChange)="set('adultos', $event)" />
         <fieldset class="ca-ayudas-menores">
@@ -79,6 +91,26 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
             help="Vienen en tu informe de vida laboral. Un año a jornada completa son 365 días."
           />
         }
+        <ca-checkbox label="Soy la madre" [value]="s().madre" (valueChange)="set('madre', $event)" />
+        @if (s().madre) {
+          <ca-checkbox
+            label="Estoy embarazada (desde la semana 21), tengo un bebé de menos de 2 años o he adoptado"
+            [value]="s().bebe"
+            (valueChange)="set('bebe', $event)"
+          />
+          <ca-checkbox
+            label="Trabajo de alta (o lo he hecho al menos 30 días tras el nacimiento), o cobraba el paro cuando nació"
+            [value]="s().altaOParo"
+            (valueChange)="set('altaOParo', $event)"
+          />
+          @if (s().comunidad === 'madrid') {
+            <ca-checkbox
+              label="He vivido en la Comunidad de Madrid al menos 5 de los últimos 10 años"
+              [value]="s().residenciaMadrid5de10"
+              (valueChange)="set('residenciaMadrid5de10', $event)"
+            />
+          }
+        }
         <ca-checkbox
           label="Trabajo de alta y voy a tener (o acabo de tener) un hijo, o adoptar o acoger"
           [value]="s().nacimiento"
@@ -99,11 +131,20 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
           <ca-espera><p>Escribe tus datos y aquí verás qué ayudas podrían corresponderte.</p></ca-espera>
         } @else {
           <p style="margin:0">
-            <strong>{{ posibles() }} de 4</strong> {{ posibles() === 1 ? 'podría corresponderte' : 'podrían corresponderte' }} con lo que has contestado.
+            <strong>{{ posibles() }} de {{ resultados().length }}</strong> {{ posibles() === 1 ? 'podría corresponderte' : 'podrían corresponderte' }} con lo
+            que has contestado.
           </p>
+          @if (sinRevisar(); as c) {
+            <p class="ca-muted" style="margin:0">
+              Todavía no hemos revisado las ayudas de {{ c }}: aquí ves solo las estatales. Consulta también la web de tu comunidad.
+            </p>
+          }
           @for (r of resultados(); track r.id) {
             <article class="ca-card ca-ayuda" [class.ca-ayuda-no]="r.estado === 'no'">
-              <span class="ca-tag" [class]="'ca-tag ' + clase[r.estado]">{{ etiqueta[r.estado] }}</span>
+              <span style="display: flex; flex-wrap: wrap; gap: 0.4rem">
+                <span class="ca-tag" [class]="'ca-tag ' + clase[r.estado]">{{ etiqueta[r.estado] }}</span>
+                <span class="ca-tag">{{ r.ambito }}</span>
+              </span>
               <h3>{{ r.nombre }}</h3>
               @if (r.estado !== 'no') {
                 <p class="ca-ayuda-cuantia">{{ r.cuantia }}</p>
@@ -148,8 +189,21 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
             {{ paro.porcentajePrimeros }} % de la base reguladora los primeros {{ paro.diasPrimerTramo }} días y el {{ paro.porcentajeResto }} % después. No
             calculamos la duración ni los topes.
           </li>
+          <li>
+            <strong>Deducción por maternidad (Estado):</strong> {{ eur(maternidad.importeMensual) }} al mes por hijo menor de 3 años, más hasta
+            {{ eur(maternidad.guarderiaAnual) }} al año con gastos de guardería, para madres que trabajan de alta o cobraban el paro al nacer el hijo.
+          </li>
+          <li>
+            <strong>Ayuda a la natalidad (Comunidad de Madrid):</strong> {{ eur(natalidadMadrid.importeMensual) }} al mes por hijo hasta los
+            {{ natalidadMadrid.mesesHasta }} meses, para madres de {{ natalidadMadrid.edadMaxima }} años o menos con {{ natalidadMadrid.aniosResidencia }} de
+            los últimos {{ natalidadMadrid.aniosVentana }} años en la Comunidad de Madrid e ingresos inferiores a
+            {{ eur(natalidadMadrid.rentaIndividual) }} (individual) o {{ eur(natalidadMadrid.rentaConjunta) }} (conjunta).
+          </li>
         </ul>
-        <p class="ca-muted">Subsidios por desempleo, bono social y pensiones no contributivas, cuando sus requisitos estén comprobados.</p>
+        <p class="ca-muted">
+          Más adelante: subsidios por desempleo, bono social, pensiones no contributivas y las ayudas de las demás comunidades, cuando sus requisitos estén
+          comprobados.
+        </p>
         <ca-sources [sources]="fuentes" updated="2026-11-30" />
       </div>
       <ca-siguiente caSiguiente [pasos]="siguiente" />
@@ -168,7 +222,15 @@ export class HomePage {
   protected readonly posibles = computed(() => this.resultados().filter((r) => r.estado !== 'no').length);
   protected readonly etiqueta = ETIQUETA;
   protected readonly clase = CLASE;
-  protected readonly fuentes = [FUENTES.imv, FUENTES.nacimiento, FUENTES.paro];
+  protected readonly fuentes = [FUENTES.imv, FUENTES.nacimiento, FUENTES.paro, FUENTES.maternidad, FUENTES.natalidadMadrid];
+  protected readonly comunidades = COMUNIDADES;
+  protected readonly maternidad = MATERNIDAD;
+  protected readonly natalidadMadrid = NATALIDAD_MADRID;
+  /** Nombre de la comunidad elegida si aún no tenemos sus ayudas revisadas. */
+  protected readonly sinRevisar = computed(() => {
+    const c = this.s().comunidad;
+    return c && !COMUNIDADES_REVISADAS.includes(c) ? COMUNIDADES.find((x) => x.value === c)?.label : null;
+  });
   /** Cifras de la capa de datos para el texto del método. */
   protected readonly imv = IMV;
   protected readonly capi = CAPI;
