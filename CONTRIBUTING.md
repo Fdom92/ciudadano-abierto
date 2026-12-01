@@ -30,24 +30,59 @@ Commits pequeños: el repositorio debe compilar después de cada uno.
   (`computed`, `input`, `ChangeDetectionStrategy`).
 - **Componentes**: independientes, `OnPush`, estado con señales (`signal`, `computed`, `resource`, `input`, `model`).
   Plantillas de más de unas 60 líneas, en un fichero `.html` aparte.
-- **Datos**: lee los ficheros de `data/` con las funciones tipadas de cada app (en el Observatorio, `core/modelos.ts`), nunca con `data['…']`.
+- **Datos**: lee los ficheros de `data/` con funciones tipadas (en el Observatorio, `libs/observatorio/src/lib/modelos.ts`), nunca con `data['…']`.
 - **Estilo visual**: usa los componentes y las clases de `@ca/ui` (`docs/DESIGN-SYSTEM.md`); evita estilos sueltos.
 - **Comentarios**: explican el porqué o la fuente de una regla; el código debe explicar el qué.
 
+## Mapa rápido
+| Quiero cambiar… | Está en |
+|-----------------|---------|
+| Una fórmula (nómina, IRPF, hipoteca, inflación, luz…) | `libs/calculators/src/lib/` y sus parámetros en `params-2026.ts` |
+| Un análisis del Observatorio o su pilar | `libs/observatorio/src/lib/analisis/` y `libs/observatorio/src/lib/pilares.ts` |
+| El nombre, la frase o las palabras de búsqueda de una herramienta | `libs/search/src/lib/catalog.ts` |
+| El icono de una herramienta o el logo | `libs/ui/src/lib/iconos.ts` |
+| Campos, marco de herramienta, cabecera, gráficas, colores | `libs/ui/src/lib/` y `libs/ui/src/styles/theme.css` |
+| La pantalla de una herramienta | `apps/<app>/src/app/pages/` |
+| Lo que ve un asistente por MCP | `apps/mcp/src/herramientas.ts` (lógica) y `main.ts` (registro) |
+| La publicación, los manifiestos y la vista previa al compartir | `scripts/build-pages.mjs` y `scripts/og/` |
+
 ## Recetas
 ### Añadir un análisis al Observatorio
-1. Crea `apps/observatorio-espana/src/app/core/analisis/<id>.ts` con la definición: pregunta, descripción, método, limitaciones,
-   fuentes y la función `compute` (usa las utilidades de `comun.ts` y las transformaciones de `@ca/analysis`).
-2. Añádelo a la lista de `core/analisis/index.ts` y al pilar que corresponda en `core/pilares.ts`.
-3. Los tests comprueban que se calcula con los datos reales y que cumple las reglas (`validateDefinition` rechaza análisis sin fuentes,
-   sin limitaciones o con lenguaje causal). Si falta una serie oficial, publícalo como `pendiente` indicando la dependencia.
+1. Copia un análisis parecido de `libs/observatorio/src/lib/analisis/` (por ejemplo, `vivienda-renta.ts`) a `<id>.ts` y rellena la pregunta,
+   la descripción, el método, las limitaciones, las fuentes, las palabras de búsqueda (`keywords`, como lo escribiría la gente:
+   «cuánto cobro de verdad») y la función `compute` (usa `comun.ts` y las transformaciones de `@ca/analysis`).
+2. Añádelo a la lista de `analisis/index.ts` y a su pilar en `pilares.ts`.
+3. `npx nx test observatorio`: los tests lo calculan con los datos reales y comprueban las reglas (`validateDefinition` rechaza análisis sin
+   fuentes, sin limitaciones o con lenguaje causal). Si falta una serie oficial, publícalo como `pendiente` indicando la dependencia.
+4. El buscador del Observatorio y el servidor MCP lo encuentran solos por su pregunta y sus palabras de búsqueda.
 
 ### Añadir o actualizar una serie de datos
 1. Si la fuente tiene API, amplía el script de `scripts/data/` correspondiente (con su prueba sin red en `test_*.py`).
 2. Cada serie debe llevar `sourceUrl`, `sourceLabel`, `unit`, `note` y `updated`. No rellenes huecos.
-3. La página «Estado de los datos» del Observatorio mostrará su frescura automáticamente.
+3. La página «Estado de los datos» del Observatorio y la herramienta MCP `estado_datos` mostrarán su frescura automáticamente.
 
-### Añadir una calculadora o una herramienta
-1. La fórmula, en `libs/calculators` con tests de casos límite; los parámetros legales, en `params-2026.ts` con su fuente y estado.
-2. La interfaz, en `apps/<app>/src/app/pages/` usando `ca-number`, `ca-select`, `ca-stat` y las gráficas de `@ca/ui`.
+### Añadir una calculadora a una herramienta existente
+1. La fórmula, en `libs/calculators` con tests de casos límite; los parámetros legales, en `params-2026.ts` con su fuente y estado
+   (y en `docs/PARAMETROS-VERIFICADOS.md`).
+2. La interfaz, en `apps/<app>/src/app/pages/`, dentro de `<ca-tool>` (pregunta, campos, resultado, «Afinar» y «Cómo lo calculamos»)
+   con `ca-number`, `ca-select`, `ca-stat` y las gráficas de `@ca/ui`. `ca-number` ya actualiza el resultado mientras se escribe.
 3. Actualiza el `README.md` y el `ROADMAP.md` de la app.
+
+### Añadir una herramienta nueva
+Antes de empezar, comprueba que responde a **una pregunta que ninguna otra herramienta responde ya**; si es parte de otra, va como
+pestaña o calculadora de esa (receta anterior).
+1. Copia una app sencilla (por ejemplo, `apps/mi-luz`) a `apps/<id>` y cambia el nombre en `project.json`, `index.html`, rutas y
+   estilos. El sitio la detecta sola: `build-pages.mjs` publica toda carpeta de `apps/` con `src/index.html`.
+2. Añádela al catálogo (`libs/search/src/lib/catalog.ts`): nombre, necesidad, frase del problema y palabras de búsqueda. El portal y
+   el servidor MCP la muestran a partir de ahí.
+3. Dibuja su icono en `libs/ui/src/lib/iconos.ts` (trazos de 24 × 24, sin relleno) y escribe su pregunta y lo que incluye en
+   `scripts/og/textos.json`.
+4. Genera su imagen al compartir y súbela con el resto del cambio: `node scripts/og/generar-og.mjs`
+   (`docs/DEPLOYMENT.md`, «Vista previa al compartir»).
+5. Si lee ficheros de `data/`, añádelos a `DATOS_APP` en `scripts/build-pages.mjs` para que funcione sin conexión.
+6. Escribe su `README.md` (qué hace, fuentes y límites) y su `ROADMAP.md`, y añádela a la tabla del `README.md` raíz.
+7. `npm run build:pages && npm run serve:pages` y revísala en móvil y escritorio, en tema claro y oscuro.
+
+### Añadir una herramienta al servidor MCP
+Escribe la función en `apps/mcp/src/herramientas.ts` con su prueba en `herramientas.spec.ts` y regístrala en `main.ts` con su esquema
+de entrada. Cada respuesta indica la clase de dato, las fuentes y los avisos (`apps/mcp/README.md`).
