@@ -74,6 +74,7 @@ docs/           parámetros verificados, arquitectura, fuentes de datos, desplie
 Más detalle en `docs/ARCHITECTURE.md` (librerías y patrones) y `docs/DATA-SOURCES.md` (de dónde sale cada serie).
 
 ## Empezar
+Necesitas Node 22 (la versión exacta está en `.nvmrc`; con nvm: `nvm use`) y, para los scripts de datos, Python 3.12.
 ```bash
 npm ci                                       # instalar
 npx nx serve mi-nomina                       # una app en local (cualquier carpeta de apps/)

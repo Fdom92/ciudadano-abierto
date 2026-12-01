@@ -10,6 +10,7 @@ Gracias por ayudar. Ciudadano Abierto es información pública: la exactitud imp
 - **Privacidad**: nada de analítica, cookies de seguimiento ni envío de datos personales.
 
 ## Preparar el entorno
+Node 22 (versión en `.nvmrc`; con nvm, `nvm use`) y Python 3.12 para los scripts de `scripts/data/`.
 ```bash
 npm ci
 npx nx serve observatorio-espana     # o cualquier otra app de apps/

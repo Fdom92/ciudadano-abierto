@@ -12,6 +12,10 @@
     "format:check": "prettier --check \"apps/**/*.{ts,html,css}\" \"libs/**/*.{ts,html,css}\" \"scripts/*.mjs\""
   },
   "private": true,
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0",
+    "npm": ">=10"
+  },
   "dependencies": {
     "@angular-devkit/build-angular": "~22.2.0",
     "@angular/common": "~22.2.0",
