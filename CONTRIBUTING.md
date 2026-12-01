@@ -9,6 +9,22 @@ Gracias por ayudar. Ciudadano Abierto es información pública: la exactitud imp
 - **Neutralidad**: sin orientar el voto, sin recomendar productos, sin atribuir automáticamente cambios al gobierno de turno.
 - **Privacidad**: nada de analítica, cookies de seguimiento ni envío de datos personales.
 
+## Decisiones del proyecto
+- **Una herramienta, una pregunta.** Si algo nuevo responde a una pregunta que ya cubre otra herramienta, va dentro de ella
+  (una pestaña o una calculadora más), no como herramienta aparte. Calculadoras nuevas, solo si responden a una necesidad real.
+- **Mismo marco para todas**: tus datos y la respuesta; «Afinar» para tu caso; «Cómo lo calculamos» con método y fuentes.
+- **Solo contenido verificado**: ayudas, derechos y trámites se publican cuando están leídos en la fuente oficial; lo que no, se queda
+  fuera y se dice.
+- **Gráficas con datos reales**: un tipo de gráfica nuevo se construye cuando hay una serie oficial que lo use, nunca con datos de ejemplo.
+- **Sin servidores ni costes**: todo estático, sin APIs de pago ni cuentas.
+
+## Cuándo está terminada una herramienta (o un cambio)
+- Tests de los cálculos, con casos límite y, si es posible, contrastados con un simulador o una fuente oficial.
+- Entradas validadas; si faltan datos para calcular, no se muestra un resultado (se explica qué falta).
+- Se usa con teclado, en móvil y escritorio, en tema claro y oscuro; sin botones que no hagan nada.
+- Fuentes y limitaciones visibles en «Cómo lo calculamos».
+- README y ROADMAP de la app al día.
+
 ## Preparar el entorno
 Node 22 (versión en `.nvmrc`; con nvm, `nvm use`) y Python 3.12 para los scripts de `scripts/data/`.
 ```bash

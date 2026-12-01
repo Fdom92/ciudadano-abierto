@@ -69,9 +69,9 @@ libs/           código compartido (@ca/*), cada librería con su README:
   utilities/      formato español (números, euros, fechas) y tipos comunes
 data/           la capa de datos: series, normativa/, contenido/ y cifras editoriales (ver data/README.md)
 scripts/        build-pages.mjs (publicación), og/ (imágenes al compartir) y data/ (actualización de datos, Python)
-docs/           parámetros verificados, arquitectura, fuentes de datos, despliegue, hoja de ruta y estado
+docs/           documentación: arquitectura, fuentes, registro de parámetros, diseño, despliegue y hoja de ruta
 ```
-Más detalle en `docs/ARCHITECTURE.md` (librerías y patrones) y `docs/DATA-SOURCES.md` (de dónde sale cada serie).
+Más detalle en [`docs/`](docs/README.md): arquitectura, fuentes de datos, parámetros verificados, diseño, despliegue y hoja de ruta.
 
 ## Empezar
 Necesitas Node 22 (la versión exacta está en `.nvmrc`; con nvm: `nvm use`) y, para los scripts de datos, Python 3.12.

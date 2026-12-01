@@ -41,4 +41,4 @@ un bloque «Siguiente paso» que enlace con la herramienta que sigue.
 - **Rendimiento**: unos 80 KB por herramienta; Observatorio Municipal debe cargar su directorio por partes (hoy 1,3 MB antes del buscador).
 - **Mantenimiento**: una ficha por herramienta con qué revisar, cuándo y dónde; solo se añaden herramientas que se puedan mantener.
 
-El detalle por herramienta está en `apps/<app>/ROADMAP.md`; el estado de trabajo, en `docs/ESTADO.md`.
+El detalle por herramienta está en `apps/<app>/ROADMAP.md`; lo ya publicado, en `CHANGELOG.md`.
