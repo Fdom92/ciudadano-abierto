@@ -18,6 +18,18 @@ export const DATASETS: Record<string, DatasetMeta> = {
     limitations: 'Cada serie tiene su propia fecha de cierre y marcas de revisión (b, p, e, d). Algunas fuentes comparten la medición original.',
     schemaVersion: 1,
   },
+  'tipos-interes': {
+    id: 'tipos-interes',
+    title: 'Euríbor a 12 meses',
+    publisher: 'Eurostat (Euríbor del European Money Markets Institute)',
+    sources: [{ label: 'Eurostat · irt_st_m', url: 'https://ec.europa.eu/eurostat/databrowser/view/irt_st_m/default/table' }],
+    updated: '2026-11-12',
+    period: 'Mensual, desde enero de 2000',
+    unit: '%',
+    method: 'Media mensual del Euríbor a 12 meses de la zona del euro (scripts/data/actualizar-euribor.py), actualizada cada semana.',
+    limitations: 'Media del mes: el valor que aplica cada banco en la revisión depende de la fecha y del índice que fije el contrato.',
+    schemaVersion: 1,
+  },
   vivienda: {
     id: 'vivienda',
     title: 'Vivienda: construcción, precios y asequibilidad',
