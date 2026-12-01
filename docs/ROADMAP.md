@@ -1,44 +1,35 @@
 # Hoja de ruta
 
-Principio: **una pregunta, una respuesta comprensible y todas las evidencias necesarias para comprobarla.** No hacen falta más herramientas por
-ahora: hace falta que las que hay sean excelentes. Decidido tras la auditoría del 30/11/2026 (documento «Auditoría de Ciudadano Abierto 0.1»).
+Principio: **una pregunta, una respuesta comprensible y todas las evidencias necesarias para comprobarla.** Antes que más herramientas,
+que las que hay sean excelentes y estén al día. Lo ya publicado está en `CHANGELOG.md`; el detalle de cada herramienta, en `apps/<app>/ROADMAP.md`.
 
-## V0.1 (actual, beta)
-- Portal y 15 herramientas en Angular, todas con contenido verificado. Observatorio España con 30 análisis interpretativos.
-- Sitio conjunto para GitHub Pages, PWA, servidor MCP y actualización semanal de datos.
+## Versión actual: 0.5
+13 herramientas con el mismo marco, capa de datos única (`data/`), vista previa al compartir, servidor MCP y todo lo necesario para que
+alguien de fuera aporte (READMEs, recetas, plantillas y `npm run nueva-herramienta`).
 
-## Regla de diseño común
-Tres niveles en cada herramienta:
-1. **Inmediato**: los datos esenciales (2 o 3 campos) y la respuesta en una frase y un número. Sin resultados de ejemplo que se confundan con el tuyo.
-2. **Personalizado**: «Afinar el cálculo» con las circunstancias personales.
-3. **Detallado**: método, fuentes y explicaciones, plegado.
+## Próximas versiones
+| Versión | Objetivo | Qué incluye |
+|---------|----------|-------------|
+| **0.6** | Más contenido verificado | Ayudas: bono social, subsidios por desempleo y pensiones no contributivas. Trámites: padrón, tarjeta sanitaria y antecedentes penales. Derechos: baja médica y reclamaciones. Todo lo que hoy figura como «sin verificar» en `docs/PARAMETROS-VERIFICADOS.md`, solo tras leerlo en la fuente oficial. |
+| **0.7** | Exactitud comprobada | Casos oficiales en los tests de todas las calculadoras (hoy: retención con el simulador de la AEAT y tabla del IMV; faltan cotizaciones, RETA, hipoteca y factura). Impuesto eléctrico e IVA según la fecha de la factura en Mi Luz. |
+| **0.8** | ¿Qué hago si…? | Itinerarios por situaciones de vida (tengo un hijo, me quedo en paro, me independizo) que encadenan ayudas, trámites y derechos ya verificados. |
+| **0.9** | Datos siempre al día | Aviso automático cuando caduca la vigencia de una cifra de `data/normativa/` (en «Estado de los datos» y en la pull request semanal). Cifras de años anteriores para comparar «a igual salario real» en Mi Nómina y en el Observatorio. |
+| **1.0** | Versión estable | Auditoría funcional, prueba con lector de pantalla, revisión de todas las fuentes y pruebas con personas usuarias reales. |
 
-Objetivos (no reglas rígidas): menos de 25 palabras antes del primer campo y el primer campo visible en el móvil sin desplazarse; avisos de una línea;
-un bloque «Siguiente paso» que enlace con la herramienta que sigue.
+Mejoras por herramienta que pueden entrar en cualquier versión (detalle en su `ROADMAP.md`): IPC por grupos de gasto en Mi Poder Adquisitivo,
+comparar dos municipios y carga por partes en el Observatorio Municipal, análisis visuales avanzados del Observatorio España
+(`docs/OBSERVATORIO-ANALISIS.md`) y varios periodos horarios en Mi Luz.
 
-## Versiones
-| Versión | Objetivo |
-| --- | --- |
-| 0.2 | Componentes compartidos (formulario, resultado, avisos, fuentes, navegación) y experiencia móvil común en las 15 herramientas |
-| 0.3 | Hecho (30/11/2026): Mi Luz (Mi Factura + Mi Energía), Ahorrar con cabeza (Mi Jubilación + Aprende Finanzas) y portal por necesidades; 13 herramientas, 14 con ¿Qué hago si…? |
-| 0.4 | ¿Qué hago si…?: itinerarios por situaciones de vida que reutilizan ayudas, trámites y derechos |
-| 0.5 | Más ayudas (bono social, subsidios, paro), trámites (padrón, tarjeta sanitaria) y derechos (baja médica, reclamaciones), tras verificarlos |
-| 0.6 | Análisis visuales avanzados del Observatorio España (`docs/OBSERVATORIO-ANALISIS.md`) |
-| 1.0 | Auditoría funcional, accesibilidad con lector de pantalla, revisión de fuentes y pruebas con usuarios reales |
-
-## Catálogo (0.3)
-| Necesidad | Herramientas |
-| --- | --- |
-| Mi dinero | Mi Nómina · Mi Autónomo · Mi Poder Adquisitivo · Economía Familiar · Ahorrar con cabeza |
-| Mi casa | Mi Hipoteca · Mi Luz · Hogar Preparado |
-| Mi vida | ¿Qué hago si…? · Ayudas a mi Alcance · Trámites Fácil · Conoce tus Derechos |
-| Mi país | Observatorio España (Vistazo y A fondo) · Observatorio Municipal |
+## Para empezar a aportar
+Tareas acotadas, buenas para un primer cambio (receta de cada una en `CONTRIBUTING.md`):
+- **Añadir un trámite o un derecho** leído en la sede oficial o en el BOE: una ficha en `data/contenido/`.
+- **Contrastar una calculadora** con un simulador oficial y dejar el caso como test (como el de la AEAT en `irpf-retencion.spec.ts`).
+- **Añadir una serie de Eurostat** a `scripts/data/actualizar-series.py`, con su prueba sin red.
+- **Revisar textos**: que cada pantalla se entienda sin conocimientos previos; avisos por el formulario de incidencias.
 
 ## Criterios que se vigilan en cada versión
-- **Exactitud**: pruebas automáticas frente a casos oficiales (hoy: retención AEAT, tabla del IMV). Faltan cotizaciones, hipoteca, factura y RETA.
-- **Actualización**: calendario de caducidad de cada parámetro (retenciones y cotizaciones cada enero, IMV, SMI, tasas, artículos de ley).
-- **Accesibilidad**: axe-core sin errores (30/11/2026); falta la prueba con lector de pantalla.
-- **Rendimiento**: unos 80 KB por herramienta; Observatorio Municipal debe cargar su directorio por partes (hoy 1,3 MB antes del buscador).
-- **Mantenimiento**: una ficha por herramienta con qué revisar, cuándo y dónde; solo se añaden herramientas que se puedan mantener.
-
-El detalle por herramienta está en `apps/<app>/ROADMAP.md`; lo ya publicado, en `CHANGELOG.md`.
+- **Exactitud**: cada cifra de la ley, con su fuente y fecha en `data/normativa/`; casos oficiales en los tests.
+- **Actualización**: retenciones y cotizaciones cada enero; IMV, SMI, tasas y artículos de ley cuando cambien.
+- **Accesibilidad**: axe-core sin errores en tema claro y oscuro; falta la prueba con lector de pantalla.
+- **Rendimiento**: unos 80 KB por herramienta; el Observatorio Municipal debe cargar su directorio por partes (hoy 1,3 MB).
+- **Mantenimiento**: solo se añaden herramientas que se puedan mantener al día.

@@ -176,7 +176,7 @@ export class HallazgosView {
 
 /**
  * Vistazo de un pilar (una pantalla): las cuatro lecturas más relevantes en una frase, con su mejora o empeora, y la
- * principal con su gráfica. El resto está en «A fondo» (docs/ROADMAP.md, Observatorio en dos niveles).
+ * principal con su gráfica. El resto está en «A fondo».
  */
 @Component({
   selector: 'ca-vistazo',

@@ -214,7 +214,6 @@ const entrada = `  {
     id: '${id}',
     name: '${ts(nombre)}',
     category: '${necesidad}',
-    version: '0.1.0',
     status: 'en-construccion',
     problem: '${ts(frase)}',
     keywords: [${palabras.map((p) => `'${ts(p)}'`).join(', ')}],

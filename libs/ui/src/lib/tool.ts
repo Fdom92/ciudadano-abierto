@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, effect, ElementRef, inject, input, 
 import { CaEdicion } from './fields';
 
 /**
- * Marco común de una herramienta en tres niveles (docs/ROADMAP.md, «Regla de diseño común»):
+ * Marco común de una herramienta en tres niveles (CONTRIBUTING.md, «Decisiones del proyecto»):
  * 1. Inmediato: la pregunta, los datos esenciales (`[caCampos]`) y la respuesta (`[caResultado]`).
  * 2. Personalizado: «Afinar» (`[caAfinar]`), plegado bajo los campos.
  * 3. Detallado: método, desglose y fuentes (`[caDetalle]`), plegado al final.

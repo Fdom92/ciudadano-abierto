@@ -26,7 +26,6 @@ export interface Tool {
   category: Category;
   /** Qué problema resuelve, en una frase. */
   problem: string;
-  version: string;
   /** Estado de la versión actual. */
   /** `proximamente`: aún sin contenido verificado; su página explica qué hará. */
   status: 'disponible' | 'en-construccion' | 'proximamente';
@@ -39,7 +38,6 @@ export const TOOLS: Tool[] = [
     id: 'observatorio-espana',
     name: 'Observatorio España',
     category: 'pais',
-    version: '0.1.0',
     status: 'disponible',
     problem: 'Ver cómo van el empleo, los precios, la vivienda y el dinero público, con datos oficiales y sin sesgo partidista.',
     keywords: [
@@ -65,7 +63,6 @@ export const TOOLS: Tool[] = [
     id: 'observatorio-municipal',
     name: 'Observatorio Municipal',
     category: 'pais',
-    version: '0.1.0',
     status: 'disponible',
     problem: 'Conocer la población, el paro, la renta y la deuda de cualquier municipio.',
     keywords: [
@@ -85,7 +82,6 @@ export const TOOLS: Tool[] = [
     id: 'mi-nomina',
     name: 'Mi Nómina',
     category: 'dinero',
-    version: '0.1.0',
     status: 'disponible',
     problem: 'Saber cuánto vas a cobrar al mes a partir del salario bruto, y por qué.',
     keywords: [
@@ -107,7 +103,6 @@ export const TOOLS: Tool[] = [
     id: 'mi-hipoteca',
     name: 'Mi Hipoteca',
     category: 'casa',
-    version: '0.1.0',
     status: 'disponible',
     problem: 'Calcular la cuota y el coste total de una hipoteca o un préstamo antes de firmar.',
     keywords: ['hipoteca', 'comprar una casa', 'comprar piso', 'prestamo', 'cuota', 'amortizacion', 'amortizar', 'intereses', 'euribor', 'credito'],
@@ -116,7 +111,6 @@ export const TOOLS: Tool[] = [
     id: 'mi-poder-adquisitivo',
     name: 'Mi Poder Adquisitivo',
     category: 'dinero',
-    version: '0.1.0',
     status: 'disponible',
     problem: 'Ver cuánto ha perdido o ganado tu dinero o tu salario con la inflación.',
     keywords: ['inflacion', 'ipc', 'poder adquisitivo', 'subida de precios', 'cuanto valia', 'actualizar salario', 'euros de antes', 'carestia'],
@@ -125,7 +119,6 @@ export const TOOLS: Tool[] = [
     id: 'economia-familiar',
     name: 'Economía Familiar',
     category: 'dinero',
-    version: '0.1.0',
     status: 'disponible',
     problem: 'Organizar ingresos y gastos de casa y saber cuánto puedes ahorrar cada mes.',
     keywords: ['presupuesto familiar', 'gastos de casa', 'ingresos y gastos', 'ahorrar', 'llegar a fin de mes', 'cuentas de casa', 'economia domestica'],
@@ -134,7 +127,6 @@ export const TOOLS: Tool[] = [
     id: 'mi-autonomo',
     name: 'Mi Autónomo',
     category: 'dinero',
-    version: '0.1.0',
     status: 'disponible',
     problem: 'Saber cuánto te queda de verdad como autónomo después de cuota, IVA e IRPF.',
     keywords: ['autonomo', 'cuota de autonomos', 'reta', 'factura', 'iva', 'freelance', 'tarifa por hora', 'cuanto cobrar', 'trabajar por cuenta propia'],
@@ -143,7 +135,6 @@ export const TOOLS: Tool[] = [
     id: 'ahorrar-con-cabeza',
     name: 'Ahorrar con cabeza',
     category: 'dinero',
-    version: '0.1.0',
     status: 'disponible',
     problem: 'Saber cuánto guardar para imprevistos y para la jubilación, y cuánto cuesta de verdad una deuda.',
     keywords: [
@@ -170,7 +161,6 @@ export const TOOLS: Tool[] = [
     id: 'hogar-preparado',
     name: 'Hogar Preparado',
     category: 'casa',
-    version: '0.1.0',
     status: 'disponible',
     problem: 'Preparar a tu familia para una emergencia: agua, kit básico y plan de contacto.',
     keywords: [
@@ -190,7 +180,6 @@ export const TOOLS: Tool[] = [
     id: 'mi-luz',
     name: 'Mi Luz',
     category: 'casa',
-    version: '0.1.0',
     status: 'disponible',
     problem: 'Entender tu factura de la luz, comparar dos tarifas y ver si te compensan las placas solares.',
     keywords: [
@@ -213,7 +202,6 @@ export const TOOLS: Tool[] = [
     id: 'ayudas-a-mi-alcance',
     name: 'Ayudas a mi Alcance',
     category: 'vida',
-    version: '0.1.0',
     status: 'disponible',
     problem: 'Descubrir qué ayudas públicas estatales podrían corresponderte.',
     keywords: [
@@ -232,7 +220,6 @@ export const TOOLS: Tool[] = [
     id: 'conoce-tus-derechos',
     name: 'Conoce tus Derechos',
     category: 'vida',
-    version: '0.1.0',
     status: 'disponible',
     problem: 'Saber qué dice la ley sobre tu trabajo, tu alquiler y tus compras.',
     keywords: [
@@ -259,7 +246,6 @@ export const TOOLS: Tool[] = [
     id: 'tramites-facil',
     name: 'Trámites Fácil',
     category: 'vida',
-    version: '0.1.0',
     status: 'disponible',
     problem: 'Hacer paso a paso trámites como renovar el DNI o pedir la vida laboral.',
     keywords: ['tramites', 'dni', 'renovar dni', 'certificado digital', 'clave', 'vida laboral', 'empadronarse', 'tarjeta sanitaria', 'cita previa'],

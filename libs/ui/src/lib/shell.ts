@@ -3,6 +3,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ICONOS, LOGO } from './iconos';
 import { readLocal, writeLocal } from '@ca/storage';
+import { VERSION_CORTA } from '@ca/utilities';
 
 export interface NavLink {
   path: string;
@@ -79,13 +80,19 @@ export function applySavedTheme(): Theme {
         <span>Ciudadano Abierto · herramientas públicas, gratuitas y de código abierto · código AGPL-3.0, contenidos CC BY 4.0</span>
         <span>Sin cuentas ni seguimiento: tus datos se quedan en este navegador</span>
         <span>Información general; no sustituye el asesoramiento profesional ni a la administración</span>
+        <span
+          >Versión {{ version }} ·
+          <a href="https://github.com/Fdom92/ciudadano-abierto/blob/main/CHANGELOG.md" target="_blank" rel="noopener">novedades</a></span
+        >
       </div>
     </footer>
   `,
 })
 export class CaShell {
+  /** Versión del proyecto, en el pie. */
+  protected readonly version = VERSION_CORTA;
   readonly appName = input.required<string>();
-  /** Ya no se muestra (la cabecera solo lleva el nombre); se mantiene para no romper las apps que lo pasan. */
+  /** No se muestra (la cabecera solo lleva el nombre); se acepta para no romper las apps que lo pasan. */
   readonly tagline = input('Ciudadano Abierto');
   readonly links = input<NavLink[]>([]);
   readonly isPortal = input(false);

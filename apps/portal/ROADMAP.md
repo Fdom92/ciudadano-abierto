@@ -2,7 +2,7 @@
 
 ## Versión 0.1 (actual)
 - Presentación del proyecto y buscador de herramientas por lenguaje natural
-- Catálogo por categorías con versión y estado
+- Catálogo por necesidades con el estado de cada herramienta
 - Acerca del proyecto, privacidad, principios y borrado de todos los datos locales
 
 ## Próximas versiones
