@@ -123,6 +123,10 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   empezar?», leído el 01/12/2026): web y app; acceso con Cl@ve (DNIe, certificado reconocido, Cl@ve PIN o permanente); en «Mis datos», entre otros,
   vida laboral, demanda y prestaciones de desempleo y sus certificados, prestaciones del INSS, antecedentes penales, familia numerosa, certificado
   literal de nacimiento, DGT, Catastro, padrón, titulaciones y obligaciones tributarias; ayuda en el 060.
+- **Kit de emergencia estatal** — Protección Civil (Ministerio del Interior), Plan Familiar de Emergencias
+  (https://ficheros.proteccioncivil.es/unidadesFormativas/Plan_Familiar_Emergencias_Creacion_propia_UnidadPsicologiaDGPCYE.pdf, leído el 01/12/2026):
+  kit básico de emergencias de **72 horas** con cargador portátil, linterna, radio, pilas, agua embotellada, alimentos no perecederos y
+  medicamentos habituales; plan familiar con contactos, datos médicos, mascotas, vías de evacuación y punto de encuentro. Sin cantidades.
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
@@ -131,5 +135,5 @@ ET 37.9, 48 bis; LAU 10.3, 20; bono social (MITECO).
 
 ## Sin verificar: no usar
 Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación del IRPF;
-deducción por maternidad; tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; antecedentes penales (salvo su consulta en Carpeta Ciudadana); frecuencia de revisión del kit; URL de ITSS. Protección Civil estatal no ofrecía lista de kit en las páginas probadas.
+deducción por maternidad; tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; antecedentes penales (salvo su consulta en Carpeta Ciudadana); frecuencia de revisión del kit; URL de ITSS. Cantidades de comida por persona: ninguna fuente oficial consultada las da (Protección Civil estatal y Generalitat solo indican el tipo de alimentos).
 La UE solo fija el objetivo de 72 h de autosuficiencia (https://commission.europa.eu/topics/preparedness_en).

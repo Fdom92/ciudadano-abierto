@@ -10,7 +10,7 @@ import {
   simularAutoconsumo,
 } from './energia';
 import { IMPUESTO_ELECTRICIDAD } from './parametros';
-import { reservaAgua } from './hogar';
+import { reservaAgua, reservaComida } from './hogar';
 import { calcularNomina } from './nomina';
 import { balancePorMes, gastosPorCategoria, Movimiento, progresoObjetivo } from './presupuesto';
 
@@ -20,6 +20,10 @@ describe('reserva de agua', () => {
   });
   it('calcula envases y tolera entradas no válidas', () => {
     expect(reservaAgua({ adultos: 1, ninos: 0, dias: 5, litrosEnvase: 5 }).envases).toBe(2);
+  });
+  it('reserva de comida: días de comida que cubrir, sin cantidades que las fuentes no dan', () => {
+    expect(reservaComida({ adultos: 2, ninos: 1 })).toEqual({ personas: 3, dias: 3, diasPersona: 9 });
+    expect(reservaComida({ adultos: 1, ninos: 0, dias: 7 }).diasPersona).toBe(7);
     expect(reservaAgua({ adultos: 3, ninos: 0, litrosEnvase: 1.5 }).envases).toBe(9);
     expect(reservaAgua({ adultos: -2, ninos: 0 }).litrosTotales).toBe(0);
   });

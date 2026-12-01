@@ -55,6 +55,8 @@ export const DERECHOS = derechos.elementos as Derecho[];
 export const TRAMITES: Tramite[] = tramites.elementos;
 export const KIT = kit.elementos as KitItem[];
 export const KIT_FUENTE: Enlace = { label: kit.fuente.titulo, url: kit.fuente.url };
+/** Todas las fuentes del kit: la principal y las que lo contrastan. */
+export const KIT_FUENTES: Enlace[] = [KIT_FUENTE, ...kit.fuentesAdicionales.map((f) => ({ label: f.titulo, url: f.url }))];
 
 /** La guía de un trámite por su identificador (el de su dirección, `#/renovar-dni`). */
 export const tramitePorId = (id: string | null | undefined): Tramite | undefined => TRAMITES.find((t) => t.id === id);
