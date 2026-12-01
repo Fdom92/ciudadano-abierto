@@ -59,7 +59,7 @@ export function applySavedTheme(): Theme {
       </div>
     </header>
     @if (links().length) {
-      <nav class="ca-nav" aria-label="Secciones">
+      <nav class="ca-nav" [class.ca-nav-pocas]="links().length <= 4" aria-label="Secciones">
         <ul>
           @for (l of links(); track l.path) {
             <li>

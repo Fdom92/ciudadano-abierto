@@ -26,7 +26,10 @@ import { SCOPE, validarCopia } from './store';
       <section class="ca-card">
         <h2 style="margin-top:0">Importar</h2>
         <p>Restaura una copia descargada antes. Se comprueba el archivo; si no es válido, no se cambia nada.</p>
-        <input type="file" accept="application/json,.json" (change)="importar($any($event.target).files?.[0])" aria-label="Archivo de copia" />
+        <label class="ca-archivo">
+          <input type="file" accept="application/json,.json" (change)="importar($any($event.target).files?.[0]); $any($event.target).value = ''" />
+          <span class="ca-button secondary">Elegir archivo de copia</span>
+        </label>
       </section>
       <section class="ca-card">
         <h2 style="margin-top:0">Borrar todo</h2>

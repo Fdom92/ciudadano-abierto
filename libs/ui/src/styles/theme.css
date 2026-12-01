@@ -1034,3 +1034,80 @@ a.ca-card.ca-pillar,
 div.ca-tool-pendiente:not(.ca-tool-resultado) {
   opacity: 0.35;
 }
+
+/* Con pocas pestañas (hasta 4), en el móvil pasan a otra fila en lugar de quedar cortadas; con más, se desplazan. */
+@media (max-width: 600px) {
+  .ca-nav-pocas ul {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    column-gap: 0;
+  }
+  .ca-nav-pocas a {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+}
+
+/* Selector de archivo con texto en español (el control nativo usa el idioma del navegador). */
+.ca-archivo input[type='file'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.ca-archivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.ca-archivo:focus-within .ca-button {
+  outline: 3px solid var(--ca-accent);
+  outline-offset: 2px;
+}
+
+/* Buscador del Observatorio: análisis que responde a la pregunta. */
+.ca-respuesta-analisis {
+  display: grid;
+  gap: 0.2rem;
+  margin-bottom: 0.6rem;
+  color: var(--ca-text);
+  text-decoration: none;
+}
+.ca-respuesta-analisis:hover {
+  border-color: var(--ca-accent);
+}
+.ca-respuesta-analisis > span {
+  display: block;
+}
+.ca-respuesta-cifra {
+  margin-top: 0.3rem;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--ca-accent);
+  line-height: 1.1;
+}
+
+/* Tablas pequeñas que deben caber en el móvil sin desplazarse. */
+@media (max-width: 480px) {
+  .ca-tabla-compacta {
+    font-size: 0.82rem;
+  }
+  .ca-tabla-compacta th,
+  .ca-tabla-compacta td {
+    padding: 0.4rem 0.35rem;
+  }
+  .ca-nav-pocas a {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+}
+@media (max-width: 360px) {
+  .ca-tabla-compacta {
+    font-size: 0.74rem;
+  }
+  .ca-tabla-compacta th,
+  .ca-tabla-compacta td {
+    padding: 0.35rem 0.2rem;
+  }
+}
