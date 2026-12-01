@@ -1,0 +1,19 @@
+{
+  "id": "agua-emergencia",
+  "titulo": "Reserva de agua para emergencias",
+  "descripcion": "Litros mínimos por persona y día y días de autosuficiencia (objetivo de 72 horas de la UE).",
+  "periodos": [
+    {
+      "fuente": {
+        "titulo": "Protecció Civil (Generalitat de Catalunya). Equipo de emergencias; objetivo de 72 h de la UE (commission.europa.eu/topics/preparedness_en)",
+        "url": "https://interior.gencat.cat/es/arees_dactuacio/proteccio_civil/consells_autoproteccio_emergencia/preparat_per_les_emergencies/equip_emergencies/",
+        "estado": "fuente-leida",
+        "consultado": "2026-11-27"
+      },
+      "valores": {
+        "litrosPersonaDiaMinimo": 1.5,
+        "diasAutosuficienciaUE": 3
+      }
+    }
+  ]
+}

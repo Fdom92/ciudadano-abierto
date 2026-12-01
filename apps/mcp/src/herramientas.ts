@@ -3,15 +3,7 @@
  * y devuelven un objeto serializable. Todas incluyen fuentes y avisos para que el asistente no presente
  * estimaciones como datos oficiales.
  */
-import {
-  amortizar,
-  calcularNomina,
-  COTIZACION_GENERAL_2026,
-  IRPF_RETENCIONES_2026,
-  poderAdquisitivo,
-  referenciaFuente,
-  SituacionFamiliar,
-} from '@ca/calculators';
+import { amortizar, calcularNomina, COTIZACION_GENERAL, IRPF_RETENCIONES, poderAdquisitivo, referenciaFuente, SituacionFamiliar } from '@ca/calculators';
 import { frescura } from '@ca/data-access';
 import { ANALYSES, PILARES, Serie, series, sourcesFor, ultimoIndice } from '@ca/observatorio';
 import { findAnswer, ObservatorioData, searchNeeds, searchTools, TOOLS } from '@ca/search';
@@ -164,7 +156,7 @@ export function calcularNominaMcp(a: ArgsNomina) {
     cotizaciones_anuales: r.cotizacionAnual,
     desglose: r.desglose,
     clase_de_dato: VALUE_KIND_LABEL.simulacion,
-    fuentes: [IRPF_RETENCIONES_2026.fuente, COTIZACION_GENERAL_2026.fuente].map(referenciaFuente),
+    fuentes: [IRPF_RETENCIONES.fuente, COTIZACION_GENERAL.fuente].map(referenciaFuente),
     aviso: 'Estimación con los parámetros de 2026. La retención es un pago a cuenta, no el impuesto final.',
   };
 }

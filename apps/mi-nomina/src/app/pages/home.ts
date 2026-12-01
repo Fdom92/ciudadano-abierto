@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { calcularNomina, COTIZACION_GENERAL_2026, IRPF_RETENCIONES_2026, referenciaFuente, ResultadoNomina } from '@ca/calculators';
+import { calcularNomina, COTIZACION_GENERAL, IRPF_RETENCIONES, referenciaFuente, ResultadoNomina } from '@ca/calculators';
 import { CaBarChart, CaCheckbox, CaEspera, CaNumber, CaResultHero, CaSelect, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
 import { formatEur, formatNumber, formatPct } from '@ca/utilities';
 import { aEntrada, DISCAPACIDAD, DURACION, PAGAS, Persona, PERSONA_INICIAL, SITUACION } from './person';
@@ -163,7 +163,7 @@ export class HomePage {
       { label: 'Retención de IRPF', value: r.ok.retencion.importe },
     ];
   });
-  protected readonly fuentes = [IRPF_RETENCIONES_2026.fuente, COTIZACION_GENERAL_2026.fuente].map(referenciaFuente);
+  protected readonly fuentes = [IRPF_RETENCIONES.fuente, COTIZACION_GENERAL.fuente].map(referenciaFuente);
   protected set<K extends keyof Persona>(k: K, v: Persona[K]): void {
     this.p.update((p) => ({ ...p, [k]: k === 'hijos' || k === 'hijosMenores3' ? Math.round(v as number) : v }));
   }

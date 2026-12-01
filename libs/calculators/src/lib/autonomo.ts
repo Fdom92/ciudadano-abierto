@@ -1,6 +1,6 @@
 import { round2 } from '@ca/utilities';
 import { calcularNomina, EntradaNomina } from './nomina';
-import { COTIZACION_GENERAL_2026, IVA_2026, RETA_2026, RETA_GASTOS_GENERICOS } from './params-2026';
+import { COTIZACION_GENERAL, IVA, RETA, RETA_GASTOS_GENERICOS } from './parametros';
 
 /**
  * Estimación orientativa de los ingresos de una persona autónoma en estimación directa.
@@ -25,12 +25,12 @@ export interface TramoReta {
 /** Tramo del RETA 2026 según el rendimiento neto mensual. */
 export function tramoReta(rendimientoNetoMensual: number): TramoReta {
   const r = Math.round(rendimientoNetoMensual * 100) / 100;
-  const i = RETA_2026.tramos.findIndex(([hasta]) => r <= hasta);
-  const [hasta, baseMinima, baseMaxima] = RETA_2026.tramos[i];
-  const reducida = i < RETA_2026.tramosTablaReducida;
+  const i = RETA.tramos.findIndex(([hasta]) => r <= hasta);
+  const [hasta, baseMinima, baseMaxima] = RETA.tramos[i];
+  const reducida = i < RETA.tramosTablaReducida;
   // El tercer tramo reducido acaba en «menos de 1.166,70»: el primero de la general empieza en 1.166,70.
-  const desde = i === 0 ? 0 : i === RETA_2026.tramosTablaReducida ? 1166.7 : RETA_2026.tramos[i - 1][0];
-  return { tabla: reducida ? 'reducida' : 'general', numero: reducida ? i + 1 : i + 1 - RETA_2026.tramosTablaReducida, desde, hasta, baseMinima, baseMaxima };
+  const desde = i === 0 ? 0 : i === RETA.tramosTablaReducida ? 1166.7 : RETA.tramos[i - 1][0];
+  return { tabla: reducida ? 'reducida' : 'general', numero: reducida ? i + 1 : i + 1 - RETA.tramosTablaReducida, desde, hasta, baseMinima, baseMaxima };
 }
 
 /**
@@ -41,7 +41,7 @@ export function cuotaReta(rendimientoNetoMensual: number, base?: number, baseMin
   const tramo = tramoReta(rendimientoNetoMensual);
   const minima = Math.max(tramo.baseMinima, baseMinimaLegal);
   const b = Math.max(Math.min(Math.max(base ?? minima, minima), tramo.baseMaxima), minima);
-  return { tramo, base: b, cuota: round2(b * (RETA_2026.tipoTotal / 100)) };
+  return { tramo, base: b, cuota: round2(b * (RETA.tipoTotal / 100)) };
 }
 
 export interface EntradaAutonomo {
@@ -58,7 +58,7 @@ export interface EntradaAutonomo {
   /** Porcentaje del beneficio que se reserva para el IRPF (supuesto de la persona usuaria). */
   provisionIrpfPct: number;
   /** Deducción por gastos genéricos para elegir el tramo: 7 % (general, por defecto) o 3 % (societarios, art. 305.2 b y e LGSS). */
-  deduccionGastosGenericosPct?: 7 | 3;
+  deduccionGastosGenericosPct?: number;
 }
 
 export interface ResultadoAutonomo {
@@ -85,13 +85,13 @@ export interface ResultadoAutonomo {
 export function calcularAutonomo(e: EntradaAutonomo): ResultadoAutonomo {
   const fact = Math.max(0, e.facturacionMensual);
   const gastos = Math.max(0, e.gastosMensuales);
-  const ivaRep = fact * ((e.ivaPct ?? IVA_2026.general) / 100);
+  const ivaRep = fact * ((e.ivaPct ?? IVA.general) / 100);
   const ivaSop = Math.max(0, e.ivaSoportadoMensual ?? 0);
   const rendimiento = fact - gastos;
   const deduccion = e.deduccionGastosGenericosPct ?? RETA_GASTOS_GENERICOS.general;
   const computable = rendimiento > 0 ? rendimiento * (1 - deduccion / 100) : rendimiento;
   const societario = deduccion === RETA_GASTOS_GENERICOS.societario;
-  const { tramo, base, cuota } = cuotaReta(computable, e.baseCotizacion, societario ? COTIZACION_GENERAL_2026.baseMinimaGrupo7 : 0);
+  const { tramo, base, cuota } = cuotaReta(computable, e.baseCotizacion, societario ? COTIZACION_GENERAL.baseMinimaGrupo7 : 0);
   const beneficio = rendimiento - cuota;
   const provision = Math.max(0, beneficio) * (Math.max(0, e.provisionIrpfPct) / 100);
   const neto = beneficio - provision;
@@ -124,13 +124,13 @@ export function tarifaHoraria(
   gastosMensuales: number,
   provisionIrpfPct: number,
   horasFacturablesMes: number,
-  deduccionGastosGenericosPct: 7 | 3 = RETA_GASTOS_GENERICOS.general,
+  deduccionGastosGenericosPct: number = RETA_GASTOS_GENERICOS.general,
 ): number | null {
   if (horasFacturablesMes <= 0 || provisionIrpfPct >= 100) return null;
   const neto = (f: number) => calcularAutonomo({ facturacionMensual: f, gastosMensuales, provisionIrpfPct, deduccionGastosGenericosPct }).netoMensual;
   const gastos = Math.max(0, gastosMensuales);
   // Facturación a la que el rendimiento computable llega al límite de cada tramo (el último tramo no tiene límite).
-  const fronteras = RETA_2026.tramos
+  const fronteras = RETA.tramos
     .map(([hasta]) => hasta)
     .filter(Number.isFinite)
     .map((hasta) => gastos + hasta / (1 - deduccionGastosGenericosPct / 100));

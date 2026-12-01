@@ -1,0 +1,25 @@
+{
+  "id": "impuesto-electricidad",
+  "titulo": "Impuesto Especial sobre la Electricidad",
+  "descripcion": "Tipo general (%) sobre la base del IVA de la electricidad y cuota mínima en euros por MWh. Las rebajas temporales por real decreto-ley dependen de la fecha; ver docs/PARAMETROS-VERIFICADOS.md.",
+  "campos": {
+    "minimoEurMwh": "Cuota mínima: otros usos (vivienda) e industrial"
+  },
+  "periodos": [
+    {
+      "fuente": {
+        "titulo": "Ley 38/1992 de Impuestos Especiales (BOE-A-1992-28741), arts. 97 y 99; Reales Decretos-leyes 7/2026, 18/2026 y 25/2026",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+        "estado": "fuente-leida",
+        "consultado": "2026-12-01"
+      },
+      "valores": {
+        "tipoGeneral": 5.11269632,
+        "minimoEurMwh": {
+          "otrosUsos": 1,
+          "industrial": 0.5
+        }
+      }
+    }
+  ]
+}

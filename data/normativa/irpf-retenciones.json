@@ -1,0 +1,122 @@
+{
+  "id": "irpf-retenciones",
+  "titulo": "Retenciones del IRPF sobre rendimientos del trabajo",
+  "descripcion": "Algoritmo de la AEAT para calcular el tipo de retención: gastos, reducción del art. 20, mínimos, límites exentos y escala. Importes en euros anuales; tipos en %.",
+  "campos": {
+    "reduccionArt20": "Reducción por obtención de rendimientos del trabajo (art. 20 LIRPF)",
+    "limitesExentos": "Límites excluyentes de retención (art. 81 RIRPF) por situación familiar: [0 descendientes, 1, 2 o más]; null = no aplicable",
+    "escala": "Escala de retención: [base desde, cuota acumulada, tipo %]",
+    "prestamoVivienda": "Minoración por pagos de préstamo de vivienda habitual (RD 1975/2008)",
+    "ceutaMelillaLaPalma": "Rendimientos en Ceuta, Melilla o La Palma (D.A. 57.ª LIRPF)"
+  },
+  "periodos": [
+    {
+      "ejercicio": 2026,
+      "vigencia": {
+        "desde": "2026-09-10"
+      },
+      "fuente": {
+        "titulo": "AEAT. Algoritmo de cálculo del tipo de retención 2026 (a partir del 10 de septiembre); copia en docs/fuentes/aeat-algoritmo-retenciones-2026-desde-10sep.txt",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/Retenciones.shtml",
+        "estado": "fuente-leida",
+        "consultado": "2026-11-27"
+      },
+      "valores": {
+        "gastosGenerales": 2000,
+        "incrementoMovilidad": 2000,
+        "incrementoDiscapacidad33a65": 3500,
+        "incrementoDiscapacidad65oMovilidad": 7750,
+        "reduccionArt20": {
+          "maxima": 7302,
+          "umbral1": 14852,
+          "umbral2": 17673.52,
+          "umbral3": 19747.5,
+          "valorEnUmbral2": 2364.34,
+          "pendiente1": 1.75,
+          "pendiente2": 1.14
+        },
+        "reduccionPensionista": 600,
+        "reduccionMasDeDosDescendientes": 600,
+        "reduccionDesempleado": 1200,
+        "minimoPersonal": 5550,
+        "minimoMayor65": 1150,
+        "minimoMayor75": 1400,
+        "minimoDescendientes": [
+          2400,
+          2700,
+          4000,
+          4500
+        ],
+        "minimoDescendienteMenor3": 2800,
+        "minimoAscendiente65": 1150,
+        "minimoAscendiente75": 1400,
+        "minimoDiscapacidad33a65": 3000,
+        "minimoDiscapacidad65": 9000,
+        "gastosAsistencia": 3000,
+        "incrementoMinimoAnualidades": 1980,
+        "limitesExentos": {
+          "situacion1": [
+            null,
+            17644,
+            18694
+          ],
+          "situacion2": [
+            17197,
+            18130,
+            19262
+          ],
+          "situacion3": [
+            15876,
+            16342,
+            16867
+          ]
+        },
+        "limiteCuotaPorcentaje": 0.43,
+        "limiteCuotaRetribucion": 35200,
+        "escala": [
+          [
+            0,
+            0,
+            19
+          ],
+          [
+            12450,
+            2365.5,
+            24
+          ],
+          [
+            20200,
+            4225.5,
+            30
+          ],
+          [
+            35200,
+            8725.5,
+            37
+          ],
+          [
+            60000,
+            17901.5,
+            45
+          ],
+          [
+            300000,
+            125901.5,
+            47
+          ]
+        ],
+        "tipoMinimoInferiorAnio": 2,
+        "tipoMinimoEspecial": 15,
+        "prestamoVivienda": {
+          "limiteRetribucion": 33007.2,
+          "porcentaje": 2
+        },
+        "ceutaMelillaLaPalma": {
+          "factorCuota": 0.4,
+          "tipoMinimoEspecial": 6,
+          "tipoMinimoInferiorAnio": 0.8
+        }
+      }
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {
   calcularAutonomo,
-  COTIZACION_GENERAL_2026,
-  IVA_2026,
-  RETA_2026,
+  COTIZACION_GENERAL,
+  IVA,
+  RETA,
   RETA_GASTOS_GENERICOS,
-  RETENCION_PROFESIONAL_2026,
+  RETENCION_PROFESIONAL,
   referenciaFuente,
   salarioEquivalente,
   tarifaHoraria,
@@ -111,18 +111,18 @@ export class HomePage {
   ];
   protected readonly gastos = signal(400);
   protected readonly ivaSoportado = signal(60);
-  protected readonly iva = signal<number>(IVA_2026.general);
+  protected readonly iva = signal<number>(IVA.general);
   protected readonly provision = signal(20);
   protected readonly horas = signal(100);
-  protected readonly deduccion = signal<7 | 3>(RETA_GASTOS_GENERICOS.general);
-  protected readonly deducciones: Option<7 | 3>[] = [
+  protected readonly deduccion = signal<number>(RETA_GASTOS_GENERICOS.general);
+  protected readonly deducciones: Option<number>[] = [
     { value: RETA_GASTOS_GENERICOS.general, label: '7 %: autónomo persona física (lo general)' },
     { value: RETA_GASTOS_GENERICOS.societario, label: '3 %: socio o administrador con control de una sociedad' },
   ];
-  protected readonly tipoReta = formatNumber(RETA_2026.tipoTotal, 2);
-  protected readonly baseGrupo7 = COTIZACION_GENERAL_2026.baseMinimaGrupo7;
-  protected readonly retGeneral = RETENCION_PROFESIONAL_2026.general;
-  protected readonly retInicio = RETENCION_PROFESIONAL_2026.inicioActividad;
+  protected readonly tipoReta = formatNumber(RETA.tipoTotal, 2);
+  protected readonly baseGrupo7 = COTIZACION_GENERAL.baseMinimaGrupo7;
+  protected readonly retGeneral = RETENCION_PROFESIONAL.general;
+  protected readonly retInicio = RETENCION_PROFESIONAL.inicioActividad;
   protected readonly r = computed(() =>
     calcularAutonomo({
       facturacionMensual: this.facturacion(),
@@ -144,7 +144,7 @@ export class HomePage {
     { label: 'Reserva para IRPF', value: this.r().provisionIrpf, kind: 'simulacion' as const },
   ]);
   protected readonly fuentes = [
-    ...[RETA_2026.fuente, RETA_GASTOS_GENERICOS.fuente, IVA_2026.fuente, RETENCION_PROFESIONAL_2026.fuente].map(referenciaFuente),
+    ...[RETA.fuente, RETA_GASTOS_GENERICOS.fuente, IVA.fuente, RETENCION_PROFESIONAL.fuente].map(referenciaFuente),
     { label: 'BOE · Ley 20/2007 del Estatuto del Trabajo Autónomo, art. 38 ter', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2007-13409#a3-5' },
     { label: 'BOE · Real Decreto-ley 13/2022, disposición transitoria quinta', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2022-12482#dt-5' },
   ];

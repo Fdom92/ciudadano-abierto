@@ -1,0 +1,106 @@
+{
+  "id": "reta",
+  "titulo": "Cotización de autónomos (RETA): tramos y tipos",
+  "descripcion": "Tramos por rendimiento neto mensual: [hasta (incluido; null = sin límite), base mínima, base máxima]. Los tres primeros forman la tabla reducida y el resto la general, cada una numerada desde 1.",
+  "campos": {
+    "tramos": "[rendimiento neto mensual hasta (incluido; null = sin límite), base mínima, base máxima]",
+    "tramosTablaReducida": "Cuántos de los primeros tramos forman la tabla reducida",
+    "tipoTotal": "Suma de todos los tipos del RETA, en %"
+  },
+  "periodos": [
+    {
+      "ejercicio": 2026,
+      "vigencia": {
+        "desde": "2026-01-01"
+      },
+      "fuente": {
+        "titulo": "Orden PJC/297/2026 (BOE-A-2026-7296), artículo 18 y tipos de cese de actividad, formación profesional y MEI del RETA",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-7296",
+        "estado": "fuente-leida",
+        "consultado": "2026-11-30"
+      },
+      "nota": "El tercer tramo es «menos de 1.166,70»: con céntimos, 1.166,69 es su último valor. Tipo total = contingencias comunes 28,30 + profesionales 1,30 + cese 0,90 + FP 0,10 + MEI 0,90.",
+      "valores": {
+        "tramos": [
+          [
+            670,
+            653.59,
+            718.94
+          ],
+          [
+            900,
+            718.95,
+            900
+          ],
+          [
+            1166.69,
+            849.67,
+            1166.7
+          ],
+          [
+            1300,
+            950.98,
+            1300
+          ],
+          [
+            1500,
+            960.78,
+            1500
+          ],
+          [
+            1700,
+            960.78,
+            1700
+          ],
+          [
+            1850,
+            1143.79,
+            1850
+          ],
+          [
+            2030,
+            1209.15,
+            2030
+          ],
+          [
+            2330,
+            1274.51,
+            2330
+          ],
+          [
+            2760,
+            1356.21,
+            2760
+          ],
+          [
+            3190,
+            1437.91,
+            3190
+          ],
+          [
+            3620,
+            1519.61,
+            3620
+          ],
+          [
+            4050,
+            1601.31,
+            4050
+          ],
+          [
+            6000,
+            1732.03,
+            5101.2
+          ],
+          [
+            null,
+            1928.1,
+            5101.2
+          ]
+        ],
+        "tramosTablaReducida": 3,
+        "tipoTotal": 31.5
+      }
+    }
+  ]
+}

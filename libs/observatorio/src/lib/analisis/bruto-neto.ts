@@ -1,5 +1,5 @@
 import type { AnalysisDefinition } from '@ca/analysis';
-import { calcularNomina, COTIZACION_GENERAL_2026, IRPF_RETENCIONES_2026, referenciaFuente } from '@ca/calculators';
+import { calcularNomina, COTIZACION_GENERAL, IRPF_RETENCIONES, referenciaFuente } from '@ca/calculators';
 import { formatEur, formatNumber, formatPct } from '@ca/utilities';
 import { OCDE } from '../editorial';
 import type { D } from './comun';
@@ -19,7 +19,7 @@ export const brutoNeto: AnalysisDefinition<D> = {
     'Es una simulación de la retención, no del impuesto final de la declaración.',
     'La comparación histórica «a igual salario real» necesita parámetros de años anteriores, todavía sin verificar.',
   ],
-  sources: [IRPF_RETENCIONES_2026.fuente, COTIZACION_GENERAL_2026.fuente].map(referenciaFuente).map((r) => ({ label: r.label, url: r.url ?? '' })),
+  sources: [IRPF_RETENCIONES.fuente, COTIZACION_GENERAL.fuente].map(referenciaFuente).map((r) => ({ label: r.label, url: r.url ?? '' })),
   updated: '2026-11-30',
   status: 'publicado',
   compute: () => {

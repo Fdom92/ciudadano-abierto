@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { calcularFactura, IMPUESTO_ELECTRICIDAD, IVA_2026, referenciaFuente } from '@ca/calculators';
+import { calcularFactura, IMPUESTO_ELECTRICIDAD, IVA, referenciaFuente } from '@ca/calculators';
 import { CaBarChart, CaEspera, CaNumber, CaResultHero, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
 import { formatEur, formatNumber } from '@ca/utilities';
 import { aFactura, Tarifa, TARIFA_INICIAL } from './tarifa';
@@ -86,7 +86,7 @@ export class HomePage {
     { label: 'Otros conceptos', value: this.f().otros },
     { label: 'IVA', value: this.f().iva },
   ]);
-  protected readonly fuentes = [IMPUESTO_ELECTRICIDAD.fuente, IVA_2026.fuente].map(referenciaFuente);
+  protected readonly fuentes = [IMPUESTO_ELECTRICIDAD.fuente, IVA.fuente].map(referenciaFuente);
   /** Qué incluye el total: «todo incluido» solo si lleva impuesto eléctrico e IVA. */
   protected readonly nota = computed(() => {
     const { costeMedioKwh } = this.f();

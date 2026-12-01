@@ -1,4 +1,4 @@
-import { IRPF_RETENCIONES_2026 as P, EJERCICIO } from './params-2026';
+import { IRPF_RETENCIONES as P, EJERCICIO } from './parametros';
 import { round2 } from '@ca/utilities';
 
 /**

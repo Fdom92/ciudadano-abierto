@@ -1,6 +1,6 @@
 import { calcularAutonomo, cuotaReta, salarioEquivalente, tarifaHoraria, tramoReta } from './autonomo';
 import { calcularFactura, compararFacturas, costeConsumo, EntradaFactura, ivaElectricidad2026, simularAutoconsumo } from './energia';
-import { IMPUESTO_ELECTRICIDAD } from './params-2026';
+import { IMPUESTO_ELECTRICIDAD } from './parametros';
 import { reservaAgua } from './hogar';
 import { calcularNomina } from './nomina';
 import { balancePorMes, gastosPorCategoria, Movimiento, progresoObjetivo } from './presupuesto';

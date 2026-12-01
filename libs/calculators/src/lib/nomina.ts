@@ -1,6 +1,6 @@
 import { round2 } from '@ca/utilities';
 import { calcularRetencion, EntradaRetencion, ResultadoRetencion } from './irpf-retencion';
-import { COTIZACION_GENERAL_2026 as C } from './params-2026';
+import { COTIZACION_GENERAL as C } from './parametros';
 
 /**
  * Estimación de nómina de una persona trabajadora por cuenta ajena en el régimen general.

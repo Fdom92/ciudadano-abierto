@@ -1,5 +1,5 @@
 import { round2 } from '@ca/utilities';
-import { IMPUESTO_ELECTRICIDAD, IVA_2026 } from './params-2026';
+import { IMPUESTO_ELECTRICIDAD, IVA } from './parametros';
 
 /** Coste de un consumo a un precio medio por kWh. */
 export function costeConsumo(kwh: number, precioKwh: number): number {
@@ -136,7 +136,7 @@ export function compararFacturas(a: EntradaFactura, b: EntradaFactura) {
  */
 export function ivaElectricidad2026(fechaIso: string, potenciaKw: number): number | null {
   if (!fechaIso.startsWith('2026-')) return null;
-  const r = IVA_2026.electricidadReducido;
+  const r = IVA.electricidadReducido;
   const f = fechaIso.slice(0, 10);
-  return potenciaKw <= r.potenciaMaximaKw && f >= r.desde && f <= r.hasta ? r.tipo : IVA_2026.general;
+  return potenciaKw <= r.potenciaMaximaKw && f >= r.desde && f <= r.hasta ? r.tipo : IVA.general;
 }
