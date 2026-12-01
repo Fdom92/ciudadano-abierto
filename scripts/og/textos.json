@@ -1,0 +1,125 @@
+{
+  "portal": {
+    "pregunta": "Herramientas públicas para entender tu dinero, tus derechos y tu país.",
+    "incluye": [
+      "Mi dinero",
+      "Mi casa",
+      "Mi vida",
+      "Mi país"
+    ]
+  },
+  "mi-nomina": {
+    "pregunta": "¿Cuánto voy a cobrar al mes?",
+    "incluye": [
+      "Neto mensual",
+      "Pagas extra",
+      "Retención de IRPF",
+      "Comparar dos salarios"
+    ]
+  },
+  "mi-poder-adquisitivo": {
+    "pregunta": "¿Cuánto vale hoy mi dinero de entonces?",
+    "incluye": [
+      "Inflación acumulada",
+      "Tu sueldo frente a los precios",
+      "Datos oficiales"
+    ]
+  },
+  "economia-familiar": {
+    "pregunta": "¿Llego a fin de mes? ¿Cuánto puedo ahorrar?",
+    "incluye": [
+      "Ingresos y gastos",
+      "Balance del mes",
+      "Objetivo de ahorro"
+    ]
+  },
+  "mi-autonomo": {
+    "pregunta": "¿Cuánto me queda de verdad como autónomo?",
+    "incluye": [
+      "Cuota",
+      "IVA",
+      "IRPF",
+      "Tarifa por hora"
+    ]
+  },
+  "ahorrar-con-cabeza": {
+    "pregunta": "¿Cuánto debería ahorrar y cuánto me cuesta una deuda?",
+    "incluye": [
+      "Fondo de emergencia",
+      "Jubilación",
+      "Deudas",
+      "Interés compuesto"
+    ]
+  },
+  "mi-hipoteca": {
+    "pregunta": "¿Cuánto me costará la hipoteca?",
+    "incluye": [
+      "Cuota e intereses",
+      "Adelantar dinero",
+      "Comparar ofertas"
+    ]
+  },
+  "mi-luz": {
+    "pregunta": "¿Qué pago exactamente en mi factura de la luz?",
+    "incluye": [
+      "Tu factura",
+      "Comparar tarifas",
+      "Placas solares"
+    ]
+  },
+  "hogar-preparado": {
+    "pregunta": "¿Qué necesito si hay un apagón o una emergencia?",
+    "incluye": [
+      "Agua",
+      "Kit de emergencia",
+      "Plan familiar"
+    ]
+  },
+  "ayudas-a-mi-alcance": {
+    "pregunta": "¿Qué ayudas públicas podrían corresponderme?",
+    "incluye": [
+      "Ingreso Mínimo Vital",
+      "Infancia",
+      "Nacimiento",
+      "Paro"
+    ]
+  },
+  "conoce-tus-derechos": {
+    "pregunta": "¿Qué dice la ley sobre mi trabajo, mi alquiler y mis compras?",
+    "incluye": [
+      "Permisos",
+      "Vacaciones",
+      "Despido",
+      "Alquiler",
+      "Compras"
+    ]
+  },
+  "tramites-facil": {
+    "pregunta": "¿Cómo hago este trámite?",
+    "incluye": [
+      "Renovar el DNI",
+      "Cl@ve",
+      "Vida laboral",
+      "Certificado digital"
+    ]
+  },
+  "observatorio-municipal": {
+    "pregunta": "¿Cómo está mi municipio?",
+    "incluye": [
+      "Población",
+      "Paro",
+      "Renta",
+      "Deuda del ayuntamiento"
+    ]
+  },
+  "observatorio-espana": {
+    "pregunta": "¿Cómo va España? Los datos, explicados.",
+    "incluye": [
+      "Tu bolsillo",
+      "Trabajo",
+      "Vivienda",
+      "Pensiones",
+      "Dinero público"
+    ]
+  }
+}

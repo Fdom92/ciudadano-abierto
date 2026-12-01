@@ -36,22 +36,8 @@ const iconos = Object.fromEntries([...iconosTs.matchAll(/'([a-z-]+)':\s*'([^']+)
 const C = { fondo: '#0f1a24', texto: '#e6edf3', gris: '#9fb2c3', marca: '#e9bc67' };
 const COLOR = { dinero: '#f0b45a', casa: '#6fcdb3', vida: '#b89ae0', pais: '#7fb3dd' };
 
-/** Pregunta que responde cada herramienta (su título) y qué incluye, solo con lo que ya hace. */
-const GANCHO = {
-  'mi-nomina': ['¿Cuánto voy a cobrar al mes?', ['Neto mensual', 'Pagas extra', 'Retención de IRPF', 'Comparar dos salarios']],
-  'mi-poder-adquisitivo': ['¿Cuánto vale hoy mi dinero de entonces?', ['Inflación acumulada', 'Tu sueldo frente a los precios', 'Datos oficiales']],
-  'economia-familiar': ['¿Llego a fin de mes? ¿Cuánto puedo ahorrar?', ['Ingresos y gastos', 'Balance del mes', 'Objetivo de ahorro']],
-  'mi-autonomo': ['¿Cuánto me queda de verdad como autónomo?', ['Cuota', 'IVA', 'IRPF', 'Tarifa por hora']],
-  'ahorrar-con-cabeza': ['¿Cuánto debería ahorrar y cuánto me cuesta una deuda?', ['Fondo de emergencia', 'Jubilación', 'Deudas', 'Interés compuesto']],
-  'mi-hipoteca': ['¿Cuánto me costará la hipoteca?', ['Cuota e intereses', 'Adelantar dinero', 'Comparar ofertas']],
-  'mi-luz': ['¿Qué pago exactamente en mi factura de la luz?', ['Tu factura', 'Comparar tarifas', 'Placas solares']],
-  'hogar-preparado': ['¿Qué necesito si hay un apagón o una emergencia?', ['Agua', 'Kit de emergencia', 'Plan familiar']],
-  'ayudas-a-mi-alcance': ['¿Qué ayudas públicas podrían corresponderme?', ['Ingreso Mínimo Vital', 'Infancia', 'Nacimiento', 'Paro']],
-  'conoce-tus-derechos': ['¿Qué dice la ley sobre mi trabajo, mi alquiler y mis compras?', ['Permisos', 'Vacaciones', 'Despido', 'Alquiler', 'Compras']],
-  'tramites-facil': ['¿Cómo hago este trámite?', ['Renovar el DNI', 'Cl@ve', 'Vida laboral', 'Certificado digital']],
-  'observatorio-municipal': ['¿Cómo está mi municipio?', ['Población', 'Paro', 'Renta', 'Deuda del ayuntamiento']],
-  'observatorio-espana': ['¿Cómo va España? Los datos, explicados.', ['Tu bolsillo', 'Trabajo', 'Vivienda', 'Pensiones', 'Dinero público']],
-};
+/** Pregunta que responde cada herramienta (su título) y qué incluye: scripts/og/textos.json, compartido con build-pages.mjs. */
+const TEXTOS = JSON.parse(readFileSync(join(ROOT, 'scripts/og/textos.json'), 'utf8'));
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const icono = (id, color, tam) =>
@@ -83,7 +69,7 @@ function tarjeta({ simbolo, nombre, gancho, incluye, pie, acento }) {
 
 function paginaHerramienta(h) {
   const color = COLOR[h.categoria] ?? COLOR.pais;
-  const [gancho, incluye] = GANCHO[h.id] ?? [h.frase, []];
+  const { pregunta: gancho, incluye } = TEXTOS[h.id];
   return tarjeta({
     simbolo: icono(h.id, color, 150),
     nombre: h.nombre,
@@ -98,8 +84,8 @@ function paginaGeneral() {
   return tarjeta({
     simbolo: '<div class="ca">CA</div>',
     nombre: 'Ciudadano Abierto',
-    gancho: 'Herramientas públicas para entender tu dinero, tus derechos y tu país.',
-    incluye: ['Mi dinero', 'Mi casa', 'Mi vida', 'Mi país'],
+    gancho: TEXTOS.portal.pregunta,
+    incluye: TEXTOS.portal.incluye,
     pie: 'Datos oficiales · Sin cuentas · Nada sale de tu navegador · Gratis',
     acento: C.marca,
   });
@@ -111,7 +97,7 @@ const destinos = [{ ruta: join(ROOT, 'apps/portal/public/og.png'), html: paginaG
 for (const h of herramientas) {
   if (!existsSync(join(ROOT, 'apps', h.id, 'src/index.html'))) throw new Error(`El catálogo cita ${h.id}, que no existe en apps/`);
   if (!iconos[h.id]) throw new Error(`Falta el icono de ${h.id} en apps/portal/src/app/pages/iconos.ts`);
-  if (!GANCHO[h.id]) throw new Error(`Falta la pregunta y lo que incluye ${h.id} en GANCHO`);
+  if (!TEXTOS[h.id]) throw new Error(`Falta la pregunta y lo que incluye ${h.id} en scripts/og/textos.json`);
   destinos.push({ ruta: join(ROOT, 'apps', h.id, 'public/og.png'), html: paginaHerramienta(h) });
 }
 for (const d of destinos) {

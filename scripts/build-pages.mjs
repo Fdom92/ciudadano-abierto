@@ -57,6 +57,11 @@ const ficheros = (dir) =>
     .filter((f) => statSync(join(dir, f)).isFile());
 
 const leer = (html, re) => html.match(re)?.[1]?.trim() ?? '';
+/** Pregunta de cada herramienta para el título al compartir («Mi Nómina — ¿cuánto voy a cobrar al mes?»). */
+const TEXTOS = JSON.parse(readFileSync(join(ROOT, 'scripts/og/textos.json'), 'utf8'));
+/** «¿Cuánto voy…?» → «¿cuánto voy…?»; «Herramientas…» → «herramientas…»; sin el punto final. */
+const enMinuscula = (s) => s.replace(/^(¿?)(\p{Lu})/u, (_, a, b) => a + b.toLowerCase()).replace(/\.$/, '');
+const tituloCompartir = (app, nombre) => (TEXTOS[app] ? `${nombre} — ${enMinuscula(TEXTOS[app].pregunta)}` : nombre);
 const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /** Etiquetas para la vista previa al compartir (Open Graph y Twitter) y la canonical, con URL absolutas. */
@@ -156,7 +161,7 @@ self.addEventListener('fetch', (e) => {
   html = html.replace(/<base href="[^"]*"\s*\/?>/, '<base href="./" />');
   html = html.replace(
     '</head>',
-    `${etiquetasCompartir({ titulo: tituloCompleto, descripcion, url: SITIO + app + '/', imagen: SITIO + app + '/og.png', alt: `${titulo}: ${descripcion}` })}\n    <link rel="manifest" href="manifest.webmanifest" />\n    <meta name="theme-color" content="#12283c" />\n    <link rel="apple-touch-icon" href="icon.svg" />${CON_DATOS.includes(app) ? '\n    <meta name="ca-datos" content="../datos/" />' : ''}\n  </head>`,
+    `${etiquetasCompartir({ titulo: tituloCompartir(app, titulo), descripcion, url: SITIO + app + '/', imagen: SITIO + app + '/og.png', alt: `${titulo}: ${descripcion}` })}\n    <link rel="manifest" href="manifest.webmanifest" />\n    <meta name="theme-color" content="#12283c" />\n    <link rel="apple-touch-icon" href="icon.svg" />${CON_DATOS.includes(app) ? '\n    <meta name="ca-datos" content="../datos/" />' : ''}\n  </head>`,
   );
   writeFileSync(indexPath, html);
 }
@@ -179,7 +184,7 @@ writeFileSync(
     <meta name="description" content="${attr(portalDesc)}" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="refresh" content="0; url=portal/" />
-    ${etiquetasCompartir({ titulo: portalTitulo, descripcion: portalDesc, url: SITIO, imagen: SITIO + 'og.png', alt: `${NOMBRE}: herramientas públicas para entender tu dinero, tus derechos y tu país` }).replace(`href="${attr(SITIO)}"`, `href="${attr(SITIO + 'portal/')}"`)}
+    ${etiquetasCompartir({ titulo: tituloCompartir('portal', NOMBRE), descripcion: portalDesc, url: SITIO, imagen: SITIO + 'og.png', alt: `${NOMBRE}: herramientas públicas para entender tu dinero, tus derechos y tu país` }).replace(`href="${attr(SITIO)}"`, `href="${attr(SITIO + 'portal/')}"`)}
   </head>
   <body>
     <p><a href="portal/">Ir a ${NOMBRE}</a></p>
