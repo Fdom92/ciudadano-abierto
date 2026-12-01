@@ -11,6 +11,7 @@
 import agua from '@ca/datos/normativa/agua-emergencia.json';
 import cotizacion from '@ca/datos/normativa/cotizacion-general.json';
 import electricidad from '@ca/datos/normativa/impuesto-electricidad.json';
+import hipotecaVariable from '@ca/datos/normativa/hipoteca-tipo-variable.json';
 import imv from '@ca/datos/normativa/ingreso-minimo-vital.json';
 import irpf from '@ca/datos/normativa/irpf-retenciones.json';
 import iva from '@ca/datos/normativa/iva.json';
@@ -104,6 +105,9 @@ export const AGUA_EMERGENCIA = vigente(agua);
 
 /** Cuota reducida de inicio de los autónomos: duración y cuantía (`cuantiaMensual` null si no está publicada). */
 export const TARIFA_PLANA_AUTONOMOS = vigente(tarifaPlana);
+
+/** Hipotecas a tipo variable: interés mínimo (no puede ser negativo) y prohibición de cláusula suelo. */
+export const HIPOTECA_TIPO_VARIABLE = vigente(hipotecaVariable);
 
 /** Ingreso Mínimo Vital, con el Complemento de Ayuda para la Infancia (`complementoInfancia`). */
 export const INGRESO_MINIMO_VITAL = vigente(imv);

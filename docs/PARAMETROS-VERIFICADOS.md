@@ -95,6 +95,12 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   electricidad de junio y de julio supera en más de un 15 % el del año anterior; según el preámbulo del RDL 25/2026 (BOE-A-2026-20265), en septiembre no
   se aplicó. RDL 25/2026, arts. 20 y 21: lo mismo para noviembre y diciembre, con el IPC de septiembre y de octubre. **Sin verificar**: si se aplicó en
   agosto, noviembre o diciembre (depende de datos del INE no leídos).
+- **Hipotecas a tipo variable** — Ley 5/2019 de crédito inmobiliario (https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814, texto consolidado
+  actualizado el 25/11/2026, leído el 01/12/2026). Art. 21.1: el tipo no se modifica en perjuicio del prestatario salvo acuerdo; la variación se
+  ajusta, al alza o a la baja, a un índice de referencia objetivo. Art. 21.3: **no se puede fijar un límite a la baja** del tipo. Art. 21.4: el
+  interés remuneratorio **no puede ser negativo**.
+- **Euríbor a 12 meses** — Eurostat irt_st_m (zona del euro, 12 meses); según sus metadatos (irt_st_esms), son las medias mensuales del Euríbor.
+  Último dato leído el 01/12/2026: octubre de 2026, 3,239 %. Se actualiza cada semana (`scripts/data/actualizar-euribor.py`).
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
