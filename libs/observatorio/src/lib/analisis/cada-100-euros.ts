@@ -11,7 +11,7 @@ export const cada100Euros: AnalysisDefinition<D> = {
   category: 'Fiscalidad y dinero público',
   featured: true,
   datasets: ['cuentas'],
-  keywords: ['gasto publico', 'donde van mis impuestos', 'cada 100 euros', 'en que se gasta', 'presupuesto'],
+  keywords: ['gasto publico', 'donde van mis impuestos', 'donde va el dinero', 'a donde va el dinero', 'cada 100 euros', 'en que se gasta', 'presupuesto'],
   method:
     'Gasto total de las administraciones públicas (sector S13) por función, en millones de euros corrientes (Eurostat gov_10a_exp). Cada función se divide entre el gasto total del mismo año y se multiplica por 100.',
   limitations: [

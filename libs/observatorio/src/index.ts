@@ -6,3 +6,4 @@ export * from './lib/analisis';
 export * from './lib/hallazgos';
 export * from './lib/percepcion';
 export type { D as DatosObservatorio } from './lib/analisis/comun';
+export * from './lib/buscar-analisis';
