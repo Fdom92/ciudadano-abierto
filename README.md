@@ -87,8 +87,9 @@ npm run build:pages && npm run serve:pages   # sitio completo en http://localhos
 Toda ayuda suma: corregir un dato, aclarar un texto, añadir un análisis, una calculadora o una herramienta. Las reglas son pocas y
 estrictas: todo en español, **nada de datos, URLs ni requisitos legales inventados**, neutralidad y privacidad.
 
-- **Has visto un error** (un dato, un cálculo, un texto confuso): abre una incidencia con la herramienta, lo que esperabas y la fuente
-  oficial que lo respalda.
+- **Has visto un error** (un dato, un cálculo, un texto confuso): abre una incidencia con el formulario «Error en un dato o un
+  cálculo»; pide la herramienta, lo que ves, lo que esperabas y la fuente oficial. No hace falta saber programar.
+- **Echas en falta algo**: el formulario «Propuesta de herramienta o mejora».
 - **Quieres programar**: [`CONTRIBUTING.md`](CONTRIBUTING.md) tiene el mapa de dónde está cada cosa y recetas paso a paso para añadir
   un análisis, una serie de datos, una calculadora, una herramienta nueva o una herramienta del servidor MCP.
 
