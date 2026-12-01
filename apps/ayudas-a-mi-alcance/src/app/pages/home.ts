@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { CaCheckbox, CaEspera, CaNumber, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
-import { evaluar, FUENTES, Situacion } from './ayudas';
+import { formatEur } from '@ca/utilities';
+import { CAPI, evaluar, FUENTES, IMV, NACIMIENTO, PARO, Situacion } from './ayudas';
 
 const INICIAL: Situacion = {
   edad: 35,
@@ -128,21 +129,24 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
       <div caDetalle>
         <ul>
           <li>
-            <strong>Ingreso Mínimo Vital:</strong> la renta garantizada de 2026 es de 733,60 € al mes para una persona sola y sube un 30 % por cada miembro más
-            (hasta el 220 %), con un 22 % extra en familias monoparentales. Te correspondería la diferencia entre esa cantidad y los ingresos de la casa, si es
-            de al menos 10 €.
+            <strong>Ingreso Mínimo Vital:</strong> la renta garantizada de {{ imv.ejercicio }} es de {{ eur(imv.individual) }} al mes para una persona sola y
+            sube un {{ pct(imv.incrementoMiembro) }} por cada miembro más (hasta el {{ pct(imv.maximo) }}), con un {{ pct(imv.monoparental) }} extra en familias
+            monoparentales. Te correspondería la diferencia entre esa cantidad y los ingresos de la casa, si es de al menos {{ eur(imv.margen) }}.
           </li>
           <li>
-            <strong>Complemento de Ayuda para la Infancia:</strong> 115 € al mes por menor de 3 años, 80,50 € de 3 a 5 y 57,50 € de 6 a 17, si los ingresos no
-            llegan al 300 % de la renta garantizada del IMV y el patrimonio al 150 % de su límite.
+            <strong>Complemento de Ayuda para la Infancia:</strong> {{ eur(capi.menor3) }} al mes por menor de 3 años, {{ eur(capi.de3a6) }} de 3 a 5 y
+            {{ eur(capi.de6a18) }} de 6 a 17, si los ingresos no llegan al {{ pct(capi.ingresos) }} de la renta garantizada del IMV y el patrimonio al
+            {{ pct(capi.patrimonio) }} de su límite.
           </li>
           <li>
-            <strong>Nacimiento y cuidado de menor:</strong> el 100 % de la base reguladora durante 20 semanas (34 en familias monoparentales), con una
-            cotización mínima que depende de la edad.
+            <strong>Nacimiento y cuidado de menor:</strong> el {{ nacimiento.porcentajeBaseReguladora }} % de la base reguladora durante
+            {{ nacimiento.semanas }} semanas ({{ nacimiento.semanasMonoparental }} en familias monoparentales), con una cotización mínima que depende de la
+            edad.
           </li>
           <li>
-            <strong>Paro:</strong> hacen falta 360 días cotizados por desempleo en los últimos 6 años. Se cobra el 70 % de la base reguladora los primeros 180
-            días y el 60 % después. No calculamos la duración ni los topes.
+            <strong>Paro:</strong> hacen falta {{ paro.diasCotizados6 }} días cotizados por desempleo en los últimos 6 años. Se cobra el
+            {{ paro.porcentajePrimeros }} % de la base reguladora los primeros {{ paro.diasPrimerTramo }} días y el {{ paro.porcentajeResto }} % después. No
+            calculamos la duración ni los topes.
           </li>
         </ul>
         <p class="ca-muted">Subsidios por desempleo, bono social y pensiones no contributivas, cuando sus requisitos estén comprobados.</p>
@@ -165,6 +169,15 @@ export class HomePage {
   protected readonly etiqueta = ETIQUETA;
   protected readonly clase = CLASE;
   protected readonly fuentes = [FUENTES.imv, FUENTES.nacimiento, FUENTES.paro];
+  /** Cifras de la capa de datos para el texto del método. */
+  protected readonly imv = IMV;
+  protected readonly capi = CAPI;
+  protected readonly nacimiento = NACIMIENTO;
+  protected readonly paro = PARO;
+  /** Importe en euros, sin «,00» cuando es redondo («115 €», «80,50 €»). */
+  protected eur = (v: number) => formatEur(v, Number.isInteger(v) ? 0 : 2);
+  /** Un múltiplo (0,3 = 30 %; 3 = 300 %) escrito como porcentaje. */
+  protected pct = (m: number) => `${Math.round(m * 100)} %`;
   protected set<K extends keyof Situacion>(k: K, v: Situacion[K]): void {
     this.tocado.set(true);
     this.s.update((s) => ({ ...s, [k]: typeof v === 'number' ? Math.round(v * 100) / 100 : v }));

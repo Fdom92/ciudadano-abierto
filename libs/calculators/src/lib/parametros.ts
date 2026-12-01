@@ -20,6 +20,7 @@ import gastosGenericos from '@ca/datos/normativa/reta-gastos-genericos.json';
 import reta from '@ca/datos/normativa/reta.json';
 import retencionProfesional from '@ca/datos/normativa/retencion-profesional.json';
 import smi from '@ca/datos/normativa/smi.json';
+import tarifaPlana from '@ca/datos/normativa/tarifa-plana-autonomos.json';
 
 /**
  * Estado de verificación de una fuente:
@@ -100,6 +101,9 @@ export const RETENCION_PROFESIONAL = vigente(retencionProfesional);
 
 /** Reserva de agua de emergencia. */
 export const AGUA_EMERGENCIA = vigente(agua);
+
+/** Cuota reducida de inicio de los autónomos: duración y cuantía (`cuantiaMensual` null si no está publicada). */
+export const TARIFA_PLANA_AUTONOMOS = vigente(tarifaPlana);
 
 /** Ingreso Mínimo Vital, con el Complemento de Ayuda para la Infancia (`complementoInfancia`). */
 export const INGRESO_MINIMO_VITAL = vigente(imv);

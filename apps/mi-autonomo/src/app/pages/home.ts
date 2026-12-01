@@ -6,6 +6,7 @@ import {
   RETA,
   RETA_GASTOS_GENERICOS,
   RETENCION_PROFESIONAL,
+  TARIFA_PLANA_AUTONOMOS,
   referenciaFuente,
   salarioEquivalente,
   tarifaHoraria,
@@ -31,12 +32,7 @@ import { formatEur, formatNumber } from '@ca/utilities';
         <ca-number label="Gastos de la actividad al mes, sin IVA" unit="€" [min]="0" [(value)]="gastos" />
       </ng-container>
       <ng-container caAfinar>
-        <ca-select
-          label="Para elegir tu tramo se descuenta un"
-          [options]="deducciones"
-          [(value)]="deduccion"
-          help="La ley resta este porcentaje de gastos genéricos a tu rendimiento solo para elegir el tramo de cotización (art. 308 LGSS). Es el 3 % si eres administrador o socio con control de una sociedad, o socio de una sociedad laboral con al menos el 50 % en familia; en el resto de casos, el 7 %."
-        />
+        <ca-select label="Para elegir tu tramo se descuenta un" [options]="deducciones" [(value)]="deduccion" [help]="ayudaDeduccion" />
         <ca-number
           label="Reserva para IRPF sobre el beneficio"
           unit="%"
@@ -46,7 +42,14 @@ import { formatEur, formatNumber } from '@ca/utilities';
           [help]="'Lo que apartas para la renta. La retención en facturas es del ' + retGeneral + ' % (' + retInicio + ' % al empezar), pero es un adelanto.'"
         />
         <ca-number label="IVA de tus gastos que puedes deducir, al mes" unit="€" [min]="0" [(value)]="ivaSoportado" />
-        <ca-number label="Tipo de IVA que cobras" unit="%" [min]="0" [max]="21" [(value)]="iva" help="21 % es el general. Pon 0 si tu actividad está exenta." />
+        <ca-number
+          label="Tipo de IVA que cobras"
+          unit="%"
+          [min]="0"
+          [max]="21"
+          [(value)]="iva"
+          [help]="ivaGeneral + ' % es el general. Pon 0 si tu actividad está exenta.'"
+        />
         <ca-number label="Horas que facturas al mes" [min]="1" [max]="400" [(value)]="horas" />
       </ng-container>
       <ng-container caResultado>
@@ -87,14 +90,20 @@ import { formatEur, formatNumber } from '@ca/utilities';
         }
         <h3>¿Empiezas? La tarifa plana</h3>
         <p>
-          Si te das de alta por primera vez o llevas dos años sin estar de alta, pagas una cuota reducida los 12 primeros meses, y otros 12 si ganas menos del
-          salario mínimo anual (24 y 36 meses con discapacidad del 33 % o más, o siendo víctima de violencia de género o de terrorismo). Se pide al darte de
-          alta. No hemos encontrado su importe para 2026 en el BOE (de 2023 a 2025 fue de 80 € al mes): confírmalo con la Seguridad Social.
+          Si te das de alta por primera vez o llevas {{ tp.aniosSinAlta }} años sin estar de alta, pagas una cuota reducida los {{ tp.meses }} primeros meses, y
+          otros {{ tp.mesesAdicionales }} si ganas menos del salario mínimo anual ({{ tp.mesesColectivosProtegidos.join(' y ') }} meses con discapacidad del
+          {{ tp.discapacidadMinima }} % o más, o siendo víctima de violencia de género o de terrorismo). Se pide al darte de alta.
+          @if (tp.cuantiaMensual === null) {
+            No hemos encontrado su importe para {{ tp.ejercicio }} en el BOE (de {{ tp.cuantiaAnterior.desde }} a {{ tp.cuantiaAnterior.hasta }} fue de
+            {{ eurRedondo(tp.cuantiaAnterior.importe) }} al mes): confírmalo con la Seguridad Social.
+          } @else {
+            En {{ tp.ejercicio }} es de {{ eurRedondo(tp.cuantiaMensual) }} al mes.
+          }
         </p>
         <p class="ca-muted">
-          La cuota sale de la tabla de tramos por rendimiento neto de 2026, tras el descuento por gastos genéricos; el IVA cobrado a tus clientes no es ingreso
-          tuyo; la reserva de IRPF es el porcentaje que eliges, no el impuesto final. El salario equivalente supone 14 pagas y sin hijos, y no incluye
-          vacaciones pagadas ni indemnizaciones.
+          La cuota sale de la tabla de tramos por rendimiento neto de {{ ejercicioReta }}, tras el descuento por gastos genéricos; el IVA cobrado a tus clientes
+          no es ingreso tuyo; la reserva de IRPF es el porcentaje que eliges, no el impuesto final. El salario equivalente supone 14 pagas y sin hijos, y no
+          incluye vacaciones pagadas ni indemnizaciones.
         </p>
         <ca-sources [sources]="fuentes" updated="2026-11-30" />
       </div>
@@ -116,9 +125,16 @@ export class HomePage {
   protected readonly horas = signal(100);
   protected readonly deduccion = signal<number>(RETA_GASTOS_GENERICOS.general);
   protected readonly deducciones: Option<number>[] = [
-    { value: RETA_GASTOS_GENERICOS.general, label: '7 %: autónomo persona física (lo general)' },
-    { value: RETA_GASTOS_GENERICOS.societario, label: '3 %: socio o administrador con control de una sociedad' },
+    { value: RETA_GASTOS_GENERICOS.general, label: `${RETA_GASTOS_GENERICOS.general} %: autónomo persona física (lo general)` },
+    { value: RETA_GASTOS_GENERICOS.societario, label: `${RETA_GASTOS_GENERICOS.societario} %: socio o administrador con control de una sociedad` },
   ];
+  protected readonly ayudaDeduccion =
+    `La ley resta este porcentaje de gastos genéricos a tu rendimiento solo para elegir el tramo de cotización (art. 308 LGSS). ` +
+    `Es el ${RETA_GASTOS_GENERICOS.societario} % si eres administrador o socio con control de una sociedad, o socio de una sociedad laboral ` +
+    `con al menos el 50 % en familia; en el resto de casos, el ${RETA_GASTOS_GENERICOS.general} %.`;
+  protected readonly ivaGeneral = IVA.general;
+  protected readonly tp = TARIFA_PLANA_AUTONOMOS;
+  protected readonly ejercicioReta = RETA.ejercicio;
   protected readonly tipoReta = formatNumber(RETA.tipoTotal, 2);
   protected readonly baseGrupo7 = COTIZACION_GENERAL.baseMinimaGrupo7;
   protected readonly retGeneral = RETENCION_PROFESIONAL.general;
@@ -149,6 +165,8 @@ export class HomePage {
     { label: 'BOE · Real Decreto-ley 13/2022, disposición transitoria quinta', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2022-12482#dt-5' },
   ];
   protected eur = (v: number) => formatEur(v);
+  /** Importe sin «,00» cuando es redondo, para el texto. */
+  protected eurRedondo = (v: number) => formatEur(v, Number.isInteger(v) ? 0 : 2);
   protected eurOr = (v: number | null) => (v === null ? '—' : formatEur(v));
   protected num = (v: number) => formatNumber(v, 0);
   /** Como lo nombra la Orden de cotización: cada tabla numera sus tramos desde 1. */

@@ -4,6 +4,25 @@ import { CaBarChart, CaEspera, CaNumber, CaResultHero, CaSiguiente, CaSources, C
 import { formatEur, formatNumber } from '@ca/utilities';
 import { aFactura, Tarifa, TARIFA_INICIAL } from './tarifa';
 
+/** «2026-03-22» → «22/03/2026». */
+const fecha = (iso: string) => iso.split('-').reverse().join('/');
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+function ayudaImpuestoElectrico(): string {
+  const { tipoGeneral, rebajas, rebajasCondicionadas } = IMPUESTO_ELECTRICIDAD;
+  const partes = [`El general es ${formatNumber(tipoGeneral, 8)} %.`];
+  for (const r of rebajas) partes.push(`Fue del ${formatNumber(r.tipo, 1)} % del ${fecha(r.desde)} al ${fecha(r.hasta)}.`);
+  if (rebajasCondicionadas.length) {
+    // «agosto, noviembre y diciembre de 2026»: los meses de cada año juntos.
+    const porAnio = new Map<string, string[]>();
+    for (const r of rebajasCondicionadas) porAnio.set(r.mes.slice(0, 4), [...(porAnio.get(r.mes.slice(0, 4)) ?? []), MESES[Number(r.mes.slice(5, 7)) - 1]]);
+    const y = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l.at(-1)}` : l[0]);
+    partes.push(`Puede ser menor en ${y([...porAnio].map(([anio, meses]) => `${y(meses)} de ${anio}`))} si la luz sube mucho.`);
+  }
+  partes.push('Copia el de tu factura; pon 0 para verla sin este impuesto.');
+  return partes.join(' ');
+}
+
 @Component({
   selector: 'ca-home',
   imports: [CaTool, CaEspera, CaSiguiente, CaResultHero, CaNumber, CaBarChart, CaSources],
@@ -31,18 +50,10 @@ import { aFactura, Tarifa, TARIFA_INICIAL } from './tarifa';
           [max]="100"
           [value]="t().impuestoElectricoPct"
           (valueChange)="set('impuestoElectricoPct', $event)"
-          help="El general es 5,11269632 %. Fue del 0,5 % del 22 de marzo al 31 de mayo de 2026, y puede serlo en agosto, noviembre o diciembre de 2026 si la luz sube mucho: copia el de tu factura. Pon 0 para verla sin este impuesto."
+          [help]="ayudaImpuesto"
         />
         <ca-number label="Alquiler del contador y otros" unit="€" [value]="t().alquilerContador" (valueChange)="set('alquilerContador', $event)" />
-        <ca-number
-          label="IVA"
-          unit="%"
-          [min]="0"
-          [max]="21"
-          [value]="t().ivaPct"
-          (valueChange)="set('ivaPct', $event)"
-          help="En 2026: 21 %; 10 % del 22/03 al 31/05 con potencia de hasta 10 kW."
-        />
+        <ca-number label="IVA" unit="%" [min]="0" [max]="21" [value]="t().ivaPct" (valueChange)="set('ivaPct', $event)" [help]="ayudaIva" />
       </ng-container>
       <ng-container caResultado>
         @if (!listo()) {
@@ -87,6 +98,12 @@ export class HomePage {
     { label: 'IVA', value: this.f().iva },
   ]);
   protected readonly fuentes = [IMPUESTO_ELECTRICIDAD.fuente, IVA.fuente].map(referenciaFuente);
+  /** Ayudas de los campos, construidas con los tipos y rebajas de la capa de datos. */
+  protected readonly ayudaImpuesto = ayudaImpuestoElectrico();
+  protected readonly ayudaIva = (() => {
+    const r = IVA.electricidadReducido;
+    return `General: ${IVA.general} %; ${r.tipo} % del ${fecha(r.desde)} al ${fecha(r.hasta)} con potencia de hasta ${r.potenciaMaximaKw} kW.`;
+  })();
   /** Qué incluye el total: «todo incluido» solo si lleva impuesto eléctrico e IVA. */
   protected readonly nota = computed(() => {
     const { costeMedioKwh } = this.f();

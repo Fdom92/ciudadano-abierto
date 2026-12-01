@@ -10,6 +10,7 @@ import { formatEur } from '@ca/utilities';
 const CAPI = IMV.complementoInfancia;
 
 const enlace = (f: { titulo: string; url?: string }) => ({ label: f.titulo, url: f.url ?? '' });
+export { IMV, NACIMIENTO, PARO, CAPI };
 export const FUENTES = { imv: enlace(IMV.fuente), nacimiento: enlace(NACIMIENTO.fuente), paro: enlace(PARO.fuente) };
 export const SOLICITUD = { imv: IMV.solicitud, paro: PARO.solicitud };
 
@@ -50,7 +51,10 @@ export interface Resultado {
   solicitud?: string;
 }
 
-const eur = (v: number) => formatEur(v);
+/** Importe en euros, sin «,00» cuando es redondo («115 €», «80,50 €»). */
+const eur = (v: number) => formatEur(v, Number.isInteger(v) ? 0 : 2);
+/** Un múltiplo (3 = 300 %) escrito como porcentaje. */
+const pct = (m: number) => `${Math.round(m * 100)} %`;
 export const menores = (s: Situacion) => s.menores0a2 + s.menores3a5 + s.menores6a17;
 const miembros = (s: Situacion) => Math.max(1, s.adultos) + menores(s);
 
@@ -121,11 +125,11 @@ function capi(s: Situacion): Resultado {
     }
     if (s.ingresosMes >= limIngresos) {
       estado = 'no';
-      motivos.push(`Los ingresos deben ser inferiores al 300 % de la renta garantizada del IMV para tu hogar (${eur(limIngresos)} al mes).`);
+      motivos.push(`Los ingresos deben ser inferiores al ${pct(CAPI.ingresos)} de la renta garantizada del IMV para tu hogar (${eur(limIngresos)} al mes).`);
     }
     if (s.patrimonio >= limPatrimonio) {
       estado = 'no';
-      motivos.push(`El patrimonio debe ser inferior al 150 % del límite del IMV para tu hogar (${eur(limPatrimonio)}).`);
+      motivos.push(`El patrimonio debe ser inferior al ${pct(CAPI.patrimonio)} del límite del IMV para tu hogar (${eur(limPatrimonio)}).`);
     }
     if (estado === 'podria') motivos.push('Con menores en casa y, según tus respuestas, ingresos y patrimonio por debajo de los límites.');
   }
@@ -136,7 +140,7 @@ function capi(s: Situacion): Resultado {
     estado,
     cuantia: n
       ? `${eur(importe)} al mes por ${n === 1 ? 'tu menor' : `tus ${n} menores`}.`
-      : '115 € al mes por menor de 3 años, 80,50 € de 3 a 5 años y 57,50 € de 6 a 17 años.',
+      : `${eur(CAPI.menor3)} al mes por menor de 3 años, ${eur(CAPI.de3a6)} de 3 a 5 años y ${eur(CAPI.de6a18)} de 6 a 17 años.`,
     motivos,
     fuente: FUENTES.imv,
     solicitud: SOLICITUD.imv,
@@ -166,7 +170,7 @@ function nacimiento(s: Situacion): Resultado {
     nombre: 'Prestación por nacimiento y cuidado de menor',
     organismo: 'Seguridad Social',
     estado,
-    cuantia: `El 100 % de tu base reguladora (tu base de cotización) durante el permiso: ${semanas} semanas${s.monoparental ? ' en familias monoparentales' : ''}.`,
+    cuantia: `El ${NACIMIENTO.porcentajeBaseReguladora} % de tu base reguladora (tu base de cotización) durante el permiso: ${semanas} semanas${s.monoparental ? ' en familias monoparentales' : ''}.`,
     motivos,
     fuente: FUENTES.nacimiento,
   };
@@ -181,18 +185,18 @@ function paro(s: Situacion): Resultado {
   } else if (s.diasCotizadosParo6 < PARO.diasCotizados6) {
     estado = 'no';
     motivos.push(
-      'Hacen falta al menos 360 días cotizados por desempleo en los 6 años anteriores. Con menos, puede que te corresponda un subsidio (no incluido aún aquí).',
+      `Hacen falta al menos ${PARO.diasCotizados6} días cotizados por desempleo en los 6 años anteriores. Con menos, puede que te corresponda un subsidio (no incluido aún aquí).`,
     );
   } else {
-    motivos.push('Tienes, según tus respuestas, al menos 360 días cotizados por desempleo en los últimos 6 años.');
-    motivos.push('Debes inscribirte como demandante de empleo y pedirla en los 15 días hábiles siguientes al último día trabajado.');
+    motivos.push(`Tienes, según tus respuestas, al menos ${PARO.diasCotizados6} días cotizados por desempleo en los últimos 6 años.`);
+    motivos.push(`Debes inscribirte como demandante de empleo y pedirla en los ${PARO.plazoDiasHabiles} días hábiles siguientes al último día trabajado.`);
   }
   return {
     id: 'paro',
     nombre: 'Prestación contributiva por desempleo (paro)',
     organismo: 'SEPE',
     estado,
-    cuantia: 'El 70 % de tu base reguladora los primeros 180 días y el 60 % después, con un mínimo y un máximo legales. La duración depende de lo cotizado.',
+    cuantia: `El ${PARO.porcentajePrimeros} % de tu base reguladora los primeros ${PARO.diasPrimerTramo} días y el ${PARO.porcentajeResto} % después, con un mínimo y un máximo legales. La duración depende de lo cotizado.`,
     motivos,
     fuente: FUENTES.paro,
     solicitud: SOLICITUD.paro,

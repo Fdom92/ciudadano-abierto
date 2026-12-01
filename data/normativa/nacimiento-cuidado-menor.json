@@ -7,7 +7,8 @@
     "tramo2": "Hasta esa edad: días cotizados en los 7 años anteriores o en toda la vida laboral",
     "tramo3": "Desde la edad del tramo 2: días cotizados en los 7 años anteriores o en toda la vida laboral",
     "semanas": "Semanas de permiso (Estatuto de los Trabajadores, art. 48.4)",
-    "semanasMonoparental": "Semanas en familias monoparentales (art. 48.4)"
+    "semanasMonoparental": "Semanas en familias monoparentales (art. 48.4)",
+    "porcentajeBaseReguladora": "Cuantía: % de la base reguladora"
   },
   "periodos": [
     {
@@ -31,7 +32,8 @@
           "diasVida": 360
         },
         "semanas": 20,
-        "semanasMonoparental": 34
+        "semanasMonoparental": 34,
+        "porcentajeBaseReguladora": 100
       }
     }
   ]
