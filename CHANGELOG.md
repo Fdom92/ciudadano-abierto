@@ -1,5 +1,25 @@
 # Cambios
 
+## 1.0.0 · ampliaciones de las herramientas (01/12/2026)
+
+### Herramientas
+- **Mi Nómina**: retribución flexible (tarjeta comida, transporte, seguro médico, guardería y formación) en el cálculo y al comparar dos
+  salarios. Cotiza igual que el sueldo y no tributa en IRPF hasta los límites de la ley; separa el neto en dinero del recibido en especie,
+  dice cuánto IRPF se ahorra y avisa si la especie pasa del 30 % del salario.
+- **Mi Hipoteca**: tipo fijo, variable o mixto, en el cálculo y al comparar ofertas. El Euríbor parte del último dato oficial (Eurostat) y
+  hay escenarios con un punto más y uno menos; el interés nunca es negativo y no hay cláusula suelo (Ley 5/2019).
+- **Mi Luz**: cuántas placas caben según el tejado y la ficha de la placa, y pestaña nueva «Batería» para mantener lo imprescindible durante
+  un corte de luz.
+- **Hogar Preparado**: reserva de comida junto a la de agua, y kit contrastado con el de 72 horas de Protección Civil.
+- **Ayudas a mi Alcance**: ayudas según tu comunidad autónoma (de momento, la ayuda a la natalidad de la Comunidad de Madrid, 500 € al mes
+  hasta los 2 años) y deducción por maternidad (100 € al mes por hijo menor de 3 años).
+- **Trámites Fácil**: renovar el pasaporte, certificado digital desde el móvil con la app de la FNMT y Mi Carpeta Ciudadana.
+
+### Datos
+- Euríbor a 12 meses en `data/tipos-interes.json`, actualizado cada semana.
+- Nuevos ficheros de normativa: retribución flexible, hipotecas variables, tarifa plana, deducción por maternidad y natalidad de Madrid,
+  todos leídos en la fuente oficial y anotados en `docs/PARAMETROS-VERIFICADOS.md`.
+
 ## 0.5.0 · lista para compartir y para aportar (01/12/2026)
 
 ### Herramientas

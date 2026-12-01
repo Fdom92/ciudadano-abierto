@@ -3,18 +3,20 @@
 Principio: **una pregunta, una respuesta comprensible y todas las evidencias necesarias para comprobarla.** Antes que más herramientas,
 que las que hay sean excelentes y estén al día. Lo ya publicado está en `CHANGELOG.md`; el detalle de cada herramienta, en `apps/<app>/ROADMAP.md`.
 
-## Versión actual: 0.5
-13 herramientas con el mismo marco, capa de datos única (`data/`), vista previa al compartir, servidor MCP y todo lo necesario para que
-alguien de fuera aporte (READMEs, recetas, plantillas y `npm run nueva-herramienta`).
+## Versión actual: 1.0
+13 herramientas con el mismo marco y capa de datos única (`data/`). La 1.0 amplía las herramientas: retribución flexible en Mi Nómina,
+hipotecas variables y mixtas con el Euríbor oficial, placas según el tejado y batería de respaldo en Mi Luz, reserva de comida, ayudas por
+comunidad autónoma (empezando por Madrid) y deducción por maternidad, y trámites de pasaporte, certificado en el móvil y Carpeta Ciudadana.
 
 ## Próximas versiones
 | Versión | Objetivo | Qué incluye |
 |---------|----------|-------------|
-| **0.6** | Más contenido verificado | Ayudas: bono social, subsidios por desempleo y pensiones no contributivas. Trámites: padrón, tarjeta sanitaria y antecedentes penales. Derechos: baja médica y reclamaciones. Todo lo que hoy figura como «sin verificar» en `docs/PARAMETROS-VERIFICADOS.md`, solo tras leerlo en la fuente oficial. |
-| **0.7** | Exactitud comprobada | Casos oficiales en los tests de todas las calculadoras (hoy: retención con el simulador de la AEAT y tabla del IMV; faltan cotizaciones, RETA, hipoteca y factura). Impuesto eléctrico e IVA según la fecha de la factura en Mi Luz. |
-| **0.8** | ¿Qué hago si…? | Itinerarios por situaciones de vida (tengo un hijo, me quedo en paro, me independizo) que encadenan ayudas, trámites y derechos ya verificados. |
-| **0.9** | Datos siempre al día | Aviso automático cuando caduca la vigencia de una cifra de `data/normativa/` (en «Estado de los datos» y en la pull request semanal). Cifras de años anteriores para comparar «a igual salario real» en Mi Nómina y en el Observatorio. |
-| **1.0** | Versión estable | Auditoría funcional, prueba con lector de pantalla, revisión de todas las fuentes y pruebas con personas usuarias reales. |
+| **1.1** | Más ayudas y contenido verificado | Ayudas de más comunidades autónomas (empezando por las más pobladas), bono social, subsidios por desempleo y pensiones no contributivas. Trámites: padrón, tarjeta sanitaria y antecedentes penales. Derechos: baja médica y reclamaciones. Todo lo que hoy figura como «sin verificar» en `docs/PARAMETROS-VERIFICADOS.md`, solo tras leerlo en la fuente oficial. |
+| **1.2** | Exactitud comprobada | Casos oficiales en los tests de todas las calculadoras (hoy: retención con el simulador de la AEAT y tabla del IMV; faltan cotizaciones, RETA, hipoteca y factura). Impuesto eléctrico e IVA según la fecha de la factura en Mi Luz. |
+| **1.3** | ¿Qué hago si…? | Itinerarios por situaciones de vida (tengo un hijo, me quedo en paro, me independizo) que encadenan ayudas, trámites y derechos ya verificados. |
+| **1.4** | Datos siempre al día | Aviso automático cuando caduca la vigencia de una cifra de `data/normativa/` (en «Estado de los datos» y en la pull request semanal). Cifras de años anteriores para comparar «a igual salario real» en Mi Nómina y en el Observatorio. |
+
+En todas las versiones: auditoría funcional, prueba con lector de pantalla, revisión de fuentes y pruebas con personas usuarias reales.
 
 Mejoras por herramienta que pueden entrar en cualquier versión (detalle en su `ROADMAP.md`): IPC por grupos de gasto en Mi Poder Adquisitivo,
 comparar dos municipios y carga por partes en el Observatorio Municipal, análisis visuales avanzados del Observatorio España
