@@ -185,6 +185,9 @@ export const TOOLS: Tool[] = [
     keywords: [
       'factura de la luz',
       'recibo de la luz',
+      'bateria',
+      'bateria solar',
+      'apagon placas',
       'tarifa electrica',
       'potencia contratada',
       'comparar tarifas',

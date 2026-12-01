@@ -1,5 +1,14 @@
 import { calcularAutonomo, cuotaReta, salarioEquivalente, tarifaHoraria, tramoReta } from './autonomo';
-import { calcularFactura, compararFacturas, costeConsumo, EntradaFactura, ivaElectricidad2026, simularAutoconsumo } from './energia';
+import {
+  bateriaRespaldo,
+  calcularFactura,
+  compararFacturas,
+  costeConsumo,
+  EntradaFactura,
+  ivaElectricidad2026,
+  placasQueCaben,
+  simularAutoconsumo,
+} from './energia';
 import { IMPUESTO_ELECTRICIDAD } from './parametros';
 import { reservaAgua } from './hogar';
 import { calcularNomina } from './nomina';
@@ -206,5 +215,28 @@ describe('autónomo', () => {
     expect(bruto).not.toBeNull();
     expect(calcularNomina({ ...persona, brutoAnual: bruto ?? 0 }).netoAnual).toBeCloseTo(23124, -1);
     expect(salarioEquivalente(0, persona)).toBe(0);
+  });
+});
+
+describe('placas que caben en el tejado', () => {
+  it('cuenta placas enteras y suma su potencia', () => {
+    // 20 m² útiles con placas de 2 m² y 450 W: 10 placas, 4,5 kWp.
+    expect(placasQueCaben({ superficieUtilM2: 20, superficiePlacaM2: 2, potenciaPlacaW: 450 })).toEqual({ placas: 10, potenciaKwp: 4.5 });
+    expect(placasQueCaben({ superficieUtilM2: 21.9, superficiePlacaM2: 2, potenciaPlacaW: 450 }).placas).toBe(10);
+  });
+  it('sin datos de la placa no estima nada', () => {
+    expect(placasQueCaben({ superficieUtilM2: 20, superficiePlacaM2: 0, potenciaPlacaW: 450 })).toBeNull();
+    expect(placasQueCaben({ superficieUtilM2: 0, superficiePlacaM2: 2, potenciaPlacaW: 450 })).toBeNull();
+  });
+});
+
+describe('batería de respaldo', () => {
+  it('300 W durante 8 horas: 2,4 kWh; con una descarga útil del 80 %, 3 kWh de batería', () => {
+    expect(bateriaRespaldo({ consumoW: 300, horas: 8 })).toEqual({ energiaKwh: 2.4, capacidadKwh: 2.4, potenciaInversorW: 300 });
+    expect(bateriaRespaldo({ consumoW: 300, horas: 8, descargaUtilPct: 80 }).capacidadKwh).toBe(3);
+  });
+  it('sin consumo u horas, nada que cubrir', () => {
+    expect(bateriaRespaldo({ consumoW: 0, horas: 8 }).capacidadKwh).toBe(0);
+    expect(bateriaRespaldo({ consumoW: 300, horas: 0 }).capacidadKwh).toBe(0);
   });
 });
