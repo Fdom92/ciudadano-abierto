@@ -7,7 +7,7 @@ leen esta carpeta a través de las librerías y solo la presentan.
 data/                         ◀── se actualiza aquí: a mano o con «Actualizar datos» (GitHub Actions)
  ├─ *.json                    series y colecciones con fuente (Eurostat, INE, Hacienda, CIS…)
  ├─ normativa/                cifras de la ley, un fichero por tema (IRPF, cotización, IVA, ayudas…)
- ├─ contenido/                fichas leídas en fuentes oficiales (derechos, trámites, kit de emergencia)
+ ├─ contenido/                fichas leídas en fuentes oficiales (derechos, trámites, kit de emergencia) e itinerarios
  └─ cifras-editoriales.json   cifras del Observatorio sin API (OCDE, AEAT, AIReF, Comisión Europea…)
         │
         ▼  solo las librerías leen data/ (alias @ca/datos/*); el lint impide que lo haga una app
@@ -30,7 +30,7 @@ apps/  pantallas: gráficas, cifras y explicaciones
 | `cuentas.json`, `detalle-gasto.json`, `contrastes.json`, `auditoria.json`, `programas.json`, `compromisos.json`, `localizadores.json`, `paginas.json` | Cuentas públicas, contrastes entre fuentes, programas y promesas | A mano, con fecha de revisión | `fetchDataset` |
 | `cifras-editoriales.json` | Cifras del Observatorio sin API, cada bloque con su fuente | A mano | `@ca/observatorio` (`editorial.ts`), al compilar |
 | `normativa/*.json` | Cifras de la ley con su vigencia y fuente | A mano, tras leer la fuente oficial | `@ca/calculators` (`parametros.ts`), al compilar |
-| `contenido/*.json` | Derechos, trámites y kit de emergencia | A mano, tras leer la fuente oficial | `@ca/data-access` (`contenido.ts`), al compilar |
+| `contenido/*.json` | Derechos, trámites, kit de emergencia e itinerarios «¿Qué hago si…?» | A mano, tras leer la fuente oficial | `@ca/data-access` (`contenido.ts`), al compilar |
 
 - **Automático** = lo descarga el workflow «Actualizar datos» (`.github/workflows/datos.yml`) cada lunes y lo propone en una pull request
   para revisarlo; nunca escribe directamente en `main`.
@@ -76,6 +76,8 @@ Un fichero por tema, no por año. Cada uno tiene una lista de periodos; el vigen
 - **Una serie nueva**: amplía el script de `scripts/data/` correspondiente (con su prueba sin red) para que la descargue con su fuente,
   unidad, nota y fecha; si una app debe usarla sin conexión, añádela a `DATOS_APP` en `scripts/build-pages.mjs`.
 - **Una ficha de contenido** (un derecho, un trámite): léela en la fuente oficial y añádela a `elementos` de su fichero de `contenido/`.
+- **Un itinerario** (`contenido/itinerarios.json`): solo encadena fichas que ya existen (`derecho`, `tramite` o `herramienta` con su id) y no
+  trae cifras ni requisitos propios. El test del portal comprueba que cada paso remite a una ficha existente.
 
 `npx nx test calculators` valida la forma de todos los ficheros de `normativa/` y `contenido/` (fuente, fechas, periodos, identificadores).
 De dónde sale cada serie: `docs/DATA-SOURCES.md`.

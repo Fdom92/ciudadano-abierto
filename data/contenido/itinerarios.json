@@ -1,0 +1,212 @@
+{
+  "id": "itinerarios",
+  "titulo": "¿Qué hago si…?",
+  "descripcion": "Itinerarios por situaciones de vida. No añaden cifras ni requisitos: encadenan derechos, ayudas y trámites ya verificados en su fuente, y cada paso remite a su ficha.",
+  "consultado": "2026-12-07",
+  "elementos": [
+    {
+      "id": "tengo-un-hijo",
+      "titulo": "Tengo un hijo",
+      "pregunta": "¿Qué hago si voy a tener o acabo de tener un hijo?",
+      "resumen": "Tus permisos en el trabajo, las ayudas que podrían corresponderte y los papeles del bebé.",
+      "fases": [
+        {
+          "titulo": "En el trabajo",
+          "pasos": [
+            {
+              "tipo": "derecho",
+              "ref": "nacimiento"
+            },
+            {
+              "tipo": "derecho",
+              "ref": "lactancia"
+            }
+          ]
+        },
+        {
+          "titulo": "Ayudas",
+          "pasos": [
+            {
+              "tipo": "herramienta",
+              "ref": "ayudas-a-mi-alcance",
+              "texto": "Comprueba si te corresponden la prestación por nacimiento y cuidado de menor, la deducción por maternidad y el Complemento de Ayuda para la Infancia (y, en la Comunidad de Madrid, la ayuda a la natalidad)."
+            }
+          ]
+        },
+        {
+          "titulo": "Papeles",
+          "pasos": [
+            {
+              "tipo": "tramite",
+              "ref": "empadronamiento",
+              "texto": "Empadrona al bebé: los menores se inscriben en el domicilio de sus padres."
+            },
+            {
+              "tipo": "tramite",
+              "ref": "tarjeta-sanitaria",
+              "texto": "Pide su tarjeta sanitaria al servicio de salud de tu comunidad."
+            },
+            {
+              "tipo": "tramite",
+              "ref": "clave",
+              "texto": "Para hacer los trámites por internet sin certificado, regístrate en Cl@ve si aún no lo estás."
+            }
+          ]
+        }
+      ],
+      "palabras": [
+        "hijo",
+        "bebe",
+        "embarazo",
+        "nacimiento",
+        "maternidad",
+        "paternidad",
+        "tener un hijo",
+        "adopcion",
+        "tener un bebe",
+        "voy a ser madre",
+        "voy a ser padre"
+      ]
+    },
+    {
+      "id": "me-quedo-en-paro",
+      "titulo": "Me quedo en paro",
+      "pregunta": "¿Qué hago si me despiden o se acaba mi contrato?",
+      "resumen": "Qué te corresponde por el despido, qué prestaciones podrías cobrar y cómo pedirlas.",
+      "fases": [
+        {
+          "titulo": "El despido",
+          "pasos": [
+            {
+              "tipo": "derecho",
+              "ref": "objetivo"
+            },
+            {
+              "tipo": "derecho",
+              "ref": "improcedente"
+            }
+          ]
+        },
+        {
+          "titulo": "Prestaciones",
+          "pasos": [
+            {
+              "tipo": "tramite",
+              "ref": "vida-laboral",
+              "texto": "Mira tu vida laboral: los días cotizados deciden si te corresponde el paro o el subsidio."
+            },
+            {
+              "tipo": "herramienta",
+              "ref": "ayudas-a-mi-alcance",
+              "texto": "Comprueba si te corresponde la prestación por desempleo, el subsidio o el Ingreso Mínimo Vital, y desde cuándo hay que pedirlos."
+            }
+          ]
+        },
+        {
+          "titulo": "Pedirlo por internet",
+          "pasos": [
+            {
+              "tipo": "tramite",
+              "ref": "clave",
+              "texto": "Para hacer los trámites por internet sin certificado, regístrate en Cl@ve."
+            },
+            {
+              "tipo": "tramite",
+              "ref": "certificado-digital",
+              "texto": "O consigue un certificado digital."
+            }
+          ]
+        }
+      ],
+      "palabras": [
+        "paro",
+        "despido",
+        "desempleo",
+        "me despiden",
+        "fin de contrato",
+        "sin trabajo",
+        "subsidio",
+        "prestacion",
+        "despedido",
+        "me han despedido",
+        "me echan del trabajo"
+      ]
+    },
+    {
+      "id": "me-independizo",
+      "titulo": "Me independizo",
+      "pregunta": "¿Qué hago si me voy a vivir de alquiler?",
+      "resumen": "Lo que dice la ley del alquiler, los papeles de tu nueva dirección y la factura de la luz.",
+      "fases": [
+        {
+          "titulo": "El contrato de alquiler",
+          "pasos": [
+            {
+              "tipo": "derecho",
+              "ref": "alquiler-duracion"
+            },
+            {
+              "tipo": "derecho",
+              "ref": "alquiler-fianza"
+            },
+            {
+              "tipo": "derecho",
+              "ref": "alquiler-subida"
+            },
+            {
+              "tipo": "derecho",
+              "ref": "alquiler-salir"
+            }
+          ]
+        },
+        {
+          "titulo": "La mudanza",
+          "pasos": [
+            {
+              "tipo": "derecho",
+              "ref": "mudanza"
+            },
+            {
+              "tipo": "tramite",
+              "ref": "empadronamiento",
+              "texto": "Empadrónate en tu nuevo municipio: el de antes te da de baja sin que hagas nada."
+            }
+          ]
+        },
+        {
+          "titulo": "Las facturas",
+          "pasos": [
+            {
+              "tipo": "herramienta",
+              "ref": "mi-luz",
+              "texto": "Entiende tu factura de la luz y compara tarifas."
+            },
+            {
+              "tipo": "herramienta",
+              "ref": "ayudas-a-mi-alcance",
+              "texto": "Comprueba si podrías tener el bono social eléctrico."
+            },
+            {
+              "tipo": "herramienta",
+              "ref": "economia-familiar",
+              "texto": "Haz tu presupuesto del mes con el alquiler y las facturas."
+            }
+          ]
+        }
+      ],
+      "palabras": [
+        "independizarse",
+        "alquiler",
+        "piso",
+        "mudanza",
+        "irme de casa",
+        "vivir solo",
+        "emanciparse",
+        "contrato de alquiler",
+        "irme de alquiler",
+        "me voy de alquiler",
+        "primer piso"
+      ]
+    }
+  ]
+}

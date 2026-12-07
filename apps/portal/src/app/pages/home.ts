@@ -12,6 +12,16 @@ const COLOR: Record<Category, string> = {
   pais: 'var(--ca-s1)',
 };
 
+/**
+ * Itinerarios «¿Qué hago si…?» (los datos y sus pasos están en `data/contenido/itinerarios.json`; la página se carga aparte).
+ * Aquí solo el título y la pregunta, para no meter todo el contenido en la portada; el test de la página comprueba que coinciden.
+ */
+export const SITUACIONES = [
+  { id: 'tengo-un-hijo', titulo: 'Tengo un hijo' },
+  { id: 'me-quedo-en-paro', titulo: 'Me quedo en paro' },
+  { id: 'me-independizo', titulo: 'Me independizo' },
+];
+
 /** Lo más buscado: accesos directos bajo el buscador. */
 const ATAJOS = [
   { texto: 'Mi sueldo neto', href: '../mi-nomina/' },
@@ -71,6 +81,17 @@ class Herramienta {
       </nav>
     </header>
 
+    <nav class="pt-situaciones" aria-labelledby="que-hago-si">
+      <h2 id="que-hago-si">¿Qué hago si…?</h2>
+      <ul>
+        @for (s of situaciones; track s.id) {
+          <li>
+            <a [routerLink]="['/que-hago-si', s.id]">{{ s.titulo }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
     @if (q().trim()) {
       <section aria-live="polite" aria-label="Resultados de la búsqueda">
         @if (hits().length) {
@@ -113,6 +134,7 @@ export class HomePage {
   protected readonly categorias = CATEGORIES;
   protected readonly descripcion = CATEGORY_DESC;
   protected readonly atajos = ATAJOS;
+  protected readonly situaciones = SITUACIONES;
   protected readonly etiqueta = CATEGORY_LABEL;
   /** Las herramientas «Próximamente» van al final de su categoría. */
   protected porCategoria = (c: Category) =>
