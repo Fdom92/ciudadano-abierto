@@ -1,4 +1,5 @@
 import {
+  BONO_SOCIAL_ELECTRICO as BONO_SOCIAL,
   DEDUCCION_MATERNIDAD as MATERNIDAD,
   INGRESO_MINIMO_VITAL as IMV,
   NACIMIENTO_CUIDADO_MENOR as NACIMIENTO,
@@ -19,13 +20,14 @@ import { formatEur } from '@ca/utilities';
 const CAPI = IMV.complementoInfancia;
 
 const enlace = (f: { titulo: string; url?: string }) => ({ label: f.titulo, url: f.url ?? '' });
-export { IMV, NACIMIENTO, PARO, SUBSIDIO, PNC, SMI, CAPI, MATERNIDAD, NATALIDAD_MADRID };
+export { IMV, NACIMIENTO, PARO, SUBSIDIO, PNC, SMI, BONO_SOCIAL, CAPI, MATERNIDAD, NATALIDAD_MADRID };
 export const FUENTES = {
   imv: enlace(IMV.fuente),
   nacimiento: enlace(NACIMIENTO.fuente),
   paro: enlace(PARO.fuente),
   subsidio: enlace(SUBSIDIO.fuente),
   pnc: enlace(PNC.fuente),
+  bonoSocial: enlace(BONO_SOCIAL.fuente),
   maternidad: enlace(MATERNIDAD.fuente),
   natalidadMadrid: enlace(NATALIDAD_MADRID.fuente),
 };
@@ -93,7 +95,7 @@ export interface Situacion {
 
 export type Estado = 'podria' | 'no' | 'revisar';
 export interface Resultado {
-  id: 'imv' | 'capi' | 'nacimiento' | 'paro' | 'subsidio' | 'pnc' | 'maternidad' | 'natalidad-madrid';
+  id: 'imv' | 'capi' | 'nacimiento' | 'paro' | 'subsidio' | 'pnc' | 'bono-social' | 'maternidad' | 'natalidad-madrid';
   nombre: string;
   /** «Estatal» o el nombre de la comunidad autónoma. */
   ambito: string;
@@ -355,6 +357,34 @@ function pnc(s: Situacion): Resultado {
   };
 }
 
+/** Renta máxima del hogar para el bono social, en veces el IPREM anual de 14 pagas (sin circunstancias especiales). */
+export function multiploBonoSocial(s: Situacion): number {
+  const adultos = Math.max(1, s.adultos);
+  const m = BONO_SOCIAL.multiplicadorBase + BONO_SOCIAL.porAdulto * (adultos - 1) + BONO_SOCIAL.porMenor * menores(s);
+  const mono = s.monoparental && s.adultos <= 1 && menores(s) > 0 ? BONO_SOCIAL.circunstanciaEspecial : 0;
+  return Math.round((m + mono) * 10) / 10;
+}
+
+function bonoSocial(s: Situacion): Resultado {
+  const B = BONO_SOCIAL;
+  const veces = (v: number) => v.toLocaleString('es-ES', { maximumFractionDigits: 1 });
+  const m = multiploBonoSocial(s);
+  return {
+    id: 'bono-social',
+    nombre: 'Bono social eléctrico',
+    ambito: 'Estatal',
+    organismo: 'Comercializadora de referencia',
+    estado: 'revisar',
+    cuantia: `Un ${B.descuento} % de descuento en la factura de la luz (${B.descuentoSevero} % si eres vulnerable severo), con un límite de consumo.`,
+    motivos: [
+      `Tienes que tener contratada la tarifa regulada (PVPC) con una comercializadora de referencia, a tu nombre y en tu vivienda habitual.`,
+      `Para tu hogar, la renta anual conjunta no puede pasar de ${veces(m)} veces el IPREM de 14 pagas${m === B.multiplicadorBase ? '' : ' (incluye lo que suma cada miembro)'}; si es la mitad o menos, eres vulnerable severo. Una discapacidad del 33 %, ser víctima de violencia de género o terrorismo, la dependencia de grado II o III o la electrodependencia suman ${B.circunstanciaEspecial} más.`,
+      `También puedes tenerlo, sin mirar la renta, con título de familia numerosa, si alguien del hogar cobra el Ingreso Mínimo Vital o si todos los que tienen ingresos cobran la pensión mínima de jubilación o incapacidad permanente y no tienen más de ${eur(B.otrosIngresosPensionistas)} al año de otros ingresos.`,
+    ],
+    fuente: FUENTES.bonoSocial,
+  };
+}
+
 function maternidad(s: Situacion): Resultado {
   const motivos: string[] = [];
   let estado: Estado = 'podria';
@@ -434,5 +464,5 @@ function natalidadMadrid(s: Situacion): Resultado {
 export function evaluar(s: Situacion): Resultado[] {
   const orden: Record<Estado, number> = { podria: 0, revisar: 1, no: 2 };
   const autonomicas = s.comunidad === NATALIDAD_MADRID.ambito ? [natalidadMadrid(s)] : [];
-  return [imv(s), capi(s), nacimiento(s), paro(s), subsidio(s), pnc(s), maternidad(s), ...autonomicas].sort((a, b) => orden[a.estado] - orden[b.estado]);
+  return [imv(s), capi(s), nacimiento(s), paro(s), subsidio(s), pnc(s), bonoSocial(s), maternidad(s), ...autonomicas].sort((a, b) => orden[a.estado] - orden[b.estado]);
 }

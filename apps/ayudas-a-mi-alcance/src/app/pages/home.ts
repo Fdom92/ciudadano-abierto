@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { CaAvisoCaducidad, CaCheckbox, CaEspera, CaNumber, CaSelect, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
 import { formatEur } from '@ca/utilities';
 import {
+  BONO_SOCIAL,
   CAPI,
   COMUNIDADES,
   COMUNIDADES_REVISADAS,
@@ -218,6 +219,12 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
             de hasta {{ eur(pnc.importeAnual) }} al año.
           </li>
           <li>
+            <strong>Bono social eléctrico:</strong> {{ bonoSocial.descuento }} % de descuento en la luz ({{ bonoSocial.descuentoSevero }} % para el
+            vulnerable severo) con tarifa regulada (PVPC). El límite de renta va en veces el IPREM ({{ bonoSocial.multiplicadorBase }} viviendo solo, más
+            {{ bonoSocial.porAdulto }} por adulto y {{ bonoSocial.porMenor }} por menor). Como aún no tenemos verificado el IPREM de 2026, te decimos tu
+            límite en veces el IPREM y lo marcamos para revisar.
+          </li>
+          <li>
             <strong>Deducción por maternidad (Estado):</strong> {{ eur(maternidad.importeMensual) }} al mes por hijo menor de 3 años, más hasta
             {{ eur(maternidad.guarderiaAnual) }} al año con gastos de guardería, para madres que trabajan de alta o cobraban el paro al nacer el hijo.
           </li>
@@ -240,7 +247,7 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
 })
 export class HomePage {
   /** Cifras de la ley que usa el cálculo: si alguna ha caducado, se avisa. */
-  protected readonly cifrasLey = [IMV, NACIMIENTO, PARO, SUBSIDIO, SMI, PNC, MATERNIDAD, NATALIDAD_MADRID];
+  protected readonly cifrasLey = [IMV, NACIMIENTO, PARO, SUBSIDIO, SMI, PNC, BONO_SOCIAL, MATERNIDAD, NATALIDAD_MADRID];
   protected readonly s = signal<Situacion>(INICIAL);
   /** No hay resultado hasta que la persona cambia algún dato: nada de resultados de ejemplo. */
   protected readonly tocado = signal(false);
@@ -252,7 +259,7 @@ export class HomePage {
   protected readonly posibles = computed(() => this.resultados().filter((r) => r.estado !== 'no').length);
   protected readonly etiqueta = ETIQUETA;
   protected readonly clase = CLASE;
-  protected readonly fuentes = [FUENTES.imv, FUENTES.nacimiento, FUENTES.paro, FUENTES.subsidio, FUENTES.pnc, FUENTES.maternidad, FUENTES.natalidadMadrid];
+  protected readonly fuentes = [FUENTES.imv, FUENTES.nacimiento, FUENTES.paro, FUENTES.subsidio, FUENTES.pnc, FUENTES.bonoSocial, FUENTES.maternidad, FUENTES.natalidadMadrid];
   protected readonly comunidades = COMUNIDADES;
   protected readonly maternidad = MATERNIDAD;
   protected readonly natalidadMadrid = NATALIDAD_MADRID;
@@ -269,6 +276,7 @@ export class HomePage {
   protected readonly subsidio = SUBSIDIO;
   protected readonly limiteSubsidio = limiteRentasSubsidio();
   protected readonly pnc = PNC;
+  protected readonly bonoSocial = BONO_SOCIAL;
   /** Importe en euros, sin «,00» cuando es redondo («115 €», «80,50 €»). */
   protected eur = (v: number) => formatEur(v, Number.isInteger(v) ? 0 : 2);
   /** Un múltiplo (0,3 = 30 %; 3 = 300 %) escrito como porcentaje. */

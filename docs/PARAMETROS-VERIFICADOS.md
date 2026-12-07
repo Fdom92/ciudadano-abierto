@@ -179,11 +179,20 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   ingresos propios hasta el **35 %** de la cuantía, el exceso se descuenta; mínimo **25 %**; gestión: IMSERSO o comunidades con servicios
   transferidos. Cuantía 2026: RDL 3/2026, art. 2.5 (https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548), **8.803,20 €** anuales
   (desde el 01/01/2026 hasta la Ley de Presupuestos). **Sin verificar**: la PNC de invalidez (no se evalúa).
+- **Bono social eléctrico** — RD 897/2017 (https://www.boe.es/buscar/act.php?id=BOE-A-2017-11505), arts. 3 (actualización en vigor desde el
+  01/11/2024) y 6 (desde el 28/01/2026), leídos el 07/12/2026: titular persona física con PVPC en su vivienda habitual; renta anual de la unidad
+  de convivencia ≤ **1,5 × IPREM de 14 pagas**, +**0,3** por adulto adicional y +**0,5** por menor; +**1** por discapacidad ≥33 %, violencia de
+  género, terrorismo, dependencia II/III, familia monoparental o electrodependencia; o familia numerosa; o pensionistas con pensión mínima y
+  ≤ **500 €** de otros ingresos; o IMV. Vulnerable severo: ≤ **50 %** del umbral. Descuento sobre el PVPC: **35 %** (severo **50 %**), con límite
+  de energía. Descuentos extraordinarios de 2026 (42,5 % y 57,5 %): RDL 16/2025 (BOE-A-2025-26458) y RDL 2/2026 (BOE-A-2026-2547), **ambos
+  derogados** por el Congreso (Resoluciones de 27/01/2026 y 26/02/2026); revisados los títulos de los RDL de 2026 y los del Plan de Respuesta
+  a Oriente Medio (7, 18 y 25/2026) sin hallar otra prórroga. **Sin verificar**: el IPREM de 2026; la web bonosocial.gob.es (redirige a
+  miteco.gob.es, no accesible desde aquí).
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
 ## Solo resumen automático: NO publicar sin leer el BOE o la fuente
-ET 37.9, 48 bis; LAU 10.3, 20; bono social (MITECO).
+ET 37.9, 48 bis; LAU 10.3, 20.
 
 ## Sin verificar: no usar
 Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación del IRPF;

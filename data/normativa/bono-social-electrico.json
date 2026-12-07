@@ -1,0 +1,35 @@
+{
+  "id": "bono-social-electrico",
+  "titulo": "Bono social eléctrico",
+  "descripcion": "Quién es consumidor vulnerable (RD 897/2017, art. 3) y el descuento en la factura de la luz (art. 6.3).",
+  "campos": {
+    "multiplicadorBase": "Renta máxima de quien vive solo, en veces el IPREM de 14 pagas (art. 3.2.a)",
+    "porAdulto": "Lo que suma cada otro mayor de edad del hogar",
+    "porMenor": "Lo que suma cada menor",
+    "circunstanciaEspecial": "Lo que suma una circunstancia especial: discapacidad del 33 %, violencia de género, terrorismo, dependencia II o III, familia monoparental o electrodependencia (art. 3.3)",
+    "severoPct": "Renta, en % del umbral, por debajo de la cual se es vulnerable severo (art. 3.4)",
+    "descuento": "Descuento sobre el PVPC, en % (art. 6.3)",
+    "descuentoSevero": "Descuento para el vulnerable severo, en %",
+    "otrosIngresosPensionistas": "Otros ingresos anuales máximos de los pensionistas con pensión mínima (art. 3.2.c), en euros"
+  },
+  "periodos": [
+    {
+      "fuente": {
+        "titulo": "Real Decreto 897/2017 del consumidor vulnerable y el bono social (BOE-A-2017-11505), artículos 3 y 6",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-11505",
+        "estado": "fuente-leida",
+        "consultado": "2026-12-07"
+      },
+      "valores": {
+        "multiplicadorBase": 1.5,
+        "porAdulto": 0.3,
+        "porMenor": 0.5,
+        "circunstanciaEspecial": 1,
+        "severoPct": 50,
+        "descuento": 35,
+        "descuentoSevero": 50,
+        "otrosIngresosPensionistas": 500
+      }
+    }
+  ]
+}

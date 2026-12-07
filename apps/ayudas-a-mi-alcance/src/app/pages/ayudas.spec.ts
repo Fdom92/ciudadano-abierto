@@ -1,4 +1,4 @@
-import { evaluar, limiteIngresosPnc, limitePatrimonio, limiteRentasSubsidio, rentaGarantizada, Resultado, Situacion } from './ayudas';
+import { evaluar, limiteIngresosPnc, limitePatrimonio, limiteRentasSubsidio, multiploBonoSocial, rentaGarantizada, Resultado, Situacion } from './ayudas';
 
 const base: Situacion = {
   edad: 35,
@@ -120,6 +120,20 @@ describe('pensión no contributiva de jubilación (LGSS y RDL 3/2026)', () => {
     expect(de({ ...mayor, adultos: 2, ingresosMes: 1200 }, 'pnc').estado).toBe('podria');
     expect(de({ ...mayor, adultos: 2, ingresosMes: 1300 }, 'pnc').estado).toBe('revisar');
     expect(de({ ...mayor, adultos: 2, ingresosMes: 3200 }, 'pnc').estado).toBe('no');
+  });
+});
+
+describe('bono social eléctrico (RD 897/2017)', () => {
+  it('umbral de renta en veces el IPREM: 1,5 más 0,3 por adulto y 0,5 por menor; +1 monoparental', () => {
+    expect(multiploBonoSocial(base)).toBe(1.5);
+    expect(multiploBonoSocial({ ...base, adultos: 2, menores0a2: 1, menores6a17: 1 })).toBe(2.8);
+    expect(multiploBonoSocial({ ...base, menores3a5: 1, monoparental: true })).toBe(3);
+  });
+  it('siempre pide revisar (el IPREM de 2026 no está verificado) y da el descuento del RD', () => {
+    const r = de({}, 'bono-social');
+    expect(r.estado).toBe('revisar');
+    expect(r.cuantia).toContain('35 %');
+    expect(r.motivos.join(' ')).toContain('1,5 veces el IPREM');
   });
 });
 
