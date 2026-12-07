@@ -4,6 +4,7 @@ import {
   DEDUCCION_NACIMIENTO_ANDALUCIA as NACIMIENTO_ANDALUCIA,
   DEDUCCION_NACIMIENTO_VALENCIANA as NACIMIENTO_VALENCIANA,
   INGRESO_MINIMO_VITAL as IMV,
+  IPREM,
   NACIMIENTO_CUIDADO_MENOR as NACIMIENTO,
   NATALIDAD_COMUNIDAD_MADRID as NATALIDAD_MADRID,
   PENSION_NO_CONTRIBUTIVA as PNC,
@@ -22,12 +23,13 @@ import { formatEur } from '@ca/utilities';
 const CAPI = IMV.complementoInfancia;
 
 const enlace = (f: { titulo: string; url?: string }) => ({ label: f.titulo, url: f.url ?? '' });
-export { IMV, NACIMIENTO, PARO, SUBSIDIO, PNC, SMI, BONO_SOCIAL, CAPI, MATERNIDAD, NATALIDAD_MADRID, NACIMIENTO_ANDALUCIA, NACIMIENTO_VALENCIANA };
+export { IMV, IPREM, NACIMIENTO, PARO, SUBSIDIO, PNC, SMI, BONO_SOCIAL, CAPI, MATERNIDAD, NATALIDAD_MADRID, NACIMIENTO_ANDALUCIA, NACIMIENTO_VALENCIANA };
 export const FUENTES = {
   imv: enlace(IMV.fuente),
   nacimiento: enlace(NACIMIENTO.fuente),
   paro: enlace(PARO.fuente),
   subsidio: enlace(SUBSIDIO.fuente),
+  iprem: enlace(IPREM.fuente),
   pnc: enlace(PNC.fuente),
   bonoSocial: enlace(BONO_SOCIAL.fuente),
   maternidad: enlace(MATERNIDAD.fuente),
@@ -271,6 +273,9 @@ function paro(s: Situacion): Resultado {
 /** Límite mensual de rentas del subsidio: un % del SMI sin la parte de las pagas extra. */
 export const limiteRentasSubsidio = () => Math.round(SMI.mensual14Pagas * SUBSIDIO.rentasPctSmi) / 100;
 
+/** Cuantía mensual del subsidio para un % del IPREM mensual. */
+export const subsidioMes = (pct: number) => Math.round(IPREM.mensual * pct) / 100;
+
 function subsidio(s: Situacion): Resultado {
   const motivos: string[] = [];
   let estado: Estado = 'podria';
@@ -308,7 +313,7 @@ function subsidio(s: Situacion): Resultado {
     ambito: 'Estatal',
     organismo: 'SEPE',
     estado,
-    cuantia: `El ${p1} % del IPREM mensual los primeros 180 días, el ${p2} % hasta el día 360 y el ${p3} % después.`,
+    cuantia: `${eur(subsidioMes(p1))} al mes los primeros 180 días, ${eur(subsidioMes(p2))} hasta el día 360 y ${eur(subsidioMes(p3))} después (el ${p1}, ${p2} y ${p3} % del IPREM).`,
     motivos,
     fuente: FUENTES.subsidio,
     solicitud: SOLICITUD.subsidio,
@@ -369,22 +374,43 @@ export function multiploBonoSocial(s: Situacion): number {
   return Math.round((m + mono) * 10) / 10;
 }
 
+/** Renta anual máxima del hogar para el bono social, en euros (veces el IPREM de 14 pagas). */
+export const umbralBonoSocial = (s: Situacion) => Math.round(multiploBonoSocial(s) * IPREM.anual14 * 100) / 100;
+
 function bonoSocial(s: Situacion): Resultado {
   const B = BONO_SOCIAL;
   const veces = (v: number) => v.toLocaleString('es-ES', { maximumFractionDigits: 1 });
   const m = multiploBonoSocial(s);
+  const umbral = umbralBonoSocial(s);
+  const anual = s.ingresosMes * 12;
+  const severo = anual <= (umbral * B.severoPct) / 100;
+  const motivos: string[] = [];
+  let estado: Estado = 'podria';
+  if (anual <= umbral) {
+    motivos.push(
+      `Los ingresos del hogar (${eur(anual)} al año) no pasan de ${eur(umbral)} (${veces(m)} veces el IPREM de 14 pagas para tu hogar)${severo ? `; al no llegar a la mitad, serías vulnerable severo (${B.descuentoSevero} %)` : ''}.`,
+    );
+  } else {
+    estado = 'revisar';
+    motivos.push(
+      `Los ingresos del hogar (${eur(anual)} al año) pasan de ${eur(umbral)} (${veces(m)} veces el IPREM de 14 pagas). Aun así podrías tenerlo si se da una circunstancia especial, que sube el límite en ${B.circunstanciaEspecial} vez el IPREM (${eur(IPREM.anual14 * B.circunstanciaEspecial)}), o por otra vía (abajo).`,
+    );
+  }
+  motivos.push('Tienes que tener contratada la tarifa regulada (PVPC) con una comercializadora de referencia, a tu nombre y en tu vivienda habitual.');
+  motivos.push(
+    `Circunstancias especiales: discapacidad del 33 %, ser víctima de violencia de género o terrorismo, dependencia de grado II o III o electrodependencia${s.monoparental ? '' : ', o familia monoparental'}.`,
+  );
+  motivos.push(
+    `También puedes tenerlo, sin mirar la renta, con título de familia numerosa, si alguien del hogar cobra el Ingreso Mínimo Vital o si todos los que tienen ingresos cobran la pensión mínima de jubilación o incapacidad permanente y no tienen más de ${eur(B.otrosIngresosPensionistas)} al año de otros ingresos.`,
+  );
   return {
     id: 'bono-social',
     nombre: 'Bono social eléctrico',
     ambito: 'Estatal',
     organismo: 'Comercializadora de referencia',
-    estado: 'revisar',
-    cuantia: `Un ${B.descuento} % de descuento en la factura de la luz (${B.descuentoSevero} % si eres vulnerable severo), con un límite de consumo.`,
-    motivos: [
-      `Tienes que tener contratada la tarifa regulada (PVPC) con una comercializadora de referencia, a tu nombre y en tu vivienda habitual.`,
-      `Para tu hogar, la renta anual conjunta no puede pasar de ${veces(m)} veces el IPREM de 14 pagas${m === B.multiplicadorBase ? '' : ' (incluye lo que suma cada miembro)'}; si es la mitad o menos, eres vulnerable severo. Una discapacidad del 33 %, ser víctima de violencia de género o terrorismo, la dependencia de grado II o III o la electrodependencia suman ${B.circunstanciaEspecial} más.`,
-      `También puedes tenerlo, sin mirar la renta, con título de familia numerosa, si alguien del hogar cobra el Ingreso Mínimo Vital o si todos los que tienen ingresos cobran la pensión mínima de jubilación o incapacidad permanente y no tienen más de ${eur(B.otrosIngresosPensionistas)} al año de otros ingresos.`,
-    ],
+    estado,
+    cuantia: `Un ${estado === 'podria' && severo ? B.descuentoSevero : B.descuento} % de descuento en la factura de la luz${estado === 'podria' && severo ? '' : ` (${B.descuentoSevero} % si eres vulnerable severo)`}, con un límite de consumo.`,
+    motivos,
     fuente: FUENTES.bonoSocial,
   };
 }

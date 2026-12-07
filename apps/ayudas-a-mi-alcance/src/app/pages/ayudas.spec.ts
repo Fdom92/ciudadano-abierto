@@ -1,4 +1,4 @@
-import { evaluar, limiteIngresosPnc, limitePatrimonio, limiteRentasSubsidio, multiploBonoSocial, rentaGarantizada, Resultado, Situacion } from './ayudas';
+import { evaluar, limiteIngresosPnc, limitePatrimonio, limiteRentasSubsidio, multiploBonoSocial, rentaGarantizada, subsidioMes, umbralBonoSocial, Resultado, Situacion } from './ayudas';
 
 const base: Situacion = {
   edad: 35,
@@ -100,7 +100,8 @@ describe('subsidio por desempleo (LGSS, arts. 274 a 278)', () => {
     expect(de({ ...parado, adultos: 2, ingresosMes: 1000 }, 'subsidio').estado).toBe('podria');
   });
   it('cuantía en % del IPREM', () => {
-    expect(de(parado, 'subsidio').cuantia).toBe('El 95 % del IPREM mensual los primeros 180 días, el 90 % hasta el día 360 y el 80 % después.');
+    expect([subsidioMes(95), subsidioMes(90), subsidioMes(80)]).toEqual([570, 540, 480]);
+    expect(de(parado, 'subsidio').cuantia).toMatch(/^570\s€ al mes los primeros 180 días, 540\s€ hasta el día 360 y 480\s€ después/);
   });
 });
 
@@ -129,11 +130,17 @@ describe('bono social eléctrico (RD 897/2017)', () => {
     expect(multiploBonoSocial({ ...base, adultos: 2, menores0a2: 1, menores6a17: 1 })).toBe(2.8);
     expect(multiploBonoSocial({ ...base, menores3a5: 1, monoparental: true })).toBe(3);
   });
-  it('siempre pide revisar (el IPREM de 2026 no está verificado) y da el descuento del RD', () => {
-    const r = de({}, 'bono-social');
-    expect(r.estado).toBe('revisar');
-    expect(r.cuantia).toContain('35 %');
-    expect(r.motivos.join(' ')).toContain('1,5 veces el IPREM');
+  it('umbral en euros con el IPREM de 14 pagas (8.400 €)', () => {
+    expect(umbralBonoSocial(base)).toBe(12600);
+    expect(umbralBonoSocial({ ...base, adultos: 2, menores0a2: 1, menores6a17: 1 })).toBe(23520);
+  });
+  it('podría con ingresos bajo el umbral; severo bajo la mitad; revisar por encima', () => {
+    const bajo = de({ ingresosMes: 900 }, 'bono-social');
+    expect(bajo.estado).toBe('podria');
+    expect(bajo.cuantia).toMatch(/^Un 35 %/);
+    expect(de({ ingresosMes: 400 }, 'bono-social').cuantia).toMatch(/^Un 50 %/);
+    expect(de({ ingresosMes: 1100 }, 'bono-social').estado).toBe('revisar');
+    expect(de({ ingresosMes: 1100 }, 'bono-social').motivos.join(' ')).toContain('1,5 veces el IPREM');
   });
 });
 

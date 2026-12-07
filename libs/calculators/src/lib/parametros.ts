@@ -12,6 +12,7 @@ import agua from '@ca/datos/normativa/agua-emergencia.json';
 import cotizacion from '@ca/datos/normativa/cotizacion-general.json';
 import electricidad from '@ca/datos/normativa/impuesto-electricidad.json';
 import hipotecaVariable from '@ca/datos/normativa/hipoteca-tipo-variable.json';
+import iprem from '@ca/datos/normativa/iprem.json';
 import imv from '@ca/datos/normativa/ingreso-minimo-vital.json';
 import irpf from '@ca/datos/normativa/irpf-retenciones.json';
 import iva from '@ca/datos/normativa/iva.json';
@@ -93,6 +94,9 @@ export const COTIZACION_GENERAL = { ...cot, solidaridad: cot.solidaridad.map(([h
 /** Salario mínimo interprofesional. */
 export const SMI = vigente(smi);
 
+/** IPREM: diario, mensual y anual (12 y 14 pagas). */
+export const IPREM = vigente(iprem);
+
 const r = vigente(reta);
 /** Cotización de autónomos: tramos por rendimiento neto mensual y tipo total. */
 export const RETA = { ...r, tramos: r.tramos.map(([hasta, min, max]) => [sinLimite(hasta), min as number, max as number] as const) };
@@ -165,7 +169,7 @@ const cifra = (f: FicheroNormativa<unknown>): CifraNormativa => {
 
 /** Todas las cifras de la ley, con su periodo vigente, para vigilar su caducidad («Estado de los datos»). */
 export const CIFRAS_NORMATIVA: CifraNormativa[] = [
-  irpf, cotizacion, smi, reta, gastosGenericos, electricidad, iva, retencionProfesional, agua, tarifaPlana, hipotecaVariable,
+  irpf, cotizacion, smi, iprem, reta, gastosGenericos, electricidad, iva, retencionProfesional, agua, tarifaPlana, hipotecaVariable,
   retribucionFlexible, imv, nacimiento, desempleo, subsidio, pnc, bonoSocial, natalidadMadrid, nacimientoAndalucia, nacimientoValenciana,
   deduccionMaternidad,
 ].map((f) => cifra(f as FicheroNormativa<unknown>));

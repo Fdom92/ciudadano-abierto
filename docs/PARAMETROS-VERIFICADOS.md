@@ -172,7 +172,7 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   de dos pagas extra, o responsabilidades familiares (rentas de la unidad familiar entre sus miembros ≤ 75 % del SMI); solicitud en **15 días
   hábiles** (hasta 6 meses, perdiendo días); duración por cotización (art. 277.2): 90 días → 3 meses, 120 → 4, 150 → 5, 180 → 6 (21 con
   responsabilidades familiares); cuantía (art. 278): **95 %** del IPREM mensual los primeros 180 días, **90 %** del 181 al 360, **80 %** después.
-  **Sin verificar**: el IPREM de 2026; el subsidio para mayores de 52 años (art. 280).
+  **Sin verificar**: el subsidio para mayores de 52 años (art. 280).
 - **Pensión no contributiva de jubilación** — LGSS arts. 363, 364, 369, 370 y 373, leídos el 07/12/2026: desde **65 años**; residencia legal
   **10 años** entre los 16 y la solicitud, **2** consecutivos inmediatamente anteriores; ingresos anuales inferiores a la cuantía; con unidad
   económica, cuantía + **70 %** por conviviente menos uno, ×**2,5** si convive con descendientes o ascendientes de primer grado; compatibles
@@ -186,7 +186,7 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   ≤ **500 €** de otros ingresos; o IMV. Vulnerable severo: ≤ **50 %** del umbral. Descuento sobre el PVPC: **35 %** (severo **50 %**), con límite
   de energía. Descuentos extraordinarios de 2026 (42,5 % y 57,5 %): RDL 16/2025 (BOE-A-2025-26458) y RDL 2/2026 (BOE-A-2026-2547), **ambos
   derogados** por el Congreso (Resoluciones de 27/01/2026 y 26/02/2026); revisados los títulos de los RDL de 2026 y los del Plan de Respuesta
-  a Oriente Medio (7, 18 y 25/2026) sin hallar otra prórroga. **Sin verificar**: el IPREM de 2026; la web bonosocial.gob.es (redirige a
+  a Oriente Medio (7, 18 y 25/2026) sin hallar otra prórroga. **Sin verificar**: la web bonosocial.gob.es (redirige a
   miteco.gob.es, no accesible desde aquí).
 - **Deducción por nacimiento o adopción (Andalucía)** — Ley 5/2021 de Tributos Cedidos (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915),
   art. 11 (redacción en vigor desde el 01/01/2026, efectos desde 2025 de la Ley 8/2025), leído el 07/12/2026: **200 €** por hijo nacido, adoptado o
@@ -199,6 +199,11 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   del ahorro ≤ **30.000 €** individual / **47.000 €** conjunta, importe completo por debajo de **27.000 €** / **44.000 €** y reducción lineal entre
   ambas cifras; reparto a partes iguales. Múltiples: +**246 €** (art. 4.Uno.b, no se evalúa).
 - **Cataluña** — la ley de deducciones autonómicas (Ley 21/2001) no está consolidada en el BOE y su portal jurídico no es accesible desde aquí: **sin ayuda revisada**.
+- **IPREM** — Ley 31/2022 de Presupuestos Generales del Estado para 2023 (https://www.boe.es/buscar/act.php?id=BOE-A-2022-22128),
+  disposición adicional nonagésima, leída el 07/12/2026: **20 €** diarios, **600 €** mensuales, **7.200 €** anuales y **8.400 €** anuales cuando la
+  norma se refiere al SMI en cómputo anual (14 pagas). Vigente por la prórroga de los Presupuestos: la API del BOE no da ninguna Ley de Presupuestos
+  posterior (solo órdenes de elaboración de 2024, 2025 y 2026), el RDL 3/2026 rige «hasta la aprobación de la correspondiente Ley de Presupuestos
+  Generales del Estado», y ninguna de las 80 normas estatales de rango ley de diciembre de 2025 a 2026 revisadas fija otra cuantía.
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
@@ -207,5 +212,5 @@ ET 37.9, 48 bis; LAU 10.3, 20.
 
 ## Sin verificar: no usar
 Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación del IRPF;
-tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; IPREM 2026; frecuencia de revisión del kit; URL de ITSS. Cantidades de comida por persona: ninguna fuente oficial consultada las da (Protección Civil estatal y Generalitat solo indican el tipo de alimentos).
+tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; frecuencia de revisión del kit; URL de ITSS. Cantidades de comida por persona: ninguna fuente oficial consultada las da (Protección Civil estatal y Generalitat solo indican el tipo de alimentos).
 La UE solo fija el objetivo de 72 h de autosuficiencia (https://commission.europa.eu/topics/preparedness_en).

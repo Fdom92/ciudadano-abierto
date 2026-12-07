@@ -16,10 +16,11 @@
 
 ### Más ayudas y contenido verificado
 - **Ayudas a mi Alcance**: subsidio por desempleo (LGSS, arts. 274 a 278: acceso con 90 días cotizados, límite de rentas del 75 % del
-  salario mínimo y duración según lo cotizado), pensión no contributiva de jubilación (8.803,20 € al año en 2026, RDL 3/2026), bono social
-  eléctrico (RD 897/2017: 35 % de descuento, 50 % para el vulnerable severo; el límite de renta se da en veces el IPREM, pendiente de
-  verificar el de 2026) y deducciones por nacimiento de **Andalucía** (200 €, 400 € con despoblación) y la **Comunitat Valenciana**
-  (600, 750 o 900 € según el orden del hijo). Cataluña queda pendiente: su ley de deducciones no está consolidada en el BOE.
+  salario mínimo, duración según lo cotizado y cuantía en euros), pensión no contributiva de jubilación (8.803,20 € al año en 2026,
+  RDL 3/2026), bono social eléctrico (RD 897/2017: 35 % de descuento, 50 % para el vulnerable severo, con el límite de renta del hogar en
+  euros) y deducciones por nacimiento de **Andalucía** (200 €, 400 € con despoblación) y la **Comunitat Valenciana** (600, 750 o 900 €
+  según el orden del hijo). Cataluña queda pendiente: su ley de deducciones no está consolidada en el BOE.
+- **IPREM** en la capa de datos (`data/normativa/iprem.json`): 600 € al mes, fijado para 2023 y vigente por la prórroga de los Presupuestos.
 - **Trámites Fácil**: certificado de antecedentes penales, empadronamiento y tarjeta sanitaria.
 - **Conoce tus Derechos**: baja médica (quién paga y cuánto) y reclamaciones de consumo (15 días para responder).
 - Todo leído en el BOE o en la sede oficial y anotado en `docs/PARAMETROS-VERIFICADOS.md`.

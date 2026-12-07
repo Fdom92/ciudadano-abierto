@@ -9,6 +9,7 @@ import {
   evaluar,
   FUENTES,
   IMV,
+  IPREM,
   limiteRentasSubsidio,
   MATERNIDAD,
   NACIMIENTO,
@@ -212,7 +213,7 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
           <li>
             <strong>Subsidio por desempleo:</strong> con al menos {{ subsidio.diasCotizadosMinimos }} días cotizados sin llegar a la prestación (o
             tras agotarla), si tus rentas no pasan de {{ eur(limiteSubsidio) }} al mes ({{ subsidio.rentasPctSmi }} % del salario mínimo sin pagas extra).
-            Se cobra un porcentaje del IPREM: {{ subsidio.porcentajesIprem.join(', ') }} % según el tramo. Solo evaluamos el acceso por cotización
+            Se cobra un porcentaje del IPREM ({{ eur(iprem.mensual) }} al mes): {{ subsidio.porcentajesIprem.join(', ') }} % según el tramo. Solo evaluamos el acceso por cotización
             insuficiente.
           </li>
           <li>
@@ -222,9 +223,9 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
           </li>
           <li>
             <strong>Bono social eléctrico:</strong> {{ bonoSocial.descuento }} % de descuento en la luz ({{ bonoSocial.descuentoSevero }} % para el
-            vulnerable severo) con tarifa regulada (PVPC). El límite de renta va en veces el IPREM ({{ bonoSocial.multiplicadorBase }} viviendo solo, más
-            {{ bonoSocial.porAdulto }} por adulto y {{ bonoSocial.porMenor }} por menor). Como aún no tenemos verificado el IPREM de 2026, te decimos tu
-            límite en veces el IPREM y lo marcamos para revisar.
+            vulnerable severo) con tarifa regulada (PVPC). El límite de renta del hogar va en veces el IPREM de 14 pagas
+            ({{ eur(iprem.anual14) }} al año): {{ bonoSocial.multiplicadorBase }} viviendo solo, más {{ bonoSocial.porAdulto }} por adulto y
+            {{ bonoSocial.porMenor }} por menor.
           </li>
           <li>
             <strong>Deducción por maternidad (Estado):</strong> {{ eur(maternidad.importeMensual) }} al mes por hijo menor de 3 años, más hasta
@@ -259,7 +260,7 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
 })
 export class HomePage {
   /** Cifras de la ley que usa el cálculo: si alguna ha caducado, se avisa. */
-  protected readonly cifrasLey = [IMV, NACIMIENTO, PARO, SUBSIDIO, SMI, PNC, BONO_SOCIAL, MATERNIDAD, NATALIDAD_MADRID, NACIMIENTO_ANDALUCIA, NACIMIENTO_VALENCIANA];
+  protected readonly cifrasLey = [IMV, NACIMIENTO, PARO, SUBSIDIO, SMI, IPREM, PNC, BONO_SOCIAL, MATERNIDAD, NATALIDAD_MADRID, NACIMIENTO_ANDALUCIA, NACIMIENTO_VALENCIANA];
   protected readonly s = signal<Situacion>(INICIAL);
   /** No hay resultado hasta que la persona cambia algún dato: nada de resultados de ejemplo. */
   protected readonly tocado = signal(false);
@@ -271,7 +272,7 @@ export class HomePage {
   protected readonly posibles = computed(() => this.resultados().filter((r) => r.estado !== 'no').length);
   protected readonly etiqueta = ETIQUETA;
   protected readonly clase = CLASE;
-  protected readonly fuentes = [FUENTES.imv, FUENTES.nacimiento, FUENTES.paro, FUENTES.subsidio, FUENTES.pnc, FUENTES.bonoSocial, FUENTES.maternidad, FUENTES.natalidadMadrid, FUENTES.nacimientoAndalucia, FUENTES.nacimientoValenciana];
+  protected readonly fuentes = [FUENTES.imv, FUENTES.nacimiento, FUENTES.paro, FUENTES.subsidio, FUENTES.iprem, FUENTES.pnc, FUENTES.bonoSocial, FUENTES.maternidad, FUENTES.natalidadMadrid, FUENTES.nacimientoAndalucia, FUENTES.nacimientoValenciana];
   protected readonly comunidades = COMUNIDADES;
   protected readonly maternidad = MATERNIDAD;
   protected readonly natalidadMadrid = NATALIDAD_MADRID;
@@ -288,6 +289,7 @@ export class HomePage {
   protected readonly nacimiento = NACIMIENTO;
   protected readonly paro = PARO;
   protected readonly subsidio = SUBSIDIO;
+  protected readonly iprem = IPREM;
   protected readonly limiteSubsidio = limiteRentasSubsidio();
   protected readonly pnc = PNC;
   protected readonly bonoSocial = BONO_SOCIAL;
