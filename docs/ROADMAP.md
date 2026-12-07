@@ -10,8 +10,10 @@ comunidad autónoma (empezando por Madrid) y deducción por maternidad, y trámi
 
 ## En preparación: 1.5
 Reúne trabajo de las próximas versiones, por bloques y en este orden: aviso de caducidad de las cifras de la ley (**hecho**), carga por
-partes y comparación de municipios en el Observatorio Municipal (**hecho**), más ayudas y contenido verificado (lo de la 1.1; **hecho**) e itinerarios «¿Qué hago si…?» (lo de la
-1.3; **hecho**).
+partes y comparación de municipios en el Observatorio Municipal (**hecho**), más ayudas y contenido verificado (lo de la 1.1; **hecho**) itinerarios «¿Qué hago si…?» (lo de la
+1.3; **hecho**), catálogo de series ampliado con metadatos de cada serie (**hecho**) y herramientas que lo usan: IPC por grupos de gasto
+en Mi Poder Adquisitivo, pensiones frente a salarios y «Poder adquisitivo: depende de la medida» en el Observatorio, y «a igual salario
+real» (reglas de 2019 frente a las actuales) en Mi Nómina y el Observatorio (**hecho**). Queda la exactitud comprobada (lo de la 1.2).
 
 ## Próximas versiones
 | Versión | Objetivo | Qué incluye |
@@ -19,12 +21,11 @@ partes y comparación de municipios en el Observatorio Municipal (**hecho**), m�
 | **1.1** | Más ayudas y contenido verificado | Ayudas de más comunidades autónomas (empezando por las más pobladas), bono social, subsidios por desempleo y pensiones no contributivas. Trámites: padrón, tarjeta sanitaria y antecedentes penales. Derechos: baja médica y reclamaciones. Todo lo que hoy figura como «sin verificar» en `docs/PARAMETROS-VERIFICADOS.md`, solo tras leerlo en la fuente oficial. |
 | **1.2** | Exactitud comprobada | Casos oficiales en los tests de todas las calculadoras (hoy: retención con el simulador de la AEAT y tabla del IMV; faltan cotizaciones, RETA, hipoteca y factura). Impuesto eléctrico e IVA según la fecha de la factura en Mi Luz. |
 | **1.3** | ¿Qué hago si…? | Itinerarios por situaciones de vida (tengo un hijo, me quedo en paro, me independizo) que encadenan ayudas, trámites y derechos ya verificados. |
-| **1.4** | Datos siempre al día | Cifras de años anteriores para comparar «a igual salario real» en Mi Nómina y en el Observatorio. |
+| **1.4** | Datos siempre al día | Cifras de más años anteriores (hoy solo 2019) para comparar «a igual salario real» en Mi Nómina y en el Observatorio. |
 
 En todas las versiones: auditoría funcional, prueba con lector de pantalla, revisión de fuentes y pruebas con personas usuarias reales.
 
-Mejoras por herramienta que pueden entrar en cualquier versión (detalle en su `ROADMAP.md`): IPC por grupos de gasto en Mi Poder Adquisitivo,
-análisis visuales avanzados del Observatorio España
+Mejoras por herramienta que pueden entrar en cualquier versión (detalle en su `ROADMAP.md`): análisis visuales avanzados del Observatorio España
 (`docs/OBSERVATORIO-ANALISIS.md`) y varios periodos horarios en Mi Luz.
 
 ## Para empezar a aportar

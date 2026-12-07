@@ -2,6 +2,24 @@
 
 ## 1.5.0 · en preparación
 
+### Catálogo de series y herramientas que lo usan
+- **Catálogo de metadatos** (`data/catalogo-series.json`): cada serie dice si es un nivel, una tasa, un índice, un porcentaje o un recuento,
+  en euros corrientes o constantes, con su frecuencia y familia. `puedeDeflactar` y `puedeIndexar` (`@ca/analysis`) impiden combinar
+  series que no casan, y un test exige que toda serie tenga entrada.
+- **30 series nuevas**: 11 grupos de gasto del IPCA (con alimentos, que ya estaba, son los 12), energía, servicios, inflación subyacente
+  e índice general (Eurostat); renta mediana por edad, tasa de sustitución de las pensiones, pobreza y AROPE por edad y salario bruto y
+  neto de un soltero (Eurostat); salario medio y mediano
+  anual de la Encuesta de Estructura Salarial, 2008–2024 (INE); y pensión media y de jubilación a 1 de diciembre desde 2008 (Seguridad
+  Social, `actualizar-pensiones-historico.py`).
+- **Mi Poder Adquisitivo**: «¿Con qué precios?» elige la cesta (alimentos, vivienda, transporte…) y una tabla muestra el resultado con
+  cada grupo de gasto.
+- **Observatorio España**: «Pensiones y salarios» se rehace con la pensión media a 1 de diciembre y el salario de la EES (2008–2024), y
+  llega «Poder adquisitivo: depende de la medida» (seis medidas de ingresos, tres deflactores, mismo periodo para todas).
+- **A igual salario real**: IRPF y cotización de **2019** leídos en el BOE (versiones consolidadas de la Ley 35/2006 y el RD 439/2007,
+  y la Orden TMS/83/2019). El análisis `irpf-salario-real` del Observatorio compara siete salarios con las reglas de 2019 y las de hoy,
+  y Mi Nómina añade «Con el mismo sueldo real en 2019» bajo el desglose (misma edad y familia; no con retribución flexible). Ya no queda
+  ningún análisis pendiente con definición.
+
 ### Observatorio Municipal
 - **Carga por partes**: para buscar basta un índice ligero (unos 98 KB comprimido, antes 235 KB), y al elegir un municipio se descarga
   solo su provincia (24 KB como mucho, comprimido) y unas medias precalculadas, en lugar de paro, renta y deuda de toda España (1,5 MB).

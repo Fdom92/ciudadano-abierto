@@ -66,6 +66,9 @@ Un fichero por tema, no por año. Cada uno tiene una lista de periodos; el vigen
   calculadora que usa una cifra caducada y, cada semana, en la pull request de «Actualizar datos» y en la incidencia «Cifras de la ley por
   revisar» (`scripts/data/cifras-por-revisar.mts`). Un fichero nuevo hay que añadirlo también a `CIFRAS_NORMATIVA` en `parametros.ts`
   (un test lo exige).
+- **Años anteriores**, para comparar: se añaden como periodos más antiguos, por orden de fecha (hoy, 2019 en `irpf-retenciones` y
+  `cotizacion-general`). `deEjercicio(fichero, año)` elige el periodo de ese año exacto y falla si no existe: nunca usa otro año. Las
+  calculadoras de nómina aceptan el año (`calcularNomina(entrada, 2019)`) y se niegan a calcular lo que ese año no tiene verificado.
 - En una tabla de tramos, `null` en el límite significa «sin límite».
 - Cada cifra debe estar también en `docs/PARAMETROS-VERIFICADOS.md`, el registro de lo que se leyó, dónde y cuándo.
 
