@@ -58,6 +58,12 @@ Un fichero por tema, no por año. Cada uno tiene una lista de periodos; el vigen
 ```
 - `vigencia` solo si la fuente la indica; `ejercicio` si la cifra es de un año concreto.
 - `estado`: `fuente-leida` (leído en la fuente oficial) o `pendiente-recomprobar` (hay que volver a leerlo antes de publicar).
+- **Caducidad** (regla en `libs/calculators/src/lib/caducidad.ts`): el periodo vigente está *caducado* si su `vigencia.hasta` ya pasó o su
+  `ejercicio` es de un año anterior (`hasta` manda sobre `ejercicio`); *caduca pronto* si le quedan 45 días o menos; y, si no tiene año ni
+  fecha de fin, hay que *revisarlo* en su fuente cuando `consultado` tiene más de 12 meses. Se avisa en «Estado de los datos», en cada
+  calculadora que usa una cifra caducada y, cada semana, en la pull request de «Actualizar datos» y en la incidencia «Cifras de la ley por
+  revisar» (`scripts/data/cifras-por-revisar.mts`). Un fichero nuevo hay que añadirlo también a `CIFRAS_NORMATIVA` en `parametros.ts`
+  (un test lo exige).
 - En una tabla de tramos, `null` en el límite significa «sin límite».
 - Cada cifra debe estar también en `docs/PARAMETROS-VERIFICADOS.md`, el registro de lo que se leyó, dónde y cuándo.
 

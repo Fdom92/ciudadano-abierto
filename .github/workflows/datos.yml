@@ -12,12 +12,16 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 jobs:
   actualizar:
     if: github.event_name == 'workflow_dispatch' || vars.DATOS_AUTOMATICOS == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -51,6 +55,27 @@ jobs:
         run: python scripts/data/actualizar-verificaciones.py data/verificaciones.json
       - name: Inventario de fuentes
         run: node scripts/data/inventario-fuentes.mjs
+      - name: Cifras de la ley por revisar
+        run: |
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/data/cifras-por-revisar.mts > "$RUNNER_TEMP/cifras.md"
+          if [ -s "$RUNNER_TEMP/cifras.md" ]; then
+            { echo "## Cifras de la ley por revisar"; echo; cat "$RUNNER_TEMP/cifras.md"; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Incidencia de cifras por revisar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="Cifras de la ley por revisar"
+          numero=$(gh issue list --state open --search "in:title \"$titulo\"" --json number,title --jq ".[] | select(.title == \"$titulo\") | .number" | head -n1)
+          if [ -s "$RUNNER_TEMP/cifras.md" ]; then
+            { echo "Cifras de \`data/normativa/\` caducadas o que caducan en los próximos 45 días (regla en \`libs/calculators/src/lib/caducidad.ts\`)."
+              echo "Hay que leer las nuevas en su fuente oficial y añadir el periodo al JSON (ver \`data/README.md\`)."; echo
+              cat "$RUNNER_TEMP/cifras.md"; } > "$RUNNER_TEMP/incidencia.md"
+            if [ -n "$numero" ]; then gh issue edit "$numero" --body-file "$RUNNER_TEMP/incidencia.md"
+            else gh issue create --title "$titulo" --body-file "$RUNNER_TEMP/incidencia.md"; fi
+          elif [ -n "$numero" ]; then
+            gh issue close "$numero" --comment "Todas las cifras de la ley están al día."
+          fi
       - name: Proponer los cambios
         env:
           GH_TOKEN: ${{ github.token }}
@@ -62,4 +87,6 @@ jobs:
           git checkout -b "$rama"
           git commit -am "datos: actualizar series de Eurostat, INE y Seguridad Social"
           git push origin "$rama"
-          gh pr create --title "Actualizar datos de Eurostat, INE y Seguridad Social" --body "Actualización automática de data/historico.json y de las series de la EPA y de pensiones en data/calidad.json. Revisa las revisiones de valores y las marcas de la fuente antes de fusionar." --head "$rama"
+          { echo "Actualización automática de data/historico.json y de las series de la EPA y de pensiones en data/calidad.json. Revisa las revisiones de valores y las marcas de la fuente antes de fusionar."
+            if [ -s "$RUNNER_TEMP/cifras.md" ]; then echo; echo "## Cifras de la ley por revisar"; echo; cat "$RUNNER_TEMP/cifras.md"; fi; } > "$RUNNER_TEMP/pr.md"
+          gh pr create --title "Actualizar datos de Eurostat, INE y Seguridad Social" --body-file "$RUNNER_TEMP/pr.md" --head "$rama"
