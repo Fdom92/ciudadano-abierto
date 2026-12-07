@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { calcularFactura, IMPUESTO_ELECTRICIDAD, IVA, referenciaFuente } from '@ca/calculators';
-import { CaBarChart, CaEspera, CaNumber, CaResultHero, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
+import { CaAvisoCaducidad, CaBarChart, CaEspera, CaNumber, CaResultHero, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
 import { formatEur, formatNumber } from '@ca/utilities';
 import { aFactura, Tarifa, TARIFA_INICIAL } from './tarifa';
 
@@ -25,7 +25,7 @@ function ayudaImpuestoElectrico(): string {
 
 @Component({
   selector: 'ca-home',
-  imports: [CaTool, CaEspera, CaSiguiente, CaResultHero, CaNumber, CaBarChart, CaSources],
+  imports: [CaAvisoCaducidad, CaTool, CaEspera, CaSiguiente, CaResultHero, CaNumber, CaBarChart, CaSources],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-tool
@@ -56,6 +56,7 @@ function ayudaImpuestoElectrico(): string {
         <ca-number label="IVA" unit="%" [min]="0" [max]="21" [value]="t().ivaPct" (valueChange)="set('ivaPct', $event)" [help]="ayudaIva" />
       </ng-container>
       <ng-container caResultado>
+        <ca-aviso-caducidad [cifras]="cifrasLey" />
         @if (!listo()) {
           <ca-espera><p>Escribe los kWh que has consumido y aquí verás el total y en qué se va cada euro.</p></ca-espera>
         } @else {
@@ -80,6 +81,8 @@ function ayudaImpuestoElectrico(): string {
   `,
 })
 export class HomePage {
+  /** Cifras de la ley que usa el cálculo: si alguna ha caducado, se avisa. */
+  protected readonly cifrasLey = [IMPUESTO_ELECTRICIDAD, IVA];
   protected readonly t = signal<Tarifa>({ ...TARIFA_INICIAL, kwh: 0 });
   protected readonly listo = computed(() => this.t().kwh > 0);
   protected readonly f = computed(() => calcularFactura(aFactura(this.t())));

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { CaCheckbox, CaEspera, CaNumber, CaSelect, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
+import { CaAvisoCaducidad, CaCheckbox, CaEspera, CaNumber, CaSelect, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
 import { formatEur } from '@ca/utilities';
 import { CAPI, COMUNIDADES, COMUNIDADES_REVISADAS, evaluar, FUENTES, IMV, MATERNIDAD, NACIMIENTO, NATALIDAD_MADRID, PARO, Situacion } from './ayudas';
 
@@ -30,7 +30,7 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
 
 @Component({
   selector: 'ca-home',
-  imports: [CaTool, CaEspera, CaSiguiente, CaNumber, CaCheckbox, CaSelect, CaSources],
+  imports: [CaAvisoCaducidad, CaTool, CaEspera, CaSiguiente, CaNumber, CaCheckbox, CaSelect, CaSources],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-tool
@@ -127,6 +127,7 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
         }
       </ng-container>
       <ng-container caResultado>
+        <ca-aviso-caducidad [cifras]="cifrasLey" />
         @if (!tocado()) {
           <ca-espera><p>Escribe tus datos y aquí verás qué ayudas podrían corresponderte.</p></ca-espera>
         } @else {
@@ -211,6 +212,8 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
   `,
 })
 export class HomePage {
+  /** Cifras de la ley que usa el cálculo: si alguna ha caducado, se avisa. */
+  protected readonly cifrasLey = [IMV, NACIMIENTO, PARO, MATERNIDAD, NATALIDAD_MADRID];
   protected readonly s = signal<Situacion>(INICIAL);
   /** No hay resultado hasta que la persona cambia algún dato: nada de resultados de ejemplo. */
   protected readonly tocado = signal(false);

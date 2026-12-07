@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { calcularNomina, COTIZACION_GENERAL, IRPF_RETENCIONES, referenciaFuente, ResultadoNomina, RETRIBUCION_FLEXIBLE } from '@ca/calculators';
-import { CaBarChart, CaCheckbox, CaEspera, CaNotice, CaNumber, CaResultHero, CaSelect, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
+import { CaAvisoCaducidad, CaBarChart, CaCheckbox, CaEspera, CaNotice, CaNumber, CaResultHero, CaSelect, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
 import { formatEur, formatNumber, formatPct } from '@ca/utilities';
 import { CaFlexible, resumenFlexible } from './flexible';
 import { aEntrada, DISCAPACIDAD, DURACION, PAGAS, Persona, PERSONA_INICIAL, SITUACION } from './person';
@@ -15,7 +15,7 @@ export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string 
 
 @Component({
   selector: 'ca-home',
-  imports: [CaTool, CaEspera, CaSiguiente, CaResultHero, CaSources, CaBarChart, CaNumber, CaSelect, CaCheckbox, CaFlexible, CaNotice],
+  imports: [CaAvisoCaducidad, CaTool, CaEspera, CaSiguiente, CaResultHero, CaSources, CaBarChart, CaNumber, CaSelect, CaCheckbox, CaFlexible, CaNotice],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-tool
@@ -69,6 +69,7 @@ export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string 
         </details>
       </ng-container>
       <ng-container caResultado>
+        <ca-aviso-caducidad [cifras]="cifrasLey" />
         @if (!listo()) {
           <ca-espera><p>Escribe tu salario bruto anual y aquí verás cuánto te llega cada mes.</p></ca-espera>
         } @else if (resultado(); as r) {
@@ -174,6 +175,8 @@ export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string 
   `,
 })
 export class HomePage {
+  /** Cifras de la ley que usa el cálculo: si alguna ha caducado, se avisa. */
+  protected readonly cifrasLey = [IRPF_RETENCIONES, COTIZACION_GENERAL, RETRIBUCION_FLEXIBLE];
   protected readonly p = signal<Persona>({ ...PERSONA_INICIAL, brutoAnual: 0 });
   protected readonly listo = computed(() => this.p().brutoAnual > 0);
   protected readonly resultado = computed(() => calcular(this.p()));

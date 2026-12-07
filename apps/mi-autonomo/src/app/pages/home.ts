@@ -12,12 +12,12 @@ import {
   tarifaHoraria,
   TramoReta,
 } from '@ca/calculators';
-import { CaBarChart, CaEspera, CaNumber, CaResultHero, CaSelect, CaSiguiente, CaSources, CaTool, Option, Paso } from '@ca/ui';
+import { CaAvisoCaducidad, CaBarChart, CaEspera, CaNumber, CaResultHero, CaSelect, CaSiguiente, CaSources, CaTool, Option, Paso } from '@ca/ui';
 import { formatEur, formatNumber } from '@ca/utilities';
 
 @Component({
   selector: 'ca-home',
-  imports: [CaTool, CaEspera, CaSiguiente, CaResultHero, CaNumber, CaSelect, CaSources, CaBarChart],
+  imports: [CaAvisoCaducidad, CaTool, CaEspera, CaSiguiente, CaResultHero, CaNumber, CaSelect, CaSources, CaBarChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-tool
@@ -53,6 +53,7 @@ import { formatEur, formatNumber } from '@ca/utilities';
         <ca-number label="Horas que facturas al mes" [min]="1" [max]="400" [(value)]="horas" />
       </ng-container>
       <ng-container caResultado>
+        <ca-aviso-caducidad [cifras]="cifrasLey" />
         @if (!listo()) {
           <ca-espera><p>Escribe lo que facturas al mes y aquí verás lo que te queda después de cuota, IVA e IRPF.</p></ca-espera>
         } @else {
@@ -112,6 +113,8 @@ import { formatEur, formatNumber } from '@ca/utilities';
   `,
 })
 export class HomePage {
+  /** Cifras de la ley que usa el cálculo: si alguna ha caducado, se avisa. */
+  protected readonly cifrasLey = [RETA, RETA_GASTOS_GENERICOS, IVA, RETENCION_PROFESIONAL, TARIFA_PLANA_AUTONOMOS, COTIZACION_GENERAL];
   protected readonly facturacion = signal(0);
   protected readonly listo = computed(() => this.facturacion() > 0);
   protected readonly siguiente: Paso[] = [
