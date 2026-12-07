@@ -1,6 +1,8 @@
 import {
   BONO_SOCIAL_ELECTRICO as BONO_SOCIAL,
   DEDUCCION_MATERNIDAD as MATERNIDAD,
+  DEDUCCION_NACIMIENTO_ANDALUCIA as NACIMIENTO_ANDALUCIA,
+  DEDUCCION_NACIMIENTO_VALENCIANA as NACIMIENTO_VALENCIANA,
   INGRESO_MINIMO_VITAL as IMV,
   NACIMIENTO_CUIDADO_MENOR as NACIMIENTO,
   NATALIDAD_COMUNIDAD_MADRID as NATALIDAD_MADRID,
@@ -20,7 +22,7 @@ import { formatEur } from '@ca/utilities';
 const CAPI = IMV.complementoInfancia;
 
 const enlace = (f: { titulo: string; url?: string }) => ({ label: f.titulo, url: f.url ?? '' });
-export { IMV, NACIMIENTO, PARO, SUBSIDIO, PNC, SMI, BONO_SOCIAL, CAPI, MATERNIDAD, NATALIDAD_MADRID };
+export { IMV, NACIMIENTO, PARO, SUBSIDIO, PNC, SMI, BONO_SOCIAL, CAPI, MATERNIDAD, NATALIDAD_MADRID, NACIMIENTO_ANDALUCIA, NACIMIENTO_VALENCIANA };
 export const FUENTES = {
   imv: enlace(IMV.fuente),
   nacimiento: enlace(NACIMIENTO.fuente),
@@ -30,6 +32,8 @@ export const FUENTES = {
   bonoSocial: enlace(BONO_SOCIAL.fuente),
   maternidad: enlace(MATERNIDAD.fuente),
   natalidadMadrid: enlace(NATALIDAD_MADRID.fuente),
+  nacimientoAndalucia: enlace(NACIMIENTO_ANDALUCIA.fuente),
+  nacimientoValenciana: enlace(NACIMIENTO_VALENCIANA.fuente),
 };
 
 /** Comunidades y ciudades autónomas. Las ayudas autonómicas se muestran solo a quien vive en la suya. */
@@ -56,7 +60,7 @@ export const COMUNIDADES = [
   { value: 'melilla', label: 'Melilla' },
 ];
 /** Comunidades cuyas ayudas ya están revisadas en la fuente oficial. */
-export const COMUNIDADES_REVISADAS = [NATALIDAD_MADRID.ambito];
+export const COMUNIDADES_REVISADAS = [NATALIDAD_MADRID.ambito, NACIMIENTO_ANDALUCIA.ambito, NACIMIENTO_VALENCIANA.ambito];
 export const SOLICITUD = { imv: IMV.solicitud, paro: PARO.solicitud, subsidio: SUBSIDIO.solicitud };
 
 export interface Situacion {
@@ -95,7 +99,7 @@ export interface Situacion {
 
 export type Estado = 'podria' | 'no' | 'revisar';
 export interface Resultado {
-  id: 'imv' | 'capi' | 'nacimiento' | 'paro' | 'subsidio' | 'pnc' | 'bono-social' | 'maternidad' | 'natalidad-madrid';
+  id: 'imv' | 'capi' | 'nacimiento' | 'paro' | 'subsidio' | 'pnc' | 'bono-social' | 'maternidad' | 'natalidad-madrid' | 'nacimiento-andalucia' | 'nacimiento-valenciana';
   nombre: string;
   /** «Estatal» o el nombre de la comunidad autónoma. */
   ambito: string;
@@ -461,8 +465,77 @@ function natalidadMadrid(s: Situacion): Resultado {
   };
 }
 
+/** Hay un hijo nacido o adoptado hace poco (o en camino) en el hogar. */
+const hijoReciente = (s: Situacion) => s.nacimiento || s.bebe || s.menores0a2 > 0;
+
+function nacimientoAndalucia(s: Situacion): Resultado {
+  const A = NACIMIENTO_ANDALUCIA;
+  const motivos: string[] = [];
+  let estado: Estado = 'podria';
+  if (!hijoReciente(s)) {
+    estado = 'no';
+    motivos.push('Es para quien tiene un hijo, lo adopta o acoge a un menor.');
+  } else {
+    motivos.push('Se aplica en la declaración de la renta del año en que nace, se adopta o se acoge al menor, por cada hijo.');
+    motivos.push(`Si vives en un municipio con problemas de despoblación, son ${eur(A.importeDespoblacion)}; en partos o adopciones múltiples, ${eur(A.incrementoMultiple)} más por hijo.`);
+    motivos.push('Si los dos progenitores tienen derecho, se reparte a partes iguales.');
+  }
+  return {
+    id: 'nacimiento-andalucia',
+    nombre: 'Deducción por nacimiento o adopción',
+    ambito: 'Andalucía',
+    organismo: 'Junta de Andalucía (en la declaración de la renta)',
+    estado,
+    cuantia: `${eur(A.importe)} por hijo en el IRPF (${eur(A.importeDespoblacion)} en municipios con problemas de despoblación).`,
+    motivos,
+    fuente: FUENTES.nacimientoAndalucia,
+  };
+}
+
+function nacimientoValenciana(s: Situacion): Resultado {
+  const V = NACIMIENTO_VALENCIANA;
+  const motivos: string[] = [];
+  let estado: Estado = 'podria';
+  const orden = Math.min(3, Math.max(1, menores(s)));
+  const importe = V.importes[orden - 1];
+  const conjunta = s.adultos > 1;
+  const [completa, limite] = conjunta ? [V.completaConjunta, V.limiteConjunta] : [V.completaIndividual, V.limiteIndividual];
+  const anual = s.ingresosMes * 12;
+  if (!hijoReciente(s)) {
+    estado = 'no';
+    motivos.push(`Es para quien tiene o adopta un hijo; se aplica el año del nacimiento y los ${V.aniosSiguientes} siguientes.`);
+  } else {
+    if (anual >= completa) {
+      estado = 'revisar';
+      motivos.push(
+        `Depende de tu base liquidable (lo que queda de tus ingresos tras las reducciones del IRPF): completa por debajo de ${eur(completa)}, menor entre ${eur(completa)} y ${eur(limite)}, y nada por encima${conjunta ? ' (tributación conjunta)' : ' (tributación individual)'}. Tus ingresos están por encima de ${eur(completa)}: mira tu última declaración.`,
+      );
+    } else {
+      motivos.push(`Tus ingresos, según tus respuestas, quedan por debajo de ${eur(completa)}${conjunta ? ' (tributación conjunta)' : ''}: deducción completa.`);
+    }
+    motivos.push(`Se aplica el año del nacimiento o la adopción y los ${V.aniosSiguientes} siguientes. Si los dos progenitores tienen derecho, se reparte a partes iguales.`);
+  }
+  return {
+    id: 'nacimiento-valenciana',
+    nombre: 'Deducción por nacimiento o adopción',
+    ambito: 'Comunitat Valenciana',
+    organismo: 'Generalitat Valenciana (en la declaración de la renta)',
+    estado,
+    cuantia: `${eur(V.importes[0])} por el primer hijo, ${eur(V.importes[1])} por el segundo y ${eur(V.importes[2])} por el tercero o siguientes, al año en el IRPF${estado === 'no' ? '' : ` (con ${menores(s) || 1} ${menores(s) > 1 ? 'hijos menores' : 'hijo'}, ${eur(importe)} por el último)`}.`,
+    motivos,
+    fuente: FUENTES.nacimientoValenciana,
+  };
+}
+
+const AUTONOMICAS: Record<string, (s: Situacion) => Resultado> = {
+  [NATALIDAD_MADRID.ambito]: natalidadMadrid,
+  [NACIMIENTO_ANDALUCIA.ambito]: nacimientoAndalucia,
+  [NACIMIENTO_VALENCIANA.ambito]: nacimientoValenciana,
+};
+
 export function evaluar(s: Situacion): Resultado[] {
   const orden: Record<Estado, number> = { podria: 0, revisar: 1, no: 2 };
-  const autonomicas = s.comunidad === NATALIDAD_MADRID.ambito ? [natalidadMadrid(s)] : [];
+  const autonomica = AUTONOMICAS[s.comunidad];
+  const autonomicas = autonomica ? [autonomica(s)] : [];
   return [imv(s), capi(s), nacimiento(s), paro(s), subsidio(s), pnc(s), bonoSocial(s), maternidad(s), ...autonomicas].sort((a, b) => orden[a.estado] - orden[b.estado]);
 }

@@ -12,6 +12,8 @@ import {
   limiteRentasSubsidio,
   MATERNIDAD,
   NACIMIENTO,
+  NACIMIENTO_ANDALUCIA,
+  NACIMIENTO_VALENCIANA,
   NATALIDAD_MADRID,
   PARO,
   PNC,
@@ -234,6 +236,16 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
             los últimos {{ natalidadMadrid.aniosVentana }} años en la Comunidad de Madrid e ingresos inferiores a
             {{ eur(natalidadMadrid.rentaIndividual) }} (individual) o {{ eur(natalidadMadrid.rentaConjunta) }} (conjunta).
           </li>
+          <li>
+            <strong>Deducción por nacimiento o adopción (Andalucía):</strong> {{ eur(andalucia.importe) }} por hijo en el IRPF del año en que nace
+            ({{ eur(andalucia.importeDespoblacion) }} en municipios con problemas de despoblación).
+          </li>
+          <li>
+            <strong>Deducción por nacimiento o adopción (Comunitat Valenciana):</strong> {{ eur(valenciana.importes[0]) }},
+            {{ eur(valenciana.importes[1]) }} o {{ eur(valenciana.importes[2]) }} según sea el primer, el segundo o el tercer hijo, el año del nacimiento
+            y los {{ valenciana.aniosSiguientes }} siguientes, con base liquidable de hasta {{ eur(valenciana.limiteIndividual) }} (individual) o
+            {{ eur(valenciana.limiteConjunta) }} (conjunta). Tomamos como orden del hijo el número de menores del hogar.
+          </li>
         </ul>
         <p class="ca-muted">
           Más adelante: el subsidio para mayores de 52 años, la pensión no contributiva de invalidez y las ayudas de las demás comunidades, cuando sus requisitos estén
@@ -247,7 +259,7 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
 })
 export class HomePage {
   /** Cifras de la ley que usa el cálculo: si alguna ha caducado, se avisa. */
-  protected readonly cifrasLey = [IMV, NACIMIENTO, PARO, SUBSIDIO, SMI, PNC, BONO_SOCIAL, MATERNIDAD, NATALIDAD_MADRID];
+  protected readonly cifrasLey = [IMV, NACIMIENTO, PARO, SUBSIDIO, SMI, PNC, BONO_SOCIAL, MATERNIDAD, NATALIDAD_MADRID, NACIMIENTO_ANDALUCIA, NACIMIENTO_VALENCIANA];
   protected readonly s = signal<Situacion>(INICIAL);
   /** No hay resultado hasta que la persona cambia algún dato: nada de resultados de ejemplo. */
   protected readonly tocado = signal(false);
@@ -259,10 +271,12 @@ export class HomePage {
   protected readonly posibles = computed(() => this.resultados().filter((r) => r.estado !== 'no').length);
   protected readonly etiqueta = ETIQUETA;
   protected readonly clase = CLASE;
-  protected readonly fuentes = [FUENTES.imv, FUENTES.nacimiento, FUENTES.paro, FUENTES.subsidio, FUENTES.pnc, FUENTES.bonoSocial, FUENTES.maternidad, FUENTES.natalidadMadrid];
+  protected readonly fuentes = [FUENTES.imv, FUENTES.nacimiento, FUENTES.paro, FUENTES.subsidio, FUENTES.pnc, FUENTES.bonoSocial, FUENTES.maternidad, FUENTES.natalidadMadrid, FUENTES.nacimientoAndalucia, FUENTES.nacimientoValenciana];
   protected readonly comunidades = COMUNIDADES;
   protected readonly maternidad = MATERNIDAD;
   protected readonly natalidadMadrid = NATALIDAD_MADRID;
+  protected readonly andalucia = NACIMIENTO_ANDALUCIA;
+  protected readonly valenciana = NACIMIENTO_VALENCIANA;
   /** Nombre de la comunidad elegida si aún no tenemos sus ayudas revisadas. */
   protected readonly sinRevisar = computed(() => {
     const c = this.s().comunidad;

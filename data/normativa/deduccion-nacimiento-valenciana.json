@@ -1,0 +1,37 @@
+{
+  "id": "deduccion-nacimiento-valenciana",
+  "titulo": "Deducción autonómica por nacimiento o adopción (Comunitat Valenciana)",
+  "descripcion": "Deducción en la cuota autonómica del IRPF por cada hijo nacido o adoptado, también en los dos años siguientes: Ley 13/1997 del tramo autonómico, art. 4.Uno.a.1, con los límites de base liquidable del art. 4.Cuatro y Cinco.",
+  "campos": {
+    "ambito": "Comunidad autónoma en la que se aplica",
+    "importes": "Euros por el primer, el segundo y el tercer hijo o siguientes",
+    "aniosSiguientes": "Años posteriores al nacimiento en que también se aplica",
+    "limiteIndividual": "Base liquidable general y del ahorro máxima en tributación individual",
+    "limiteConjunta": "Ídem en tributación conjunta",
+    "completaIndividual": "Por debajo de esta base, importe completo (individual); entre ella y el límite, se reduce",
+    "completaConjunta": "Ídem en tributación conjunta"
+  },
+  "periodos": [
+    {
+      "fuente": {
+        "titulo": "Ley 13/1997 del tramo autonómico del IRPF de la Comunitat Valenciana (BOE-A-1998-8202), artículo 4",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202",
+        "estado": "fuente-leida",
+        "consultado": "2026-12-07"
+      },
+      "valores": {
+        "ambito": "valenciana",
+        "importes": [
+          600,
+          750,
+          900
+        ],
+        "aniosSiguientes": 2,
+        "limiteIndividual": 30000,
+        "limiteConjunta": 47000,
+        "completaIndividual": 27000,
+        "completaConjunta": 44000
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "deduccion-nacimiento-andalucia",
+  "titulo": "Deducción autonómica por nacimiento o adopción (Andalucía)",
+  "descripcion": "Deducción en la cuota autonómica del IRPF por cada hijo nacido o adoptado (o menor acogido) en el año: Ley 5/2021 de Tributos Cedidos de Andalucía, art. 11.",
+  "campos": {
+    "ambito": "Comunidad autónoma en la que se aplica",
+    "importe": "Euros por cada hijo nacido o adoptado en el año",
+    "importeDespoblacion": "Euros si vives en un municipio con problemas de despoblación",
+    "incrementoMultiple": "Euros más por cada hijo en partos o adopciones múltiples"
+  },
+  "periodos": [
+    {
+      "fuente": {
+        "titulo": "Ley 5/2021 de Tributos Cedidos de la Comunidad Autónoma de Andalucía (BOE-A-2021-17915), artículo 11",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915",
+        "estado": "fuente-leida",
+        "consultado": "2026-12-07"
+      },
+      "valores": {
+        "ambito": "andalucia",
+        "importe": 200,
+        "importeDespoblacion": 400,
+        "incrementoMultiple": 200
+      }
+    }
+  ]
+}

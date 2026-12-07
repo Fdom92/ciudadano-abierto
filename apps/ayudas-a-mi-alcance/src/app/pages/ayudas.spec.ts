@@ -180,3 +180,27 @@ describe('deducción por maternidad (IRPF, estatal)', () => {
     expect(de({ ...madre, ingresosMes: 0 }, 'maternidad').motivos.join(' ')).toContain('Complemento de Ayuda para la Infancia');
   });
 });
+
+describe('ayudas por comunidad: deducciones por nacimiento de Andalucía y la Comunitat Valenciana', () => {
+  const bebe: Partial<Situacion> = { menores0a2: 1, ingresosMes: 1500 };
+  it('cada una solo aparece en su comunidad', () => {
+    const ids = (c: string) => evaluar({ ...base, ...bebe, comunidad: c }).map((r) => r.id);
+    expect(ids('andalucia')).toContain('nacimiento-andalucia');
+    expect(ids('andalucia')).not.toContain('nacimiento-valenciana');
+    expect(ids('valenciana')).toContain('nacimiento-valenciana');
+    expect(ids('cataluna')).not.toContain('nacimiento-andalucia');
+  });
+  it('Andalucía: 200 € por hijo, 400 € con despoblación', () => {
+    const r = de({ ...bebe, comunidad: 'andalucia' }, 'nacimiento-andalucia');
+    expect(r.estado).toBe('podria');
+    expect(r.cuantia).toMatch(/200\s€.*400\s€/);
+    expect(de({ comunidad: 'andalucia' }, 'nacimiento-andalucia').estado).toBe('no');
+  });
+  it('Comunitat Valenciana: según el orden del hijo y la base liquidable', () => {
+    expect(de({ ...bebe, comunidad: 'valenciana' }, 'nacimiento-valenciana').estado).toBe('podria');
+    expect(de({ ...bebe, comunidad: 'valenciana', menores6a17: 1 }, 'nacimiento-valenciana').cuantia).toMatch(/750\s€ por el último/);
+    expect(de({ ...bebe, comunidad: 'valenciana', ingresosMes: 2400 }, 'nacimiento-valenciana').estado).toBe('revisar');
+    expect(de({ ...bebe, comunidad: 'valenciana', adultos: 2, ingresosMes: 3000 }, 'nacimiento-valenciana').estado).toBe('podria');
+    expect(de({ comunidad: 'valenciana' }, 'nacimiento-valenciana').estado).toBe('no');
+  });
+});

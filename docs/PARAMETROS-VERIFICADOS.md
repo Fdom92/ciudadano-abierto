@@ -188,6 +188,17 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   derogados** por el Congreso (Resoluciones de 27/01/2026 y 26/02/2026); revisados los títulos de los RDL de 2026 y los del Plan de Respuesta
   a Oriente Medio (7, 18 y 25/2026) sin hallar otra prórroga. **Sin verificar**: el IPREM de 2026; la web bonosocial.gob.es (redirige a
   miteco.gob.es, no accesible desde aquí).
+- **Deducción por nacimiento o adopción (Andalucía)** — Ley 5/2021 de Tributos Cedidos (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915),
+  art. 11 (redacción en vigor desde el 01/01/2026, efectos desde 2025 de la Ley 8/2025), leído el 07/12/2026: **200 €** por hijo nacido, adoptado o
+  menor acogido en el periodo impositivo; **400 €** en municipios con problemas de despoblación; +**200 €** por hijo en partos o adopciones múltiples;
+  reparto a partes iguales entre dos contribuyentes; incompatible con las de adopción internacional (art. 12) y familia numerosa (art. 14). Sin límite
+  de base imponible (el apartado que lo fijaba se suprimió).
+- **Deducción por nacimiento o adopción (Comunitat Valenciana)** — Ley 13/1997 del tramo autonómico (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202),
+  art. 4.Uno.a.1, Cuatro y Cinco (última actualización en vigor desde el 03/07/2026), leído el 07/12/2026: **600 €** (primer hijo), **750 €** (segundo),
+  **900 €** (tercero y siguientes), también los **2** ejercicios posteriores; hijo con derecho al mínimo por descendientes; base liquidable general y
+  del ahorro ≤ **30.000 €** individual / **47.000 €** conjunta, importe completo por debajo de **27.000 €** / **44.000 €** y reducción lineal entre
+  ambas cifras; reparto a partes iguales. Múltiples: +**246 €** (art. 4.Uno.b, no se evalúa).
+- **Cataluña** — la ley de deducciones autonómicas (Ley 21/2001) no está consolidada en el BOE y su portal jurídico no es accesible desde aquí: **sin ayuda revisada**.
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
