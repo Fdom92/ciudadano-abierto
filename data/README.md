@@ -26,6 +26,7 @@ apps/  pantallas: gráficas, cifras y explicaciones
 | `tipos-interes.json` | Euríbor a 12 meses (media mensual), para las hipotecas variables y mixtas | **Automático**: `actualizar-euribor.py` | `fetchDataset` |
 | `percepcion.json`, `verificaciones.json` | Barómetro del CIS y verificaciones de medios independientes | **Automático**: `actualizar-cis.py`, `actualizar-verificaciones.py` | `fetchDataset` |
 | `territorios.json`, `renta-municipal.json`, `paro-municipal.json`, `deuda-municipal.json` | Municipios: población, renta, paro y deuda | Una vez al año, con `territorios.py` y `finanzas-territoriales.py` | `fetchDataset` |
+| `municipios/` | Los mismos datos municipales por partes: índice para buscar, una parte por provincia y medias de provincia y España | Derivados: `node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/data/municipios-por-partes.mts` tras actualizar los anteriores (un test avisa si no) | `fetchDataset('municipios/…')` |
 | `cuentas.json`, `detalle-gasto.json`, `contrastes.json`, `auditoria.json`, `programas.json`, `compromisos.json`, `localizadores.json`, `paginas.json` | Cuentas públicas, contrastes entre fuentes, programas y promesas | A mano, con fecha de revisión | `fetchDataset` |
 | `cifras-editoriales.json` | Cifras del Observatorio sin API, cada bloque con su fuente | A mano | `@ca/observatorio` (`editorial.ts`), al compilar |
 | `normativa/*.json` | Cifras de la ley con su vigencia y fuente | A mano, tras leer la fuente oficial | `@ca/calculators` (`parametros.ts`), al compilar |

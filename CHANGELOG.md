@@ -2,6 +2,13 @@
 
 ## 1.5.0 · en preparación
 
+### Observatorio Municipal
+- **Carga por partes**: para buscar basta un índice ligero (unos 98 KB comprimido, antes 235 KB), y al elegir un municipio se descarga
+  solo su provincia (entre 8 y 24 KB) y unas medias precalculadas, en lugar de paro, renta y deuda de toda España (1,5 MB).
+  Los ficheros están en `data/municipios/`, se generan con `scripts/data/municipios-por-partes.mts` y un test avisa si se desincronizan.
+- **Comparar dos municipios**: población, paro registrado, renta media y deuda por habitante lado a lado, cada cifra con su año, y la
+  renta de los dos en una gráfica. Enlace compartible (`?m=…&c=…`).
+
 ### Datos siempre al día
 - **Aviso de caducidad de las cifras de la ley** (`data/normativa/`): una cifra está caducada cuando acaba su vigencia o su año, y se
   avisa 45 días antes; las normas sin fecha de fin se vuelven a leer en su fuente cada 12 meses. Una sola regla, con tests, en

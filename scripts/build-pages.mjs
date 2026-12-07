@@ -36,7 +36,8 @@ const DATOS_APP = {
     'verificaciones',
     'percepcion',
   ],
-  'observatorio-municipal': ['territorios', 'paro-municipal', 'deuda-municipal', 'renta-municipal'],
+  // El índice y las medias al instalar; cada provincia, al consultarla (red primero y copia de respaldo).
+  'observatorio-municipal': ['municipios/indice', 'municipios/medias'],
   'mi-poder-adquisitivo': ['historico'],
   'mi-hipoteca': ['tipos-interes'],
 };

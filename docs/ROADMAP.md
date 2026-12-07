@@ -10,7 +10,7 @@ comunidad autónoma (empezando por Madrid) y deducción por maternidad, y trámi
 
 ## En preparación: 1.5
 Reúne trabajo de las próximas versiones, por bloques y en este orden: aviso de caducidad de las cifras de la ley (**hecho**), carga por
-partes y comparación de municipios en el Observatorio Municipal, más ayudas y contenido verificado (lo de la 1.1) e itinerarios
+partes y comparación de municipios en el Observatorio Municipal (**hecho**), más ayudas y contenido verificado (lo de la 1.1) e itinerarios
 «¿Qué hago si…?» (lo de la 1.3).
 
 ## Próximas versiones
@@ -24,7 +24,7 @@ partes y comparación de municipios en el Observatorio Municipal, más ayudas y 
 En todas las versiones: auditoría funcional, prueba con lector de pantalla, revisión de fuentes y pruebas con personas usuarias reales.
 
 Mejoras por herramienta que pueden entrar en cualquier versión (detalle en su `ROADMAP.md`): IPC por grupos de gasto en Mi Poder Adquisitivo,
-comparar dos municipios y carga por partes en el Observatorio Municipal, análisis visuales avanzados del Observatorio España
+análisis visuales avanzados del Observatorio España
 (`docs/OBSERVATORIO-ANALISIS.md`) y varios periodos horarios en Mi Luz.
 
 ## Para empezar a aportar
@@ -38,5 +38,5 @@ Tareas acotadas, buenas para un primer cambio (receta de cada una en `CONTRIBUTI
 - **Exactitud**: cada cifra de la ley, con su fuente y fecha en `data/normativa/`; casos oficiales en los tests.
 - **Actualización**: retenciones y cotizaciones cada enero; IMV, SMI, tasas y artículos de ley cuando cambien.
 - **Accesibilidad**: axe-core sin errores en tema claro y oscuro; falta la prueba con lector de pantalla.
-- **Rendimiento**: unos 80 KB por herramienta; el Observatorio Municipal debe cargar su directorio por partes (hoy 1,3 MB).
+- **Rendimiento**: unos 80 KB por herramienta; el Observatorio Municipal carga por partes (índice de unos 98 KB comprimido y una provincia al elegir).
 - **Mantenimiento**: solo se añaden herramientas que se puedan mantener al día.

@@ -13,12 +13,14 @@ Ficha de cualquier municipio con población, paro registrado, renta neta media y
 | Qué | Dónde |
 |-----|-------|
 | Pantalla | `src/app/pages/home.ts` |
-| Estructura de los ficheros, búsqueda y comparaciones | `src/app/pages/municipios.ts` (con tests en `municipios.spec.ts`) |
+| Búsqueda y comparaciones | `src/app/pages/municipios.ts` (con tests en `municipios.spec.ts`) |
+| Estructura de los ficheros y reparto por partes (medias incluidas) | `src/app/pages/partes.ts` (sin dependencias: lo usa también `scripts/data/municipios-por-partes.mts`) |
 | Carga de los ficheros | `libs/data-access` |
 
 ## Datos y fuentes
 INE (población anual y Atlas de distribución de renta de los hogares), SEPE (paro registrado por municipios) y Hacienda (deuda viva de los ayuntamientos),
-en `data/territorios.json`, `paro-municipal.json`, `renta-municipal.json` y `deuda-municipal.json` (ver `docs/DATA-SOURCES.md`).
+en `data/territorios.json`, `paro-municipal.json`, `renta-municipal.json` y `deuda-municipal.json` (ver `docs/DATA-SOURCES.md`). La app lee la
+versión por partes de `data/municipios/`: tras actualizar esos ficheros, ejecuta `node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/data/municipios-por-partes.mts`.
 
 ## Límites
 - Paro registrado, no tasa de paro de la EPA; los recuentos menores de 5 aparecen ocultos.
