@@ -21,7 +21,8 @@ apps/  pantallas: gráficas, cifras y explicaciones
 | Ficheros | Qué contienen | Quién los actualiza | Cómo lo leen las apps |
 |----------|---------------|---------------------|-----------------------|
 | `historico.json` | Series de Eurostat de España y la UE-27 | **Automático**: `scripts/data/actualizar-series.py` | `fetchDataset` (al usarse) |
-| `calidad.json` | EPA del INE y pensiones de la Seguridad Social | **Automático**: `actualizar-ine.py`, `actualizar-pensiones.py` | `fetchDataset` |
+| `calidad.json` | EPA y Encuesta Anual de Estructura Salarial del INE, y pensiones de la Seguridad Social | **Automático**: `actualizar-ine.py`, `actualizar-pensiones.py`. Las pensiones a 1 de diciembre desde 2008 (años cerrados), a mano con `actualizar-pensiones-historico.py` una vez al año | `fetchDataset` |
+| `catalogo-series.json` | Metadatos de cada serie de `historico.json` y `calidad.json`: nivel, tasa, índice, porcentaje o recuento; euros corrientes o constantes; frecuencia y familia | A mano al añadir una serie (un test exige que todas tengan entrada) | `@ca/data-access` (`catalogo-series.ts`), al compilar |
 | `vivienda.json` | Precios y vivienda (Fotocasa automático; Banco de España y MIVAU a mano) | **Automático** en parte: `actualizar-fotocasa.py` | `fetchDataset` |
 | `tipos-interes.json` | Euríbor a 12 meses (media mensual), para las hipotecas variables y mixtas | **Automático**: `actualizar-euribor.py` | `fetchDataset` |
 | `percepcion.json`, `verificaciones.json` | Barómetro del CIS y verificaciones de medios independientes | **Automático**: `actualizar-cis.py`, `actualizar-verificaciones.py` | `fetchDataset` |

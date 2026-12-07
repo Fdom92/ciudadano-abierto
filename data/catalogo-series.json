@@ -645,5 +645,17 @@
     "precios": "corrientes",
     "frecuencia": "anual",
     "familia": "salario"
+  },
+  "pension-media-1dic": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "pension"
+  },
+  "pension-media-jubilacion-1dic": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "pension"
   }
 }
