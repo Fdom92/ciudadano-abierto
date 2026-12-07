@@ -149,6 +149,23 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   leído el 07/12/2026: justificante con clave identificativa; respuesta en **15 días** como máximo; atención personal directa; teléfono sin coste
   superior a una llamada normal y gratuito en servicios básicos (agua, energía, financieros y seguros, postales, transporte aéreo, ferrocarril, autobús, sanitarios);
   si no se resuelve, entidad de resolución alternativa notificada a la Comisión Europea.
+- **Certificado de antecedentes penales** — Sede Electrónica de Justicia (https://sede.mjusticia.gob.es/es/tramites/certificado-antecedentes) y
+  solicitud presencial (https://www.mjusticia.gob.es/ciudadania/tramites/solicitud-certificado-antecedentes-penales-presencial), leído el 07/12/2026:
+  acredita antecedentes en el Registro Central de Penados; no sirve para trabajar con menores (certificado de delitos de naturaleza sexual); mayores
+  de edad; por internet con Cl@ve o certificado, pago por la pasarela de la AEAT, normalmente inmediato, si no 24 h, en general no más de 3 días hábiles;
+  plazo legal **10 días hábiles** (nacionales de la UE, hasta **30 días naturales**); apostilla; presencial con cita en la Oficina Central (Madrid) o
+  Gerencias Territoriales, en cualquier oficina de registro o por correo, con el modelo 790 y documento de identidad; tasa **3,86 €**.
+- **Empadronamiento** — LBRL (https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392), arts. 15 y 16, y Reglamento de Población (RD 1690/1986,
+  https://www.boe.es/buscar/act.php?id=BOE-A-1986-21944), arts. 54, 59, 61 y 70, leídos el 07/12/2026: inscripción obligatoria en el municipio de
+  residencia habitual (el de más tiempo al año); prueba de residencia y domicilio; certificados = documento público, volantes informativos; extranjeros
+  no UE sin residencia de larga duración renuevan cada **2 años**; menores con sus padres; sin domicilio, previa comunicación a servicios sociales;
+  documentos (DNI, certificado de registro UE, TIE, pasaporte, libro de familia o certificado de nacimiento, título de ocupación de la vivienda);
+  al cambiar de municipio, alta en el nuevo y baja de oficio en el anterior.
+- **Tarjeta sanitaria** — Ley 16/2003 (https://www.boe.es/buscar/act.php?id=BOE-A-2003-10715), arts. 3 y 3 bis, y RD 183/2004
+  (https://www.boe.es/buscar/act.php?id=BOE-A-2004-2591), arts. 1 a 4, leídos el 07/12/2026: titulares (españoles con residencia habitual,
+  extranjeros con residencia legal y habitual sin otra cobertura obligatoria, otros títulos sin tercero obligado al pago); convenio especial para el
+  resto; MUFACE, MUGEJU e ISFAS con régimen propio; reconoce el derecho el Ministerio de Sanidad y expide la tarjeta la administración sanitaria
+  autonómica; válida en todo el SNS; código CIP-SNS vitalicio; formato físico o virtual con QR. **Sin verificar**: el procedimiento de cada comunidad.
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
@@ -157,5 +174,5 @@ ET 37.9, 48 bis; LAU 10.3, 20; bono social (MITECO).
 
 ## Sin verificar: no usar
 Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación del IRPF;
-tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; antecedentes penales (salvo su consulta en Carpeta Ciudadana); frecuencia de revisión del kit; URL de ITSS. Cantidades de comida por persona: ninguna fuente oficial consultada las da (Protección Civil estatal y Generalitat solo indican el tipo de alimentos).
+tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; PNC; requisitos de los subsidios; frecuencia de revisión del kit; URL de ITSS. Cantidades de comida por persona: ninguna fuente oficial consultada las da (Protección Civil estatal y Generalitat solo indican el tipo de alimentos).
 La UE solo fija el objetivo de 72 h de autosuficiencia (https://commission.europa.eu/topics/preparedness_en).

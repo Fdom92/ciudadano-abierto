@@ -25,6 +25,9 @@ describe('guías de trámites', () => {
     expect(buscar('renovar pasaporte')).toBe('renovar-pasaporte');
     expect(buscar('certificado movil')).toBe('certificado-digital-movil');
     expect(buscar('puntos del carne')).toBe('carpeta-ciudadana');
+    expect(buscar('certificado de penales')).toBe('antecedentes-penales');
+    expect(buscar('empadronarme')).toBe('empadronamiento');
+    expect(buscar('tarjeta sanitaria')).toBe('tarjeta-sanitaria');
   });
   it('porId', () => {
     expect(porId('clave')?.titulo).toBe('Registrarse en Cl@ve');

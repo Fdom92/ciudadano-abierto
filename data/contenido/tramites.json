@@ -2,7 +2,7 @@
   "id": "tramites",
   "titulo": "Guías de trámites",
   "descripcion": "Guías paso a paso leídas en la sede oficial de cada organismo. Solo se incluye lo que dice la fuente; cada guía lleva sus fuentes y su fecha de revisión.",
-  "consultado": "2026-12-01",
+  "consultado": "2026-12-07",
   "elementos": [
     {
       "id": "renovar-dni",
@@ -411,6 +411,164 @@
         "antecedentes penales",
         "certificado de nacimiento",
         "notificaciones"
+      ]
+    },
+    {
+      "id": "antecedentes-penales",
+      "titulo": "Pedir el certificado de antecedentes penales",
+      "resumen": "Para acreditar que no tienes antecedentes penales (o cuáles constan), por internet o en persona.",
+      "organismo": "Ministerio de Justicia",
+      "queEs": [
+        "Es el documento que acredita que no constan antecedentes penales a tu nombre en el Registro Central de Penados, o cuáles constan.",
+        "No sirve para trabajar con menores: para eso se pide otro, el certificado de delitos de naturaleza sexual."
+      ],
+      "quien": [
+        "Cualquier persona mayor de edad."
+      ],
+      "necesitas": [
+        "Un documento de identidad: DNI, TIE, pasaporte o carné de conducir, entre otros.",
+        "Pagar la tasa: 3,86 €.",
+        "Por internet, Cl@ve o certificado electrónico; en persona, el formulario 790."
+      ],
+      "pasos": [
+        "Por internet: entra en la Sede Electrónica de Justicia con Cl@ve o certificado electrónico y rellena la solicitud.",
+        "Paga la tasa por la pasarela de pago de la Agencia Tributaria.",
+        "Normalmente lo obtienes al momento; si no, en 24 horas, y en general en no más de 3 días hábiles. Puedes seguir la solicitud en «Consulta de Estado» o en «¿Cómo va lo mío?».",
+        "En persona: con cita previa, en la Oficina Central de Atención al Ciudadano (Madrid) o en las Gerencias Territoriales de Justicia, con el formulario 790 y tu documento de identidad. También puedes presentarlo en cualquier oficina de registro o enviarlo por correo."
+      ],
+      "aTener": [
+        "El plazo máximo legal es de 10 días hábiles; si tienes la nacionalidad de otro país de la UE, hasta 30 días naturales.",
+        "Si lo vas a usar en otro país, puedes pedirlo con la Apostilla de La Haya."
+      ],
+      "enlaces": [
+        {
+          "label": "Pedirlo por internet (Sede Electrónica de Justicia)",
+          "url": "https://sede.mjusticia.gob.es/es/tramites/certificado-antecedentes"
+        },
+        {
+          "label": "Pedirlo en persona (Ministerio de Justicia)",
+          "url": "https://www.mjusticia.gob.es/ciudadania/tramites/solicitud-certificado-antecedentes-penales-presencial"
+        }
+      ],
+      "fuentes": [
+        {
+          "label": "Sede Electrónica de Justicia · Certificado de antecedentes penales",
+          "url": "https://sede.mjusticia.gob.es/es/tramites/certificado-antecedentes"
+        },
+        {
+          "label": "Ministerio de Justicia · Solicitud presencial",
+          "url": "https://www.mjusticia.gob.es/ciudadania/tramites/solicitud-certificado-antecedentes-penales-presencial"
+        }
+      ],
+      "revisado": "2026-12-07",
+      "palabras": [
+        "antecedentes penales",
+        "certificado de penales",
+        "penales",
+        "registro central de penados",
+        "no tener antecedentes",
+        "apostilla"
+      ]
+    },
+    {
+      "id": "empadronamiento",
+      "titulo": "Empadronarse",
+      "resumen": "Inscribirte en el padrón del municipio donde vives, y pedir un certificado o volante.",
+      "organismo": "Tu ayuntamiento",
+      "queEs": [
+        "El padrón es el registro de los vecinos de cada municipio. Toda persona que vive en España tiene que inscribirse en el del municipio donde reside habitualmente; si vive en varios, en el que habita más tiempo al año.",
+        "Sirve como prueba de tu residencia y tu domicilio. Los certificados del padrón son documentos públicos; los volantes son informativos."
+      ],
+      "quien": [
+        "Toda persona que viva en España, incluidas las extranjeras.",
+        "Los menores, en el domicilio de sus padres o de quien tenga su guarda.",
+        "Quien no tiene domicilio también puede empadronarse, después de que el ayuntamiento lo comunique a sus servicios sociales."
+      ],
+      "necesitas": [
+        "Un documento de identidad: DNI; si eres extranjero, el certificado de registro de ciudadano de la UE, la tarjeta de extranjero (TIE) o el pasaporte.",
+        "Para menores, el libro de familia o el certificado de nacimiento.",
+        "El ayuntamiento puede pedirte el documento que acredite que ocupas la vivienda."
+      ],
+      "pasos": [
+        "Pide el alta en el padrón de tu ayuntamiento. Cada ayuntamiento decide cómo (en persona, con cita o por su sede electrónica): consúltalo en su web.",
+        "Presenta tu documento de identidad y lo que te pida para acreditar la vivienda.",
+        "Si te mudas a otro municipio, pide el alta en el nuevo: el ayuntamiento de antes te da de baja sin que tengas que hacer nada.",
+        "Cuando necesites acreditarlo, pide un certificado o un volante de empadronamiento al ayuntamiento."
+      ],
+      "aTener": [
+        "Si eres extranjero de fuera de la UE y no tienes residencia de larga duración, tienes que renovar la inscripción cada 2 años; si no, te dan de baja."
+      ],
+      "enlaces": [],
+      "fuentes": [
+        {
+          "label": "Ley 7/1985 de Bases del Régimen Local, arts. 15 y 16 (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392"
+        },
+        {
+          "label": "Reglamento de Población y Demarcación Territorial, arts. 54, 59, 61 y 70 (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1986-21944"
+        }
+      ],
+      "revisado": "2026-12-07",
+      "palabras": [
+        "empadronarse",
+        "padron",
+        "empadronamiento",
+        "certificado de empadronamiento",
+        "volante de empadronamiento",
+        "cambio de domicilio",
+        "mudanza",
+        "alta en el padron"
+      ]
+    },
+    {
+      "id": "tarjeta-sanitaria",
+      "titulo": "Tener la tarjeta sanitaria",
+      "resumen": "Quién tiene derecho a la sanidad pública y quién te da la tarjeta sanitaria.",
+      "organismo": "Servicio de salud de tu comunidad autónoma",
+      "queEs": [
+        "La tarjeta sanitaria individual es el documento con el que accedes a la sanidad pública. Vale en todo el Sistema Nacional de Salud, no solo en tu comunidad.",
+        "Lleva un código personal (CIP-SNS) que es el mismo toda tu vida. Puede ser física o virtual (con un código QR)."
+      ],
+      "quien": [
+        "Las personas con nacionalidad española y residencia habitual en España.",
+        "Las personas extranjeras con residencia legal y habitual en España que no tengan que acreditar la cobertura sanitaria por otra vía.",
+        "Quien tenga reconocido el derecho por otro título (por ejemplo, reglamentos europeos o convenios), si nadie más está obligado a pagar esa asistencia."
+      ],
+      "necesitas": [
+        "Tener reconocido el derecho a la asistencia sanitaria pública.",
+        "Lo que pida el servicio de salud de tu comunidad: cada una fija su procedimiento."
+      ],
+      "pasos": [
+        "El derecho a la asistencia sanitaria pública lo reconoce la Administración del Estado.",
+        "Con el derecho reconocido, el servicio de salud de tu comunidad autónoma te expide la tarjeta sanitaria individual.",
+        "Consulta en la web del servicio de salud de tu comunidad cómo pedirla y qué documentos te piden."
+      ],
+      "aTener": [
+        "Quien no tenga derecho a la asistencia con cargo a fondos públicos puede obtenerla pagando una cuota mediante un convenio especial.",
+        "Funcionarios de MUFACE, MUGEJU e ISFAS mantienen su propio régimen."
+      ],
+      "enlaces": [],
+      "fuentes": [
+        {
+          "label": "Ley 16/2003 de cohesión y calidad del SNS, arts. 3 y 3 bis (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-10715"
+        },
+        {
+          "label": "Real Decreto 183/2004 de la tarjeta sanitaria individual, arts. 1 a 4 (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-2591"
+        }
+      ],
+      "revisado": "2026-12-07",
+      "palabras": [
+        "tarjeta sanitaria",
+        "sanidad publica",
+        "medico de cabecera",
+        "centro de salud",
+        "cip",
+        "asistencia sanitaria",
+        "tarjeta del medico",
+        "seguridad social sanitaria"
       ]
     }
   ]
