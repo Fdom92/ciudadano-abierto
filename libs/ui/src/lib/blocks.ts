@@ -32,14 +32,16 @@ export class CaNotice {
   readonly kind = input<'info' | 'estimacion' | 'aviso'>('info');
 }
 
-/** Aviso de que una herramienta calcula con cifras de la ley caducadas (regla en `@ca/calculators`). No pinta nada si todas siguen vigentes. */
+/**
+ * Aviso de que una herramienta calcula con cifras de la ley caducadas (regla en `@ca/calculators`). No pinta nada si todas siguen vigentes.
+ * Con aspecto de aviso pero `role="note"`: está en la página desde que se abre, no es una alerta que haya que anunciar al momento.
+ */
 @Component({
   selector: 'ca-aviso-caducidad',
-  imports: [CaNotice],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (texto(); as t) {
-      <ca-notice kind="aviso"><p>{{ t }}</p></ca-notice>
+      <div class="ca-notice aviso" role="note"><p>{{ t }}</p></div>
     }
   `,
 })

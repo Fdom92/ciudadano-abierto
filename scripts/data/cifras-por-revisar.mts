@@ -12,7 +12,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { type CifraNormativa, informeCaducidad } from '../../libs/calculators/src/lib/caducidad.ts';
+import { type CifraNormativa, informeCaducidad, periodoEnVigor } from '../../libs/calculators/src/lib/caducidad.ts';
 
 const NORMATIVA = join(import.meta.dirname, '../../data/normativa');
 
@@ -27,7 +27,7 @@ const hoy = fecha ? new Date(`${fecha}T12:00:00`) : new Date();
 const cifras: CifraNormativa[] = readdirSync(NORMATIVA)
   .filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(readFileSync(join(NORMATIVA, f), 'utf8')))
-  .map((d) => ({ id: d.id, titulo: d.titulo, periodo: d.periodos.at(-1) }));
+  .map((d) => ({ id: d.id, titulo: d.titulo, periodo: periodoEnVigor(d.periodos, hoy) }));
 
 const informe = informeCaducidad(cifras, hoy);
 if (informe) console.log(informe);

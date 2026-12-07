@@ -2,7 +2,7 @@
  * Caducidad de las cifras de la ley (`data/normativa/`): si el periodo vigente de un fichero sigue siendo el del momento actual.
  *
  * Una sola regla para todos los sitios que avisan: «Estado de los datos», las calculadoras y el workflow semanal de GitHub
- * (`scripts/data/cifras-por-revisar.ts`). Por eso este fichero no importa nada: Node lo ejecuta tal cual, sin compilar.
+ * (`scripts/data/cifras-por-revisar.mts`). Por eso este fichero no importa nada: Node lo ejecuta tal cual, sin compilar.
  *
  * Regla, para el periodo vigente y la fecha de hoy:
  * - `caducada`: su `vigencia.hasta` ya pasó o su `ejercicio` es anterior al año actual (si hay `hasta`, manda sobre `ejercicio`).
@@ -58,6 +58,19 @@ const isoLocal = (d: Date) => `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos
 const diasEntre = (desde: string, hasta: string) => Math.round((Date.parse(hasta) - Date.parse(desde)) / DIA);
 /** dd/mm/aaaa a partir de una fecha ISO. */
 export const fechaEs = (iso: string) => iso.split('-').reverse().join('/');
+
+/** Fecha ISO en que empieza un periodo: su `vigencia.desde` o el 1 de enero de su ejercicio (`undefined` si no consta). */
+const inicio = (p: PeriodoFechado) => p.vigencia?.desde ?? (p.ejercicio ? `${p.ejercicio}-01-01` : undefined);
+
+/**
+ * Periodo en vigor hoy: el último de la lista que ya ha empezado (o que no dice cuándo empieza). Así, un periodo añadido por adelantado
+ * (el SMI del año que viene) no se aplica antes de tiempo. Si ninguno ha empezado aún, el primero.
+ */
+export function periodoEnVigor<P extends PeriodoFechado>(periodos: P[], hoy: Date): P | undefined {
+  const hoyIso = isoLocal(hoy);
+  for (let i = periodos.length - 1; i >= 0; i--) if ((inicio(periodos[i]) ?? '') <= hoyIso) return periodos[i];
+  return periodos[0];
+}
 
 export function caducidad(p: PeriodoFechado, hoy: Date): Caducidad {
   const fin = p.vigencia?.hasta ?? (p.ejercicio !== undefined ? `${p.ejercicio}-12-31` : undefined);

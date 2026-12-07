@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { compararFacturas } from '@ca/calculators';
-import { CaEspera, CaNumber, CaResultHero, CaTool } from '@ca/ui';
+import { compararFacturas, IMPUESTO_ELECTRICIDAD, IVA } from '@ca/calculators';
+import { CaAvisoCaducidad, CaEspera, CaNumber, CaResultHero, CaTool } from '@ca/ui';
 import { formatEur, formatNumber } from '@ca/utilities';
 import { aFactura, Tarifa, TARIFA_INICIAL } from './tarifa';
 
 /** Con el mismo consumo, ¿cuánto se pagaría con cada oferta? */
 @Component({
   selector: 'ca-compare',
-  imports: [CaTool, CaEspera, CaResultHero, CaNumber],
+  imports: [CaTool, CaEspera, CaResultHero, CaNumber, CaAvisoCaducidad],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-tool
@@ -35,6 +35,7 @@ import { aFactura, Tarifa, TARIFA_INICIAL } from './tarifa';
         <ca-number label="Días del periodo" [min]="1" [max]="366" [(value)]="dias" />
       </ng-container>
       <ng-container caResultado>
+        <ca-aviso-caducidad [cifras]="cifrasLey" />
         @if (!listo()) {
           <ca-espera><p>Escribe tu consumo y aquí verás cuánto pagarías con cada tarifa.</p></ca-espera>
         } @else {
@@ -51,6 +52,8 @@ import { aFactura, Tarifa, TARIFA_INICIAL } from './tarifa';
   `,
 })
 export class ComparePage {
+  /** Cifras de la ley que usa el cálculo: si alguna ha caducado, se avisa. */
+  protected readonly cifrasLey = [IMPUESTO_ELECTRICIDAD, IVA];
   protected readonly dias = signal(30);
   protected readonly kwh = signal(0);
   protected readonly potencia = signal(4.6);

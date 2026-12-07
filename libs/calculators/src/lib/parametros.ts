@@ -31,7 +31,7 @@ import retribucionFlexible from '@ca/datos/normativa/retribucion-flexible.json';
 import retencionProfesional from '@ca/datos/normativa/retencion-profesional.json';
 import smi from '@ca/datos/normativa/smi.json';
 import tarifaPlana from '@ca/datos/normativa/tarifa-plana-autonomos.json';
-import type { CifraNormativa } from './caducidad';
+import { type CifraNormativa, periodoEnVigor } from './caducidad';
 
 /**
  * Estado de verificación de una fuente:
@@ -68,9 +68,12 @@ export interface FicheroNormativa<V> {
 /** Valores del periodo vigente, con su fuente y su ejercicio. */
 export type Vigente<V> = V & { fuente: FuenteParametros; ejercicio?: number; vigencia?: { desde?: string; hasta?: string } };
 
-/** Periodo vigente de un fichero: el último de la lista. Falla si el fichero no tiene periodos o su fuente no es válida. */
-export function vigente<V>(f: FicheroNormativa<V>): Vigente<V> {
-  const p = f.periodos.at(-1);
+/**
+ * Periodo vigente de un fichero: el último de la lista que ya ha empezado (`periodoEnVigor`). Falla si el fichero no tiene periodos o su
+ * fuente no es válida.
+ */
+export function vigente<V>(f: FicheroNormativa<V>, hoy = new Date()): Vigente<V> {
+  const p = periodoEnVigor(f.periodos, hoy);
   if (!p) throw new Error(`data/normativa/${f.id}.json no tiene periodos`);
   if (p.fuente.estado !== 'fuente-leida' && p.fuente.estado !== 'pendiente-recomprobar') {
     throw new Error(`data/normativa/${f.id}.json: estado de la fuente no válido («${p.fuente.estado}»)`);
@@ -162,7 +165,7 @@ export function referenciaFuente(f: FuenteParametros): { label: string; url?: st
 }
 
 const cifra = (f: FicheroNormativa<unknown>): CifraNormativa => {
-  const p = f.periodos.at(-1);
+  const p = periodoEnVigor(f.periodos, new Date());
   if (!p) throw new Error(`data/normativa/${f.id}.json no tiene periodos`);
   return { id: f.id, titulo: f.titulo, periodo: p };
 };

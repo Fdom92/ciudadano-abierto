@@ -95,7 +95,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           titulo="Cifras de la ley por revisar"
-          numero=$(gh issue list --state open --search "in:title \"$titulo\"" --json number,title --jq ".[] | select(.title == \"$titulo\") | .number" | head -n1)
+          # Listado directo (no --search): el índice de búsqueda tarda en incluir una incidencia recién creada y se duplicaría.
+          numero=$(gh issue list --state open --limit 500 --json number,title --jq ".[] | select(.title == \"$titulo\") | .number" | head -n1)
           if [ -s "$RUNNER_TEMP/cifras.md" ]; then
             { echo "Cifras de \`data/normativa/\` caducadas o que caducan en los próximos 45 días (regla en \`libs/calculators/src/lib/caducidad.ts\`)."
               echo "Hay que leer las nuevas en su fuente oficial y añadir el periodo al JSON (ver \`data/README.md\`)."; echo

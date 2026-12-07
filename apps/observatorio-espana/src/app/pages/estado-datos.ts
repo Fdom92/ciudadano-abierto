@@ -65,6 +65,7 @@ const CLASE: Record<EstadoFrescura, string> = { 'al-dia': 'ca-tag ok', revisar: 
       <ca-checkbox label="Mostrar solo lo que hay que revisar" [(value)]="soloProblemas" />
       <div class="ca-scroll" style="margin-top:.8rem">
         <table class="ca-table">
+          <caption class="ca-sr">Series de datos y si están al día</caption>
           <thead>
             <tr>
               <th>Serie</th>
@@ -103,6 +104,7 @@ const CLASE: Record<EstadoFrescura, string> = { 'al-dia': 'ca-tag ok', revisar: 
     </p>
     <div class="ca-scroll" style="margin-top:.8rem">
       <table class="ca-table">
+        <caption class="ca-sr">Cifras de la ley y su vigencia</caption>
         <thead>
           <tr>
             <th>Tema</th>

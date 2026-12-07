@@ -1,4 +1,4 @@
-import { avisoCaducidad, caducidad, CifraNormativa, informeCaducidad, PeriodoFechado } from './caducidad';
+import { avisoCaducidad, caducidad, CifraNormativa, informeCaducidad, PeriodoFechado, periodoEnVigor } from './caducidad';
 
 const consultado = '2026-01-10';
 const p = (x: Partial<PeriodoFechado>): PeriodoFechado => ({ fuente: { consultado }, ...x });
@@ -81,5 +81,20 @@ describe('informeCaducidad', () => {
 
   it('vacío si todo está vigente', () => {
     expect(informeCaducidad([cifra('a', 2026)], new Date(2026, 5, 1))).toBe('');
+  });
+});
+
+describe('periodoEnVigor', () => {
+  const f = { fuente: { consultado: '2026-01-01' } };
+  const p26 = { ...f, ejercicio: 2026 };
+  const p27 = { ...f, vigencia: { desde: '2027-01-01' } };
+  it('no aplica un periodo añadido por adelantado', () => {
+    expect(periodoEnVigor([p26, p27], new Date(2026, 11, 31))).toBe(p26);
+    expect(periodoEnVigor([p26, p27], new Date(2027, 0, 1))).toBe(p27);
+  });
+  it('sin fecha de inicio cuenta como empezado; si ninguno ha empezado, el primero', () => {
+    const sinFecha = { ...f };
+    expect(periodoEnVigor([p26, sinFecha], new Date(2026, 5, 1))).toBe(sinFecha);
+    expect(periodoEnVigor([p27], new Date(2026, 5, 1))).toBe(p27);
   });
 });

@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { periodoEnVigor } from './caducidad';
 import { CIFRAS_NORMATIVA, COTIZACION_GENERAL, IRPF_RETENCIONES, RETA, vigente } from './parametros';
 
 /** Raíz de la capa de datos, desde este fichero (libs/calculators/src/lib). */
@@ -41,6 +42,15 @@ describe('capa de datos: data/normativa/', () => {
   it('rechaza un fichero sin periodos o con un estado de fuente desconocido', () => {
     const base = { id: 'x', titulo: 'x', descripcion: 'x' };
     expect(() => vigente({ ...base, periodos: [] })).toThrow();
+    const dos = {
+      ...base,
+      periodos: [
+        { ejercicio: 2026, fuente: { titulo: 'x', estado: 'fuente-leida', consultado: '2026-01-01' }, valores: { v: 1 } },
+        { ejercicio: 2027, fuente: { titulo: 'x', estado: 'fuente-leida', consultado: '2026-12-01' }, valores: { v: 2 } },
+      ],
+    };
+    expect(vigente(dos, new Date(2026, 11, 31)).v).toBe(1);
+    expect(vigente(dos, new Date(2027, 0, 1)).v).toBe(2);
     expect(() => vigente({ ...base, periodos: [{ fuente: { titulo: 'x', estado: 'quizá', consultado: '2026-01-01' }, valores: {} }] })).toThrow();
   });
 });
@@ -63,7 +73,7 @@ describe('registro de cifras de la ley', () => {
     const ficheros = leer('normativa');
     expect(CIFRAS_NORMATIVA.map((c) => c.id).sort()).toEqual(ficheros.map(({ d }) => d.id).sort());
     for (const { d } of ficheros) {
-      expect(CIFRAS_NORMATIVA.find((c) => c.id === d.id)?.periodo).toEqual(d.periodos.at(-1));
+      expect(CIFRAS_NORMATIVA.find((c) => c.id === d.id)?.periodo).toEqual(periodoEnVigor(d.periodos, new Date()));
     }
   });
 });
