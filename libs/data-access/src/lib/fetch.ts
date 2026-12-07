@@ -13,7 +13,8 @@ export class DatasetError extends Error {
 }
 
 export async function fetchDataset<T>(name: string, baseUrl: string, fetcher: typeof fetch = fetch): Promise<T> {
-  if (!/^[a-z0-9-]+$/.test(name)) throw new DatasetError(name, 'Nombre de dataset no válido');
+  // Un nivel de carpeta como mucho (p. ej., «municipios/pr-28»): nunca «..» ni rutas absolutas.
+  if (!/^[a-z0-9-]+(\/[a-z0-9-]+)?$/.test(name)) throw new DatasetError(name, 'Nombre de dataset no válido');
   let response: Response;
   try {
     response = await fetcher(new URL(`${name}.json`, baseUrl).toString());
