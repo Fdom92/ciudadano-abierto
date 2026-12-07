@@ -8,13 +8,18 @@ que las que hay sean excelentes y estén al día. Lo ya publicado está en `CHAN
 hipotecas variables y mixtas con el Euríbor oficial, placas según el tejado y batería de respaldo en Mi Luz, reserva de comida, ayudas por
 comunidad autónoma (empezando por Madrid) y deducción por maternidad, y trámites de pasaporte, certificado en el móvil y Carpeta Ciudadana.
 
+## En preparación: 1.5
+Reúne trabajo de las próximas versiones, por bloques y en este orden: aviso de caducidad de las cifras de la ley (**hecho**), carga por
+partes y comparación de municipios en el Observatorio Municipal, más ayudas y contenido verificado (lo de la 1.1) e itinerarios
+«¿Qué hago si…?» (lo de la 1.3).
+
 ## Próximas versiones
 | Versión | Objetivo | Qué incluye |
 |---------|----------|-------------|
 | **1.1** | Más ayudas y contenido verificado | Ayudas de más comunidades autónomas (empezando por las más pobladas), bono social, subsidios por desempleo y pensiones no contributivas. Trámites: padrón, tarjeta sanitaria y antecedentes penales. Derechos: baja médica y reclamaciones. Todo lo que hoy figura como «sin verificar» en `docs/PARAMETROS-VERIFICADOS.md`, solo tras leerlo en la fuente oficial. |
 | **1.2** | Exactitud comprobada | Casos oficiales en los tests de todas las calculadoras (hoy: retención con el simulador de la AEAT y tabla del IMV; faltan cotizaciones, RETA, hipoteca y factura). Impuesto eléctrico e IVA según la fecha de la factura en Mi Luz. |
 | **1.3** | ¿Qué hago si…? | Itinerarios por situaciones de vida (tengo un hijo, me quedo en paro, me independizo) que encadenan ayudas, trámites y derechos ya verificados. |
-| **1.4** | Datos siempre al día | Aviso automático cuando caduca la vigencia de una cifra de `data/normativa/` (en «Estado de los datos» y en la pull request semanal). Cifras de años anteriores para comparar «a igual salario real» en Mi Nómina y en el Observatorio. |
+| **1.4** | Datos siempre al día | Cifras de años anteriores para comparar «a igual salario real» en Mi Nómina y en el Observatorio. |
 
 En todas las versiones: auditoría funcional, prueba con lector de pantalla, revisión de fuentes y pruebas con personas usuarias reales.
 

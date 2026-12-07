@@ -1,5 +1,17 @@
 # Cambios
 
+## 1.5.0 · en preparación
+
+### Datos siempre al día
+- **Aviso de caducidad de las cifras de la ley** (`data/normativa/`): una cifra está caducada cuando acaba su vigencia o su año, y se
+  avisa 45 días antes; las normas sin fecha de fin se vuelven a leer en su fuente cada 12 meses. Una sola regla, con tests, en
+  `libs/calculators/src/lib/caducidad.ts`.
+- **Estado de los datos** (Observatorio España): tabla nueva «Cifras de la ley» con su año o vigencia, fecha de consulta, fuente y estado.
+- **Calculadoras**: Mi Nómina, Mi Autónomo, Mi Luz, Mi Hipoteca, Ayudas a mi Alcance y Hogar Preparado avisan si calculan con cifras
+  caducadas («Calculado con las cifras de 2026; las de 2027 aún no están incorporadas»). Siguen calculando.
+- **GitHub**: el workflow semanal «Actualizar datos» lista las cifras por revisar en su pull request y mantiene abierta la incidencia
+  «Cifras de la ley por revisar» mientras quede alguna (`scripts/data/cifras-por-revisar.mts`).
+
 ## 1.0.0 · ampliaciones de las herramientas (01/12/2026)
 
 ### Herramientas
