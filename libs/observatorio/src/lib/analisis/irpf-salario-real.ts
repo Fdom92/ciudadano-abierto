@@ -70,7 +70,7 @@ export const irpfSalarioReal: AnalysisDefinition<D> = {
     const { hasta, filas } = r;
     const ref = filas.find((f) => f.bruto === 25000) as FilaSalarioReal;
     const dif = ref.descuentosAhora - ref.descuentosAntes;
-    const label = (b: number) => formatNumber(b / 1000, 0) + ' mil € de ' + ANIO_ANTERIOR;
+    const label = (b: number) => formatNumber(b / 1000, 0) + ' mil €';
     const pts = (f: (x: FilaSalarioReal) => number) => filas.map((x) => ({ label: label(x.bruto), value: f(x) }));
     const p1 = (v: number) => formatNumber(v, 1);
     return {
@@ -87,7 +87,7 @@ export const irpfSalarioReal: AnalysisDefinition<D> = {
         {
           type: 'lineas',
           title: `Descuentos en nómina del mismo salario real: reglas de ${ANIO_ANTERIOR} y de ${EJERCICIO}`,
-          unit: '% del salario bruto · simulación con parámetros verificados en el BOE',
+          unit: `% del salario bruto, según el bruto de ${ANIO_ANTERIOR} · simulación con parámetros verificados en el BOE`,
           includeZero: true,
           series: [
             { name: `Reglas de ${ANIO_ANTERIOR}`, points: pts((x) => x.descuentosAntes), kind: 'simulacion', unit: '%' },

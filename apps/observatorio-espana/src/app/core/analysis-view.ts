@@ -88,7 +88,9 @@ export class AnalysisHero {
               @for (c of t.columns; track $index) {
                 <th [class.num]="$index > 0">{{ c }}</th>
               }
-              <th>Fuente</th>
+              @if (conFuente()) {
+                <th>Fuente</th>
+              }
             </tr>
           </thead>
           <tbody>
@@ -98,11 +100,13 @@ export class AnalysisHero {
                 @for (v of r.values; track $index) {
                   <td class="num">{{ v }}</td>
                 }
-                <td>
-                  @if (r.source) {
-                    <a [href]="r.source.url" target="_blank" rel="noopener">{{ r.source.label }}</a>
-                  }
-                </td>
+                @if (conFuente()) {
+                  <td>
+                    @if (r.source) {
+                      <a [href]="r.source.url" target="_blank" rel="noopener">{{ r.source.label }}</a>
+                    }
+                  </td>
+                }
               </tr>
             }
           </tbody>
@@ -116,6 +120,8 @@ export class AnalysisHero {
 })
 export class ContrastView {
   readonly table = input.required<ContrastTable>();
+  /** La columna de fuente solo aparece si alguna fila cita una. */
+  protected readonly conFuente = computed(() => this.table().rows.some((r) => r.source));
 }
 
 /** Matices numerados para interpretar bien el resultado. */
