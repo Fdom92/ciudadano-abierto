@@ -94,6 +94,18 @@ export interface AnalysisDefinition<D = unknown> {
 }
 
 /** Índice base 100 en el periodo `base` (o el primero con dato). Sin dato en la base, devuelve todo nulo. */
+/** Lo mínimo de los metadatos de una serie (`MetaSerie` de @ca/data-access) que necesitan las reglas de combinación. */
+export interface MedidaSerie {
+  medida: string;
+  precios: string | null;
+}
+
+/** Solo se descuenta la inflación a un nivel en euros corrientes (no a una tasa, un porcentaje o unos euros ya constantes). */
+export const puedeDeflactar = (m: MedidaSerie): boolean => m.medida === 'nivel' && m.precios === 'corrientes';
+
+/** Solo se pasa a base 100 un nivel o un índice; una tasa de variación se encadena antes (`chainIndex`). */
+export const puedeIndexar = (m: MedidaSerie): boolean => m.medida === 'nivel' || m.medida === 'indice';
+
 export function indexBase100(points: Point[], base?: string): Point[] {
   const ref = base ? points.find((p) => p.label === base)?.value : points.find((p) => p.value !== null && p.value !== 0)?.value;
   if (ref === null || ref === undefined || ref === 0) return points.map((p) => ({ label: p.label, value: null }));

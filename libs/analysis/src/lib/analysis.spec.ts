@@ -7,6 +7,8 @@ import {
   indexBase100,
   lastLabel,
   per100,
+  puedeDeflactar,
+  puedeIndexar,
   signedPct,
   toPoints,
   validateDefinition,
@@ -133,5 +135,17 @@ describe('validación de definiciones', () => {
   });
   it('rechaza lenguaje causal', () => {
     expect(validateDefinition({ ...base, description: 'El paro bajó gracias a la reforma.' })).toContain('Lenguaje causal no permitido.');
+  });
+});
+
+describe('reglas de combinación', () => {
+  it('solo deflacta niveles en euros corrientes y solo indexa niveles e índices', () => {
+    expect(puedeDeflactar({ medida: 'nivel', precios: 'corrientes' })).toBe(true);
+    expect(puedeDeflactar({ medida: 'nivel', precios: 'constantes' })).toBe(false);
+    expect(puedeDeflactar({ medida: 'tasa', precios: null })).toBe(false);
+    expect(puedeDeflactar({ medida: 'porcentaje', precios: null })).toBe(false);
+    expect(puedeIndexar({ medida: 'tasa', precios: null })).toBe(false);
+    expect(puedeIndexar({ medida: 'indice', precios: null })).toBe(true);
+    expect(puedeIndexar({ medida: 'nivel', precios: 'corrientes' })).toBe(true);
   });
 });
