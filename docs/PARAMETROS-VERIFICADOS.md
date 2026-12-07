@@ -209,6 +209,22 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   norma se refiere al SMI en cómputo anual (14 pagas). Vigente por la prórroga de los Presupuestos: la API del BOE no da ninguna Ley de Presupuestos
   posterior (solo órdenes de elaboración de 2024, 2025 y 2026), el RDL 3/2026 rige «hasta la aprobación de la correspondiente Ley de Presupuestos
   Generales del Estado», y ninguna de las 80 normas estatales de rango ley de diciembre de 2025 a 2026 revisadas fija otra cuantía.
+- **Retenciones IRPF 2019** (solo para comparar con el año actual: análisis «A igual salario real» y Mi Nómina) — versiones consolidadas del BOE
+  vigentes en 2019, leídas el 07/12/2026. Ley 35/2006: art. 19 (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&b=31&tn=1&p=20141128), art. 20
+  (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&b=32&tn=1&p=20180704), arts. 57 a 61 (mismo documento, `b=81` a `b=85`, `p=20141128`) y art. 68
+  (`b=96`, `p=20180704`). RD 439/2007: art. 81 (https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820&b=130&tn=1&p=20181222), art. 83 (`b=132`, `p=20150711`),
+  art. 85 (`b=134`, `p=20141206`) y art. 86 (`b=136`, `p=20181222`). Gastos **2.000 €**, más **2.000** por movilidad y **3.500 / 7.750** por discapacidad;
+  reducción art. 20 **5.565 €** hasta **13.115 €** de rendimiento neto, menos **1,5** por euro hasta **16.825 €**; reducciones de la base de retención
+  **600** (pensionista; más de dos descendientes) y **1.200** (desempleado); mínimo personal **5.550**, +**1.150** a los 65, +**1.400** a los 75;
+  descendientes **2.400 / 2.700 / 4.000 / 4.500**, +**2.800** menor de 3; ascendientes **1.150 / 1.400**; discapacidad **3.000 / 9.000**, asistencia **3.000**;
+  anualidades **1.980**. Límites exentos (art. 81): situación 1 — / **15.947** / **17.100**; situación 2 **15.456 / 16.481 / 17.634**; situación 3
+  **14.000 / 14.516 / 15.093**. Límite del **43 %** de la diferencia sobre **22.000 €**. Escala **19 / 24 / 30 / 37 / 45 %** con tramos en 12.450,
+  20.200, 35.200 y 60.000 €. Tipo mínimo **2 %** (contratos inferiores al año) y **15 %** (relaciones especiales); préstamo de vivienda: **2** puntos
+  menos por debajo de **33.007,20 €**. Ceuta y Melilla: la deducción del 60 % (art. 68.4) está en la ley, pero el factor que la aplica en la retención
+  viene del algoritmo de la AEAT de 2019, no leído: la calculadora no hace ese caso.
+- **Cotización del trabajador 2019** — Orden TMS/83/2019 (https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-1366), arts. 2, 3, 4 y 32, leída el
+  07/12/2026: contingencias comunes **4,70 %**; desempleo indefinido **1,55 %**, duración determinada **1,60 %**; formación profesional **0,10 %**;
+  sin MEI ni cotización de solidaridad. Base máxima **4.070,10 €/mes**; bases mínimas grupo 1 **1.466,40**, grupos 4 a 7 **1.050 €/mes**.
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 

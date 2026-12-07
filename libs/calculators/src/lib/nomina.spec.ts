@@ -104,3 +104,37 @@ describe('retribución flexible', () => {
     expect(calcularNomina({ ...base, flexible: { guarderiaAnual: 9500 } }).flexible.superaTope).toBe(true);
   });
 });
+
+describe('nómina con las cifras de 2019 (a igual salario real)', () => {
+  const soltero = { brutoAnual: 25000, pagas: 14, duracion: 'indefinido', situacionFamiliar: 3, anioNacimiento: 1985 } as const;
+
+  it('25.000 €: cotización del 6,35 % y retención calculadas a mano con la Ley y el Reglamento de 2019', () => {
+    const r = calcularNomina(soltero, 2019);
+    // 4,70 + 1,55 + 0,10 = 6,35 % de 25.000 (sin MEI ni solidaridad en 2019)
+    expect(r.cotizacionAnual).toBe(1587.5);
+    expect(r.desglose.map((c) => c.concepto)).not.toContain('Mecanismo de equidad intergeneracional (MEI)');
+    // Base 25.000 − 1.587,50 − 2.000 = 21.412,50 (sin reducción del art. 20: rendimiento > 16.825)
+    expect(r.retencion.base).toBe(21412.5);
+    // Escala 2019: 4.225,50 + 1.212,50 × 30 % − 5.550 × 19 % = 3.534,75 → 14,13 %
+    expect(r.retencion.tipo).toBe(14.13);
+    expect(r.retencion.importe).toBe(3532.5);
+  });
+
+  it('15.000 €: reducción del art. 20 de 2019 y límite del 43 % para retribuciones de hasta 22.000 €', () => {
+    const r = calcularNomina({ ...soltero, brutoAnual: 15000 }, 2019);
+    // 5.565 − 1,5 × (14.047,50 − 13.115)
+    expect(r.retencion.reduccionTrabajo).toBe(4166.25);
+    // (15.000 − 14.000) × 43 % = 430 → 2,86 %
+    expect(r.retencion.tipo).toBe(2.86);
+  });
+
+  it('sin cifras verificadas de un año, no calcula', () => {
+    expect(() => calcularNomina(soltero, 2015)).toThrow(/2015/);
+    expect(() => calcularNomina({ ...soltero, ceutaMelillaLaPalma: true }, 2019)).toThrow(/Ceuta/);
+  });
+
+  it('sin ejercicio, las cifras vigentes no cambian', () => {
+    expect(calcularNomina(soltero)).toEqual(calcularNomina(soltero, undefined));
+    expect(calcularNomina(soltero).cotizacionAnual).not.toBe(1587.5);
+  });
+});

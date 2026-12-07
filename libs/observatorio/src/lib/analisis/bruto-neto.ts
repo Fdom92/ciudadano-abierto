@@ -17,7 +17,7 @@ export const brutoNeto: AnalysisDefinition<D> = {
     'Cálculo con @ca/calculators: cotización del trabajador (Orden PJC/297/2026) y algoritmo de retención de la AEAT de 2026, para una persona sin hijos, nacida en 1990, con contrato indefinido y 14 pagas.',
   limitations: [
     'Es una simulación de la retención, no del impuesto final de la declaración.',
-    'La comparación histórica «a igual salario real» necesita parámetros de años anteriores, todavía sin verificar.',
+    'La comparación con años anteriores «a igual salario real» está en el análisis «IRPF a igual salario real».',
   ],
   sources: [IRPF_RETENCIONES.fuente, COTIZACION_GENERAL.fuente].map(referenciaFuente).map((r) => ({ label: r.label, url: r.url ?? '' })),
   updated: '2026-11-30',

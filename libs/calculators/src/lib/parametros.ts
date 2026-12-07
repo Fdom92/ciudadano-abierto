@@ -85,15 +85,45 @@ export function vigente<V>(f: FicheroNormativa<V>, hoy = new Date()): Vigente<V>
 /** En JSON no existe «infinito»: `null` en el límite de un tramo significa «sin límite». */
 const sinLimite = (v: number | null): number => (v === null ? Infinity : v);
 
+/**
+ * Periodo de un ejercicio concreto (el último con ese `ejercicio`), para comparar con años anteriores. Falla si no hay cifras
+ * verificadas de ese año: nunca se usan las de otro.
+ */
+export function deEjercicio<V>(f: FicheroNormativa<V>, ejercicio: number): Vigente<V> {
+  const p = [...f.periodos].reverse().find((x) => x.ejercicio === ejercicio);
+  if (!p) throw new Error(`data/normativa/${f.id}.json no tiene cifras verificadas de ${ejercicio}`);
+  return { ...p.valores, fuente: p.fuente as FuenteParametros, ejercicio: p.ejercicio, vigencia: p.vigencia };
+}
+
+/** Años con cifras de retención y de cotización verificadas, del más antiguo al más reciente. */
+export function ejerciciosVerificados(): number[] {
+  const de = (f: { periodos: { ejercicio?: number }[] }) => f.periodos.map((p) => p.ejercicio).filter((e): e is number => e !== undefined);
+  const cot = de(cotizacion);
+  return [...new Set(de(irpfF))].filter((e) => cot.includes(e)).sort((a, b) => a - b);
+}
+
+/** Valores de cualquier periodo de retención: los de 2019 no tienen tercer tramo de la reducción del art. 20 ni Ceuta y Melilla. */
+type ValoresRetencion = (typeof irpf)['periodos'][number]['valores'];
+const irpfF: FicheroNormativa<ValoresRetencion> = irpf;
 /** Retenciones del IRPF sobre el trabajo (algoritmo de la AEAT). */
-export const IRPF_RETENCIONES = vigente(irpf);
+export const IRPF_RETENCIONES = vigente(irpfF);
+export type ParametrosRetencion = Vigente<ValoresRetencion>;
+/** Parámetros de retención de un ejercicio; sin argumento, los vigentes. */
+export const parametrosRetencion = (ejercicio?: number): ParametrosRetencion => (ejercicio === undefined ? IRPF_RETENCIONES : deEjercicio(irpfF, ejercicio));
 
 /** Ejercicio de las cifras de retención vigentes; sirve para calcular edades y años de los descendientes. */
 export const EJERCICIO = IRPF_RETENCIONES.ejercicio ?? new Date().getFullYear();
 
-const cot = vigente(cotizacion);
+const conSolidaridad = <T extends { solidaridad: (number | null)[][] }>(c: T) => ({
+  ...c,
+  solidaridad: c.solidaridad.map(([hasta, tipo]) => [sinLimite(hasta), tipo as number] as const),
+});
 /** Cotización del trabajador por cuenta ajena: tipos, bases y solidaridad. */
-export const COTIZACION_GENERAL = { ...cot, solidaridad: cot.solidaridad.map(([hasta, tipo]) => [sinLimite(hasta), tipo as number] as const) };
+export const COTIZACION_GENERAL = conSolidaridad(vigente(cotizacion));
+export type ParametrosCotizacion = typeof COTIZACION_GENERAL;
+/** Parámetros de cotización de un ejercicio; sin argumento, los vigentes. */
+export const parametrosCotizacion = (ejercicio?: number): ParametrosCotizacion =>
+  ejercicio === undefined ? COTIZACION_GENERAL : conSolidaridad(deEjercicio(cotizacion, ejercicio));
 
 /** Salario mínimo interprofesional. */
 export const SMI = vigente(smi);

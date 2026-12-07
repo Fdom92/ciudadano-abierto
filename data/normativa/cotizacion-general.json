@@ -8,6 +8,31 @@
   },
   "periodos": [
     {
+      "ejercicio": 2019,
+      "vigencia": {
+        "desde": "2019-01-01",
+        "hasta": "2019-12-31"
+      },
+      "fuente": {
+        "titulo": "Orden TMS/83/2019 (BOE-A-2019-1366), artículos 2, 3, 4 y 32",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-1366",
+        "estado": "fuente-leida",
+        "consultado": "2026-12-07"
+      },
+      "nota": "Solo para comparar con años anteriores. En 2019 no existían el mecanismo de equidad intergeneracional (MEI) ni la cotización de solidaridad: van a 0.",
+      "valores": {
+        "contingenciasComunes": 4.7,
+        "desempleoIndefinido": 1.55,
+        "desempleoTemporal": 1.6,
+        "formacionProfesional": 0.1,
+        "mei": 0,
+        "baseMaximaMensual": 4070.1,
+        "solidaridad": [],
+        "baseMinimaGrupo1": 1466.4,
+        "baseMinimaGrupo7": 1050
+      }
+    },
+    {
       "ejercicio": 2026,
       "vigencia": {
         "desde": "2026-01-01"

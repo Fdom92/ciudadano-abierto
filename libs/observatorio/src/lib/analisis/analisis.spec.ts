@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { ANALYSES, sourcesFor } from './index';
 import { DEFLACTORES, MEDIDAS, variacionReal } from './poder-adquisitivo-medidas';
 import { serie } from './comun';
+import { salarioReal } from './irpf-salario-real';
 
 const DATA = resolve(__dirname, '../../../../../data');
 const d: ObservatorioData = {};
@@ -54,5 +55,18 @@ describe('catálogo de análisis', () => {
     expect(c.hasta).toBe('2024');
     expect(variacionReal(d, serie(d, 'sueldo-medio'), 'inflacion-armonizada')).toEqual({ valor: null, hasta: null });
     expect(variacionReal(d, serie(d, 'salario-medio-anual'), 'pension-media-1dic').valor).toBeNull();
+  });
+  it('IRPF a igual salario real: cada salario de 2019 con sus reglas y su equivalente con las vigentes', () => {
+    const r = salarioReal(d);
+    expect(r?.hasta).toBe('2025');
+    const f = r?.filas.find((x) => x.bruto === 25000);
+    // Caso comprobado a mano en nomina.spec.ts: 1.587,50 de cotización y 3.532,50 de retención
+    expect(f?.antes.cotizacionAnual).toBe(1587.5);
+    expect(f?.antes.retencion.importe).toBe(3532.5);
+    expect(f?.equivalente).toBe(Math.round(25000 * (r?.factor ?? 0)));
+    expect(r?.factor).toBeGreaterThan(1.15);
+    const a = ANALYSES.find((x) => x.id === 'irpf-salario-real');
+    expect(a?.status).toBe('publicado');
+    expect(a?.compute?.(d)?.headline.kind).toBe('simulacion');
   });
 });

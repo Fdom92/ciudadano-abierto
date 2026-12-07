@@ -27,6 +27,7 @@ import { corrupcionPercepcion } from './corrupcion-percepcion';
 import { hogaresViviendas } from './hogares-viviendas';
 import { pensionesSalarios } from './pensiones-salarios';
 import { poderAdquisitivoMedidas } from './poder-adquisitivo-medidas';
+import { irpfSalarioReal } from './irpf-salario-real';
 import { productividadSalarios } from './productividad-salarios';
 import { ahorroHogares } from './ahorro-hogares';
 import { emancipacion } from './emancipacion';
@@ -67,6 +68,7 @@ export const ANALYSES: AnalysisDefinition<D>[] = [
   hogaresViviendas,
   pensionesSalarios,
   poderAdquisitivoMedidas,
+  irpfSalarioReal,
   productividadSalarios,
   ahorroHogares,
   emancipacion,
@@ -101,6 +103,7 @@ export const SERIES_DE_ANALISIS: Record<string, string[]> = {
   'hogares-viviendas': ['hogares', 'viv-terminadas'],
   'portales-oficiales': ['fotocasa-venta', 'fotocasa-alquiler', 'ipv-nacional', 'ine-ipva-tasa', 'alquileres-ipca'],
   'pensiones-salarios': ['pension-media-jubilacion-1dic', 'pension-media-1dic', 'salario-medio-anual', 'salario-mediano-anual', 'inflacion-armonizada'],
+  'irpf-salario-real': ['inflacion-armonizada'],
   'poder-adquisitivo-medidas': [
     'pension-media-1dic',
     'salario-medio-anual',
