@@ -10,8 +10,9 @@ comunidad autónoma (empezando por Madrid) y deducción por maternidad, y trámi
 
 ## En preparación: 1.5
 Reúne trabajo de las próximas versiones, por bloques y en este orden: aviso de caducidad de las cifras de la ley (**hecho**), carga por
-partes y comparación de municipios en el Observatorio Municipal (**hecho**), más ayudas y contenido verificado (lo de la 1.1) e itinerarios
-«¿Qué hago si…?» (lo de la 1.3).
+partes y comparación de municipios en el Observatorio Municipal (**hecho**), más ayudas y contenido verificado (lo de la 1.1; **hecho**, salvo
+las ayudas de Cataluña, cuya ley de deducciones no está consolidada en el BOE, y el IPREM de 2026) e itinerarios «¿Qué hago si…?» (lo de la
+1.3; **hecho**).
 
 ## Próximas versiones
 | Versión | Objetivo | Qué incluye |

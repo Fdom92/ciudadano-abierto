@@ -9,6 +9,21 @@
 - **Comparar dos municipios**: población, paro registrado, renta media y deuda por habitante lado a lado, cada cifra con su año, y la
   renta de los dos en una gráfica. Enlace compartible (`?m=…&c=…`).
 
+### ¿Qué hago si…?
+- **Itinerarios** en la portada: «Tengo un hijo», «Me quedo en paro» y «Me independizo». Cada uno encadena, por fases, los derechos (con
+  su artículo de la ley), las guías de trámites y las herramientas que tocan; no añade cifras ni requisitos propios
+  (`data/contenido/itinerarios.json`, y un test comprueba que cada paso remite a una ficha que existe).
+
+### Más ayudas y contenido verificado
+- **Ayudas a mi Alcance**: subsidio por desempleo (LGSS, arts. 274 a 278: acceso con 90 días cotizados, límite de rentas del 75 % del
+  salario mínimo y duración según lo cotizado), pensión no contributiva de jubilación (8.803,20 € al año en 2026, RDL 3/2026), bono social
+  eléctrico (RD 897/2017: 35 % de descuento, 50 % para el vulnerable severo; el límite de renta se da en veces el IPREM, pendiente de
+  verificar el de 2026) y deducciones por nacimiento de **Andalucía** (200 €, 400 € con despoblación) y la **Comunitat Valenciana**
+  (600, 750 o 900 € según el orden del hijo). Cataluña queda pendiente: su ley de deducciones no está consolidada en el BOE.
+- **Trámites Fácil**: certificado de antecedentes penales, empadronamiento y tarjeta sanitaria.
+- **Conoce tus Derechos**: baja médica (quién paga y cuánto) y reclamaciones de consumo (15 días para responder).
+- Todo leído en el BOE o en la sede oficial y anotado en `docs/PARAMETROS-VERIFICADOS.md`.
+
 ### Datos siempre al día
 - **Aviso de caducidad de las cifras de la ley** (`data/normativa/`): una cifra está caducada cuando acaba su vigencia o su año, y se
   avisa 45 días antes; las normas sin fecha de fin se vuelven a leer en su fuente cada 12 meses. Una sola regla, con tests, en
