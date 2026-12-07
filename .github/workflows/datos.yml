@@ -4,6 +4,7 @@
 # Nunca sobrescribe la rama principal directamente.
 # INTERRUPTOR: la ejecución programada solo actúa si la variable del repositorio DATOS_AUTOMATICOS vale «true».
 # A mano (Run workflow) funciona siempre. La normativa, el contenido y las colecciones anuales y editoriales se actualizan a mano.
+# El job «cifras» avisa en una incidencia de las cifras de la ley caducadas o que caducan pronto; corre siempre, sin interruptor.
 name: Actualizar datos
 on:
   schedule:
@@ -12,7 +13,6 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  issues: write
 jobs:
   actualizar:
     if: github.event_name == 'workflow_dispatch' || vars.DATOS_AUTOMATICOS == 'true'
@@ -55,6 +55,35 @@ jobs:
         run: python scripts/data/actualizar-verificaciones.py data/verificaciones.json
       - name: Inventario de fuentes
         run: node scripts/data/inventario-fuentes.mjs
+      - name: Cifras de la ley por revisar (para la pull request)
+        run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/data/cifras-por-revisar.mts > "$RUNNER_TEMP/cifras.md"
+      - name: Proponer los cambios
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet data/ docs/DATA-SOURCES.md; then echo "Sin cambios"; exit 0; fi
+          rama="datos/$(date +%Y%m%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$rama"
+          git commit -am "datos: actualizar series de Eurostat, INE y Seguridad Social"
+          git push origin "$rama"
+          { echo "Actualización automática de data/historico.json y de las series de la EPA y de pensiones en data/calidad.json. Revisa las revisiones de valores y las marcas de la fuente antes de fusionar."
+            if [ -s "$RUNNER_TEMP/cifras.md" ]; then echo; echo "## Cifras de la ley por revisar"; echo; cat "$RUNNER_TEMP/cifras.md"; fi; } > "$RUNNER_TEMP/pr.md"
+          gh pr create --title "Actualizar datos de Eurostat, INE y Seguridad Social" --body-file "$RUNNER_TEMP/pr.md" --head "$rama"
+
+  # Aviso de cifras de la ley caducadas o que caducan pronto. Va aparte del job de datos para que avise cada semana aunque una
+  # descarga falle o la actualización automática esté apagada (DATOS_AUTOMATICOS). Solo lee data/normativa/: no necesita red.
+  cifras:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
       - name: Cifras de la ley por revisar
         run: |
           node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/data/cifras-por-revisar.mts > "$RUNNER_TEMP/cifras.md"
@@ -76,17 +105,3 @@ jobs:
           elif [ -n "$numero" ]; then
             gh issue close "$numero" --comment "Todas las cifras de la ley están al día."
           fi
-      - name: Proponer los cambios
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if git diff --quiet data/ docs/DATA-SOURCES.md; then echo "Sin cambios"; exit 0; fi
-          rama="datos/$(date +%Y%m%d)"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$rama"
-          git commit -am "datos: actualizar series de Eurostat, INE y Seguridad Social"
-          git push origin "$rama"
-          { echo "Actualización automática de data/historico.json y de las series de la EPA y de pensiones en data/calidad.json. Revisa las revisiones de valores y las marcas de la fuente antes de fusionar."
-            if [ -s "$RUNNER_TEMP/cifras.md" ]; then echo; echo "## Cifras de la ley por revisar"; echo; cat "$RUNNER_TEMP/cifras.md"; fi; } > "$RUNNER_TEMP/pr.md"
-          gh pr create --title "Actualizar datos de Eurostat, INE y Seguridad Social" --body-file "$RUNNER_TEMP/pr.md" --head "$rama"

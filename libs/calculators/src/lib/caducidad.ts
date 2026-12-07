@@ -74,14 +74,16 @@ export function caducidad(p: PeriodoFechado, hoy: Date): Caducidad {
 
 /** Texto para la persona usuaria si alguna de las cifras que usa una herramienta ha caducado; `null` si no. */
 export function avisoCaducidad(cifras: PeriodoFechado[], hoy: Date): string | null {
-  const caducadas = cifras.filter((c) => caducidad(c, hoy).estado === 'caducada');
-  if (caducadas.length === 0) return null;
-  const ejercicios = caducadas.map((c) => c.ejercicio).filter((e): e is number => e !== undefined);
-  if (ejercicios.length > 0) {
-    return `Calculado con las cifras de ${Math.min(...ejercicios)}; las de ${hoy.getFullYear()} aún no están incorporadas.`;
+  // Se cita la que acabó antes: por su año si acabó con él, por su fecha de fin si la tiene.
+  const primera = cifras
+    .map((c) => ({ c, k: caducidad(c, hoy) }))
+    .filter(({ k }) => k.estado === 'caducada')
+    .sort((a, b) => (a.k.fin as string).localeCompare(b.k.fin as string))[0];
+  if (!primera) return null;
+  if (primera.c.vigencia?.hasta === undefined && primera.c.ejercicio !== undefined) {
+    return `Calculado con las cifras de ${primera.c.ejercicio}; las de ${hoy.getFullYear()} aún no están incorporadas.`;
   }
-  const fin = caducadas.map((c) => caducidad(c, hoy).fin as string).sort()[0];
-  return `Calculado con cifras vigentes hasta el ${fechaEs(fin)}; las nuevas aún no están incorporadas.`;
+  return `Calculado con cifras vigentes hasta el ${fechaEs(primera.k.fin as string)}; las nuevas aún no están incorporadas.`;
 }
 
 /** Lista en Markdown de las cifras caducadas o que caducan pronto (vacía si no hay ninguna), para GitHub. */

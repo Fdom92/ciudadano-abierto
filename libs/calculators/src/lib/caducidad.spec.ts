@@ -46,6 +46,19 @@ describe('avisoCaducidad', () => {
     );
   });
 
+  it('si la caducada acabó por su fecha de fin, cita esa fecha aunque tenga ejercicio', () => {
+    expect(avisoCaducidad([p({ ejercicio: 2026, vigencia: { hasta: '2026-06-30' } })], new Date(2026, 9, 1))).toBe(
+      'Calculado con cifras vigentes hasta el 30/06/2026; las nuevas aún no están incorporadas.',
+    );
+  });
+
+  it('cita la que acabó antes, sea por año o por fecha de fin', () => {
+    const cifras = [p({ ejercicio: 2025 }), p({ vigencia: { hasta: '2024-06-30' } })];
+    expect(avisoCaducidad(cifras, new Date(2026, 0, 5))).toBe(
+      'Calculado con cifras vigentes hasta el 30/06/2024; las nuevas aún no están incorporadas.',
+    );
+  });
+
   it('no avisa si nada ha caducado', () => {
     expect(avisoCaducidad([p({ ejercicio: 2026 }), { fuente: { consultado: '2020-01-01' } }], new Date(2026, 11, 7))).toBeNull();
   });

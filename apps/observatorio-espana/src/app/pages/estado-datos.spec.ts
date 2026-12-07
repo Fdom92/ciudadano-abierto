@@ -1,22 +1,37 @@
-import { CIFRAS_NORMATIVA } from '@ca/calculators';
+import { CifraNormativa } from '@ca/calculators';
 import { filasCifras } from './estado-datos';
 
-describe('Estado de los datos: cifras de la ley', () => {
-  const hoy = new Date(2026, 11, 7);
+/** Cifras inventadas: los tests no deben depender de las de `data/normativa/`, que cambian cada año. */
+const cifra = (id: string, periodo: Partial<CifraNormativa['periodo']>): CifraNormativa => ({
+  id,
+  titulo: `Tema ${id}`,
+  periodo: { fuente: { titulo: `Fuente ${id}`, consultado: '2026-11-30' }, ...periodo },
+});
+const CIFRAS = [
+  cifra('sin-fecha', {}),
+  cifra('anual-2026', { ejercicio: 2026 }),
+  cifra('anual-2027', { ejercicio: 2027 }),
+  cifra('hasta-junio', { vigencia: { hasta: '2026-06-30' } }),
+  cifra('hasta-diciembre', { ejercicio: 2026, vigencia: { hasta: '2026-12-20' } }),
+];
+const ids = (hoy: Date, solo = false) => filasCifras(CIFRAS, hoy, solo).map((f) => `${f.c.id}:${f.k.estado}`);
 
-  it('pone primero las que caducan pronto, por fecha de fin, y luego el resto', () => {
-    const filas = filasCifras(CIFRAS_NORMATIVA, hoy, false);
-    expect(filas).toHaveLength(CIFRAS_NORMATIVA.length);
-    const estados = filas.map((f) => f.k.estado);
-    expect(estados.filter((e) => e === 'caduca-pronto')).toHaveLength(10);
-    expect(estados.indexOf('vigente')).toBeGreaterThan(estados.lastIndexOf('caduca-pronto'));
+describe('Estado de los datos: cifras de la ley', () => {
+  it('ordena por urgencia y, dentro de cada estado, por la fecha en que acaban', () => {
+    expect(ids(new Date(2026, 11, 7))).toEqual([
+      'hasta-junio:caducada',
+      'hasta-diciembre:caduca-pronto',
+      'anual-2026:caduca-pronto',
+      'anual-2027:vigente',
+      'sin-fecha:vigente',
+    ]);
   });
 
   it('con «solo lo que hay que revisar» oculta las vigentes', () => {
-    expect(filasCifras(CIFRAS_NORMATIVA, hoy, true).every((f) => f.k.estado !== 'vigente')).toBe(true);
+    expect(ids(new Date(2026, 11, 7), true)).toEqual(['hasta-junio:caducada', 'hasta-diciembre:caduca-pronto', 'anual-2026:caduca-pronto']);
   });
 
-  it('en enero de 2027 las diez del año 2026 aparecen caducadas', () => {
-    expect(filasCifras(CIFRAS_NORMATIVA, new Date(2027, 0, 2), true).filter((f) => f.k.estado === 'caducada')).toHaveLength(10);
+  it('una norma sin fecha de fin pide revisión al año de consultarla', () => {
+    expect(ids(new Date(2027, 11, 1), true)).toContain('sin-fecha:revisar');
   });
 });
