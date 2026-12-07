@@ -224,3 +224,19 @@ describe('ayudas por comunidad: deducciones por nacimiento de Andalucía y la Co
     expect(de({ ...bebe, comunidad: 'valenciana', adultos: 2, ingresosMes: 44000 / 12 }, 'nacimiento-valenciana').estado).toBe('revisar');
   });
 });
+
+describe('ayudas por comunidad: deducción por nacimiento de Cataluña (ATC)', () => {
+  const bebe: Partial<Situacion> = { comunidad: 'cataluna', nacimiento: true, menores0a2: 1 };
+  it('150 € por progenitor (300 € en conjunta); 300 € en familia monoparental', () => {
+    const r = de(bebe, 'nacimiento-cataluna');
+    expect(r.estado).toBe('podria');
+    expect(r.ambito).toBe('Cataluña');
+    expect(r.cuantia).toMatch(/^150\s€ por progenitor/);
+    expect(de({ ...bebe, monoparental: true }, 'nacimiento-cataluna').cuantia).toMatch(/^300\s€/);
+  });
+  it('sin hijo, no; con un menor de 0 a 2 años de otro año, revisar; solo en Cataluña', () => {
+    expect(de({ comunidad: 'cataluna' }, 'nacimiento-cataluna').estado).toBe('no');
+    expect(de({ comunidad: 'cataluna', menores0a2: 1 }, 'nacimiento-cataluna').estado).toBe('revisar');
+    expect(evaluar({ ...base, ...bebe, comunidad: 'madrid' }).some((r) => r.id === 'nacimiento-cataluna')).toBe(false);
+  });
+});

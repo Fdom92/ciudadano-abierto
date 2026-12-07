@@ -18,6 +18,7 @@ import irpf from '@ca/datos/normativa/irpf-retenciones.json';
 import iva from '@ca/datos/normativa/iva.json';
 import nacimiento from '@ca/datos/normativa/nacimiento-cuidado-menor.json';
 import nacimientoAndalucia from '@ca/datos/normativa/deduccion-nacimiento-andalucia.json';
+import nacimientoCataluna from '@ca/datos/normativa/deduccion-nacimiento-cataluna.json';
 import nacimientoValenciana from '@ca/datos/normativa/deduccion-nacimiento-valenciana.json';
 import natalidadMadrid from '@ca/datos/normativa/natalidad-comunidad-madrid.json';
 import deduccionMaternidad from '@ca/datos/normativa/deduccion-maternidad.json';
@@ -155,6 +156,9 @@ export const DEDUCCION_NACIMIENTO_ANDALUCIA = vigente(nacimientoAndalucia);
 /** Deducción autonómica del IRPF por nacimiento o adopción en la Comunitat Valenciana (600, 750 o 900 € según el orden del hijo). */
 export const DEDUCCION_NACIMIENTO_VALENCIANA = vigente(nacimientoValenciana);
 
+/** Deducción autonómica del IRPF por nacimiento o adopción en Cataluña (150 € por progenitor; 300 € en conjunta o familia monoparental). */
+export const DEDUCCION_NACIMIENTO_CATALUNA = vigente(nacimientoCataluna);
+
 /** Deducción por maternidad del IRPF (100 € al mes por hijo menor de 3 años). */
 export const DEDUCCION_MATERNIDAD = vigente(deduccionMaternidad);
 
@@ -174,5 +178,6 @@ const cifra = (f: FicheroNormativa<unknown>): CifraNormativa => {
 export const CIFRAS_NORMATIVA: CifraNormativa[] = [
   irpf, cotizacion, smi, iprem, reta, gastosGenericos, electricidad, iva, retencionProfesional, agua, tarifaPlana, hipotecaVariable,
   retribucionFlexible, imv, nacimiento, desempleo, subsidio, pnc, bonoSocial, natalidadMadrid, nacimientoAndalucia, nacimientoValenciana,
+  nacimientoCataluna,
   deduccionMaternidad,
 ].map((f) => cifra(f as FicheroNormativa<unknown>));

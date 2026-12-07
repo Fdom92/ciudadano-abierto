@@ -1,0 +1,28 @@
+{
+  "id": "deduccion-nacimiento-cataluna",
+  "titulo": "Deducción autonómica por nacimiento o adopción (Cataluña)",
+  "descripcion": "Deducción en la cuota autonómica del IRPF por nacimiento, adopción o acogimiento de un menor en el año, según la Agencia Tributaria de Cataluña.",
+  "campos": {
+    "ambito": "Comunidad autónoma en la que se aplica",
+    "individual": "Euros en la declaración individual de cada progenitor",
+    "conjunta": "Euros en declaración conjunta",
+    "monoparental": "Euros en la declaración del progenitor de una familia monoparental"
+  },
+  "periodos": [
+    {
+      "fuente": {
+        "titulo": "Agència Tributària de Catalunya · Deduccions del tram autonòmic de l'IRPF (exercici 2025 i previstes per al 2026)",
+        "url": "https://atc.gencat.cat/ca/tributs/irpf/deduccions-tram-irpf/",
+        "estado": "fuente-leida",
+        "consultado": "2026-12-07"
+      },
+      "nota": "La página da las deducciones del ejercicio 2025 y, para 2026, solo añade deducciones nuevas para municipios rurales (Ley 8/2025): la de nacimiento no cambia.",
+      "valores": {
+        "ambito": "cataluna",
+        "individual": 150,
+        "conjunta": 300,
+        "monoparental": 300
+      }
+    }
+  ]
+}

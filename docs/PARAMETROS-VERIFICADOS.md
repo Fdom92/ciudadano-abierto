@@ -199,7 +199,11 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   **900 €** (tercero y siguientes), también los **2** ejercicios posteriores; hijo con derecho al mínimo por descendientes; base liquidable general y
   del ahorro ≤ **30.000 €** individual / **47.000 €** conjunta, importe completo por debajo de **27.000 €** / **44.000 €** y reducción lineal entre
   ambas cifras; reparto a partes iguales. Múltiples: +**246 €** (art. 4.Uno.b, no se evalúa).
-- **Cataluña** — la ley de deducciones autonómicas (Ley 21/2001) no está consolidada en el BOE y su portal jurídico no es accesible desde aquí: **sin ayuda revisada**.
+- **Deducción por nacimiento o adopción (Cataluña)** — Agència Tributària de Catalunya, «Deduccions del tram autonòmic de l'IRPF»
+  (https://atc.gencat.cat/ca/tributs/irpf/deduccions-tram-irpf/), leído el 07/12/2026: ejercicio 2025, por nacimiento o adopción en el periodo
+  impositivo, **150 €** en la declaración individual de cada progenitor, **300 €** en conjunta y **300 €** para el progenitor de una familia
+  monoparental; también por acogimiento de menores (Ley 14/2010); adopción incompatible con acogimiento. Para 2026 la página solo añade
+  deducciones para municipios rurales (Ley 8/2025). **Sin verificar**: el texto de la Ley 21/2001 (no consolidado en el BOE).
 - **IPREM** — Ley 31/2022 de Presupuestos Generales del Estado para 2023 (https://www.boe.es/buscar/act.php?id=BOE-A-2022-22128),
   disposición adicional nonagésima, leída el 07/12/2026: **20 €** diarios, **600 €** mensuales, **7.200 €** anuales y **8.400 €** anuales cuando la
   norma se refiere al SMI en cómputo anual (14 pagas). Vigente por la prórroga de los Presupuestos: la API del BOE no da ninguna Ley de Presupuestos

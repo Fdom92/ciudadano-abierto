@@ -2,6 +2,7 @@ import {
   BONO_SOCIAL_ELECTRICO as BONO_SOCIAL,
   DEDUCCION_MATERNIDAD as MATERNIDAD,
   DEDUCCION_NACIMIENTO_ANDALUCIA as NACIMIENTO_ANDALUCIA,
+  DEDUCCION_NACIMIENTO_CATALUNA as NACIMIENTO_CATALUNA,
   DEDUCCION_NACIMIENTO_VALENCIANA as NACIMIENTO_VALENCIANA,
   INGRESO_MINIMO_VITAL as IMV,
   IPREM,
@@ -23,7 +24,7 @@ import { formatEur } from '@ca/utilities';
 const CAPI = IMV.complementoInfancia;
 
 const enlace = (f: { titulo: string; url?: string }) => ({ label: f.titulo, url: f.url ?? '' });
-export { IMV, IPREM, NACIMIENTO, PARO, SUBSIDIO, PNC, SMI, BONO_SOCIAL, CAPI, MATERNIDAD, NATALIDAD_MADRID, NACIMIENTO_ANDALUCIA, NACIMIENTO_VALENCIANA };
+export { IMV, IPREM, NACIMIENTO, PARO, SUBSIDIO, PNC, SMI, BONO_SOCIAL, CAPI, MATERNIDAD, NATALIDAD_MADRID, NACIMIENTO_ANDALUCIA, NACIMIENTO_VALENCIANA, NACIMIENTO_CATALUNA };
 export const FUENTES = {
   imv: enlace(IMV.fuente),
   nacimiento: enlace(NACIMIENTO.fuente),
@@ -36,6 +37,7 @@ export const FUENTES = {
   natalidadMadrid: enlace(NATALIDAD_MADRID.fuente),
   nacimientoAndalucia: enlace(NACIMIENTO_ANDALUCIA.fuente),
   nacimientoValenciana: enlace(NACIMIENTO_VALENCIANA.fuente),
+  nacimientoCataluna: enlace(NACIMIENTO_CATALUNA.fuente),
 };
 
 /** Comunidades y ciudades autónomas. Las ayudas autonómicas se muestran solo a quien vive en la suya. */
@@ -62,7 +64,7 @@ export const COMUNIDADES = [
   { value: 'melilla', label: 'Melilla' },
 ];
 /** Comunidades cuyas ayudas ya están revisadas en la fuente oficial. */
-export const COMUNIDADES_REVISADAS = [NATALIDAD_MADRID.ambito, NACIMIENTO_ANDALUCIA.ambito, NACIMIENTO_VALENCIANA.ambito];
+export const COMUNIDADES_REVISADAS = [NATALIDAD_MADRID.ambito, NACIMIENTO_ANDALUCIA.ambito, NACIMIENTO_VALENCIANA.ambito, NACIMIENTO_CATALUNA.ambito];
 export const SOLICITUD = { imv: IMV.solicitud, paro: PARO.solicitud, subsidio: SUBSIDIO.solicitud };
 
 export interface Situacion {
@@ -101,7 +103,7 @@ export interface Situacion {
 
 export type Estado = 'podria' | 'no' | 'revisar';
 export interface Resultado {
-  id: 'imv' | 'capi' | 'nacimiento' | 'paro' | 'subsidio' | 'pnc' | 'bono-social' | 'maternidad' | 'natalidad-madrid' | 'nacimiento-andalucia' | 'nacimiento-valenciana';
+  id: 'imv' | 'capi' | 'nacimiento' | 'paro' | 'subsidio' | 'pnc' | 'bono-social' | 'maternidad' | 'natalidad-madrid' | 'nacimiento-andalucia' | 'nacimiento-valenciana' | 'nacimiento-cataluna';
   nombre: string;
   /** «Estatal» o el nombre de la comunidad autónoma. */
   ambito: string;
@@ -575,7 +577,43 @@ function nacimientoValenciana(s: Situacion): Resultado {
   };
 }
 
+function nacimientoCataluna(s: Situacion): Resultado {
+  const C = NACIMIENTO_CATALUNA;
+  const motivos: string[] = [];
+  let estado: Estado = 'podria';
+  const solo = s.monoparental && s.adultos <= 1;
+  const hijo = hijoReciente(s);
+  if (hijo === 'no') {
+    estado = 'no';
+    motivos.push('Es para quien tiene un hijo, lo adopta o acoge a un menor.');
+  } else {
+    if (hijo === 'quizas') estado = 'revisar';
+    motivos.push(
+      `Se aplica en la declaración de la renta del año del nacimiento, la adopción o el acogimiento${hijo === 'quizas' ? ': si tu hijo nació otro año, ya no' : ''}.`,
+    );
+    motivos.push(
+      solo
+        ? `En una familia monoparental, ${eur(C.monoparental)} en tu declaración.`
+        : `${eur(C.individual)} en la declaración individual de cada progenitor, o ${eur(C.conjunta)} en la conjunta.`,
+    );
+    motivos.push('La deducción por adopción no se suma a la de acogimiento.');
+  }
+  return {
+    id: 'nacimiento-cataluna',
+    nombre: 'Deducción por nacimiento o adopción',
+    ambito: 'Cataluña',
+    organismo: 'Agència Tributària de Catalunya',
+    estado,
+    cuantia: solo
+      ? `${eur(C.monoparental)} en el IRPF (familia monoparental).`
+      : `${eur(C.individual)} por progenitor en el IRPF (${eur(C.conjunta)} en declaración conjunta o en familias monoparentales).`,
+    motivos,
+    fuente: FUENTES.nacimientoCataluna,
+  };
+}
+
 const AUTONOMICAS: Record<string, (s: Situacion) => Resultado> = {
+  [NACIMIENTO_CATALUNA.ambito]: nacimientoCataluna,
   [NATALIDAD_MADRID.ambito]: natalidadMadrid,
   [NACIMIENTO_ANDALUCIA.ambito]: nacimientoAndalucia,
   [NACIMIENTO_VALENCIANA.ambito]: nacimientoValenciana,
