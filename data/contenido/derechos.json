@@ -2,7 +2,7 @@
   "id": "derechos",
   "titulo": "Derechos en el trabajo, el alquiler y las compras",
   "descripcion": "Respuestas con el artículo exacto, leídas en el texto consolidado del BOE. Cada ficha lleva su norma, artículo, enlace y palabras de búsqueda.",
-  "consultado": "2026-11-30",
+  "consultado": "2026-12-07",
   "elementos": [
     {
       "id": "matrimonio",
@@ -345,6 +345,56 @@
         "roto",
         "tres años",
         "reparacion"
+      ]
+    },
+    {
+      "id": "baja-medica",
+      "tema": "Baja médica",
+      "norma": "Ley General de la Seguridad Social (Real Decreto Legislativo 8/2015)",
+      "articulo": "Artículos 169, 172 y 173",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+      "pregunta": "Si estoy de baja médica, ¿quién me paga y cuánto?",
+      "respuesta": [
+        "Por enfermedad común o accidente no laboral, los 3 primeros días de baja no hay subsidio. Del día 4 al 15 lo paga la empresa y desde el día 16, la Seguridad Social o la mutua.",
+        "Cuantía: el 60 % de la base reguladora del día 4 al 20 y el 75 % desde el día 21 (Real Decreto 53/1980 y Decreto 3158/1966, artículo 2). Tu convenio puede mejorarla.",
+        "Por accidente de trabajo o enfermedad profesional, el subsidio empieza al día siguiente de la baja y la empresa paga el salario íntegro del día de la baja.",
+        "Por enfermedad común necesitas 180 días cotizados en los últimos 5 años; por accidente, de trabajo o no, no se exige cotización previa.",
+        "La baja dura como máximo 365 días, prorrogables 180 más si se prevé el alta por curación. No cobras el subsidio durante una huelga."
+      ],
+      "palabras": [
+        "baja",
+        "baja medica",
+        "incapacidad temporal",
+        "enfermedad",
+        "accidente",
+        "cobrar",
+        "subsidio",
+        "mutua",
+        "dias de baja"
+      ]
+    },
+    {
+      "id": "reclamaciones",
+      "tema": "Compras",
+      "norma": "Ley General para la Defensa de los Consumidores y Usuarios (Real Decreto Legislativo 1/2007)",
+      "articulo": "Artículo 21",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555",
+      "pregunta": "¿Cómo reclamo a una empresa y cuánto tiene para responderme?",
+      "respuesta": [
+        "La empresa debe darte un justificante por escrito, en papel o en otro soporte duradero, con una clave para identificar tu reclamación.",
+        "Tiene que responderte lo antes posible y, como máximo, en 15 días desde que la presentas.",
+        "Si te atiende por teléfono o por internet, debe ofrecerte atención personal directa. Su teléfono no puede costarte más que una llamada normal; en agua, energía, banca, seguros, correos, transporte y sanidad debe ser gratuito.",
+        "Si no te da una solución satisfactoria, puedes acudir a una entidad de resolución alternativa de litigios de consumo, y la empresa debe informarte de cuáles son."
+      ],
+      "palabras": [
+        "reclamar",
+        "reclamacion",
+        "queja",
+        "hoja de reclamaciones",
+        "atencion al cliente",
+        "plazo",
+        "empresa no responde",
+        "consumo"
       ]
     }
   ]

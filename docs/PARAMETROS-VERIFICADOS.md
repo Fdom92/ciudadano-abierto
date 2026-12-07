@@ -139,6 +139,16 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   desempleo o que estén de alta en la Seguridad Social o mutualidad con al menos **30 días** cotizados (si el alta es posterior al nacimiento,
   +**150 €** en el mes en que se completan); +hasta **1.000 €** por gastos de guardería o centro de educación infantil autorizados; proporcional
   a los meses, sin contar aquellos en que se cobre el Complemento de Ayuda para la Infancia por ese hijo; abono anticipado a la AEAT (81.4).
+- **Baja médica (incapacidad temporal)** — leído el 07/12/2026. LGSS (https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724), redacción en vigor
+  desde el 01/12/2026: art. 169 duración máxima 365 días, prorrogables 180; art. 172 enfermedad común 180 días cotizados en los 5 años anteriores,
+  accidente y enfermedad profesional sin periodo previo; art. 173 enfermedad común o accidente no laboral desde el 4.º día, del 4.º al 15.º a cargo
+  de la empresa; contingencias profesionales desde el día siguiente a la baja, la empresa paga el día de la baja; sin subsidio en huelga.
+  Cuantía: Decreto 3158/1966, art. 2 (https://www.boe.es/buscar/act.php?id=BOE-A-1966-21116), **75 %** de la base reguladora;
+  Real Decreto 53/1980, artículo único (https://www.boe.es/buscar/doc.php?id=BOE-A-1980-1003), **60 %** del 4.º al 20.º día (enfermedad común o accidente no laboral).
+- **Reclamaciones de consumo** — TRLGDCU art. 21 (https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555), redacción en vigor desde el 28/12/2025,
+  leído el 07/12/2026: justificante con clave identificativa; respuesta en **15 días** como máximo; atención personal directa; teléfono sin coste
+  superior a una llamada normal y gratuito en servicios básicos (agua, energía, financieros y seguros, postales, transporte aéreo, ferrocarril, autobús, sanitarios);
+  si no se resuelve, entidad de resolución alternativa notificada a la Comisión Europea.
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
