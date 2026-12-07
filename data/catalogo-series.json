@@ -476,5 +476,162 @@
     "precios": null,
     "frecuencia": "anual",
     "familia": "pension"
+  },
+  "ipca-bebidas-tabaco": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-vestido": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-vivienda": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-hogar": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-sanidad": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-transporte": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-comunicaciones": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-ocio": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-ensenanza": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-restaurantes": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-otros": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-energia": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-servicios": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "inflacion-subyacente": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-indice": {
+    "medida": "indice",
+    "precios": null,
+    "frecuencia": "anual",
+    "base": "2015",
+    "familia": "precios"
+  },
+  "renta-mediana": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "renta"
+  },
+  "renta-mediana-65": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "renta"
+  },
+  "renta-mediana-18-64": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "renta"
+  },
+  "renta-relativa-65": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pension"
+  },
+  "tasa-sustitucion-pensiones": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pension"
+  },
+  "pobreza-65": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pobreza"
+  },
+  "pobreza-18-64": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pobreza"
+  },
+  "pobreza-menores": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pobreza"
+  },
+  "arope-65": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pobreza"
+  },
+  "salario-bruto-soltero": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "salario"
+  },
+  "salario-neto-soltero": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "salario"
   }
 }
