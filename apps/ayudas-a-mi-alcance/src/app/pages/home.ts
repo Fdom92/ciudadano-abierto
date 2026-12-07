@@ -1,7 +1,23 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { CaAvisoCaducidad, CaCheckbox, CaEspera, CaNumber, CaSelect, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
 import { formatEur } from '@ca/utilities';
-import { CAPI, COMUNIDADES, COMUNIDADES_REVISADAS, evaluar, FUENTES, IMV, MATERNIDAD, NACIMIENTO, NATALIDAD_MADRID, PARO, Situacion } from './ayudas';
+import {
+  CAPI,
+  COMUNIDADES,
+  COMUNIDADES_REVISADAS,
+  evaluar,
+  FUENTES,
+  IMV,
+  limiteRentasSubsidio,
+  MATERNIDAD,
+  NACIMIENTO,
+  NATALIDAD_MADRID,
+  PARO,
+  PNC,
+  SMI,
+  Situacion,
+  SUBSIDIO,
+} from './ayudas';
 
 const INICIAL: Situacion = {
   edad: 35,
@@ -191,6 +207,17 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
             calculamos la duración ni los topes.
           </li>
           <li>
+            <strong>Subsidio por desempleo:</strong> con al menos {{ subsidio.diasCotizadosMinimos }} días cotizados sin llegar a la prestación (o
+            tras agotarla), si tus rentas no pasan de {{ eur(limiteSubsidio) }} al mes ({{ subsidio.rentasPctSmi }} % del salario mínimo sin pagas extra).
+            Se cobra un porcentaje del IPREM: {{ subsidio.porcentajesIprem.join(', ') }} % según el tramo. Solo evaluamos el acceso por cotización
+            insuficiente.
+          </li>
+          <li>
+            <strong>Pensión no contributiva de jubilación:</strong> desde los {{ pnc.edadMinima }} años, con {{ pnc.aniosResidencia }} años de residencia
+            legal e ingresos por debajo de {{ eur(pnc.importeAnual) }} al año (más un {{ pnc.porcentajeConviviente }} % por cada conviviente). Cuantía
+            de hasta {{ eur(pnc.importeAnual) }} al año.
+          </li>
+          <li>
             <strong>Deducción por maternidad (Estado):</strong> {{ eur(maternidad.importeMensual) }} al mes por hijo menor de 3 años, más hasta
             {{ eur(maternidad.guarderiaAnual) }} al año con gastos de guardería, para madres que trabajan de alta o cobraban el paro al nacer el hijo.
           </li>
@@ -202,10 +229,10 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
           </li>
         </ul>
         <p class="ca-muted">
-          Más adelante: subsidios por desempleo, bono social, pensiones no contributivas y las ayudas de las demás comunidades, cuando sus requisitos estén
+          Más adelante: el subsidio para mayores de 52 años, la pensión no contributiva de invalidez y las ayudas de las demás comunidades, cuando sus requisitos estén
           comprobados.
         </p>
-        <ca-sources [sources]="fuentes" updated="2026-11-30" />
+        <ca-sources [sources]="fuentes" updated="2026-12-07" />
       </div>
       <ca-siguiente caSiguiente [pasos]="siguiente" />
     </ca-tool>
@@ -213,7 +240,7 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
 })
 export class HomePage {
   /** Cifras de la ley que usa el cálculo: si alguna ha caducado, se avisa. */
-  protected readonly cifrasLey = [IMV, NACIMIENTO, PARO, MATERNIDAD, NATALIDAD_MADRID];
+  protected readonly cifrasLey = [IMV, NACIMIENTO, PARO, SUBSIDIO, SMI, PNC, MATERNIDAD, NATALIDAD_MADRID];
   protected readonly s = signal<Situacion>(INICIAL);
   /** No hay resultado hasta que la persona cambia algún dato: nada de resultados de ejemplo. */
   protected readonly tocado = signal(false);
@@ -225,7 +252,7 @@ export class HomePage {
   protected readonly posibles = computed(() => this.resultados().filter((r) => r.estado !== 'no').length);
   protected readonly etiqueta = ETIQUETA;
   protected readonly clase = CLASE;
-  protected readonly fuentes = [FUENTES.imv, FUENTES.nacimiento, FUENTES.paro, FUENTES.maternidad, FUENTES.natalidadMadrid];
+  protected readonly fuentes = [FUENTES.imv, FUENTES.nacimiento, FUENTES.paro, FUENTES.subsidio, FUENTES.pnc, FUENTES.maternidad, FUENTES.natalidadMadrid];
   protected readonly comunidades = COMUNIDADES;
   protected readonly maternidad = MATERNIDAD;
   protected readonly natalidadMadrid = NATALIDAD_MADRID;
@@ -239,6 +266,9 @@ export class HomePage {
   protected readonly capi = CAPI;
   protected readonly nacimiento = NACIMIENTO;
   protected readonly paro = PARO;
+  protected readonly subsidio = SUBSIDIO;
+  protected readonly limiteSubsidio = limiteRentasSubsidio();
+  protected readonly pnc = PNC;
   /** Importe en euros, sin «,00» cuando es redondo («115 €», «80,50 €»). */
   protected eur = (v: number) => formatEur(v, Number.isInteger(v) ? 0 : 2);
   /** Un múltiplo (0,3 = 30 %; 3 = 300 %) escrito como porcentaje. */

@@ -1,4 +1,4 @@
-import { evaluar, limitePatrimonio, rentaGarantizada, Resultado, Situacion } from './ayudas';
+import { evaluar, limiteIngresosPnc, limitePatrimonio, limiteRentasSubsidio, rentaGarantizada, Resultado, Situacion } from './ayudas';
 
 const base: Situacion = {
   edad: 35,
@@ -76,6 +76,50 @@ describe('evaluar', () => {
   });
   it('ordena primero las que podrían corresponder', () => {
     expect(evaluar({ ...base, sinEmpleo: true, diasCotizadosParo6: 400, ingresosMes: 2000 })[0].id).toBe('paro');
+  });
+});
+
+describe('subsidio por desempleo (LGSS, arts. 274 a 278)', () => {
+  const parado: Partial<Situacion> = { sinEmpleo: true, diasCotizadosParo6: 200 };
+  it('límite de rentas: 75 % del SMI de 2026 sin pagas extra', () => {
+    expect(limiteRentasSubsidio()).toBe(915.75);
+  });
+  it('de 90 a 359 días cotizados sin prestación', () => {
+    expect(de({ ...parado, diasCotizadosParo6: 89 }, 'subsidio').estado).toBe('no');
+    expect(de({ ...parado, diasCotizadosParo6: 90 }, 'subsidio').estado).toBe('podria');
+    expect(de({ ...parado, diasCotizadosParo6: 360 }, 'subsidio').estado).toBe('no');
+    expect(de({ diasCotizadosParo6: 200 }, 'subsidio').estado).toBe('no');
+  });
+  it('duración según lo cotizado y la familia', () => {
+    expect(de({ ...parado, diasCotizadosParo6: 130 }, 'subsidio').motivos.join(' ')).toContain('hasta 4 meses');
+    expect(de(parado, 'subsidio').motivos.join(' ')).toContain('hasta 6 meses.');
+    expect(de({ ...parado, menores6a17: 1 }, 'subsidio').motivos.join(' ')).toContain('21 con responsabilidades familiares');
+  });
+  it('rentas por miembro por encima del límite: revisar', () => {
+    expect(de({ ...parado, ingresosMes: 1000 }, 'subsidio').estado).toBe('revisar');
+    expect(de({ ...parado, adultos: 2, ingresosMes: 1000 }, 'subsidio').estado).toBe('podria');
+  });
+  it('cuantía en % del IPREM', () => {
+    expect(de(parado, 'subsidio').cuantia).toBe('El 95 % del IPREM mensual los primeros 180 días, el 90 % hasta el día 360 y el 80 % después.');
+  });
+});
+
+describe('pensión no contributiva de jubilación (LGSS y RDL 3/2026)', () => {
+  const mayor: Partial<Situacion> = { edad: 70, ingresosMes: 300 };
+  it('límite de ingresos: la cuantía más un 70 % por conviviente', () => {
+    expect(limiteIngresosPnc(1)).toBe(8803.2);
+    expect(limiteIngresosPnc(2)).toBe(14965.44);
+  });
+  it('desde los 65 años, con ingresos por debajo de la cuantía anual', () => {
+    expect(de(mayor, 'pnc').estado).toBe('podria');
+    expect(de({ ...mayor, edad: 64 }, 'pnc').estado).toBe('no');
+    expect(de({ ...mayor, ingresosMes: 740 }, 'pnc').estado).toBe('no');
+    expect(de(mayor, 'pnc').cuantia).toMatch(/8\.803,20\s€/);
+  });
+  it('conviviendo: revisar si solo cumple con hijos o padres', () => {
+    expect(de({ ...mayor, adultos: 2, ingresosMes: 1200 }, 'pnc').estado).toBe('podria');
+    expect(de({ ...mayor, adultos: 2, ingresosMes: 1300 }, 'pnc').estado).toBe('revisar');
+    expect(de({ ...mayor, adultos: 2, ingresosMes: 3200 }, 'pnc').estado).toBe('no');
   });
 });
 

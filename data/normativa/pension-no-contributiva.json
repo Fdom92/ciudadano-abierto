@@ -1,0 +1,39 @@
+{
+  "id": "pension-no-contributiva",
+  "titulo": "Pensión no contributiva de jubilación",
+  "descripcion": "Pensión para mayores de 65 años sin ingresos suficientes: requisitos, límites de ingresos y cuantía anual.",
+  "campos": {
+    "edadMinima": "Edad mínima (art. 369)",
+    "aniosResidencia": "Años de residencia legal entre los 16 años y la solicitud (art. 369)",
+    "aniosResidenciaInmediatos": "De ellos, consecutivos e inmediatamente anteriores a la solicitud",
+    "importeAnual": "Cuantía anual íntegra (RDL 3/2026, art. 2.5)",
+    "porcentajeConviviente": "Lo que suma al límite de ingresos cada conviviente más, en % de la cuantía (art. 363.2)",
+    "multiplicadorFamiliaDirecta": "Multiplicador del límite si convives con hijos o padres (art. 363.3)",
+    "ingresosCompatiblesPct": "Ingresos propios compatibles sin reducir la pensión, en % de la cuantía (art. 364.2)",
+    "minimoPct": "Cuantía mínima, en % de la íntegra (art. 364.4)"
+  },
+  "periodos": [
+    {
+      "ejercicio": 2026,
+      "vigencia": {
+        "desde": "2026-01-01"
+      },
+      "fuente": {
+        "titulo": "Real Decreto-ley 3/2026 de revalorización de las pensiones (BOE-A-2026-2548), artículo 2.5; LGSS (BOE-A-2015-11724), artículos 363, 364, 369 y 370",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548",
+        "estado": "fuente-leida",
+        "consultado": "2026-12-07"
+      },
+      "valores": {
+        "edadMinima": 65,
+        "aniosResidencia": 10,
+        "aniosResidenciaInmediatos": 2,
+        "importeAnual": 8803.2,
+        "porcentajeConviviente": 70,
+        "multiplicadorFamiliaDirecta": 2.5,
+        "ingresosCompatiblesPct": 35,
+        "minimoPct": 25
+      }
+    }
+  ]
+}

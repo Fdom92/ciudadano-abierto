@@ -166,6 +166,19 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   extranjeros con residencia legal y habitual sin otra cobertura obligatoria, otros títulos sin tercero obligado al pago); convenio especial para el
   resto; MUFACE, MUGEJU e ISFAS con régimen propio; reconoce el derecho el Ministerio de Sanidad y expide la tarjeta la administración sanitaria
   autonómica; válida en todo el SNS; código CIP-SNS vitalicio; formato físico o virtual con QR. **Sin verificar**: el procedimiento de cada comunidad.
+- **Subsidio por desempleo** — LGSS (https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724), arts. 274 a 278 (última actualización en vigor
+  desde el 23/05/2024), leídos el 07/12/2026: acceso tras agotar la prestación o, en situación legal de desempleo, con al menos **90 días**
+  cotizados sin llegar a la contributiva; inscripción y acuerdo de actividad; rentas propias del mes anterior ≤ **75 % del SMI** sin la parte
+  de dos pagas extra, o responsabilidades familiares (rentas de la unidad familiar entre sus miembros ≤ 75 % del SMI); solicitud en **15 días
+  hábiles** (hasta 6 meses, perdiendo días); duración por cotización (art. 277.2): 90 días → 3 meses, 120 → 4, 150 → 5, 180 → 6 (21 con
+  responsabilidades familiares); cuantía (art. 278): **95 %** del IPREM mensual los primeros 180 días, **90 %** del 181 al 360, **80 %** después.
+  **Sin verificar**: el IPREM de 2026; el subsidio para mayores de 52 años (art. 280).
+- **Pensión no contributiva de jubilación** — LGSS arts. 363, 364, 369, 370 y 373, leídos el 07/12/2026: desde **65 años**; residencia legal
+  **10 años** entre los 16 y la solicitud, **2** consecutivos inmediatamente anteriores; ingresos anuales inferiores a la cuantía; con unidad
+  económica, cuantía + **70 %** por conviviente menos uno, ×**2,5** si convive con descendientes o ascendientes de primer grado; compatibles
+  ingresos propios hasta el **35 %** de la cuantía, el exceso se descuenta; mínimo **25 %**; gestión: IMSERSO o comunidades con servicios
+  transferidos. Cuantía 2026: RDL 3/2026, art. 2.5 (https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548), **8.803,20 €** anuales
+  (desde el 01/01/2026 hasta la Ley de Presupuestos). **Sin verificar**: la PNC de invalidez (no se evalúa).
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
@@ -174,5 +187,5 @@ ET 37.9, 48 bis; LAU 10.3, 20; bono social (MITECO).
 
 ## Sin verificar: no usar
 Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación del IRPF;
-tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; PNC; requisitos de los subsidios; frecuencia de revisión del kit; URL de ITSS. Cantidades de comida por persona: ninguna fuente oficial consultada las da (Protección Civil estatal y Generalitat solo indican el tipo de alimentos).
+tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; IPREM 2026; frecuencia de revisión del kit; URL de ITSS. Cantidades de comida por persona: ninguna fuente oficial consultada las da (Protección Civil estatal y Generalitat solo indican el tipo de alimentos).
 La UE solo fija el objetivo de 72 h de autosuficiencia (https://commission.europa.eu/topics/preparedness_en).

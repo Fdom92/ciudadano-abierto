@@ -19,6 +19,8 @@ import nacimiento from '@ca/datos/normativa/nacimiento-cuidado-menor.json';
 import natalidadMadrid from '@ca/datos/normativa/natalidad-comunidad-madrid.json';
 import deduccionMaternidad from '@ca/datos/normativa/deduccion-maternidad.json';
 import desempleo from '@ca/datos/normativa/prestacion-desempleo.json';
+import subsidio from '@ca/datos/normativa/subsidio-desempleo.json';
+import pnc from '@ca/datos/normativa/pension-no-contributiva.json';
 import gastosGenericos from '@ca/datos/normativa/reta-gastos-genericos.json';
 import reta from '@ca/datos/normativa/reta.json';
 import retribucionFlexible from '@ca/datos/normativa/retribucion-flexible.json';
@@ -125,6 +127,12 @@ export const NACIMIENTO_CUIDADO_MENOR = vigente(nacimiento);
 /** Prestación contributiva por desempleo. */
 export const PRESTACION_DESEMPLEO = vigente(desempleo);
 
+/** Subsidio por desempleo: acceso con 90 días cotizados o tras agotar la prestación, límite de rentas y cuantía en % del IPREM. */
+export const SUBSIDIO_DESEMPLEO = vigente(subsidio);
+
+/** Pensión no contributiva de jubilación: edad, residencia, límites de ingresos y cuantía anual. */
+export const PENSION_NO_CONTRIBUTIVA = vigente(pnc);
+
 /** Ayuda económica a la natalidad de la Comunidad de Madrid (500 € al mes hasta los 24 meses del bebé). */
 export const NATALIDAD_COMUNIDAD_MADRID = vigente(natalidadMadrid);
 
@@ -146,5 +154,5 @@ const cifra = (f: FicheroNormativa<unknown>): CifraNormativa => {
 /** Todas las cifras de la ley, con su periodo vigente, para vigilar su caducidad («Estado de los datos»). */
 export const CIFRAS_NORMATIVA: CifraNormativa[] = [
   irpf, cotizacion, smi, reta, gastosGenericos, electricidad, iva, retencionProfesional, agua, tarifaPlana, hipotecaVariable,
-  retribucionFlexible, imv, nacimiento, desempleo, natalidadMadrid, deduccionMaternidad,
+  retribucionFlexible, imv, nacimiento, desempleo, subsidio, pnc, natalidadMadrid, deduccionMaternidad,
 ].map((f) => cifra(f as FicheroNormativa<unknown>));

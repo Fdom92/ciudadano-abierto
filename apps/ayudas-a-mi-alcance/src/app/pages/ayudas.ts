@@ -3,7 +3,10 @@ import {
   INGRESO_MINIMO_VITAL as IMV,
   NACIMIENTO_CUIDADO_MENOR as NACIMIENTO,
   NATALIDAD_COMUNIDAD_MADRID as NATALIDAD_MADRID,
+  PENSION_NO_CONTRIBUTIVA as PNC,
   PRESTACION_DESEMPLEO as PARO,
+  SMI,
+  SUBSIDIO_DESEMPLEO as SUBSIDIO,
 } from '@ca/calculators';
 import { formatEur } from '@ca/utilities';
 
@@ -16,11 +19,13 @@ import { formatEur } from '@ca/utilities';
 const CAPI = IMV.complementoInfancia;
 
 const enlace = (f: { titulo: string; url?: string }) => ({ label: f.titulo, url: f.url ?? '' });
-export { IMV, NACIMIENTO, PARO, CAPI, MATERNIDAD, NATALIDAD_MADRID };
+export { IMV, NACIMIENTO, PARO, SUBSIDIO, PNC, SMI, CAPI, MATERNIDAD, NATALIDAD_MADRID };
 export const FUENTES = {
   imv: enlace(IMV.fuente),
   nacimiento: enlace(NACIMIENTO.fuente),
   paro: enlace(PARO.fuente),
+  subsidio: enlace(SUBSIDIO.fuente),
+  pnc: enlace(PNC.fuente),
   maternidad: enlace(MATERNIDAD.fuente),
   natalidadMadrid: enlace(NATALIDAD_MADRID.fuente),
 };
@@ -50,7 +55,7 @@ export const COMUNIDADES = [
 ];
 /** Comunidades cuyas ayudas ya están revisadas en la fuente oficial. */
 export const COMUNIDADES_REVISADAS = [NATALIDAD_MADRID.ambito];
-export const SOLICITUD = { imv: IMV.solicitud, paro: PARO.solicitud };
+export const SOLICITUD = { imv: IMV.solicitud, paro: PARO.solicitud, subsidio: SUBSIDIO.solicitud };
 
 export interface Situacion {
   edad: number;
@@ -88,7 +93,7 @@ export interface Situacion {
 
 export type Estado = 'podria' | 'no' | 'revisar';
 export interface Resultado {
-  id: 'imv' | 'capi' | 'nacimiento' | 'paro' | 'maternidad' | 'natalidad-madrid';
+  id: 'imv' | 'capi' | 'nacimiento' | 'paro' | 'subsidio' | 'pnc' | 'maternidad' | 'natalidad-madrid';
   nombre: string;
   /** «Estatal» o el nombre de la comunidad autónoma. */
   ambito: string;
@@ -238,7 +243,7 @@ function paro(s: Situacion): Resultado {
   } else if (s.diasCotizadosParo6 < PARO.diasCotizados6) {
     estado = 'no';
     motivos.push(
-      `Hacen falta al menos ${PARO.diasCotizados6} días cotizados por desempleo en los 6 años anteriores. Con menos, puede que te corresponda un subsidio (no incluido aún aquí).`,
+      `Hacen falta al menos ${PARO.diasCotizados6} días cotizados por desempleo en los 6 años anteriores. Con menos, mira el subsidio por desempleo.`,
     );
   } else {
     motivos.push(`Tienes, según tus respuestas, al menos ${PARO.diasCotizados6} días cotizados por desempleo en los últimos 6 años.`);
@@ -257,7 +262,99 @@ function paro(s: Situacion): Resultado {
   };
 }
 
-/** Las cuatro ayudas, primero las que podrían corresponder. */
+/** Límite mensual de rentas del subsidio: un % del SMI sin la parte de las pagas extra. */
+export const limiteRentasSubsidio = () => Math.round(SMI.mensual14Pagas * SUBSIDIO.rentasPctSmi) / 100;
+
+function subsidio(s: Situacion): Resultado {
+  const motivos: string[] = [];
+  let estado: Estado = 'podria';
+  const limite = limiteRentasSubsidio();
+  const [p1, p2, p3] = SUBSIDIO.porcentajesIprem;
+  const familia = s.adultos > 1 || menores(s) > 0;
+  if (!s.sinEmpleo) {
+    estado = 'no';
+    motivos.push('Es para quien está en paro e inscrito como demandante de empleo.');
+  } else if (s.diasCotizadosParo6 >= PARO.diasCotizados6) {
+    estado = 'no';
+    motivos.push('Con tu cotización te corresponde primero la prestación contributiva. Si la agotas, podrías pasar al subsidio.');
+  } else if (s.diasCotizadosParo6 < SUBSIDIO.diasCotizadosMinimos) {
+    estado = 'no';
+    motivos.push(`Sin haber cobrado la prestación, hacen falta al menos ${SUBSIDIO.diasCotizadosMinimos} días cotizados.`);
+  } else {
+    const tramo = [...SUBSIDIO.duracionPorCotizacion].reverse().find((t) => s.diasCotizadosParo6 >= t.dias);
+    if (tramo) {
+      const meses = familia && tramo.mesesConFamilia !== tramo.meses ? `${tramo.meses} meses, o ${tramo.mesesConFamilia} con responsabilidades familiares` : `${tramo.meses} meses`;
+      motivos.push(`Con ${tramo.dias} días cotizados o más, dura hasta ${meses}.`);
+    }
+    if (s.ingresosMes / miembros(s) > limite) {
+      estado = 'revisar';
+      motivos.push(
+        `Tus rentas del mes anterior a pedirlo no pueden pasar de ${eur(limite)} (el ${SUBSIDIO.rentasPctSmi} % del salario mínimo sin pagas extra); con familia, cuenta la media por miembro. Con los ingresos que has indicado, no llegaría.`,
+      );
+    } else {
+      motivos.push(`Tus rentas, según tus respuestas, no pasan de ${eur(limite)} al mes por persona (el ${SUBSIDIO.rentasPctSmi} % del salario mínimo sin pagas extra).`);
+    }
+    motivos.push(`Debes inscribirte como demandante de empleo, firmar el acuerdo de actividad y pedirlo en los ${SUBSIDIO.plazoDiasHabiles} días hábiles siguientes.`);
+  }
+  return {
+    id: 'subsidio',
+    nombre: 'Subsidio por desempleo',
+    ambito: 'Estatal',
+    organismo: 'SEPE',
+    estado,
+    cuantia: `El ${p1} % del IPREM mensual los primeros 180 días, el ${p2} % hasta el día 360 y el ${p3} % después.`,
+    motivos,
+    fuente: FUENTES.subsidio,
+    solicitud: SOLICITUD.subsidio,
+  };
+}
+
+/** Límite anual de ingresos de la PNC para quien vive con otras personas (sin el aumento por convivir con hijos o padres). */
+export function limiteIngresosPnc(convivientes: number): number {
+  return Math.round(PNC.importeAnual * (1 + (PNC.porcentajeConviviente / 100) * (Math.max(1, convivientes) - 1)) * 100) / 100;
+}
+
+function pnc(s: Situacion): Resultado {
+  const motivos: string[] = [];
+  let estado: Estado = 'podria';
+  const anual = s.ingresosMes * 12;
+  const n = miembros(s);
+  const limite = limiteIngresosPnc(n);
+  if (s.edad < PNC.edadMinima) {
+    estado = 'no';
+    motivos.push(`Es para personas de ${PNC.edadMinima} años o más.`);
+  } else if (anual >= limite * (n > 1 ? PNC.multiplicadorFamiliaDirecta : 1)) {
+    estado = 'no';
+    motivos.push(
+      n > 1
+        ? `Los ingresos de quienes conviven contigo superan el límite (${eur(limite)} al año, o ${eur(limite * PNC.multiplicadorFamiliaDirecta)} si convives con tus hijos o tus padres).`
+        : `Tus ingresos deben ser inferiores a ${eur(PNC.importeAnual)} al año.`,
+    );
+  } else if (anual >= limite) {
+    estado = 'revisar';
+    motivos.push(
+      `Los ingresos del hogar pasan de ${eur(limite)} al año: solo podría corresponderte si convives con tus hijos o tus padres (entonces el límite es ${eur(limite * PNC.multiplicadorFamiliaDirecta)}).`,
+    );
+  } else {
+    motivos.push('Tienes la edad y, según tus respuestas, los ingresos del hogar quedan por debajo del límite.');
+  }
+  if (estado !== 'no') {
+    motivos.push(
+      `Hace falta haber vivido legalmente en España ${PNC.aniosResidencia} años desde los 16, los ${PNC.aniosResidenciaInmediatos} últimos seguidos. La gestiona el IMSERSO o, donde tiene transferidos sus servicios, tu comunidad autónoma.`,
+    );
+  }
+  return {
+    id: 'pnc',
+    nombre: 'Pensión no contributiva de jubilación',
+    ambito: 'Estatal',
+    organismo: 'IMSERSO o tu comunidad autónoma',
+    estado,
+    cuantia: `Hasta ${eur(PNC.importeAnual)} al año. Se descuenta lo que tus ingresos propios pasen del ${PNC.ingresosCompatiblesPct} % de esa cifra; como mínimo, el ${PNC.minimoPct} %.`,
+    motivos,
+    fuente: FUENTES.pnc,
+  };
+}
+
 function maternidad(s: Situacion): Resultado {
   const motivos: string[] = [];
   let estado: Estado = 'podria';
@@ -337,5 +434,5 @@ function natalidadMadrid(s: Situacion): Resultado {
 export function evaluar(s: Situacion): Resultado[] {
   const orden: Record<Estado, number> = { podria: 0, revisar: 1, no: 2 };
   const autonomicas = s.comunidad === NATALIDAD_MADRID.ambito ? [natalidadMadrid(s)] : [];
-  return [imv(s), capi(s), nacimiento(s), paro(s), maternidad(s), ...autonomicas].sort((a, b) => orden[a.estado] - orden[b.estado]);
+  return [imv(s), capi(s), nacimiento(s), paro(s), subsidio(s), pnc(s), maternidad(s), ...autonomicas].sort((a, b) => orden[a.estado] - orden[b.estado]);
 }
