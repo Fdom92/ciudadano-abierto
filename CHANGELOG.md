@@ -4,7 +4,7 @@
 
 ### Observatorio Municipal
 - **Carga por partes**: para buscar basta un índice ligero (unos 98 KB comprimido, antes 235 KB), y al elegir un municipio se descarga
-  solo su provincia (entre 8 y 24 KB) y unas medias precalculadas, en lugar de paro, renta y deuda de toda España (1,5 MB).
+  solo su provincia (24 KB como mucho, comprimido) y unas medias precalculadas, en lugar de paro, renta y deuda de toda España (1,5 MB).
   Los ficheros están en `data/municipios/`, se generan con `scripts/data/municipios-por-partes.mts` y un test avisa si se desincronizan.
 - **Comparar dos municipios**: población, paro registrado, renta media y deuda por habitante lado a lado, cada cifra con su año, y la
   renta de los dos en una gráfica. Enlace compartible (`?m=…&c=…`).

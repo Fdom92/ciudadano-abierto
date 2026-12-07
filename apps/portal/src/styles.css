@@ -179,3 +179,8 @@
 .pt-otras li {
   margin: 0.35rem 0;
 }
+
+.pt-situacion-hallada {
+  font-weight: 600;
+  font-size: 1.05rem;
+}

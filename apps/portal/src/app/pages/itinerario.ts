@@ -22,7 +22,7 @@ const TIPO = { derecho: 'Tu derecho', tramite: 'Trámite', herramienta: 'Herrami
         <section class="pt-fase" [attr.aria-labelledby]="'fase-' + n">
           <h2 [id]="'fase-' + n">{{ n + 1 }}. {{ f.titulo }}</h2>
           <ul class="pt-pasos">
-            @for (p of f.pasos; track p.titulo) {
+            @for (p of f.pasos; track $index) {
               <li class="ca-card pt-paso">
                 <span class="ca-tag">{{ tipo[p.tipo] }}</span>
                 <h3>{{ p.titulo }}</h3>
@@ -53,7 +53,15 @@ const TIPO = { derecho: 'Tu derecho', tramite: 'Trámite', herramienta: 'Herrami
         </ul>
       </nav>
     } @else {
-      <p>No encontramos esa situación.</p>
+      <h1>¿Qué hago si…?</h1>
+      <p>No encontramos esa situación. Estas son las que hay:</p>
+      <ul>
+        @for (o of otros(); track o.id) {
+          <li>
+            <a [routerLink]="['/que-hago-si', o.id]">{{ o.pregunta }}</a>
+          </li>
+        }
+      </ul>
     }
   `,
 })

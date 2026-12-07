@@ -8,7 +8,7 @@ describe('itinerarios «¿Qué hago si…?» (data/contenido/itinerarios.json)',
     expect(ITINERARIOS.map((i) => i.id)).toEqual(['tengo-un-hijo', 'me-quedo-en-paro', 'me-independizo']);
   });
   it('la portada enlaza los mismos, con su título', () => {
-    expect(SITUACIONES).toEqual(ITINERARIOS.map((i) => ({ id: i.id, titulo: i.titulo })));
+    expect(SITUACIONES).toEqual(ITINERARIOS.map((i) => ({ id: i.id, titulo: i.titulo, palabras: i.palabras })));
   });
   it('cada paso remite a un derecho, un trámite o una herramienta que existen', () => {
     for (const i of ITINERARIOS)
@@ -28,7 +28,8 @@ describe('itinerarios «¿Qué hago si…?» (data/contenido/itinerarios.json)',
     expect(resolverPaso({ tipo: 'herramienta', ref: 'no-existe' })).toBeUndefined();
   });
   it('se encuentran por la situación', () => {
-    const buscar = (q: string) => searchItems(ITINERARIOS.map((i) => ({ ...i, title: i.titulo, keywords: i.palabras })), q, 1)[0]?.item.id;
+    // La misma búsqueda que hace la portada sobre SITUACIONES.
+    const buscar = (q: string) => searchItems(SITUACIONES.map((i) => ({ ...i, title: i.titulo, keywords: i.palabras })), q, 1)[0]?.item.id;
     expect(buscar('me han despedido')).toBe('me-quedo-en-paro');
     expect(buscar('vamos a tener un bebe')).toBe('tengo-un-hijo');
     expect(buscar('me voy de alquiler')).toBe('me-independizo');

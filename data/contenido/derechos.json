@@ -355,8 +355,8 @@
       "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
       "pregunta": "Si estoy de baja médica, ¿quién me paga y cuánto?",
       "respuesta": [
-        "Por enfermedad común o accidente no laboral, los 3 primeros días de baja no hay subsidio. Del día 4 al 15 lo paga la empresa y desde el día 16, la Seguridad Social o la mutua.",
-        "Cuantía: el 60 % de la base reguladora del día 4 al 20 y el 75 % desde el día 21 (Real Decreto 53/1980 y Decreto 3158/1966, artículo 2). Tu convenio puede mejorarla.",
+        "Por enfermedad común o accidente no laboral, los 3 primeros días de baja no hay subsidio. Del día 4 al 15 lo paga la empresa y desde el día 16, la entidad que cubre la baja (la Seguridad Social o la mutua colaboradora).",
+        "Cuantía: el 60 % de la base reguladora del día 4 al 20 y el 75 % desde el día 21 (Real Decreto 53/1980 y Decreto 3158/1966, artículo 2).",
         "Por accidente de trabajo o enfermedad profesional, el subsidio empieza al día siguiente de la baja y la empresa paga el salario íntegro del día de la baja.",
         "Por enfermedad común necesitas 180 días cotizados en los últimos 5 años; por accidente, de trabajo o no, no se exige cotización previa.",
         "La baja dura como máximo 365 días, prorrogables 180 más si se prevé el alta por curación. No cobras el subsidio durante una huelga."
@@ -383,8 +383,8 @@
       "respuesta": [
         "La empresa debe darte un justificante por escrito, en papel o en otro soporte duradero, con una clave para identificar tu reclamación.",
         "Tiene que responderte lo antes posible y, como máximo, en 15 días desde que la presentas.",
-        "Si te atiende por teléfono o por internet, debe ofrecerte atención personal directa. Su teléfono no puede costarte más que una llamada normal; en agua, energía, banca, seguros, correos, transporte y sanidad debe ser gratuito.",
-        "Si no te da una solución satisfactoria, puedes acudir a una entidad de resolución alternativa de litigios de consumo, y la empresa debe informarte de cuáles son."
+        "Si te atiende por teléfono o por internet, debe ofrecerte atención personal directa. Su teléfono no puede costarte más que una llamada normal; es gratuito en los servicios básicos: agua y energía, banca y seguros, correos, avión, tren, autobús y sanidad.",
+        "Si no te da una solución satisfactoria, puedes acudir a una entidad de resolución alternativa de litigios de consumo notificada a la Comisión Europea."
       ],
       "palabras": [
         "reclamar",

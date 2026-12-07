@@ -140,13 +140,13 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   +**150 €** en el mes en que se completan); +hasta **1.000 €** por gastos de guardería o centro de educación infantil autorizados; proporcional
   a los meses, sin contar aquellos en que se cobre el Complemento de Ayuda para la Infancia por ese hijo; abono anticipado a la AEAT (81.4).
 - **Baja médica (incapacidad temporal)** — leído el 07/12/2026. LGSS (https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724), redacción en vigor
-  desde el 01/12/2026: art. 169 duración máxima 365 días, prorrogables 180; art. 172 enfermedad común 180 días cotizados en los 5 años anteriores,
+  desde el 01/12/2026: art. 169 duración máxima 365 días, prorrogables 180 cuando se presuma el alta médica por curación; art. 172 enfermedad común 180 días cotizados en los 5 años anteriores,
   accidente y enfermedad profesional sin periodo previo; art. 173 enfermedad común o accidente no laboral desde el 4.º día, del 4.º al 15.º a cargo
-  de la empresa; contingencias profesionales desde el día siguiente a la baja, la empresa paga el día de la baja; sin subsidio en huelga.
+  de la empresa; contingencias profesionales desde el día siguiente a la baja, la empresa paga el salario íntegro del día de la baja; pago a cargo de la entidad gestora o colaboradora; sin subsidio en huelga.
   Cuantía: Decreto 3158/1966, art. 2 (https://www.boe.es/buscar/act.php?id=BOE-A-1966-21116), **75 %** de la base reguladora;
   Real Decreto 53/1980, artículo único (https://www.boe.es/buscar/doc.php?id=BOE-A-1980-1003), **60 %** del 4.º al 20.º día (enfermedad común o accidente no laboral).
 - **Reclamaciones de consumo** — TRLGDCU art. 21 (https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555), redacción en vigor desde el 28/12/2025,
-  leído el 07/12/2026: justificante con clave identificativa; respuesta en **15 días** como máximo; atención personal directa; teléfono sin coste
+  leído el 07/12/2026: justificante por escrito, en papel o en cualquier otro soporte duradero, con clave identificativa; con atención telefónica o electrónica, atención personal directa; respuesta «en el plazo más breve posible» y en **15 días** como máximo; teléfono sin coste
   superior a una llamada normal y gratuito en servicios básicos (agua, energía, financieros y seguros, postales, transporte aéreo, ferrocarril, autobús, sanitarios);
   si no se resuelve, entidad de resolución alternativa notificada a la Comisión Europea.
 - **Certificado de antecedentes penales** — Sede Electrónica de Justicia (https://sede.mjusticia.gob.es/es/tramites/certificado-antecedentes) y
@@ -154,11 +154,12 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   acredita antecedentes en el Registro Central de Penados; no sirve para trabajar con menores (certificado de delitos de naturaleza sexual); mayores
   de edad; por internet con Cl@ve o certificado, pago por la pasarela de la AEAT, normalmente inmediato, si no 24 h, en general no más de 3 días hábiles;
   plazo legal **10 días hábiles** (nacionales de la UE, hasta **30 días naturales**); apostilla; presencial con cita en la Oficina Central (Madrid) o
-  Gerencias Territoriales, en cualquier oficina de registro o por correo, con el modelo 790 y documento de identidad; tasa **3,86 €**.
+  Gerencias Territoriales, en cualquier oficina de registro o por correo, con el modelo 790 y documento de identidad (DNI, TIE, pasaporte, carné de
+  conducir…); seguimiento en «Consulta de Estado» o «¿Cómo va lo mío?»; tasa **3,86 €**.
 - **Empadronamiento** — LBRL (https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392), arts. 15 y 16, y Reglamento de Población (RD 1690/1986,
   https://www.boe.es/buscar/act.php?id=BOE-A-1986-21944), arts. 54, 59, 61 y 70, leídos el 07/12/2026: inscripción obligatoria en el municipio de
   residencia habitual (el de más tiempo al año); prueba de residencia y domicilio; certificados = documento público, volantes informativos; extranjeros
-  no UE sin residencia de larga duración renuevan cada **2 años**; menores con sus padres; sin domicilio, previa comunicación a servicios sociales;
+  no UE sin residencia de larga duración renuevan cada **2 años**, si no, caducidad de la inscripción (art. 16); menores con sus padres; sin domicilio, previa comunicación a servicios sociales;
   documentos (DNI, certificado de registro UE, TIE, pasaporte, libro de familia o certificado de nacimiento, título de ocupación de la vivienda);
   al cambiar de municipio, alta en el nuevo y baja de oficio en el anterior.
 - **Tarjeta sanitaria** — Ley 16/2003 (https://www.boe.es/buscar/act.php?id=BOE-A-2003-10715), arts. 3 y 3 bis, y RD 183/2004
@@ -182,8 +183,8 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
 - **Bono social eléctrico** — RD 897/2017 (https://www.boe.es/buscar/act.php?id=BOE-A-2017-11505), arts. 3 (actualización en vigor desde el
   01/11/2024) y 6 (desde el 28/01/2026), leídos el 07/12/2026: titular persona física con PVPC en su vivienda habitual; renta anual de la unidad
   de convivencia ≤ **1,5 × IPREM de 14 pagas**, +**0,3** por adulto adicional y +**0,5** por menor; +**1** por discapacidad ≥33 %, violencia de
-  género, terrorismo, dependencia II/III, familia monoparental o electrodependencia; o familia numerosa; o pensionistas con pensión mínima y
-  ≤ **500 €** de otros ingresos; o IMV. Vulnerable severo: ≤ **50 %** del umbral. Descuento sobre el PVPC: **35 %** (severo **50 %**), con límite
+  género, terrorismo, dependencia II/III, familia monoparental o electrodependencia; o familia numerosa; o el consumidor y todos los miembros con ingresos pensionistas de jubilación o incapacidad permanente con
+  la pensión mínima y ≤ **500 €** anuales de otros ingresos; o IMV. Vulnerable severo: ≤ **50 %** del umbral. Descuento sobre el PVPC: **35 %** (severo **50 %**), con límite
   de energía. Descuentos extraordinarios de 2026 (42,5 % y 57,5 %): RDL 16/2025 (BOE-A-2025-26458) y RDL 2/2026 (BOE-A-2026-2547), **ambos
   derogados** por el Congreso (Resoluciones de 27/01/2026 y 26/02/2026); revisados los títulos de los RDL de 2026 y los del Plan de Respuesta
   a Oriente Medio (7, 18 y 25/2026) sin hallar otra prórroga. **Sin verificar**: la web bonosocial.gob.es (redirige a

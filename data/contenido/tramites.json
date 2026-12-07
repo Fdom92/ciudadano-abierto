@@ -490,13 +490,13 @@
         "El ayuntamiento puede pedirte el documento que acredite que ocupas la vivienda."
       ],
       "pasos": [
-        "Pide el alta en el padrón de tu ayuntamiento. Cada ayuntamiento decide cómo (en persona, con cita o por su sede electrónica): consúltalo en su web.",
+        "Pide el alta en el padrón de tu ayuntamiento: consulta en su web cómo hacerlo.",
         "Presenta tu documento de identidad y lo que te pida para acreditar la vivienda.",
         "Si te mudas a otro municipio, pide el alta en el nuevo: el ayuntamiento de antes te da de baja sin que tengas que hacer nada.",
         "Cuando necesites acreditarlo, pide un certificado o un volante de empadronamiento al ayuntamiento."
       ],
       "aTener": [
-        "Si eres extranjero de fuera de la UE y no tienes residencia de larga duración, tienes que renovar la inscripción cada 2 años; si no, te dan de baja."
+        "Si eres extranjero de fuera de la UE y no tienes residencia de larga duración, tienes que renovar la inscripción cada 2 años; si no, caduca."
       ],
       "enlaces": [],
       "fuentes": [

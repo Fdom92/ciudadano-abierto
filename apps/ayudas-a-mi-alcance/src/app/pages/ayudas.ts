@@ -302,6 +302,11 @@ function subsidio(s: Situacion): Resultado {
       motivos.push(
         `Tus rentas del mes anterior a pedirlo no pueden pasar de ${eur(limite)} (el ${SUBSIDIO.rentasPctSmi} % del salario mínimo sin pagas extra); con familia, cuenta la media por miembro. Con los ingresos que has indicado, no llegaría.`,
       );
+    } else if (miembros(s) > 1 && s.ingresosMes > limite) {
+      estado = 'revisar';
+      motivos.push(
+        `La media por miembro del hogar no pasa de ${eur(limite)} al mes, pero eso solo cuenta con responsabilidades familiares (cónyuge o pareja e hijos que conviven contigo, no compañeros de piso). Si no, cuentan tus propias rentas, que tampoco pueden pasar de ${eur(limite)}.`,
+      );
     } else {
       motivos.push(`Tus rentas, según tus respuestas, no pasan de ${eur(limite)} al mes por persona (el ${SUBSIDIO.rentasPctSmi} % del salario mínimo sin pagas extra).`);
     }
@@ -345,6 +350,11 @@ function pnc(s: Situacion): Resultado {
     estado = 'revisar';
     motivos.push(
       `Los ingresos del hogar pasan de ${eur(limite)} al año: solo podría corresponderte si convives con tus hijos o tus padres (entonces el límite es ${eur(limite * PNC.multiplicadorFamiliaDirecta)}).`,
+    );
+  } else if (n > 1 && anual >= PNC.importeAnual) {
+    estado = 'revisar';
+    motivos.push(
+      `Los ingresos del hogar quedan por debajo del límite, pero tus propios ingresos también tienen que ser inferiores a ${eur(PNC.importeAnual)} al año.`,
     );
   } else {
     motivos.push('Tienes la edad y, según tus respuestas, los ingresos del hogar quedan por debajo del límite.');
@@ -398,7 +408,7 @@ function bonoSocial(s: Situacion): Resultado {
   }
   motivos.push('Tienes que tener contratada la tarifa regulada (PVPC) con una comercializadora de referencia, a tu nombre y en tu vivienda habitual.');
   motivos.push(
-    `Circunstancias especiales: discapacidad del 33 %, ser víctima de violencia de género o terrorismo, dependencia de grado II o III o electrodependencia${s.monoparental ? '' : ', o familia monoparental'}.`,
+    `Circunstancias especiales: discapacidad igual o superior al 33 %, ser víctima de violencia de género o terrorismo, dependencia de grado II o III o electrodependencia${s.monoparental ? '' : ', o familia monoparental'}.`,
   );
   motivos.push(
     `También puedes tenerlo, sin mirar la renta, con título de familia numerosa, si alguien del hogar cobra el Ingreso Mínimo Vital o si todos los que tienen ingresos cobran la pensión mínima de jubilación o incapacidad permanente y no tienen más de ${eur(B.otrosIngresosPensionistas)} al año de otros ingresos.`,
@@ -491,26 +501,33 @@ function natalidadMadrid(s: Situacion): Resultado {
   };
 }
 
-/** Hay un hijo nacido o adoptado hace poco (o en camino) en el hogar. */
-const hijoReciente = (s: Situacion) => s.nacimiento || s.bebe || s.menores0a2 > 0;
+/**
+ * Hijo para las deducciones por nacimiento: `si` si va a nacer o acaba de nacer (o de adoptarse); `quizas` si solo sabemos que hay un menor
+ * de 0 a 2 años (puede haber nacido antes del año que cuenta); `no` si no hay ninguno.
+ */
+const hijoReciente = (s: Situacion): 'si' | 'quizas' | 'no' => (s.nacimiento || s.bebe ? 'si' : s.menores0a2 > 0 ? 'quizas' : 'no');
 
 function nacimientoAndalucia(s: Situacion): Resultado {
   const A = NACIMIENTO_ANDALUCIA;
   const motivos: string[] = [];
   let estado: Estado = 'podria';
-  if (!hijoReciente(s)) {
+  const hijo = hijoReciente(s);
+  if (hijo === 'no') {
     estado = 'no';
     motivos.push('Es para quien tiene un hijo, lo adopta o acoge a un menor.');
   } else {
-    motivos.push('Se aplica en la declaración de la renta del año en que nace, se adopta o se acoge al menor, por cada hijo.');
+    if (hijo === 'quizas') estado = 'revisar';
+    motivos.push(
+      `Se aplica en la declaración de la renta del año en que nace, se adopta o se acoge al menor, por cada hijo${hijo === 'quizas' ? ': si tu hijo nació otro año, ya no' : ''}.`,
+    );
     motivos.push(`Si vives en un municipio con problemas de despoblación, son ${eur(A.importeDespoblacion)}; en partos o adopciones múltiples, ${eur(A.incrementoMultiple)} más por hijo.`);
-    motivos.push('Si los dos progenitores tienen derecho, se reparte a partes iguales.');
+    motivos.push('Si los dos progenitores tienen derecho, se reparte a partes iguales. No se suma a las deducciones por adopción internacional ni por familia numerosa.');
   }
   return {
     id: 'nacimiento-andalucia',
     nombre: 'Deducción por nacimiento o adopción',
     ambito: 'Andalucía',
-    organismo: 'Junta de Andalucía (en la declaración de la renta)',
+    organismo: 'Junta de Andalucía',
     estado,
     cuantia: `${eur(A.importe)} por hijo en el IRPF (${eur(A.importeDespoblacion)} en municipios con problemas de despoblación).`,
     motivos,
@@ -527,10 +544,15 @@ function nacimientoValenciana(s: Situacion): Resultado {
   const conjunta = s.adultos > 1;
   const [completa, limite] = conjunta ? [V.completaConjunta, V.limiteConjunta] : [V.completaIndividual, V.limiteIndividual];
   const anual = s.ingresosMes * 12;
-  if (!hijoReciente(s)) {
+  const hijo = hijoReciente(s);
+  if (hijo === 'no') {
     estado = 'no';
     motivos.push(`Es para quien tiene o adopta un hijo; se aplica el año del nacimiento y los ${V.aniosSiguientes} siguientes.`);
   } else {
+    if (hijo === 'quizas') {
+      estado = 'revisar';
+      motivos.push(`Solo si tu hijo nació o lo adoptaste este año o en los ${V.aniosSiguientes} anteriores.`);
+    }
     if (anual >= completa) {
       estado = 'revisar';
       motivos.push(
@@ -545,7 +567,7 @@ function nacimientoValenciana(s: Situacion): Resultado {
     id: 'nacimiento-valenciana',
     nombre: 'Deducción por nacimiento o adopción',
     ambito: 'Comunitat Valenciana',
-    organismo: 'Generalitat Valenciana (en la declaración de la renta)',
+    organismo: 'Generalitat Valenciana',
     estado,
     cuantia: `${eur(V.importes[0])} por el primer hijo, ${eur(V.importes[1])} por el segundo y ${eur(V.importes[2])} por el tercero o siguientes, al año en el IRPF${estado === 'no' ? '' : ` (con ${menores(s) || 1} ${menores(s) > 1 ? 'hijos menores' : 'hijo'}, ${eur(importe)} por el último)`}.`,
     motivos,

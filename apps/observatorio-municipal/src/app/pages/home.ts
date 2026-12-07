@@ -57,6 +57,14 @@ const provinciaDe = (key: string | undefined) => (key && /^MU-\d{5}$/.test(key) 
       </ul>
     } @else if (q().trim().length > 1 && indice.hasValue()) {
       <p class="ca-muted">No hay municipios con ese nombre.</p>
+    } @else if (m() && !municipio()) {
+      @if (parteA.error()) {
+        <ca-notice kind="aviso"><p>No se pudieron cargar los datos de este municipio. Comprueba la conexión y recarga la página.</p></ca-notice>
+      } @else if (parteA.hasValue()) {
+        <p role="status">No encontramos ese municipio. Búscalo por su nombre.</p>
+      } @else {
+        <p role="status">Cargando el municipio…</p>
+      }
     } @else if (!municipio() && masPoblados().length) {
       <p class="ca-muted" style="margin-bottom:.3rem">Para empezar, prueba con uno de los municipios más poblados:</p>
       <p class="ca-questions" style="gap:.4rem;border:0;padding:0">
@@ -130,8 +138,8 @@ const provinciaDe = (key: string | undefined) => (key && /^MU-\d{5}$/.test(key) 
                 <thead>
                   <tr>
                     <th scope="col">Dato</th>
-                    <th scope="col" class="num">{{ m.name }}</th>
-                    <th scope="col" class="num">{{ o.name }}</th>
+                    <th scope="col" class="num">{{ nombres()[0] }}</th>
+                    <th scope="col" class="num">{{ nombres()[1] }}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -147,7 +155,7 @@ const provinciaDe = (key: string | undefined) => (key && /^MU-\d{5}$/.test(key) 
             </div>
             @if (puntosRentaComparada().length) {
               <ca-line-chart
-                [title]="'Renta neta media por habitante: ' + m.name + ' y ' + o.name"
+                [title]="'Renta neta media por habitante: ' + nombres()[0] + ' y ' + nombres()[1]"
                 unit="Euros por habitante"
                 [digits]="0"
                 [series]="puntosRentaComparada()"
@@ -321,13 +329,21 @@ export class HomePage {
     const b = this.otro();
     return a && b ? compararMunicipios(a, b) : [];
   });
+  /** Nombres de los dos municipios comparados; si se llaman igual, con su provincia para distinguirlos. */
+  protected readonly nombres = computed((): [string, string] => {
+    const a = this.municipio()?.name ?? '';
+    const b = this.otro()?.name ?? '';
+    if (a !== b) return [a, b];
+    const prov = (key: string | null | undefined) => this.indice.value()?.provincias[provinciaDe(key ?? undefined) ?? '']?.[0] ?? '';
+    return [`${a} (${prov(this.m())})`, `${b} (${prov(this.c())})`];
+  });
   protected readonly puntosRentaComparada = computed(() => {
     const a = this.municipio();
     const b = this.otro();
     if (!a?.renta || !b?.renta) return [];
     return [
-      { name: a.name, kind: 'oficial' as const, points: puntos(a.renta) },
-      { name: b.name, kind: 'oficial' as const, points: puntos(b.renta) },
+      { name: this.nombres()[0], kind: 'oficial' as const, points: puntos(a.renta) },
+      { name: this.nombres()[1], kind: 'oficial' as const, points: puntos(b.renta) },
     ];
   });
   private frase(que: string, v: number, provincia: number | null, espana: number | null): string {

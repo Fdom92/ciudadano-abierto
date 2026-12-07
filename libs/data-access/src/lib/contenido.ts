@@ -16,7 +16,7 @@ export interface Enlace {
 /** Un derecho con el artículo exacto de la ley que lo recoge. */
 export interface Derecho {
   id: string;
-  tema: 'Permisos' | 'Nacimiento y cuidado' | 'Jornada y vacaciones' | 'Despido' | 'Alquiler de vivienda' | 'Compras';
+  tema: 'Permisos' | 'Nacimiento y cuidado' | 'Jornada y vacaciones' | 'Despido' | 'Alquiler de vivienda' | 'Compras' | 'Baja médica';
   pregunta: string;
   respuesta: string[];
   norma: string;

@@ -97,7 +97,9 @@ describe('subsidio por desempleo (LGSS, arts. 274 a 278)', () => {
   });
   it('rentas por miembro por encima del límite: revisar', () => {
     expect(de({ ...parado, ingresosMes: 1000 }, 'subsidio').estado).toBe('revisar');
-    expect(de({ ...parado, adultos: 2, ingresosMes: 1000 }, 'subsidio').estado).toBe('podria');
+    expect(de({ ...parado, adultos: 2, ingresosMes: 900 }, 'subsidio').estado).toBe('podria');
+    // Media por miembro bajo el límite, pero el hogar entero por encima: depende de si hay responsabilidades familiares.
+    expect(de({ ...parado, adultos: 2, ingresosMes: 1000 }, 'subsidio').estado).toBe('revisar');
   });
   it('cuantía en % del IPREM', () => {
     expect([subsidioMes(95), subsidioMes(90), subsidioMes(80)]).toEqual([570, 540, 480]);
@@ -118,7 +120,11 @@ describe('pensión no contributiva de jubilación (LGSS y RDL 3/2026)', () => {
     expect(de(mayor, 'pnc').cuantia).toMatch(/8\.803,20\s€/);
   });
   it('conviviendo: revisar si solo cumple con hijos o padres', () => {
-    expect(de({ ...mayor, adultos: 2, ingresosMes: 1200 }, 'pnc').estado).toBe('podria');
+    expect(de({ ...mayor, adultos: 2, ingresosMes: 700 }, 'pnc').estado).toBe('podria');
+    // El hogar bajo el límite, pero 14.400 € al año pueden ser solo tuyos: revisar.
+    expect(de({ ...mayor, adultos: 2, ingresosMes: 1200 }, 'pnc').estado).toBe('revisar');
+    expect(limiteIngresosPnc(2)).toBe(14965.44);
+    expect(de({ ...mayor, adultos: 2, ingresosMes: 14965.44 / 12 }, 'pnc').estado).toBe('revisar');
     expect(de({ ...mayor, adultos: 2, ingresosMes: 1300 }, 'pnc').estado).toBe('revisar');
     expect(de({ ...mayor, adultos: 2, ingresosMes: 3200 }, 'pnc').estado).toBe('no');
   });
@@ -129,6 +135,7 @@ describe('bono social eléctrico (RD 897/2017)', () => {
     expect(multiploBonoSocial(base)).toBe(1.5);
     expect(multiploBonoSocial({ ...base, adultos: 2, menores0a2: 1, menores6a17: 1 })).toBe(2.8);
     expect(multiploBonoSocial({ ...base, menores3a5: 1, monoparental: true })).toBe(3);
+    expect(multiploBonoSocial({ ...base, adultos: 2, menores3a5: 1, monoparental: true })).toBe(2.3);
   });
   it('umbral en euros con el IPREM de 14 pagas (8.400 €)', () => {
     expect(umbralBonoSocial(base)).toBe(12600);
@@ -189,7 +196,7 @@ describe('deducción por maternidad (IRPF, estatal)', () => {
 });
 
 describe('ayudas por comunidad: deducciones por nacimiento de Andalucía y la Comunitat Valenciana', () => {
-  const bebe: Partial<Situacion> = { menores0a2: 1, ingresosMes: 1500 };
+  const bebe: Partial<Situacion> = { menores0a2: 1, nacimiento: true, ingresosMes: 1500 };
   it('cada una solo aparece en su comunidad', () => {
     const ids = (c: string) => evaluar({ ...base, ...bebe, comunidad: c }).map((r) => r.id);
     expect(ids('andalucia')).toContain('nacimiento-andalucia');
@@ -202,6 +209,8 @@ describe('ayudas por comunidad: deducciones por nacimiento de Andalucía y la Co
     expect(r.estado).toBe('podria');
     expect(r.cuantia).toMatch(/200\s€.*400\s€/);
     expect(de({ comunidad: 'andalucia' }, 'nacimiento-andalucia').estado).toBe('no');
+    // Solo un menor de 0 a 2 años, sin saber si nació este año: revisar, no «podría».
+    expect(de({ comunidad: 'andalucia', menores0a2: 1 }, 'nacimiento-andalucia').estado).toBe('revisar');
   });
   it('Comunitat Valenciana: según el orden del hijo y la base liquidable', () => {
     expect(de({ ...bebe, comunidad: 'valenciana' }, 'nacimiento-valenciana').estado).toBe('podria');
@@ -209,5 +218,9 @@ describe('ayudas por comunidad: deducciones por nacimiento de Andalucía y la Co
     expect(de({ ...bebe, comunidad: 'valenciana', ingresosMes: 2400 }, 'nacimiento-valenciana').estado).toBe('revisar');
     expect(de({ ...bebe, comunidad: 'valenciana', adultos: 2, ingresosMes: 3000 }, 'nacimiento-valenciana').estado).toBe('podria');
     expect(de({ comunidad: 'valenciana' }, 'nacimiento-valenciana').estado).toBe('no');
+    expect(de({ comunidad: 'valenciana', menores0a2: 1 }, 'nacimiento-valenciana').estado).toBe('revisar');
+    expect(de({ ...bebe, comunidad: 'valenciana', menores6a17: 3 }, 'nacimiento-valenciana').cuantia).toMatch(/900\s€ por el último/);
+    expect(de({ ...bebe, comunidad: 'valenciana', ingresosMes: 27000 / 12 }, 'nacimiento-valenciana').estado).toBe('revisar');
+    expect(de({ ...bebe, comunidad: 'valenciana', adultos: 2, ingresosMes: 44000 / 12 }, 'nacimiento-valenciana').estado).toBe('revisar');
   });
 });

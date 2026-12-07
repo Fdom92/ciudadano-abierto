@@ -171,14 +171,14 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
                 <p class="ca-ayuda-cuantia">{{ r.cuantia }}</p>
               }
               <details>
-                <summary>{{ r.estado === 'no' ? 'Por qué no' : 'Por qué y cómo pedirla' }}</summary>
+                <summary>{{ r.estado === 'no' ? 'Por qué no' : 'Por qué y qué tener en cuenta' }}</summary>
                 <ul>
                   @for (m of r.motivos; track $index) {
                     <li>{{ m }}</li>
                   }
                 </ul>
                 <p>
-                  <a [href]="r.fuente.url" target="_blank" rel="noopener">Requisitos completos ({{ r.organismo }})</a>
+                  <a [href]="r.fuente.url" target="_blank" rel="noopener">Requisitos completos: {{ r.fuente.label }}</a>
                   @if (r.solicitud && r.estado !== 'no') {
                     · <a [href]="r.solicitud" target="_blank" rel="noopener">Cómo solicitarla</a>
                   }
@@ -224,8 +224,8 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
           <li>
             <strong>Bono social eléctrico:</strong> {{ bonoSocial.descuento }} % de descuento en la luz ({{ bonoSocial.descuentoSevero }} % para el
             vulnerable severo) con tarifa regulada (PVPC). El límite de renta del hogar va en veces el IPREM de 14 pagas
-            ({{ eur(iprem.anual14) }} al año): {{ bonoSocial.multiplicadorBase }} viviendo solo, más {{ bonoSocial.porAdulto }} por adulto y
-            {{ bonoSocial.porMenor }} por menor.
+            ({{ eur(iprem.anual14) }} al año): {{ num(bonoSocial.multiplicadorBase) }} viviendo solo, más {{ num(bonoSocial.porAdulto) }} por adulto y
+            {{ num(bonoSocial.porMenor) }} por menor.
           </li>
           <li>
             <strong>Deducción por maternidad (Estado):</strong> {{ eur(maternidad.importeMensual) }} al mes por hijo menor de 3 años, más hasta
@@ -295,6 +295,8 @@ export class HomePage {
   protected readonly bonoSocial = BONO_SOCIAL;
   /** Importe en euros, sin «,00» cuando es redondo («115 €», «80,50 €»). */
   protected eur = (v: number) => formatEur(v, Number.isInteger(v) ? 0 : 2);
+  /** Un número con coma decimal («1,5»). */
+  protected num = (v: number) => v.toLocaleString('es-ES', { maximumFractionDigits: 2 });
   /** Un múltiplo (0,3 = 30 %; 3 = 300 %) escrito como porcentaje. */
   protected pct = (m: number) => `${Math.round(m * 100)} %`;
   protected set<K extends keyof Situacion>(k: K, v: Situacion[K]): void {
