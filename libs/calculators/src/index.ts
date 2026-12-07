@@ -8,3 +8,4 @@ export * from './lib/hogar';
 export * from './lib/presupuesto';
 export * from './lib/energia';
 export * from './lib/autonomo';
+export * from './lib/caducidad';
