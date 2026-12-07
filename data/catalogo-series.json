@@ -633,5 +633,17 @@
     "precios": "corrientes",
     "frecuencia": "anual",
     "familia": "salario"
+  },
+  "salario-medio-anual": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "salario"
+  },
+  "salario-mediano-anual": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "salario"
   }
 }
