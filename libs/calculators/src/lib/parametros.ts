@@ -25,6 +25,7 @@ import retribucionFlexible from '@ca/datos/normativa/retribucion-flexible.json';
 import retencionProfesional from '@ca/datos/normativa/retencion-profesional.json';
 import smi from '@ca/datos/normativa/smi.json';
 import tarifaPlana from '@ca/datos/normativa/tarifa-plana-autonomos.json';
+import type { CifraNormativa } from './caducidad';
 
 /**
  * Estado de verificación de una fuente:
@@ -135,3 +136,15 @@ export function referenciaFuente(f: FuenteParametros): { label: string; url?: st
   const estado = f.estado === 'pendiente-recomprobar' ? ' (pendiente de recomprobar)' : '';
   return { label: f.titulo + estado, url: f.url };
 }
+
+const cifra = (f: FicheroNormativa<unknown>): CifraNormativa => {
+  const p = f.periodos.at(-1);
+  if (!p) throw new Error(`data/normativa/${f.id}.json no tiene periodos`);
+  return { id: f.id, titulo: f.titulo, periodo: p };
+};
+
+/** Todas las cifras de la ley, con su periodo vigente, para vigilar su caducidad («Estado de los datos»). */
+export const CIFRAS_NORMATIVA: CifraNormativa[] = [
+  irpf, cotizacion, smi, reta, gastosGenericos, electricidad, iva, retencionProfesional, agua, tarifaPlana, hipotecaVariable,
+  retribucionFlexible, imv, nacimiento, desempleo, natalidadMadrid, deduccionMaternidad,
+].map((f) => cifra(f as FicheroNormativa<unknown>));

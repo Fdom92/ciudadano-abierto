@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { COTIZACION_GENERAL, IRPF_RETENCIONES, RETA, vigente } from './parametros';
+import { CIFRAS_NORMATIVA, COTIZACION_GENERAL, IRPF_RETENCIONES, RETA, vigente } from './parametros';
 
 /** Raíz de la capa de datos, desde este fichero (libs/calculators/src/lib). */
 const DATA = join(import.meta.dirname, '../../../../data');
@@ -56,4 +56,14 @@ describe('capa de datos: data/contenido/', () => {
       expect(new Set(ids).size).toBe(ids.length);
     });
   }
+});
+
+describe('registro de cifras de la ley', () => {
+  it('incluye todos los ficheros de data/normativa/ con su periodo vigente', () => {
+    const ficheros = leer('normativa');
+    expect(CIFRAS_NORMATIVA.map((c) => c.id).sort()).toEqual(ficheros.map(({ d }) => d.id).sort());
+    for (const { d } of ficheros) {
+      expect(CIFRAS_NORMATIVA.find((c) => c.id === d.id)?.periodo).toEqual(d.periodos.at(-1));
+    }
+  });
 });
