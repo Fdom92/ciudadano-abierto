@@ -26,6 +26,7 @@ import { presupuestoEjecucion, fuentesEjecucion } from './presupuesto-ejecucion'
 import { corrupcionPercepcion } from './corrupcion-percepcion';
 import { hogaresViviendas } from './hogares-viviendas';
 import { pensionesSalarios } from './pensiones-salarios';
+import { poderAdquisitivoMedidas } from './poder-adquisitivo-medidas';
 import { productividadSalarios } from './productividad-salarios';
 import { ahorroHogares } from './ahorro-hogares';
 import { emancipacion } from './emancipacion';
@@ -65,6 +66,7 @@ export const ANALYSES: AnalysisDefinition<D>[] = [
   corrupcionPercepcion,
   hogaresViviendas,
   pensionesSalarios,
+  poderAdquisitivoMedidas,
   productividadSalarios,
   ahorroHogares,
   emancipacion,
@@ -98,7 +100,15 @@ export const SERIES_DE_ANALISIS: Record<string, string[]> = {
   'recaudacion-impuestos': ['presion-fiscal'],
   'hogares-viviendas': ['hogares', 'viv-terminadas'],
   'portales-oficiales': ['fotocasa-venta', 'fotocasa-alquiler', 'ipv-nacional', 'ine-ipva-tasa', 'alquileres-ipca'],
-  'pensiones-salarios': ['pension-media-jubilacion', 'sueldo-medio', 'inflacion-armonizada'],
+  'pensiones-salarios': ['pension-media-jubilacion-1dic', 'pension-media-1dic', 'salario-medio-anual', 'salario-mediano-anual', 'inflacion-armonizada'],
+  'poder-adquisitivo-medidas': [
+    'pension-media-1dic',
+    'salario-medio-anual',
+    'renta-mediana-65',
+    'inflacion-armonizada',
+    'precios-alimentos',
+    'ipca-vivienda',
+  ],
   'productividad-salarios': ['productividad-hora', 'remuneracion-hora', 'inflacion-armonizada'],
   'ahorro-hogares': ['tasa-ahorro-hogares'],
   emancipacion: ['edad-emancipacion'],

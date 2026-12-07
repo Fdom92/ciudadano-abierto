@@ -1,4 +1,5 @@
 import { chainIndex, Point, toPoints } from '@ca/analysis';
+import { metaSerie } from '@ca/data-access';
 import type { ObservatorioData } from '@ca/search';
 import { formatNumber } from '@ca/utilities';
 import { Serie } from '../serie';
@@ -37,21 +38,26 @@ export const fila = (label: string, s: Serie | undefined, digits = 1) => {
 /** Valores con dato por periodo. */
 export const mapa = (p: Point[]) => new Map(p.filter((x) => x.value !== null).map((x) => [x.label, x.value as number]));
 
-/** Nivel de precios anual encadenado con el IPCA armonizado (primer año = 100). */
-export function nivelPrecios(d: D): Map<string, number> {
-  const s = serie(d, 'inflacion-armonizada');
-  return s ? mapa(chainIndex(pts(s), s.labels[0])) : new Map();
+/** Nivel de precios anual encadenado con una serie de inflación en % anual (primer año = 100). Por defecto, el IPCA de toda la cesta. */
+export function nivelPrecios(d: D, cesta = 'inflacion-armonizada'): Map<string, number> {
+  const s = serie(d, cesta);
+  // Solo se encadena una tasa de variación (catálogo de series); otra medida no sirve de deflactor.
+  if (!s || metaSerie(cesta)?.medida !== 'tasa') return new Map();
+  return mapa(chainIndex(pts(s), s.labels[0]));
 }
 
-/** Pasa importes corrientes a euros del año `base` con el IPCA. Un año sin precio queda sin dato (no se rellena). */
-export function aEurosDe(d: D, p: Point[], base: string): Point[] {
-  const n = nivelPrecios(d);
+/** Pasa importes corrientes a euros del año `base` con los precios de `cesta`. Un año sin precio queda sin dato (no se rellena). */
+export function deflactarCon(d: D, p: Point[], cesta: string, base: string): Point[] {
+  const n = nivelPrecios(d, cesta);
   const b = n.get(base);
   return p.map((x) => {
     const pt = n.get(x.label);
     return { label: x.label, value: x.value === null || !b || !pt ? null : (x.value * b) / pt };
   });
 }
+
+/** Pasa importes corrientes a euros del año `base` con el IPCA de toda la cesta. */
+export const aEurosDe = (d: D, p: Point[], base: string): Point[] => deflactarCon(d, p, 'inflacion-armonizada', base);
 
 /** Población media de cada año: media del 1 de enero de ese año y del siguiente (criterio de Eurostat para tasas por habitante). */
 export function poblacionMedia(d: D): Map<string, number> {
