@@ -3,7 +3,16 @@
  * y devuelven un objeto serializable. Todas incluyen fuentes y avisos para que el asistente no presente
  * estimaciones como datos oficiales.
  */
-import { amortizar, avisoCaducidad, calcularNomina, COTIZACION_GENERAL, IRPF_RETENCIONES, poderAdquisitivo, referenciaFuente, SituacionFamiliar } from '@ca/calculators';
+import {
+  amortizar,
+  avisoCaducidad,
+  calcularNomina,
+  COTIZACION_GENERAL,
+  IRPF_RETENCIONES,
+  poderAdquisitivo,
+  referenciaFuente,
+  SituacionFamiliar,
+} from '@ca/calculators';
 import { frescura } from '@ca/data-access';
 import { ANALYSES, PILARES, Serie, series, sourcesFor, ultimoIndice } from '@ca/observatorio';
 import { findAnswer, ObservatorioData, searchNeeds, searchTools, TOOLS } from '@ca/search';

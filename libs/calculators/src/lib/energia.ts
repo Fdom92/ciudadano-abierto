@@ -105,9 +105,7 @@ export function calcularFactura(e: EntradaFactura): ResultadoFactura {
   const baseIE = round2(energia) + round2(potencia) + otros.filter((o) => o.enBaseImpuestoElectrico).reduce((s, o) => s + o.importe, 0);
   const kwh = e.energia.reduce((s, t) => s + Math.max(0, t.kwh), 0);
   const tipoIE = e.impuestoElectricoPct ?? 0;
-  const impuestoElectrico = round2(
-    tipoIE > 0 ? Math.max(baseIE * (tipoIE / 100), (kwh / 1000) * IMPUESTO_ELECTRICIDAD.minimoEurMwh.otrosUsos) : 0,
-  );
+  const impuestoElectrico = round2(tipoIE > 0 ? Math.max(baseIE * (tipoIE / 100), (kwh / 1000) * IMPUESTO_ELECTRICIDAD.minimoEurMwh.otrosUsos) : 0);
   const otrosTotal = otros.reduce((s, o) => s + o.importe, 0);
   const base = round2(round2(energia) + round2(potencia) + impuestoElectrico + round2(otrosTotal));
   const iva = round2(base * (e.ivaPct / 100));

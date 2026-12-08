@@ -18,9 +18,7 @@ describe('ca-aviso-caducidad', () => {
     const f = TestBed.createComponent(Host);
     await f.whenStable();
     const el = f.nativeElement as HTMLElement;
-    expect(el.querySelector('#caducada .ca-notice')?.textContent).toContain(
-      'Calculado con las cifras de 2025; las de 2026 aún no están incorporadas.',
-    );
+    expect(el.querySelector('#caducada .ca-notice')?.textContent).toContain('Calculado con las cifras de 2025; las de 2026 aún no están incorporadas.');
     expect(el.querySelector('#vigente .ca-notice')).toBeNull();
   });
 });

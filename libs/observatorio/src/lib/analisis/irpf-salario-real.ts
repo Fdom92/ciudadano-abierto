@@ -98,10 +98,23 @@ export const irpfSalarioReal: AnalysisDefinition<D> = {
       contrasts: [
         {
           title: 'Detalle por salario',
-          columns: [`Bruto ${ANIO_ANTERIOR}`, `Equivalente en ${hasta}`, `Descuentos ${ANIO_ANTERIOR}`, `Descuentos ${EJERCICIO}`, `Neto ${ANIO_ANTERIOR} en € de ${hasta}`, `Neto ${EJERCICIO}`],
+          columns: [
+            `Bruto ${ANIO_ANTERIOR}`,
+            `Equivalente en ${hasta}`,
+            `Descuentos ${ANIO_ANTERIOR}`,
+            `Descuentos ${EJERCICIO}`,
+            `Neto ${ANIO_ANTERIOR} en € de ${hasta}`,
+            `Neto ${EJERCICIO}`,
+          ],
           rows: filas.map((x) => ({
             label: formatEur(x.bruto, 0),
-            values: [formatEur(x.equivalente, 0), p1(x.descuentosAntes) + ' %', p1(x.descuentosAhora) + ' %', formatEur(x.netoAntesReal, 0), formatEur(x.ahora.netoAnual, 0)],
+            values: [
+              formatEur(x.equivalente, 0),
+              p1(x.descuentosAntes) + ' %',
+              p1(x.descuentosAhora) + ' %',
+              formatEur(x.netoAntesReal, 0),
+              formatEur(x.ahora.netoAnual, 0),
+            ],
           })),
           note: 'Simulación (cálculo propio). Descuentos = cotizaciones del trabajador + retención de IRPF, en % del bruto.',
         },

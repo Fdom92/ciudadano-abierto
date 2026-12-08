@@ -212,21 +212,20 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
             calculamos la duración ni los topes.
           </li>
           <li>
-            <strong>Subsidio por desempleo:</strong> con al menos {{ subsidio.diasCotizadosMinimos }} días cotizados sin llegar a la prestación (o
-            tras agotarla), si tus rentas no pasan de {{ eur(limiteSubsidio) }} al mes ({{ subsidio.rentasPctSmi }} % del salario mínimo sin pagas extra).
-            Se cobra un porcentaje del IPREM ({{ eur(iprem.mensual) }} al mes): {{ subsidio.porcentajesIprem.join(', ') }} % según el tramo. Solo evaluamos el acceso por cotización
-            insuficiente.
+            <strong>Subsidio por desempleo:</strong> con al menos {{ subsidio.diasCotizadosMinimos }} días cotizados sin llegar a la prestación (o tras
+            agotarla), si tus rentas no pasan de {{ eur(limiteSubsidio) }} al mes ({{ subsidio.rentasPctSmi }} % del salario mínimo sin pagas extra). Se cobra
+            un porcentaje del IPREM ({{ eur(iprem.mensual) }} al mes): {{ subsidio.porcentajesIprem.join(', ') }} % según el tramo. Solo evaluamos el acceso por
+            cotización insuficiente.
           </li>
           <li>
-            <strong>Pensión no contributiva de jubilación:</strong> desde los {{ pnc.edadMinima }} años, con {{ pnc.aniosResidencia }} años de residencia
-            legal e ingresos por debajo de {{ eur(pnc.importeAnual) }} al año (más un {{ pnc.porcentajeConviviente }} % por cada conviviente). Cuantía
-            de hasta {{ eur(pnc.importeAnual) }} al año.
+            <strong>Pensión no contributiva de jubilación:</strong> desde los {{ pnc.edadMinima }} años, con {{ pnc.aniosResidencia }} años de residencia legal
+            e ingresos por debajo de {{ eur(pnc.importeAnual) }} al año (más un {{ pnc.porcentajeConviviente }} % por cada conviviente). Cuantía de hasta
+            {{ eur(pnc.importeAnual) }} al año.
           </li>
           <li>
-            <strong>Bono social eléctrico:</strong> {{ bonoSocial.descuento }} % de descuento en la luz ({{ bonoSocial.descuentoSevero }} % para el
-            vulnerable severo) con tarifa regulada (PVPC). El límite de renta del hogar va en veces el IPREM de 14 pagas
-            ({{ eur(iprem.anual14) }} al año): {{ num(bonoSocial.multiplicadorBase) }} viviendo solo, más {{ num(bonoSocial.porAdulto) }} por adulto y
-            {{ num(bonoSocial.porMenor) }} por menor.
+            <strong>Bono social eléctrico:</strong> {{ bonoSocial.descuento }} % de descuento en la luz ({{ bonoSocial.descuentoSevero }} % para el vulnerable
+            severo) con tarifa regulada (PVPC). El límite de renta del hogar va en veces el IPREM de 14 pagas ({{ eur(iprem.anual14) }} al año):
+            {{ num(bonoSocial.multiplicadorBase) }} viviendo solo, más {{ num(bonoSocial.porAdulto) }} por adulto y {{ num(bonoSocial.porMenor) }} por menor.
           </li>
           <li>
             <strong>Deducción por maternidad (Estado):</strong> {{ eur(maternidad.importeMensual) }} al mes por hijo menor de 3 años, más hasta
@@ -239,13 +238,15 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
             {{ eur(natalidadMadrid.rentaIndividual) }} (individual) o {{ eur(natalidadMadrid.rentaConjunta) }} (conjunta).
           </li>
           <li>
-            <strong>Deducción por nacimiento o adopción (Andalucía):</strong> {{ eur(andalucia.importe) }} por hijo en el IRPF del año en que nace
-            ({{ eur(andalucia.importeDespoblacion) }} en municipios con problemas de despoblación).
+            <strong>Deducción por nacimiento o adopción (Andalucía):</strong> {{ eur(andalucia.importe) }} por hijo en el IRPF del año en que nace ({{
+              eur(andalucia.importeDespoblacion)
+            }}
+            en municipios con problemas de despoblación).
           </li>
           <li>
-            <strong>Deducción por nacimiento o adopción (Comunitat Valenciana):</strong> {{ eur(valenciana.importes[0]) }},
-            {{ eur(valenciana.importes[1]) }} o {{ eur(valenciana.importes[2]) }} según sea el primer, el segundo o el tercer hijo, el año del nacimiento
-            y los {{ valenciana.aniosSiguientes }} siguientes, con base liquidable de hasta {{ eur(valenciana.limiteIndividual) }} (individual) o
+            <strong>Deducción por nacimiento o adopción (Comunitat Valenciana):</strong> {{ eur(valenciana.importes[0]) }}, {{ eur(valenciana.importes[1]) }} o
+            {{ eur(valenciana.importes[2]) }} según sea el primer, el segundo o el tercer hijo, el año del nacimiento y los
+            {{ valenciana.aniosSiguientes }} siguientes, con base liquidable de hasta {{ eur(valenciana.limiteIndividual) }} (individual) o
             {{ eur(valenciana.limiteConjunta) }} (conjunta). Tomamos como orden del hijo el número de menores del hogar.
           </li>
           <li>
@@ -254,8 +255,8 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
           </li>
         </ul>
         <p class="ca-muted">
-          Más adelante: el subsidio para mayores de 52 años, la pensión no contributiva de invalidez y las ayudas de las demás comunidades, cuando sus requisitos estén
-          comprobados.
+          Más adelante: el subsidio para mayores de 52 años, la pensión no contributiva de invalidez y las ayudas de las demás comunidades, cuando sus
+          requisitos estén comprobados.
         </p>
         <ca-sources [sources]="fuentes" updated="2026-12-07" />
       </div>
@@ -265,7 +266,21 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
 })
 export class HomePage {
   /** Cifras de la ley que usa el cálculo: si alguna ha caducado, se avisa. */
-  protected readonly cifrasLey = [IMV, NACIMIENTO, PARO, SUBSIDIO, SMI, IPREM, PNC, BONO_SOCIAL, MATERNIDAD, NATALIDAD_MADRID, NACIMIENTO_ANDALUCIA, NACIMIENTO_VALENCIANA, NACIMIENTO_CATALUNA];
+  protected readonly cifrasLey = [
+    IMV,
+    NACIMIENTO,
+    PARO,
+    SUBSIDIO,
+    SMI,
+    IPREM,
+    PNC,
+    BONO_SOCIAL,
+    MATERNIDAD,
+    NATALIDAD_MADRID,
+    NACIMIENTO_ANDALUCIA,
+    NACIMIENTO_VALENCIANA,
+    NACIMIENTO_CATALUNA,
+  ];
   protected readonly s = signal<Situacion>(INICIAL);
   /** No hay resultado hasta que la persona cambia algún dato: nada de resultados de ejemplo. */
   protected readonly tocado = signal(false);
@@ -277,7 +292,20 @@ export class HomePage {
   protected readonly posibles = computed(() => this.resultados().filter((r) => r.estado !== 'no').length);
   protected readonly etiqueta = ETIQUETA;
   protected readonly clase = CLASE;
-  protected readonly fuentes = [FUENTES.imv, FUENTES.nacimiento, FUENTES.paro, FUENTES.subsidio, FUENTES.iprem, FUENTES.pnc, FUENTES.bonoSocial, FUENTES.maternidad, FUENTES.natalidadMadrid, FUENTES.nacimientoAndalucia, FUENTES.nacimientoValenciana, FUENTES.nacimientoCataluna];
+  protected readonly fuentes = [
+    FUENTES.imv,
+    FUENTES.nacimiento,
+    FUENTES.paro,
+    FUENTES.subsidio,
+    FUENTES.iprem,
+    FUENTES.pnc,
+    FUENTES.bonoSocial,
+    FUENTES.maternidad,
+    FUENTES.natalidadMadrid,
+    FUENTES.nacimientoAndalucia,
+    FUENTES.nacimientoValenciana,
+    FUENTES.nacimientoCataluna,
+  ];
   protected readonly comunidades = COMUNIDADES;
   protected readonly maternidad = MATERNIDAD;
   protected readonly natalidadMadrid = NATALIDAD_MADRID;

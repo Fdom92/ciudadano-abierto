@@ -1,4 +1,15 @@
-import { evaluar, limiteIngresosPnc, limitePatrimonio, limiteRentasSubsidio, multiploBonoSocial, rentaGarantizada, subsidioMes, umbralBonoSocial, Resultado, Situacion } from './ayudas';
+import {
+  evaluar,
+  limiteIngresosPnc,
+  limitePatrimonio,
+  limiteRentasSubsidio,
+  multiploBonoSocial,
+  rentaGarantizada,
+  subsidioMes,
+  umbralBonoSocial,
+  Resultado,
+  Situacion,
+} from './ayudas';
 
 const base: Situacion = {
   edad: 35,

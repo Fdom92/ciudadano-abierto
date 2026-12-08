@@ -57,8 +57,7 @@ export function deudaHabitante(f: FichaMunicipio): CifraAnio | undefined {
   return d && p ? { valor: d[1] / p, anio: d[0] } : undefined;
 }
 
-const cifra = (u: [string, number | string] | undefined): CifraAnio | undefined =>
-  u && { valor: typeof u[1] === 'number' ? u[1] : 'Menos de 5', anio: u[0] };
+const cifra = (u: [string, number | string] | undefined): CifraAnio | undefined => u && { valor: typeof u[1] === 'number' ? u[1] : 'Menos de 5', anio: u[0] };
 
 /** Las cifras de dos municipios lado a lado, cada una con el último año que tiene; nunca se rellenan huecos. */
 export function compararMunicipios(a: FichaMunicipio, b: FichaMunicipio): FilaComparacion[] {

@@ -207,9 +207,10 @@ export function calcularRetencion(e: EntradaRetencion, p: ParametrosRetencion = 
   const minoracion = e.prestamoVivienda && retrib < p.prestamoVivienda.limiteRetribucion ? truncar2((p.prestamoVivienda.porcentaje / 100) * retrib) : 0;
   const diferencia = Math.max(0, (e.ceutaMelillaLaPalma && p.ceutaMelillaLaPalma ? cuota * p.ceutaMelillaLaPalma.factorCuota : cuota) - minoracion);
   let tipo = retrib > 0 ? truncar2((diferencia / retrib) * 100) : 0;
-  const [minEspecial, minInferior] = e.ceutaMelillaLaPalma && p.ceutaMelillaLaPalma
-    ? [p.ceutaMelillaLaPalma.tipoMinimoEspecial, p.ceutaMelillaLaPalma.tipoMinimoInferiorAnio]
-    : [p.tipoMinimoEspecial, p.tipoMinimoInferiorAnio];
+  const [minEspecial, minInferior] =
+    e.ceutaMelillaLaPalma && p.ceutaMelillaLaPalma
+      ? [p.ceutaMelillaLaPalma.tipoMinimoEspecial, p.ceutaMelillaLaPalma.tipoMinimoInferiorAnio]
+      : [p.tipoMinimoEspecial, p.tipoMinimoInferiorAnio];
   if (contrato === 'especial') tipo = Math.max(tipo, minEspecial);
   if (contrato === 'inferiorAnio') tipo = Math.max(tipo, minInferior);
 

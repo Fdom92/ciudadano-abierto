@@ -41,8 +41,7 @@ export const poderAdquisitivoMedidas: AnalysisDefinition<D> = {
   id: 'poder-adquisitivo-medidas',
   title: 'Poder adquisitivo: depende de la medida',
   question: '¿Han ganado poder adquisitivo pensionistas y trabajadores?',
-  description:
-    'La misma pregunta con seis medidas oficiales de lo que se cobra y tres índices de precios. La respuesta cambia según cuál se use.',
+  description: 'La misma pregunta con seis medidas oficiales de lo que se cobra y tres índices de precios. La respuesta cambia según cuál se use.',
   category: 'Economía y poder adquisitivo',
   featured: true,
   datasets: ['calidad', 'historico'],

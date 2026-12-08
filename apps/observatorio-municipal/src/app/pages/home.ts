@@ -134,7 +134,9 @@ const provinciaDe = (key: string | undefined) => (key && /^MU-\d{5}$/.test(key) 
           @if (otro(); as o) {
             <div class="ca-scroll">
               <table class="ca-table ca-tabla-compacta">
-                <caption class="ca-muted" style="text-align:left">Cada cifra lleva su año: el último con dato de cada municipio.</caption>
+                <caption class="ca-muted" style="text-align:left">
+                  Cada cifra lleva su año: el último con dato de cada municipio.
+                </caption>
                 <thead>
                   <tr>
                     <th scope="col">Dato</th>
@@ -162,8 +164,8 @@ const provinciaDe = (key: string | undefined) => (key && /^MU-\d{5}$/.test(key) 
               />
             }
             <p class="ca-muted">
-              Población a 1 de enero; paro registrado en octubre; deuda del ayuntamiento a 31 de diciembre entre la población a 1 de enero siguiente
-              (cálculo propio). Un municipio más grande tiene más paro y más deuda en total: compáralos por habitante.
+              Población a 1 de enero; paro registrado en octubre; deuda del ayuntamiento a 31 de diciembre entre la población a 1 de enero siguiente (cálculo
+              propio). Un municipio más grande tiene más paro y más deuda en total: compáralos por habitante.
             </p>
             <button type="button" class="ca-button secondary" (click)="quitarComparacion()">Quitar la comparación</button>
           } @else {

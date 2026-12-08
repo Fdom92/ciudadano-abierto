@@ -24,7 +24,22 @@ import { formatEur } from '@ca/utilities';
 const CAPI = IMV.complementoInfancia;
 
 const enlace = (f: { titulo: string; url?: string }) => ({ label: f.titulo, url: f.url ?? '' });
-export { IMV, IPREM, NACIMIENTO, PARO, SUBSIDIO, PNC, SMI, BONO_SOCIAL, CAPI, MATERNIDAD, NATALIDAD_MADRID, NACIMIENTO_ANDALUCIA, NACIMIENTO_VALENCIANA, NACIMIENTO_CATALUNA };
+export {
+  IMV,
+  IPREM,
+  NACIMIENTO,
+  PARO,
+  SUBSIDIO,
+  PNC,
+  SMI,
+  BONO_SOCIAL,
+  CAPI,
+  MATERNIDAD,
+  NATALIDAD_MADRID,
+  NACIMIENTO_ANDALUCIA,
+  NACIMIENTO_VALENCIANA,
+  NACIMIENTO_CATALUNA,
+};
 export const FUENTES = {
   imv: enlace(IMV.fuente),
   nacimiento: enlace(NACIMIENTO.fuente),
@@ -103,7 +118,19 @@ export interface Situacion {
 
 export type Estado = 'podria' | 'no' | 'revisar';
 export interface Resultado {
-  id: 'imv' | 'capi' | 'nacimiento' | 'paro' | 'subsidio' | 'pnc' | 'bono-social' | 'maternidad' | 'natalidad-madrid' | 'nacimiento-andalucia' | 'nacimiento-valenciana' | 'nacimiento-cataluna';
+  id:
+    | 'imv'
+    | 'capi'
+    | 'nacimiento'
+    | 'paro'
+    | 'subsidio'
+    | 'pnc'
+    | 'bono-social'
+    | 'maternidad'
+    | 'natalidad-madrid'
+    | 'nacimiento-andalucia'
+    | 'nacimiento-valenciana'
+    | 'nacimiento-cataluna';
   nombre: string;
   /** «Estatal» o el nombre de la comunidad autónoma. */
   ambito: string;
@@ -296,7 +323,10 @@ function subsidio(s: Situacion): Resultado {
   } else {
     const tramo = [...SUBSIDIO.duracionPorCotizacion].reverse().find((t) => s.diasCotizadosParo6 >= t.dias);
     if (tramo) {
-      const meses = familia && tramo.mesesConFamilia !== tramo.meses ? `${tramo.meses} meses, o ${tramo.mesesConFamilia} con responsabilidades familiares` : `${tramo.meses} meses`;
+      const meses =
+        familia && tramo.mesesConFamilia !== tramo.meses
+          ? `${tramo.meses} meses, o ${tramo.mesesConFamilia} con responsabilidades familiares`
+          : `${tramo.meses} meses`;
       motivos.push(`Con ${tramo.dias} días cotizados o más, dura hasta ${meses}.`);
     }
     if (s.ingresosMes / miembros(s) > limite) {
@@ -310,9 +340,13 @@ function subsidio(s: Situacion): Resultado {
         `La media por miembro del hogar no pasa de ${eur(limite)} al mes, pero eso solo cuenta con responsabilidades familiares (cónyuge o pareja e hijos que conviven contigo, no compañeros de piso). Si no, cuentan tus propias rentas, que tampoco pueden pasar de ${eur(limite)}.`,
       );
     } else {
-      motivos.push(`Tus rentas, según tus respuestas, no pasan de ${eur(limite)} al mes por persona (el ${SUBSIDIO.rentasPctSmi} % del salario mínimo sin pagas extra).`);
+      motivos.push(
+        `Tus rentas, según tus respuestas, no pasan de ${eur(limite)} al mes por persona (el ${SUBSIDIO.rentasPctSmi} % del salario mínimo sin pagas extra).`,
+      );
     }
-    motivos.push(`Debes inscribirte como demandante de empleo, firmar el acuerdo de actividad y pedirlo en los ${SUBSIDIO.plazoDiasHabiles} días hábiles siguientes.`);
+    motivos.push(
+      `Debes inscribirte como demandante de empleo, firmar el acuerdo de actividad y pedirlo en los ${SUBSIDIO.plazoDiasHabiles} días hábiles siguientes.`,
+    );
   }
   return {
     id: 'subsidio',
@@ -522,8 +556,12 @@ function nacimientoAndalucia(s: Situacion): Resultado {
     motivos.push(
       `Se aplica en la declaración de la renta del año en que nace, se adopta o se acoge al menor, por cada hijo${hijo === 'quizas' ? ': si tu hijo nació otro año, ya no' : ''}.`,
     );
-    motivos.push(`Si vives en un municipio con problemas de despoblación, son ${eur(A.importeDespoblacion)}; en partos o adopciones múltiples, ${eur(A.incrementoMultiple)} más por hijo.`);
-    motivos.push('Si los dos progenitores tienen derecho, se reparte a partes iguales. No se suma a las deducciones por adopción internacional ni por familia numerosa.');
+    motivos.push(
+      `Si vives en un municipio con problemas de despoblación, son ${eur(A.importeDespoblacion)}; en partos o adopciones múltiples, ${eur(A.incrementoMultiple)} más por hijo.`,
+    );
+    motivos.push(
+      'Si los dos progenitores tienen derecho, se reparte a partes iguales. No se suma a las deducciones por adopción internacional ni por familia numerosa.',
+    );
   }
   return {
     id: 'nacimiento-andalucia',
@@ -561,9 +599,13 @@ function nacimientoValenciana(s: Situacion): Resultado {
         `Depende de tu base liquidable (lo que queda de tus ingresos tras las reducciones del IRPF): completa por debajo de ${eur(completa)}, menor entre ${eur(completa)} y ${eur(limite)}, y nada por encima${conjunta ? ' (tributación conjunta)' : ' (tributación individual)'}. Tus ingresos están por encima de ${eur(completa)}: mira tu última declaración.`,
       );
     } else {
-      motivos.push(`Tus ingresos, según tus respuestas, quedan por debajo de ${eur(completa)}${conjunta ? ' (tributación conjunta)' : ''}: deducción completa.`);
+      motivos.push(
+        `Tus ingresos, según tus respuestas, quedan por debajo de ${eur(completa)}${conjunta ? ' (tributación conjunta)' : ''}: deducción completa.`,
+      );
     }
-    motivos.push(`Se aplica el año del nacimiento o la adopción y los ${V.aniosSiguientes} siguientes. Si los dos progenitores tienen derecho, se reparte a partes iguales.`);
+    motivos.push(
+      `Se aplica el año del nacimiento o la adopción y los ${V.aniosSiguientes} siguientes. Si los dos progenitores tienen derecho, se reparte a partes iguales.`,
+    );
   }
   return {
     id: 'nacimiento-valenciana',
@@ -623,5 +665,7 @@ export function evaluar(s: Situacion): Resultado[] {
   const orden: Record<Estado, number> = { podria: 0, revisar: 1, no: 2 };
   const autonomica = AUTONOMICAS[s.comunidad];
   const autonomicas = autonomica ? [autonomica(s)] : [];
-  return [imv(s), capi(s), nacimiento(s), paro(s), subsidio(s), pnc(s), bonoSocial(s), maternidad(s), ...autonomicas].sort((a, b) => orden[a.estado] - orden[b.estado]);
+  return [imv(s), capi(s), nacimiento(s), paro(s), subsidio(s), pnc(s), bonoSocial(s), maternidad(s), ...autonomicas].sort(
+    (a, b) => orden[a.estado] - orden[b.estado],
+  );
 }

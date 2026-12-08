@@ -19,8 +19,7 @@ import { aFactura, Tarifa, TARIFA_INICIAL, tiposDeTarifa, vulnerableCambiaIva } 
     >
       <ng-container caCampos>
         <label class="ca-field"
-          ><span>Fecha de las facturas</span
-          ><input type="date" [value]="comun().fecha" (change)="setComun('fecha', $any($event.target).value)"
+          ><span>Fecha de las facturas</span><input type="date" [value]="comun().fecha" (change)="setComun('fecha', $any($event.target).value)"
         /></label>
         <ca-number label="Consumo" unit="kWh" [min]="0" [vacio]="true" placeholder="Por ejemplo, 270" [(value)]="kwh" />
         <fieldset class="ca-par">
@@ -38,11 +37,22 @@ import { aFactura, Tarifa, TARIFA_INICIAL, tiposDeTarifa, vulnerableCambiaIva } 
         <ca-number label="Potencia contratada" unit="kW" [min]="0" [(value)]="potencia" />
         <ca-number label="Días del periodo" [min]="1" [max]="366" [(value)]="dias" />
         @if (vulnerableVisible()) {
-          <ca-checkbox label="Tengo bono social como vulnerable severo" [value]="comun().vulnerableSevero" (valueChange)="setComun('vulnerableSevero', $event)" />
+          <ca-checkbox
+            label="Tengo bono social como vulnerable severo"
+            [value]="comun().vulnerableSevero"
+            (valueChange)="setComun('vulnerableSevero', $event)"
+          />
         }
         <ca-checkbox label="Usar los tipos de mi factura (Canarias, Ceuta, Melilla…)" [value]="manuales()" (valueChange)="setComun('tiposManuales', $event)" />
         @if (manuales()) {
-          <ca-number label="Impuesto eléctrico" unit="%" [min]="0" [max]="100" [value]="comun().impuestoElectricoPct" (valueChange)="setComun('impuestoElectricoPct', $event)" />
+          <ca-number
+            label="Impuesto eléctrico"
+            unit="%"
+            [min]="0"
+            [max]="100"
+            [value]="comun().impuestoElectricoPct"
+            (valueChange)="setComun('impuestoElectricoPct', $event)"
+          />
           <ca-number label="IVA o impuesto equivalente" unit="%" [min]="0" [max]="21" [value]="comun().ivaPct" (valueChange)="setComun('ivaPct', $event)" />
         }
       </ng-container>

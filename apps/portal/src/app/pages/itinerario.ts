@@ -39,8 +39,8 @@ const TIPO = { derecho: 'Tu derecho', tramite: 'Trámite', herramienta: 'Herrami
         </section>
       }
       <p class="ca-tool-nota">
-        Información general, no asesoramiento. Este itinerario no añade cifras ni requisitos: cada paso remite a su ficha, comprobada en la fuente
-        oficial. Si algo no encaja con tu caso, consulta al organismo correspondiente.
+        Información general, no asesoramiento. Este itinerario no añade cifras ni requisitos: cada paso remite a su ficha, comprobada en la fuente oficial. Si
+        algo no encaja con tu caso, consulta al organismo correspondiente.
       </p>
       <nav aria-label="Otras situaciones" class="pt-otras">
         <h2>Otras situaciones</h2>

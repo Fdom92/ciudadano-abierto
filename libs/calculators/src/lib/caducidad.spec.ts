@@ -54,9 +54,7 @@ describe('avisoCaducidad', () => {
 
   it('cita la que acabó antes, sea por año o por fecha de fin', () => {
     const cifras = [p({ ejercicio: 2025 }), p({ vigencia: { hasta: '2024-06-30' } })];
-    expect(avisoCaducidad(cifras, new Date(2026, 0, 5))).toBe(
-      'Calculado con cifras vigentes hasta el 30/06/2024; las nuevas aún no están incorporadas.',
-    );
+    expect(avisoCaducidad(cifras, new Date(2026, 0, 5))).toBe('Calculado con cifras vigentes hasta el 30/06/2024; las nuevas aún no están incorporadas.');
   });
 
   it('no avisa si nada ha caducado', () => {

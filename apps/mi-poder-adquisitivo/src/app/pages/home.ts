@@ -17,7 +17,13 @@ import { formatEur, formatPct } from '@ca/utilities';
       titulo="¿Cuánto vale hoy mi dinero de entonces?"
       intro="Compara un importe o tu sueldo entre dos años con la inflación oficial."
       detalle="Cómo se calcula y fuentes"
-      [nota]="r() ? (cesta() === 'inflacion-armonizada' ? 'Inflación media de toda la cesta: la tuya depende de en qué gastas.' : 'Inflación de un solo grupo de gasto: ningún hogar gasta solo en eso.') : ''"
+      [nota]="
+        r()
+          ? cesta() === 'inflacion-armonizada'
+            ? 'Inflación media de toda la cesta: la tuya depende de en qué gastas.'
+            : 'Inflación de un solo grupo de gasto: ningún hogar gasta solo en eso.'
+          : ''
+      "
     >
       <ng-container caCampos>
         <ca-number label="Importe o sueldo de entonces" unit="€" [min]="0" [vacio]="true" placeholder="Por ejemplo, 1500" [(value)]="importe" />
@@ -67,13 +73,19 @@ import { formatEur, formatPct } from '@ca/utilities';
         @if (serie() && importe() > 0) {
           <h2>Según en qué gastes</h2>
           <p class="ca-muted">
-            El mismo cálculo entre {{ desde() }} y {{ hasta() }} con cada grupo del IPCA. Un grupo no es la inflación de ningún hogar: cada uno
-            reparte su gasto de forma distinta.
+            El mismo cálculo entre {{ desde() }} y {{ hasta() }} con cada grupo del IPCA. Un grupo no es la inflación de ningún hogar: cada uno reparte su gasto
+            de forma distinta.
           </p>
           <table class="ca-table">
-            <caption class="ca-sr">Inflación acumulada e importe equivalente según el grupo de gasto</caption>
+            <caption class="ca-sr">
+              Inflación acumulada e importe equivalente según el grupo de gasto
+            </caption>
             <thead>
-              <tr><th scope="col">Precios de</th><th scope="col">Subida de precios</th><th scope="col">{{ eur(importe()) }} de {{ desde() }} equivalen en {{ hasta() }} a</th></tr>
+              <tr>
+                <th scope="col">Precios de</th>
+                <th scope="col">Subida de precios</th>
+                <th scope="col">{{ eur(importe()) }} de {{ desde() }} equivalen en {{ hasta() }} a</th>
+              </tr>
             </thead>
             <tbody>
               @for (c of tabla(); track c.id) {

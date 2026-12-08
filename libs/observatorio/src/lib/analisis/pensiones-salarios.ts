@@ -11,8 +11,7 @@ export const pensionesSalarios: AnalysisDefinition<D> = {
   id: 'pensiones-salarios',
   title: 'Pensiones frente a salarios',
   question: '¿Cómo evolucionan salarios y pensiones?',
-  description:
-    'Compara la pensión media de jubilación con el salario medio y mediano desde 2008, en euros de hoy y en crecimiento desde el primer año común.',
+  description: 'Compara la pensión media de jubilación con el salario medio y mediano desde 2008, en euros de hoy y en crecimiento desde el primer año común.',
   category: 'Pensiones',
   featured: true,
   datasets: ['calidad', 'historico'],

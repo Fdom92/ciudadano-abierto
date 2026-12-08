@@ -58,9 +58,7 @@ function ayudaIva(): string {
       [nota]="listo() ? 'Con los precios de tu factura: no consulta ofertas de comercializadoras.' : ''"
     >
       <ng-container caCampos>
-        <label class="ca-field"
-          ><span>Fecha de la factura</span><input type="date" [value]="t().fecha" (change)="setFecha($any($event.target).value)"
-        /></label>
+        <label class="ca-field"><span>Fecha de la factura</span><input type="date" [value]="t().fecha" (change)="setFecha($any($event.target).value)" /></label>
         <ca-number label="Consumo" unit="kWh" [min]="0" [vacio]="true" placeholder="Por ejemplo, 270" [value]="t().kwh" (valueChange)="set('kwh', $event)" />
         <ca-number label="Precio de la energía" unit="€/kWh" [min]="0" [value]="t().precioKwh" (valueChange)="set('precioKwh', $event)" />
         <ca-number label="Potencia contratada" unit="kW" [min]="0" [value]="t().potenciaKw" (valueChange)="set('potenciaKw', $event)" />
@@ -72,7 +70,11 @@ function ayudaIva(): string {
         @if (vulnerableVisible()) {
           <ca-checkbox label="Tengo bono social como vulnerable severo" [value]="t().vulnerableSevero" (valueChange)="setCasilla('vulnerableSevero', $event)" />
         }
-        <ca-checkbox label="Usar los tipos de mi factura (Canarias, Ceuta, Melilla…)" [value]="manuales()" (valueChange)="setCasilla('tiposManuales', $event)" />
+        <ca-checkbox
+          label="Usar los tipos de mi factura (Canarias, Ceuta, Melilla…)"
+          [value]="manuales()"
+          (valueChange)="setCasilla('tiposManuales', $event)"
+        />
         @if (manuales()) {
           <ca-number
             label="Impuesto eléctrico"
@@ -83,7 +85,15 @@ function ayudaIva(): string {
             (valueChange)="set('impuestoElectricoPct', $event)"
             [help]="ayudaImpuesto"
           />
-          <ca-number label="IVA o impuesto equivalente" unit="%" [min]="0" [max]="21" [value]="t().ivaPct" (valueChange)="set('ivaPct', $event)" [help]="ayudaIva" />
+          <ca-number
+            label="IVA o impuesto equivalente"
+            unit="%"
+            [min]="0"
+            [max]="21"
+            [value]="t().ivaPct"
+            (valueChange)="set('ivaPct', $event)"
+            [help]="ayudaIva"
+          />
         }
       </ng-container>
       <ng-container caResultado>

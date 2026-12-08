@@ -41,7 +41,9 @@ export class CaNotice {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (texto(); as t) {
-      <div class="ca-notice aviso" role="note"><p>{{ t }}</p></div>
+      <div class="ca-notice aviso" role="note">
+        <p>{{ t }}</p>
+      </div>
     }
   `,
 })

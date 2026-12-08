@@ -183,7 +183,16 @@ export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string 
               </p>
               <div class="ca-scroll">
                 <table class="ca-table">
-                  <caption class="ca-sr">El mismo sueldo real con las reglas de {{ anioComparacion }} y con las de {{ ejercicio }}</caption>
+                  <caption class="ca-sr">
+                    El mismo sueldo real con las reglas de
+                    {{
+                      anioComparacion
+                    }}
+                    y con las de
+                    {{
+                      ejercicio
+                    }}
+                  </caption>
                   <thead>
                     <tr>
                       <th scope="col">Concepto</th>
@@ -216,8 +225,8 @@ export function calcular(p: Persona): { ok: ResultadoNomina } | { error: string 
                 </table>
               </div>
               <p class="ca-muted">
-                Misma edad y misma familia en los dos años. La inflación (IPCA de Eurostat) llega hasta {{ s.hasta }} y las reglas actuales son de {{ ejercicio }}.
-                {{ anioComparacion }} es el único año anterior con las cifras de IRPF y cotización comprobadas en el BOE. Más salarios en
+                Misma edad y misma familia en los dos años. La inflación (IPCA de Eurostat) llega hasta {{ s.hasta }} y las reglas actuales son de
+                {{ ejercicio }}. {{ anioComparacion }} es el único año anterior con las cifras de IRPF y cotización comprobadas en el BOE. Más salarios en
                 <a href="../observatorio-espana/#/analisis/irpf-salario-real">IRPF a igual salario real</a>.
               </p>
             } @else if (r.ok.flexible.total > 0) {
