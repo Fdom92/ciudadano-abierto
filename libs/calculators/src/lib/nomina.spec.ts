@@ -24,11 +24,11 @@ describe('nómina', () => {
     const r = calcularNomina({ ...base, duracion: 'temporal' });
     expect(r.desglose.find((c) => c.concepto === 'Desempleo')?.anual).toBe(480);
   });
-  it('respeta la base mínima y la base máxima', () => {
+  it('respeta la base mínima y la base máxima (calculado a mano desde la Orden PJC/297/2026, arts. 2 y 3)', () => {
     expect(calcularNomina({ ...base, brutoAnual: 12000, baseMinimaMensual: 1424.4 }).baseCotizacionMensual).toBe(1424.4);
     expect(calcularNomina({ ...base, brutoAnual: 90000 }).baseCotizacionMensual).toBe(5101.2);
   });
-  it('calcula la cotización de solidaridad por tramos', () => {
+  it('calcula la cotización de solidaridad por tramos (calculado a mano desde la Orden PJC/297/2026, art. 17)', () => {
     expect(cotizacionSolidaridad(5101.2)).toBe(0);
     expect(cotizacionSolidaridad(7500)).toBeCloseTo(510.12 * 0.0019 + 1888.68 * 0.0021, 6);
     expect(cotizacionSolidaridad(10000)).toBeCloseTo(510.12 * 0.0019 + 2040.48 * 0.0021 + 2348.2 * 0.0024, 6);
@@ -136,5 +136,43 @@ describe('nómina con las cifras de 2019 (a igual salario real)', () => {
   it('sin ejercicio, las cifras vigentes no cambian', () => {
     expect(calcularNomina(soltero)).toEqual(calcularNomina(soltero, undefined));
     expect(calcularNomina(soltero).cotizacionAnual).not.toBe(1587.5);
+  });
+});
+
+/**
+ * Sin simulador público de cotizaciones del trabajador (el de la AEAT las pide como dato): cuentas a mano con la Orden PJC/297/2026,
+ * leída en el BOE el 08/12/2026. Tipos del trabajador: contingencias comunes 4,70 % (art. 4), desempleo 1,55 % indefinido o 1,60 %
+ * duración determinada y formación profesional 0,10 % (art. 33), MEI 0,15 % (art. 16): 6,50 % o 6,55 %. Base máxima 5.101,20 €/mes
+ * (art. 2), mínima de los grupos 4 a 7 1.424,40 €/mes (art. 3). Solidaridad (art. 17): 0,19 % de 5.101,21 a 5.611,32 €, 0,21 % hasta
+ * 7.651,80 € y 0,24 % por encima. Base mensual: bruto anual entre 12 (pagas extra prorrateadas).
+ */
+// Como en un recibo de nómina, cada concepto (contingencias comunes, desempleo, FP, MEI, solidaridad) se redondea al céntimo y luego se suma.
+describe('cotizaciones calculadas a mano desde la Orden PJC/297/2026', () => {
+  const persona = { pagas: 14 as const, duracion: 'indefinido' as const, anioNacimiento: 1990, situacionFamiliar: 3 as const };
+  it('18.000 €: base 1.500 €/mes; 18.000 × 6,50 % = 1.170,00 €', () => {
+    expect(calcularNomina({ ...persona, brutoAnual: 18000 }).cotizacionAnual).toBeCloseTo(1170, 2);
+  });
+  it('15.000 € con la base mínima de los grupos 4 a 7: 1.424,40 × 12 × 6,50 % = 1.111,03 €', () => {
+    const r = calcularNomina({ ...persona, brutoAnual: 15000, baseMinimaMensual: 1424.4 });
+    expect(r.baseCotizacionMensual).toBe(1424.4);
+    expect(r.cotizacionAnual).toBeCloseTo(1111.03, 2);
+  });
+  it('18.000 € con contrato de duración determinada: 18.000 × 6,55 % = 1.179,00 €', () => {
+    expect(calcularNomina({ ...persona, duracion: 'temporal', brutoAnual: 18000 }).cotizacionAnual).toBeCloseTo(1179, 2);
+  });
+  it('61.214,40 €, justo la base máxima: cada concepto al céntimo (2.877,08 + 948,82 + 61,21 + 91,82) = 3.978,93 € y sin solidaridad', () => {
+    const r = calcularNomina({ ...persona, brutoAnual: 61214.4 });
+    expect(r.baseCotizacionMensual).toBe(5101.2);
+    expect(r.cotizacionAnual).toBeCloseTo(3978.93, 2);
+    expect(r.desglose.some((c) => c.concepto === 'Cotización de solidaridad')).toBe(false);
+  });
+  it('64.800 € (5.400 €/mes): solidaridad 298,80 × 0,19 % × 12 = 6,81 €; total 3.978,93 + 6,81 = 3.985,74 €', () => {
+    expect(calcularNomina({ ...persona, brutoAnual: 64800 }).cotizacionAnual).toBeCloseTo(3985.74, 2);
+  });
+  it('72.000 € (6.000 €/mes): solidaridad (510,12 × 0,19 % + 388,68 × 0,21 %) × 12 = 21,43 €; total 3.978,93 + 21,43 = 4.000,36 €', () => {
+    expect(calcularNomina({ ...persona, brutoAnual: 72000 }).cotizacionAnual).toBeCloseTo(4000.36, 2);
+  });
+  it('96.000 € (8.000 €/mes): solidaridad (510,12 × 0,19 % + 2.040,48 × 0,21 % + 348,20 × 0,24 %) × 12 = 73,08 €; total 3.978,93 + 73,08 = 4.052,01 €', () => {
+    expect(calcularNomina({ ...persona, brutoAnual: 96000 }).cotizacionAnual).toBeCloseTo(4052.01, 2);
   });
 });
