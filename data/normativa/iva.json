@@ -21,7 +21,7 @@
             "tipo": 10,
             "desde": "2026-03-22",
             "hasta": "2026-04-29",
-            "norma": "Real Decreto-ley 7/2026, art. 42.a (redacción original: potencia inferior a 10 kW)",
+            "norma": "Real Decreto-ley 7/2026, art. 42.a, redacción original",
             "potenciaMaximaKw": 10,
             "potenciaMaximaExcluida": true,
             "vulnerableSevero": true
@@ -30,7 +30,7 @@
             "tipo": 10,
             "desde": "2026-04-30",
             "hasta": "2026-05-31",
-            "norma": "Real Decreto-ley 7/2026, art. 42.a (redacción del Real Decreto-ley 10/2026, disp. final 2.2: inferior o igual a 10 kW)",
+            "norma": "Real Decreto-ley 7/2026, art. 42.a, en la redacción del Real Decreto-ley 10/2026",
             "potenciaMaximaKw": 10,
             "vulnerableSevero": true
           },

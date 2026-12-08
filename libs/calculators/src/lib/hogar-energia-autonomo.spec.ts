@@ -5,11 +5,11 @@ import {
   compararFacturas,
   costeConsumo,
   EntradaFactura,
-  ivaElectricidad2026,
+  tiposElectricidad,
   placasQueCaben,
   simularAutoconsumo,
 } from './energia';
-import { IMPUESTO_ELECTRICIDAD } from './parametros';
+import { IMPUESTO_ELECTRICIDAD, IVA } from './parametros';
 import { reservaAgua, reservaComida } from './hogar';
 import { calcularNomina } from './nomina';
 import { balancePorMes, gastosPorCategoria, Movimiento, progresoObjetivo } from './presupuesto';
@@ -137,12 +137,42 @@ describe('energía y factura', () => {
     expect(c.ahorroPeriodo).toBeGreaterThan(0);
     expect(c.ahorroAnual).toBeCloseTo((c.ahorroPeriodo / 30) * 365, 1);
   });
-  it('aplica el IVA de la electricidad de 2026', () => {
-    expect(ivaElectricidad2026('2026-04-15', 4.6)).toBe(10);
-    expect(ivaElectricidad2026('2026-03-21', 4.6)).toBe(21);
-    expect(ivaElectricidad2026('2026-05-31', 10)).toBe(10);
-    expect(ivaElectricidad2026('2026-04-15', 15)).toBe(21);
-    expect(ivaElectricidad2026('2025-04-15', 4.6)).toBeNull();
+  describe('tiposElectricidad: IVA e impuesto eléctrico según la fecha de la factura', () => {
+    const GENERAL = IMPUESTO_ELECTRICIDAD.tipoGeneral;
+    it('rebaja del 22/03 al 31/05/2026: IVA 10 % e impuesto 0,5 %', () => {
+      expect(tiposElectricidad('2026-04-15', 4.6)).toMatchObject({ ivaPct: 10, impuestoElectricoPct: 0.5 });
+      expect(tiposElectricidad('2026-04-15', 4.6)?.motivoIva).toContain('Real Decreto-ley 7/2026');
+      expect(tiposElectricidad('2026-04-15', 4.6)?.motivoImpuesto).toContain('Real Decreto-ley 7/2026, art. 40');
+    });
+    it('el día antes de la rebaja, tipos generales', () => {
+      expect(tiposElectricidad('2026-03-21', 4.6)).toMatchObject({ ivaPct: 21, impuestoElectricoPct: GENERAL });
+      expect(tiposElectricidad('2026-03-21', 4.6)?.motivoIva).toContain('tipo general');
+    });
+    it('10 kW exactos: 21 % hasta el 29/04 («inferior a 10 kW») y 10 % desde el 30/04 (RDL 10/2026: «inferior o igual»)', () => {
+      expect(tiposElectricidad('2026-03-22', 9.99)?.ivaPct).toBe(10);
+      expect(tiposElectricidad('2026-03-22', 10)?.ivaPct).toBe(21);
+      expect(tiposElectricidad('2026-04-29', 10)?.ivaPct).toBe(21);
+      expect(tiposElectricidad('2026-04-30', 10)?.ivaPct).toBe(10);
+      expect(tiposElectricidad('2026-05-31', 10)?.ivaPct).toBe(10);
+    });
+    it('más de 10 kW: IVA general salvo vulnerable severo; el impuesto eléctrico baja igual', () => {
+      expect(tiposElectricidad('2026-04-15', 10.01)).toMatchObject({ ivaPct: 21, impuestoElectricoPct: 0.5 });
+      expect(tiposElectricidad('2026-04-15', 10.01, true)?.ivaPct).toBe(10);
+      expect(tiposElectricidad('2026-04-15', 10.01, true)?.motivoIva).toContain('vulnerable severo');
+    });
+    it('junio de 2026: la condición del IPC no se cumplió, tipos generales', () => {
+      const t = tiposElectricidad('2026-06-15', 4.6);
+      expect(t).toMatchObject({ ivaPct: 21, impuestoElectricoPct: GENERAL });
+      expect(t?.motivoIva).toContain('no se cumplió');
+    });
+    it('sin datos del año: null', () => {
+      expect(tiposElectricidad('2025-12-31', 4.6)).toBeNull();
+      expect(tiposElectricidad('2027-01-15', 4.6)).toBeNull();
+    });
+    it('un mes con la condición sin resolver: null', () => {
+      const pendientes = [...IVA.electricidadReducida, ...IMPUESTO_ELECTRICIDAD.rebajas].filter((r) => r.condicion?.cumplida === null);
+      for (const r of pendientes) expect(tiposElectricidad(r.desde, 4.6)).toBeNull();
+    });
   });
 });
 
