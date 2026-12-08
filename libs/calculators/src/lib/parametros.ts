@@ -138,11 +138,30 @@ export const RETA = { ...r, tramos: r.tramos.map(([hasta, min, max]) => [sinLimi
 /** Deducción por gastos genéricos para elegir el tramo del RETA (general y societarios). */
 export const RETA_GASTOS_GENERICOS = vigente(gastosGenericos);
 
-/** Impuesto Especial sobre la Electricidad: tipo general y cuota mínima por MWh. */
-export const IMPUESTO_ELECTRICIDAD = vigente(electricidad);
+/**
+ * Rebaja temporal de un impuesto de la electricidad (IVA o impuesto eléctrico), por fechas de la factura.
+ * - `potenciaMaximaKw`: solo con potencia contratada hasta ese valor (`potenciaMaximaExcluida`: estrictamente por debajo).
+ * - `vulnerableSevero`: también para quien cobra el bono social como vulnerable severo, con cualquier potencia.
+ * - `condicion`: el mes solo tiene rebaja si se cumple; `cumplida: null` mientras no se sepa.
+ */
+export interface RebajaElectricidad {
+  tipo: number;
+  desde: string;
+  hasta: string;
+  norma: string;
+  potenciaMaximaKw?: number;
+  potenciaMaximaExcluida?: boolean;
+  vulnerableSevero?: boolean;
+  condicion?: { texto: string; cumplida: boolean | null; fuente?: { titulo: string; url: string; consultado: string } };
+}
 
-/** IVA: tipo general y tipo reducido temporal de la electricidad. */
-export const IVA = vigente(iva);
+const ie = vigente(electricidad);
+/** Impuesto Especial sobre la Electricidad: tipo general, cuota mínima por MWh y rebajas por fechas. */
+export const IMPUESTO_ELECTRICIDAD = { ...ie, rebajas: ie.rebajas as RebajaElectricidad[] };
+
+const iv = vigente(iva);
+/** IVA: tipo general y tipos reducidos temporales de la electricidad, por fechas. */
+export const IVA = { ...iv, electricidadReducida: iv.electricidadReducida as RebajaElectricidad[] };
 
 /** Retención sobre actividades profesionales. */
 export const RETENCION_PROFESIONAL = vigente(retencionProfesional);

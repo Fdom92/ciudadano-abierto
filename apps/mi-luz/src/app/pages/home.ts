@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { calcularFactura, IMPUESTO_ELECTRICIDAD, IVA, referenciaFuente } from '@ca/calculators';
+import { calcularFactura, IMPUESTO_ELECTRICIDAD, IVA, type RebajaElectricidad, referenciaFuente } from '@ca/calculators';
 import { CaAvisoCaducidad, CaBarChart, CaEspera, CaNumber, CaResultHero, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
 import { formatEur, formatNumber } from '@ca/utilities';
 import { aFactura, Tarifa, TARIFA_INICIAL } from './tarifa';
@@ -8,19 +8,41 @@ import { aFactura, Tarifa, TARIFA_INICIAL } from './tarifa';
 const fecha = (iso: string) => iso.split('-').reverse().join('/');
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
+/** «agosto, noviembre y diciembre de 2026»: los meses de cada año juntos. */
+function meses(rebajas: RebajaElectricidad[]): string {
+  const porAnio = new Map<string, string[]>();
+  for (const r of rebajas) porAnio.set(r.desde.slice(0, 4), [...(porAnio.get(r.desde.slice(0, 4)) ?? []), MESES[Number(r.desde.slice(5, 7)) - 1]]);
+  const y = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l.at(-1)}` : l[0]);
+  return y([...porAnio].map(([anio, m]) => `${y(m)} de ${anio}`));
+}
+
+/** Rebajas sin condición, las condicionadas que no se aplicaron y las que aún no se saben. */
+function rebajasEnTexto(rebajas: RebajaElectricidad[], tipo: (r: RebajaElectricidad) => string): string[] {
+  const partes = rebajas.filter((r) => !r.condicion || r.condicion.cumplida).map((r) => `Fue ${tipo(r)} del ${fecha(r.desde)} al ${fecha(r.hasta)}.`);
+  const noAplicadas = rebajas.filter((r) => r.condicion?.cumplida === false);
+  const pendientes = rebajas.filter((r) => r.condicion && r.condicion.cumplida === null);
+  if (noAplicadas.length) partes.push(`En ${meses(noAplicadas)} solo bajaba si la luz subía más de un 15 % en el IPC, y no se cumplió.`);
+  if (pendientes.length) partes.push(`Puede ser menor en ${meses(pendientes)} si la luz sube mucho.`);
+  return partes;
+}
+
 function ayudaImpuestoElectrico(): string {
-  const { tipoGeneral, rebajas, rebajasCondicionadas } = IMPUESTO_ELECTRICIDAD;
-  const partes = [`El general es ${formatNumber(tipoGeneral, 8)} %.`];
-  for (const r of rebajas) partes.push(`Fue del ${formatNumber(r.tipo, 1)} % del ${fecha(r.desde)} al ${fecha(r.hasta)}.`);
-  if (rebajasCondicionadas.length) {
-    // «agosto, noviembre y diciembre de 2026»: los meses de cada año juntos.
-    const porAnio = new Map<string, string[]>();
-    for (const r of rebajasCondicionadas) porAnio.set(r.mes.slice(0, 4), [...(porAnio.get(r.mes.slice(0, 4)) ?? []), MESES[Number(r.mes.slice(5, 7)) - 1]]);
-    const y = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l.at(-1)}` : l[0]);
-    partes.push(`Puede ser menor en ${y([...porAnio].map(([anio, meses]) => `${y(meses)} de ${anio}`))} si la luz sube mucho.`);
-  }
-  partes.push('Copia el de tu factura; pon 0 para verla sin este impuesto.');
-  return partes.join(' ');
+  const { tipoGeneral, rebajas } = IMPUESTO_ELECTRICIDAD;
+  return [
+    `El general es ${formatNumber(tipoGeneral, 8)} %.`,
+    ...rebajasEnTexto(rebajas, (r) => `del ${formatNumber(r.tipo, 1)} %`),
+    'Copia el de tu factura; pon 0 para verla sin este impuesto.',
+  ].join(' ');
+}
+
+function ayudaIva(): string {
+  return [
+    `General: ${IVA.general} %.`,
+    ...rebajasEnTexto(
+      IVA.electricidadReducida,
+      (r) => `del ${r.tipo} % con potencia ${r.potenciaMaximaExcluida ? 'por debajo de' : 'de hasta'} ${r.potenciaMaximaKw} kW${r.vulnerableSevero ? ' (o con bono social de vulnerable severo)' : ''}`,
+    ),
+  ].join(' ');
 }
 
 @Component({
@@ -103,10 +125,7 @@ export class HomePage {
   protected readonly fuentes = [IMPUESTO_ELECTRICIDAD.fuente, IVA.fuente].map(referenciaFuente);
   /** Ayudas de los campos, construidas con los tipos y rebajas de la capa de datos. */
   protected readonly ayudaImpuesto = ayudaImpuestoElectrico();
-  protected readonly ayudaIva = (() => {
-    const r = IVA.electricidadReducido;
-    return `General: ${IVA.general} %; ${r.tipo} % del ${fecha(r.desde)} al ${fecha(r.hasta)} con potencia de hasta ${r.potenciaMaximaKw} kW.`;
-  })();
+  protected readonly ayudaIva = ayudaIva();
   /** Qué incluye el total: «todo incluido» solo si lleva impuesto eléctrico e IVA. */
   protected readonly nota = computed(() => {
     const { costeMedioKwh } = this.f();

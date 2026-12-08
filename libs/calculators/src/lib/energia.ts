@@ -136,9 +136,11 @@ export function compararFacturas(a: EntradaFactura, b: EntradaFactura) {
  */
 export function ivaElectricidad2026(fechaIso: string, potenciaKw: number): number | null {
   if (!fechaIso.startsWith('2026-')) return null;
-  const r = IVA.electricidadReducido;
   const f = fechaIso.slice(0, 10);
-  return potenciaKw <= r.potenciaMaximaKw && f >= r.desde && f <= r.hasta ? r.tipo : IVA.general;
+  const r = IVA.electricidadReducida.find(
+    (r) => f >= r.desde && f <= r.hasta && (!r.condicion || r.condicion.cumplida) && (r.potenciaMaximaKw === undefined || (r.potenciaMaximaExcluida ? potenciaKw < r.potenciaMaximaKw : potenciaKw <= r.potenciaMaximaKw)),
+  );
+  return r ? r.tipo : IVA.general;
 }
 
 /** Datos del tejado y de la placa elegida (los de la placa vienen en su ficha técnica). */

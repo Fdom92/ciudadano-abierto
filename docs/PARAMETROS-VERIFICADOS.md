@@ -9,6 +9,15 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   Origen: https://sede.agenciatributaria.gob.es/Sede/Retenciones.shtml. La diferencia sustantiva vista respecto al periodo anterior es la inclusión de La Palma;
   solo se revisó el principio de la comparación. Es la retención, no la cuota final del IRPF.
 - **IVA 2026** — `docs/fuentes/aeat-tipos-iva-2026.txt`. General 21 %. Electricidad ≤10 kW: 10 % solo del 22/03 al 31/05/2026; resto del año, 21 %.
+  Releído en el BOE el 08/12/2026. Real Decreto-ley 7/2026, art. 42.a (https://www.boe.es/buscar/act.php?id=BOE-A-2026-6544, consolidado):
+  10 % desde el 22/03/2026 hasta el 30/06/2026 a los contratos con potencia **inferior a 10 kW** y a quien cobra el bono social como **vulnerable
+  severo** (o en riesgo de exclusión), con cualquier potencia; junio, solo si el IPC de la electricidad de abril sube más de un 15 %. El Real
+  Decreto-ley 10/2026 (BOE-A-2026-9286, disp. final 2.2, en vigor el 30/04/2026) cambia «inferior a» por **«inferior o igual a» 10 kW**: con
+  10 kW exactos, 21 % hasta el 29/04 y 10 % desde el 30/04. RDL 18/2026 (https://www.boe.es/buscar/doc.php?id=BOE-A-2026-14112), arts. 10 y 11, y
+  RDL 25/2026 (https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20265), arts. 18 y 19: el mismo 10 % (≤10 kW o vulnerable severo) en agosto,
+  septiembre, noviembre y diciembre, con la misma condición del IPC de junio, julio, septiembre y octubre. Ninguna se cumplió (INE, ver el impuesto
+  eléctrico): en 2026 el 10 % solo rigió del 22/03 al 31/05. Devengo (Ley 37/1992, art. 75.Uno.7.º, https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740, leído el 08/12/2026): en los suministros, cuando resulta exigible el precio, así que
+  manda la fecha de la factura.
 - **Retención profesional**: 15 %; 7 % en el año de inicio y los dos siguientes (cuadro AEAT, 1/01–9/09/2026).
 - **Kit de emergencia**: agua, mínimo 1,5 l por persona y día; radio, linterna y pilas, botiquín y medicación crónica, documentación, efectivo y tarjeta,
   móvil y cargador, alimentos de larga duración sin cocinar; evacuación: ropa y calzado, impermeable, higiene, llaves.
@@ -97,8 +106,12 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   21/03/2026, en vigor el 22/03), art. 40, desde su entrada en vigor hasta el 30/06/2026, con junio condicionado al IPC de abril; según el preámbulo del
   Real Decreto-ley 18/2026 (BOE-A-2026-14112), en junio no se aplicó. RDL 18/2026, arts. 12 y 13: agosto y septiembre al 0,5 % solo si el IPC de la
   electricidad de junio y de julio supera en más de un 15 % el del año anterior; según el preámbulo del RDL 25/2026 (BOE-A-2026-20265), en septiembre no
-  se aplicó. RDL 25/2026, arts. 20 y 21: lo mismo para noviembre y diciembre, con el IPC de septiembre y de octubre. **Sin verificar**: si se aplicó en
-  agosto, noviembre o diciembre (depende de datos del INE no leídos).
+  se aplicó. RDL 25/2026, arts. 20 y 21: lo mismo para noviembre y diciembre, con el IPC de septiembre y de octubre.
+  **Condiciones resueltas el 08/12/2026** con el INE (IPC, subclase 04.5.1.0 Electricidad, variación anual, serie IPC291482 de la tabla 76128,
+  https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC291482?nult=12): abril −4,3 %, junio 6,0 %, julio 8,4 %, septiembre 11,4 %, octubre
+  11,1 %. Ninguno supera el 15 %: **no hubo rebaja en junio, agosto, septiembre, noviembre ni diciembre**; coincide con los preámbulos (junio y
+  septiembre). Las rebajas de un mes condicionado se guardan como `condicion` con `cumplida` y la fuente.
+  Devengo: el impuesto se devenga cuando el precio es exigible (art. 95.a), así que manda la fecha de la factura; sin prorrateo por días.
 - **Hipotecas a tipo variable** — Ley 5/2019 de crédito inmobiliario (https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814, texto consolidado
   actualizado el 25/11/2026, leído el 01/12/2026). Art. 21.1: el tipo no se modifica en perjuicio del prestatario salvo acuerdo; la variación se
   ajusta, al alza o a la baja, a un índice de referencia objetivo. Art. 21.3: **no se puede fijar un límite a la baja** del tipo. Art. 21.4: el
