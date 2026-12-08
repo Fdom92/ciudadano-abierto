@@ -1,6 +1,6 @@
 # Fuentes de datos
 
-Inventario generado a partir de `data/` (edición del 07/12/2026). Cada serie conserva en su fichero la fuente, la nota metodológica y la fecha.
+Inventario generado a partir de `data/` (edición del 08/12/2026). Cada serie conserva en su fichero la fuente, la nota metodológica y la fecha.
 
 Clases de fuente: **oficial** (organismo productor), **secundaria** (recopilación de terceros a partir de datos oficiales; se indica en la interfaz).
 
