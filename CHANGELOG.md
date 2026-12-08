@@ -43,6 +43,22 @@
 - **Conoce tus Derechos**: baja médica (quién paga y cuánto) y reclamaciones de consumo (15 días para responder).
 - Todo leído en el BOE o en la sede oficial y anotado en `docs/PARAMETROS-VERIFICADOS.md`.
 
+### Exactitud comprobada
+- **Casos de referencia en los tests**, cada uno con su origen y fecha:
+  - **Mi Hipoteca**, con el simulador del Banco de España (Portal del Cliente Bancario): cuota, intereses, capital pendiente, un
+    préstamo mixto y una amortización anticipada (reduciendo plazo y cuota). La tabla redondea ahora cada mes al céntimo, como un
+    recibo.
+  - **Mi Luz**, con el simulador de la factura de la CNMC: siete facturas de 2026 (abril con rebaja, julio, agosto, noviembre, 12 kW,
+    10 kW y poco consumo) al céntimo. Cada línea se redondea al céntimo antes de los impuestos, como hace la CNMC.
+  - **Cotizaciones de Mi Nómina y RETA de Mi Autónomo**, calculados a mano desde la Orden PJC/297/2026 (no hay simulador público): base
+    mínima y máxima, solidaridad y los límites de tramo del RETA. La guía de Import@ss dice 31,40 %; manda la Orden (31,50 %).
+  - Scripts para rehacerlos en `scripts/casos-oficiales/` y lo consultado en `docs/fuentes/casos-oficiales/`.
+- **Mi Luz pone el IVA y el impuesto eléctrico según la fecha de la factura**, con el porqué de cada tipo: 10 % de IVA y 0,5 % de
+  impuesto del 22/03 al 31/05/2026 (RDL 7/2026), también para el vulnerable severo con cualquier potencia. Los meses que la ley dejaba
+  pendientes del IPC de la luz (junio, agosto, septiembre, noviembre y diciembre de 2026) están resueltos con el dato del INE: en
+  ninguno hubo rebaja. Una casilla deja escribir los tipos de la factura (Canarias, Ceuta, Melilla…) y, si la fecha no tiene datos,
+  lo avisa. La comparación de tarifas usa una sola fecha para las dos.
+
 ### Datos siempre al día
 - **Aviso de caducidad de las cifras de la ley** (`data/normativa/`): una cifra está caducada cuando acaba su vigencia o su año, y se
   avisa 45 días antes; las normas sin fecha de fin se vuelven a leer en su fuente cada 12 meses. Una sola regla, con tests, en

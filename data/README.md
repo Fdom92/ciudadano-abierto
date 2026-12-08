@@ -70,6 +70,10 @@ Un fichero por tema, no por año. Cada uno tiene una lista de periodos; el vigen
   `cotizacion-general`). `deEjercicio(fichero, año)` elige el periodo de ese año exacto y falla si no existe: nunca usa otro año. Las
   calculadoras de nómina aceptan el año (`calcularNomina(entrada, 2019)`) y se niegan a calcular lo que ese año no tiene verificado.
 - En una tabla de tramos, `null` en el límite significa «sin límite».
+- **Rebajas por fechas** (`iva.json` → `electricidadReducida`, `impuesto-electricidad.json` → `rebajas`): cada una con `tipo`, `desde`,
+  `hasta` (inclusivos), `norma` y, si hace falta, `potenciaMaximaKw`, `vulnerableSevero` y `condicion`. Un mes que la ley deja pendiente
+  de un dato (el IPC de la luz) lleva `condicion.cumplida`: `true`/`false` con la `fuente` que lo resuelve, o `null` mientras no se
+  publique; con `null`, Mi Luz pide el tipo a mano. Un test exige fechas en orden, norma, fuente de lo resuelto y que no se solapen.
 - Cada cifra debe estar también en `docs/PARAMETROS-VERIFICADOS.md`, el registro de lo que se leyó, dónde y cuándo.
 
 ## Cómo actualizar o añadir datos

@@ -85,6 +85,16 @@ Commits pequeños: el repositorio debe compilar después de cada uno.
    Formato: `data/README.md`.
 3. `npx nx test calculators`: valida el fichero y recalcula los casos de prueba. Las herramientas usan el último periodo sin tocar código.
 
+### Rehacer los casos oficiales
+Los tests de Mi Hipoteca y Mi Luz reproducen simuladores oficiales (Banco de España y CNMC); los de cotizaciones y RETA están calculados
+a mano desde la Orden de cotización, porque no hay simulador público.
+1. `node scripts/casos-oficiales/bde-prestamo.mjs` o `node scripts/casos-oficiales/cnmc-factura.mjs` (con proxy, en Node 22:
+   `NODE_USE_ENV_PROXY=1`). Guardan lo consultado, con la fecha, en `docs/fuentes/casos-oficiales/`.
+2. Los de la CNMC los lee el test directamente; los del Banco de España se copian a `prestamo.spec.ts`, con la fecha en el `describe`.
+3. Si un caso no cuadra, se decide releyendo la norma si el error está en el código o en la cuenta, y se anota el porqué en el test
+   (nunca se afloja la tolerancia sin explicarlo).
+4. Los casos a mano llevan en su nombre la norma y el artículo de donde salen; si cambia la Orden, se rehacen con las cifras nuevas.
+
 ### Añadir o actualizar una serie de datos
 1. Si la fuente tiene API, amplía el script de `scripts/data/` correspondiente (con su prueba sin red en `test_*.py`).
 2. Cada serie debe llevar `sourceUrl`, `sourceLabel`, `unit`, `note` y `updated`. No rellenes huecos.

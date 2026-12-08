@@ -32,7 +32,8 @@ Compara dos salarios («¿cuánto de una subida o de una oferta me llega al bols
 
 ## Datos y fuentes
 Algoritmo de retenciones de la AEAT y Orden de cotización del año; para 2019, la Ley del IRPF y su Reglamento en la redacción de ese año y la Orden TMS/83/2019, anotados en `docs/PARAMETROS-VERIFICADOS.md`. Los tests
-(`irpf-retencion.spec.ts`, `nomina.spec.ts`) incluyen casos contrastados con el simulador oficial de la AEAT.
+(`irpf-retencion.spec.ts`, `nomina.spec.ts`) incluyen casos contrastados con el simulador oficial de la AEAT, y las cotizaciones,
+casos **calculados a mano** desde la Orden PJC/297/2026 (base mínima y máxima, contrato temporal y solidaridad; cada concepto al céntimo).
 
 ## Límites
 - La retención es un adelanto, no el impuesto final de la declaración.
