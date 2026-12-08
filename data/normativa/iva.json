@@ -3,7 +3,7 @@
   "titulo": "IVA",
   "descripcion": "Tipo general y tipos reducidos temporales de la electricidad, en %, por fechas.",
   "campos": {
-    "electricidadReducida": "Rebajas temporales: tipo (%) entre desde y hasta, con la norma que la fija. potenciaMaximaKw: solo con potencia contratada hasta ese valor (potenciaMaximaExcluida: estrictamente por debajo). vulnerableSevero: también para quien cobra el bono social como vulnerable severo, con cualquier potencia. condicion: el mes solo tiene rebaja si se cumple; cumplida true/false con la fuente que lo resuelve, o null si aún no se sabe."
+    "electricidadReducida": "Rebajas temporales: tipo (%) entre desde y hasta, con la norma que la fija. potenciaMaximaKw: solo con potencia contratada hasta ese valor. vulnerableSevero: también para quien cobra el bono social como vulnerable severo, con cualquier potencia. condicion: el mes solo tiene rebaja si se cumple; cumplida true/false con la fuente que lo resuelve, o null si aún no se sabe."
   },
   "periodos": [
     {
@@ -20,17 +20,8 @@
           {
             "tipo": 10,
             "desde": "2026-03-22",
-            "hasta": "2026-04-29",
-            "norma": "Real Decreto-ley 7/2026, art. 42.a, redacción original",
-            "potenciaMaximaKw": 10,
-            "potenciaMaximaExcluida": true,
-            "vulnerableSevero": true
-          },
-          {
-            "tipo": 10,
-            "desde": "2026-04-30",
             "hasta": "2026-05-31",
-            "norma": "Real Decreto-ley 7/2026, art. 42.a, en la redacción del Real Decreto-ley 10/2026",
+            "norma": "Real Decreto-ley 7/2026, art. 42.a (aclarado por el Real Decreto-ley 10/2026)",
             "potenciaMaximaKw": 10,
             "vulnerableSevero": true
           },

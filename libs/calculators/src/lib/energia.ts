@@ -101,21 +101,24 @@ export function calcularFactura(e: EntradaFactura): ResultadoFactura {
   const energia = e.energia.reduce((s, t) => s + Math.max(0, t.kwh) * t.precioKwh, 0);
   const potencia = e.potencia.reduce((s, t) => s + Math.max(0, t.kw) * t.precioKwDia * dias, 0);
   const otros = e.otros ?? [];
-  const baseIE = energia + potencia + otros.filter((o) => o.enBaseImpuestoElectrico).reduce((s, o) => s + o.importe, 0);
+  // Como en la factura: cada línea se cobra al céntimo, y el impuesto eléctrico y el IVA se calculan sobre líneas ya redondeadas.
+  const baseIE = round2(energia) + round2(potencia) + otros.filter((o) => o.enBaseImpuestoElectrico).reduce((s, o) => s + o.importe, 0);
   const kwh = e.energia.reduce((s, t) => s + Math.max(0, t.kwh), 0);
   const tipoIE = e.impuestoElectricoPct ?? 0;
-  const impuestoElectrico = tipoIE > 0 ? Math.max(baseIE * (tipoIE / 100), (kwh / 1000) * IMPUESTO_ELECTRICIDAD.minimoEurMwh.otrosUsos) : 0;
+  const impuestoElectrico = round2(
+    tipoIE > 0 ? Math.max(baseIE * (tipoIE / 100), (kwh / 1000) * IMPUESTO_ELECTRICIDAD.minimoEurMwh.otrosUsos) : 0,
+  );
   const otrosTotal = otros.reduce((s, o) => s + o.importe, 0);
-  const base = energia + potencia + impuestoElectrico + otrosTotal;
-  const iva = base * (e.ivaPct / 100);
+  const base = round2(round2(energia) + round2(potencia) + impuestoElectrico + round2(otrosTotal));
+  const iva = round2(base * (e.ivaPct / 100));
   const total = round2(base + iva);
   return {
     energia: round2(energia),
     potencia: round2(potencia),
-    impuestoElectrico: round2(impuestoElectrico),
+    impuestoElectrico,
     otros: round2(otrosTotal),
-    baseImponible: round2(base),
-    iva: round2(iva),
+    baseImponible: base,
+    iva,
     total,
     costeMedioKwh: kwh > 0 ? Math.round((total / kwh) * 10000) / 10000 : null,
   };
@@ -174,9 +177,7 @@ export function tiposElectricidad(fechaIso: string, potenciaKw: number, vulnerab
   if (Number(fecha.slice(0, 4)) !== IVA.ejercicio) return null;
   const iva = tipoEnFecha(fecha, IVA.electricidadReducida, IVA.general, (r) => {
     const max = r.potenciaMaximaKw;
-    if (max === undefined || (r.potenciaMaximaExcluida ? potenciaKw < max : potenciaKw <= max)) {
-      return max === undefined ? '' : `potencia ${r.potenciaMaximaExcluida ? 'por debajo de' : 'de hasta'} ${pct(max).replace(' %', ' kW')}, `;
-    }
+    if (max === undefined || potenciaKw <= max) return max === undefined ? '' : `potencia de hasta ${String(max).replace('.', ',')} kW, `;
     return r.vulnerableSevero && vulnerableSevero ? 'vulnerable severo con bono social, ' : null;
   });
   const ie = tipoEnFecha(fecha, IMPUESTO_ELECTRICIDAD.rebajas, IMPUESTO_ELECTRICIDAD.tipoGeneral, () => '');

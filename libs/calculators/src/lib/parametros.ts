@@ -140,7 +140,7 @@ export const RETA_GASTOS_GENERICOS = vigente(gastosGenericos);
 
 /**
  * Rebaja temporal de un impuesto de la electricidad (IVA o impuesto eléctrico), por fechas de la factura.
- * - `potenciaMaximaKw`: solo con potencia contratada hasta ese valor (`potenciaMaximaExcluida`: estrictamente por debajo).
+ * - `potenciaMaximaKw`: solo con potencia contratada hasta ese valor, incluido.
  * - `vulnerableSevero`: también para quien cobra el bono social como vulnerable severo, con cualquier potencia.
  * - `condicion`: el mes solo tiene rebaja si se cumple; `cumplida: null` mientras no se sepa.
  */
@@ -150,7 +150,6 @@ export interface RebajaElectricidad {
   hasta: string;
   norma: string;
   potenciaMaximaKw?: number;
-  potenciaMaximaExcluida?: boolean;
   vulnerableSevero?: boolean;
   condicion?: { texto: string; cumplida: boolean | null; fuente?: { titulo: string; url: string; consultado: string } };
 }

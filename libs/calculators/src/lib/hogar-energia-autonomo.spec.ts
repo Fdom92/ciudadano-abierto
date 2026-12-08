@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { calcularAutonomo, cuotaReta, salarioEquivalente, tarifaHoraria, tramoReta } from './autonomo';
 import {
   bateriaRespaldo,
@@ -148,12 +150,11 @@ describe('energía y factura', () => {
       expect(tiposElectricidad('2026-03-21', 4.6)).toMatchObject({ ivaPct: 21, impuestoElectricoPct: GENERAL });
       expect(tiposElectricidad('2026-03-21', 4.6)?.motivoIva).toContain('tipo general');
     });
-    it('10 kW exactos: 21 % hasta el 29/04 («inferior a 10 kW») y 10 % desde el 30/04 (RDL 10/2026: «inferior o igual»)', () => {
-      expect(tiposElectricidad('2026-03-22', 9.99)?.ivaPct).toBe(10);
-      expect(tiposElectricidad('2026-03-22', 10)?.ivaPct).toBe(21);
-      expect(tiposElectricidad('2026-04-29', 10)?.ivaPct).toBe(21);
-      expect(tiposElectricidad('2026-04-30', 10)?.ivaPct).toBe(10);
+    it('10 kW exactos: 10 % desde el 22/03 (el RDL 10/2026 aclara «inferior o igual a 10 kW» sin cambiar el contenido)', () => {
+      expect(tiposElectricidad('2026-03-22', 10)?.ivaPct).toBe(10);
+      expect(tiposElectricidad('2026-04-15', 10)?.ivaPct).toBe(10);
       expect(tiposElectricidad('2026-05-31', 10)?.ivaPct).toBe(10);
+      expect(tiposElectricidad('2026-06-01', 10)?.ivaPct).toBe(21);
     });
     it('más de 10 kW: IVA general salvo vulnerable severo; el impuesto eléctrico baja igual', () => {
       expect(tiposElectricidad('2026-04-15', 10.01)).toMatchObject({ ivaPct: 21, impuestoElectricoPct: 0.5 });
@@ -291,4 +292,49 @@ describe('batería de respaldo', () => {
     expect(bateriaRespaldo({ consumoW: 0, horas: 8 }).capacidadKwh).toBe(0);
     expect(bateriaRespaldo({ consumoW: 300, horas: 0 }).capacidadKwh).toBe(0);
   });
+});
+
+/** Casos guardados por scripts/casos-oficiales/cnmc-factura.mjs (simulador de la factura de la CNMC, PVPC, CP 28001). */
+interface CasoCnmc {
+  id: string;
+  hasta: string;
+  potenciaKw: number;
+  kwh: number;
+  dias: number;
+  terminoFijo: number;
+  terminoVariable: number;
+  financiacionBonoSocial: number;
+  impuestoElectrico: number;
+  equipoMedida: number;
+  iva: number;
+  ivaPct: number;
+  total: number;
+}
+const CNMC: { consultado: string; casos: CasoCnmc[] } = JSON.parse(
+  readFileSync(join(import.meta.dirname, '../../../../docs/fuentes/casos-oficiales/cnmc-factura.json'), 'utf8'),
+);
+
+describe(`contrastado con el simulador de la factura de la CNMC (${CNMC.consultado})`, () => {
+  it('tiene los casos', () => expect(CNMC.casos.length).toBeGreaterThanOrEqual(7));
+  for (const c of CNMC.casos) {
+    it(`${c.id}: con los tipos de la fecha de la factura (${c.hasta}) da el impuesto eléctrico, el IVA y el total de la CNMC`, () => {
+      const tipos = tiposElectricidad(c.hasta, c.potenciaKw);
+      expect(tipos?.ivaPct).toBe(c.ivaPct);
+      const r = calcularFactura({
+        dias: c.dias,
+        energia: [{ periodo: 'Total', kwh: c.kwh, precioKwh: c.terminoVariable / c.kwh }],
+        potencia: [{ periodo: 'Total', kw: c.potenciaKw, precioKwDia: c.terminoFijo / (c.potenciaKw * c.dias) }],
+        impuestoElectricoPct: tipos?.impuestoElectricoPct,
+        // La CNMC incluye la financiación del bono social en la base del impuesto eléctrico; el contador, no.
+        otros: [
+          { concepto: 'Financiación del bono social', importe: c.financiacionBonoSocial, enBaseImpuestoElectrico: true },
+          { concepto: 'Equipo de medida', importe: c.equipoMedida },
+        ],
+        ivaPct: tipos?.ivaPct ?? NaN,
+      });
+      expect(r.impuestoElectrico).toBe(c.impuestoElectrico);
+      expect(r.iva).toBe(c.iva);
+      expect(r.total).toBe(c.total);
+    });
+  }
 });

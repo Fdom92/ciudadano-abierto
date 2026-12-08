@@ -4,7 +4,7 @@
   "descripcion": "Tipo general (%) sobre la base del IVA de la electricidad, cuota mínima en euros por MWh y rebajas temporales por real decreto-ley.",
   "campos": {
     "minimoEurMwh": "Cuota mínima: otros usos (vivienda) e industrial",
-    "rebajas": "Rebajas temporales: tipo (%) entre desde y hasta, con la norma que la fija. potenciaMaximaKw: solo con potencia contratada hasta ese valor (potenciaMaximaExcluida: estrictamente por debajo). vulnerableSevero: también para quien cobra el bono social como vulnerable severo, con cualquier potencia. condicion: el mes solo tiene rebaja si se cumple; cumplida true/false con la fuente que lo resuelve, o null si aún no se sabe."
+    "rebajas": "Rebajas temporales: tipo (%) entre desde y hasta, con la norma que la fija. potenciaMaximaKw: solo con potencia contratada hasta ese valor. vulnerableSevero: también para quien cobra el bono social como vulnerable severo, con cualquier potencia. condicion: el mes solo tiene rebaja si se cumple; cumplida true/false con la fuente que lo resuelve, o null si aún no se sabe."
   },
   "periodos": [
     {

@@ -40,7 +40,7 @@ function ayudaIva(): string {
     `General: ${IVA.general} %.`,
     ...rebajasEnTexto(
       IVA.electricidadReducida,
-      (r) => `del ${r.tipo} % con potencia ${r.potenciaMaximaExcluida ? 'por debajo de' : 'de hasta'} ${r.potenciaMaximaKw} kW${r.vulnerableSevero ? ' (o con bono social de vulnerable severo)' : ''}`,
+      (r) => `del ${r.tipo} % con potencia de hasta ${r.potenciaMaximaKw} kW${r.vulnerableSevero ? ' (o con bono social de vulnerable severo)' : ''}`,
     ),
   ].join(' ');
 }
