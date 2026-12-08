@@ -1,0 +1,31 @@
+{
+  "id": "iprem",
+  "titulo": "Indicador público de renta de efectos múltiples (IPREM)",
+  "descripcion": "Indicador con el que se fijan umbrales y cuantías de ayudas (subsidio por desempleo, bono social…).",
+  "campos": {
+    "diario": "Euros al día",
+    "mensual": "Euros al mes",
+    "anual12": "Euros al año (12 pagas)",
+    "anual14": "Euros al año cuando la norma se refiere al IPREM de 14 pagas"
+  },
+  "periodos": [
+    {
+      "vigencia": {
+        "desde": "2023-01-01"
+      },
+      "fuente": {
+        "titulo": "Ley 31/2022 de Presupuestos Generales del Estado para 2023 (BOE-A-2022-22128), disposición adicional nonagésima",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22128",
+        "estado": "fuente-leida",
+        "consultado": "2026-12-07"
+      },
+      "nota": "Cuantías fijadas para 2023 y vigentes por la prórroga de los Presupuestos: no hay Ley de Presupuestos posterior y no se ha hallado norma de 2024 a 2026 que las cambie (revisados los reales decretos-leyes y leyes estatales de diciembre de 2025 a 2026).",
+      "valores": {
+        "diario": 20,
+        "mensual": 600,
+        "anual12": 7200,
+        "anual14": 8400
+      }
+    }
+  ]
+}

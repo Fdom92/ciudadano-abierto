@@ -1,26 +1,116 @@
 {
   "id": "iva",
   "titulo": "IVA",
-  "descripcion": "Tipo general y tipo reducido temporal de la electricidad, en %.",
+  "descripcion": "Tipo general y tipos reducidos temporales de la electricidad, en %, por fechas.",
   "campos": {
-    "electricidadReducido": "Tipo reducido de la electricidad con potencia contratada hasta potenciaMaximaKw, solo entre desde y hasta"
+    "electricidadReducida": "Rebajas temporales: tipo (%) entre desde y hasta, con la norma que la fija. potenciaMaximaKw: solo con potencia contratada hasta ese valor. vulnerableSevero: también para quien cobra el bono social como vulnerable severo, con cualquier potencia. condicion: el mes solo tiene rebaja si se cumple; cumplida true/false con la fuente que lo resuelve, o null si aún no se sabe."
   },
   "periodos": [
     {
       "ejercicio": 2026,
       "fuente": {
-        "titulo": "AEAT. Tipos impositivos en el IVA 2026 (copia en docs/fuentes/aeat-tipos-iva-2026.txt)",
+        "titulo": "Ley 37/1992 del IVA, art. 75.Uno.7.º (devengo); Reales Decretos-leyes 7/2026 (art. 42, consolidado), 18/2026 (arts. 10 y 11) y 25/2026 (arts. 18 y 19); IPC de la electricidad del INE",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-6544",
         "estado": "fuente-leida",
-        "consultado": "2026-11-27"
+        "consultado": "2026-12-08"
       },
       "valores": {
         "general": 21,
-        "electricidadReducido": {
-          "tipo": 10,
-          "desde": "2026-03-22",
-          "hasta": "2026-05-31",
-          "potenciaMaximaKw": 10
-        }
+        "electricidadReducida": [
+          {
+            "tipo": 10,
+            "desde": "2026-03-22",
+            "hasta": "2026-05-31",
+            "norma": "Real Decreto-ley 7/2026, art. 42.a, aclarado por el Real Decreto-ley 10/2026",
+            "potenciaMaximaKw": 10,
+            "vulnerableSevero": true
+          },
+          {
+            "tipo": 10,
+            "desde": "2026-06-01",
+            "hasta": "2026-06-30",
+            "norma": "Real Decreto-ley 7/2026, art. 42.a",
+            "potenciaMaximaKw": 10,
+            "vulnerableSevero": true,
+            "condicion": {
+              "texto": "Que el IPC de la electricidad (subclase 04.5.1.0) de abril de 2026 suba más de un 15 % sobre el del mismo mes del año anterior (dato que publica el INE en mayo)",
+              "cumplida": false,
+              "fuente": {
+                "titulo": "INE, IPC: subclase Electricidad, variación anual de abril de 2026: −4,3 % (serie IPC291482, tabla 76128)",
+                "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC291482?nult=12",
+                "consultado": "2026-12-08"
+              }
+            }
+          },
+          {
+            "tipo": 10,
+            "desde": "2026-08-01",
+            "hasta": "2026-08-31",
+            "norma": "Real Decreto-ley 18/2026, art. 10.1",
+            "potenciaMaximaKw": 10,
+            "vulnerableSevero": true,
+            "condicion": {
+              "texto": "Que el IPC de la electricidad (subclase 04.5.1.0) de junio de 2026 suba más de un 15 % sobre el del mismo mes del año anterior (dato que publica el INE en julio)",
+              "cumplida": false,
+              "fuente": {
+                "titulo": "INE, IPC: subclase Electricidad, variación anual de junio de 2026: 6,0 % (serie IPC291482, tabla 76128)",
+                "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC291482?nult=12",
+                "consultado": "2026-12-08"
+              }
+            }
+          },
+          {
+            "tipo": 10,
+            "desde": "2026-09-01",
+            "hasta": "2026-09-30",
+            "norma": "Real Decreto-ley 18/2026, art. 11.1",
+            "potenciaMaximaKw": 10,
+            "vulnerableSevero": true,
+            "condicion": {
+              "texto": "Que el IPC de la electricidad (subclase 04.5.1.0) de julio de 2026 suba más de un 15 % sobre el del mismo mes del año anterior (dato que publica el INE en agosto)",
+              "cumplida": false,
+              "fuente": {
+                "titulo": "INE, IPC: subclase Electricidad, variación anual de julio de 2026: 8,4 % (serie IPC291482, tabla 76128)",
+                "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC291482?nult=12",
+                "consultado": "2026-12-08"
+              }
+            }
+          },
+          {
+            "tipo": 10,
+            "desde": "2026-11-01",
+            "hasta": "2026-11-30",
+            "norma": "Real Decreto-ley 25/2026, art. 18.1",
+            "potenciaMaximaKw": 10,
+            "vulnerableSevero": true,
+            "condicion": {
+              "texto": "Que el IPC de la electricidad (subclase 04.5.1.0) de septiembre de 2026 suba más de un 15 % sobre el del mismo mes del año anterior (dato que publica el INE en octubre)",
+              "cumplida": false,
+              "fuente": {
+                "titulo": "INE, IPC: subclase Electricidad, variación anual de septiembre de 2026: 11,4 % (serie IPC291482, tabla 76128)",
+                "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC291482?nult=12",
+                "consultado": "2026-12-08"
+              }
+            }
+          },
+          {
+            "tipo": 10,
+            "desde": "2026-12-01",
+            "hasta": "2026-12-31",
+            "norma": "Real Decreto-ley 25/2026, art. 19.1",
+            "potenciaMaximaKw": 10,
+            "vulnerableSevero": true,
+            "condicion": {
+              "texto": "Que el IPC de la electricidad (subclase 04.5.1.0) de octubre de 2026 suba más de un 15 % sobre el del mismo mes del año anterior (dato que publica el INE en noviembre)",
+              "cumplida": false,
+              "fuente": {
+                "titulo": "INE, IPC: subclase Electricidad, variación anual de octubre de 2026: 11,1 % (serie IPC291482, tabla 76128)",
+                "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC291482?nult=12",
+                "consultado": "2026-12-08"
+              }
+            }
+          }
+        ]
       }
     }
   ]

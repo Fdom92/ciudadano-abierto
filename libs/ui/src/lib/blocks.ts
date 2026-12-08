@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+// Solo la regla (sin dependencias): importar @ca/calculators metería las cifras de la ley en todas las apps.
+import { avisoCaducidad, PeriodoFechado } from '@ca/calculators/caducidad';
 import { formatDate, SourceRef, VALUE_KIND_LABEL, ValueKind } from '@ca/utilities';
 
 /** Encabezado de página: título y entradilla (como el marco común `ca-tool`). `eyebrow` se acepta para no romper usos existentes, pero no se muestra. */
@@ -28,6 +30,27 @@ export class CaPageHeader {
 })
 export class CaNotice {
   readonly kind = input<'info' | 'estimacion' | 'aviso'>('info');
+}
+
+/**
+ * Aviso de que una herramienta calcula con cifras de la ley caducadas (regla en `@ca/calculators`). No pinta nada si todas siguen vigentes.
+ * Con aspecto de aviso pero `role="note"`: está en la página desde que se abre, no es una alerta que haya que anunciar al momento.
+ */
+@Component({
+  selector: 'ca-aviso-caducidad',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @if (texto(); as t) {
+      <div class="ca-notice aviso" role="note">
+        <p>{{ t }}</p>
+      </div>
+    }
+  `,
+})
+export class CaAvisoCaducidad {
+  readonly cifras = input.required<PeriodoFechado[]>();
+  readonly hoy = input(new Date());
+  protected readonly texto = computed(() => avisoCaducidad(this.cifras(), this.hoy()));
 }
 
 /** Cifra destacada con etiqueta, nota y clase de valor. */

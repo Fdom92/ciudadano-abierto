@@ -9,6 +9,16 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   Origen: https://sede.agenciatributaria.gob.es/Sede/Retenciones.shtml. La diferencia sustantiva vista respecto al periodo anterior es la inclusión de La Palma;
   solo se revisó el principio de la comparación. Es la retención, no la cuota final del IRPF.
 - **IVA 2026** — `docs/fuentes/aeat-tipos-iva-2026.txt`. General 21 %. Electricidad ≤10 kW: 10 % solo del 22/03 al 31/05/2026; resto del año, 21 %.
+  Releído en el BOE el 08/12/2026. Real Decreto-ley 7/2026, art. 42.a (https://www.boe.es/buscar/act.php?id=BOE-A-2026-6544, consolidado):
+  10 % desde el 22/03/2026 hasta el 30/06/2026 a los contratos con potencia «inferior a 10 kW» y a quien cobra el bono social como **vulnerable
+  severo** (o en riesgo de exclusión), con cualquier potencia; junio, solo si el IPC de la electricidad de abril sube más de un 15 %. El Real
+  Decreto-ley 10/2026 (BOE-A-2026-9286, disp. final 2.2) lo redacta «**inferior o igual a 10 kW**» y su preámbulo dice que es para «evitar cualquier
+  género de dudas sobre la interpretación de las redacciones originales, sin que ello signifique una modificación de su contenido»: 10 kW exactos
+  tienen el 10 % desde el 22/03 (así lo aplica también el simulador de la CNMC). RDL 18/2026 (https://www.boe.es/buscar/doc.php?id=BOE-A-2026-14112), arts. 10 y 11, y
+  RDL 25/2026 (https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20265), arts. 18 y 19: el mismo 10 % (≤10 kW o vulnerable severo) en agosto,
+  septiembre, noviembre y diciembre, con la misma condición del IPC de junio, julio, septiembre y octubre. Ninguna se cumplió (INE, ver el impuesto
+  eléctrico): en 2026 el 10 % solo rigió del 22/03 al 31/05. Devengo (Ley 37/1992, art. 75.Uno.7.º, https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740, leído el 08/12/2026): en los suministros, cuando resulta exigible el precio, así que
+  manda la fecha de la factura.
 - **Retención profesional**: 15 %; 7 % en el año de inicio y los dos siguientes (cuadro AEAT, 1/01–9/09/2026).
 - **Kit de emergencia**: agua, mínimo 1,5 l por persona y día; radio, linterna y pilas, botiquín y medicación crónica, documentación, efectivo y tarjeta,
   móvil y cargador, alimentos de larga duración sin cocinar; evacuación: ropa y calzado, impermeable, higiene, llaves.
@@ -31,6 +41,10 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   ≤1.850: 1.143,79/1.850 · ≤2.030: 1.209,15/2.030 · ≤2.330: 1.274,51/2.330 · ≤2.760: 1.356,21/2.760 · ≤3.190: 1.437,91/3.190 ·
   ≤3.620: 1.519,61/3.620 · ≤4.050: 1.601,31/4.050 · ≤6.000: 1.732,03/5.101,20 · >6.000: 1.928,10/5.101,20.
   Tipos: contingencias comunes 28,30 %; profesionales 1,30 %; cese de actividad 0,90 %; formación profesional 0,10 %; MEI 0,90 % (suma: 31,50 %, cálculo propio).
+  Releída el 08/12/2026: contingencias comunes, profesionales y MEI en el art. 18; cese de actividad y formación profesional en el art. 37.
+  La guía de Import@ss (https://portal.seg-social.gob.es/wps/portal/importass/importass/Colectivos/Trabajo+Autonomo/guia,
+  «¿Cómo se calcula la cuota mensual a pagar?», consultada el 07/12/2026) dice 31,40 %; manda la Orden (31,50 %). Sin simulador público
+  del RETA, los casos de prueba de los límites de tramo están calculados a mano desde la Orden.
   Rendimiento neto para cotizar en estimación directa: casilla 0224 + 0186 (AEAT, sistema de cotización de autónomos; pendiente de releer).
   Numeración (art. 18.1): **tabla reducida, tramos 1 a 3** (≤670; >670 y ≤900; >900 y <1.166,70) y **tabla general, tramos 1 a 12**
   (≥1.166,70 y ≤1.300 … >6.000). Cada tabla empieza en el tramo 1.
@@ -93,8 +107,12 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   21/03/2026, en vigor el 22/03), art. 40, desde su entrada en vigor hasta el 30/06/2026, con junio condicionado al IPC de abril; según el preámbulo del
   Real Decreto-ley 18/2026 (BOE-A-2026-14112), en junio no se aplicó. RDL 18/2026, arts. 12 y 13: agosto y septiembre al 0,5 % solo si el IPC de la
   electricidad de junio y de julio supera en más de un 15 % el del año anterior; según el preámbulo del RDL 25/2026 (BOE-A-2026-20265), en septiembre no
-  se aplicó. RDL 25/2026, arts. 20 y 21: lo mismo para noviembre y diciembre, con el IPC de septiembre y de octubre. **Sin verificar**: si se aplicó en
-  agosto, noviembre o diciembre (depende de datos del INE no leídos).
+  se aplicó. RDL 25/2026, arts. 20 y 21: lo mismo para noviembre y diciembre, con el IPC de septiembre y de octubre.
+  **Condiciones resueltas el 08/12/2026** con el INE (IPC, subclase 04.5.1.0 Electricidad, variación anual, serie IPC291482 de la tabla 76128,
+  https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC291482?nult=12): abril −4,3 %, junio 6,0 %, julio 8,4 %, septiembre 11,4 %, octubre
+  11,1 %. Ninguno supera el 15 %: **no hubo rebaja en junio, agosto, septiembre, noviembre ni diciembre**; coincide con los preámbulos (junio y
+  septiembre). Las rebajas de un mes condicionado se guardan como `condicion` con `cumplida` y la fuente.
+  Devengo: el impuesto se devenga cuando el precio es exigible (art. 95.a), así que manda la fecha de la factura; sin prorrateo por días.
 - **Hipotecas a tipo variable** — Ley 5/2019 de crédito inmobiliario (https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814, texto consolidado
   actualizado el 25/11/2026, leído el 01/12/2026). Art. 21.1: el tipo no se modifica en perjuicio del prestatario salvo acuerdo; la variación se
   ajusta, al alza o a la baja, a un índice de referencia objetivo. Art. 21.3: **no se puede fijar un límite a la baja** del tipo. Art. 21.4: el
@@ -139,13 +157,99 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   desempleo o que estén de alta en la Seguridad Social o mutualidad con al menos **30 días** cotizados (si el alta es posterior al nacimiento,
   +**150 €** en el mes en que se completan); +hasta **1.000 €** por gastos de guardería o centro de educación infantil autorizados; proporcional
   a los meses, sin contar aquellos en que se cobre el Complemento de Ayuda para la Infancia por ese hijo; abono anticipado a la AEAT (81.4).
+- **Baja médica (incapacidad temporal)** — leído el 07/12/2026. LGSS (https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724), redacción en vigor
+  desde el 01/12/2026: art. 169 duración máxima 365 días, prorrogables 180 cuando se presuma el alta médica por curación; art. 172 enfermedad común 180 días cotizados en los 5 años anteriores,
+  accidente y enfermedad profesional sin periodo previo; art. 173 enfermedad común o accidente no laboral desde el 4.º día, del 4.º al 15.º a cargo
+  de la empresa; contingencias profesionales desde el día siguiente a la baja, la empresa paga el salario íntegro del día de la baja; pago a cargo de la entidad gestora o colaboradora; sin subsidio en huelga.
+  Cuantía: Decreto 3158/1966, art. 2 (https://www.boe.es/buscar/act.php?id=BOE-A-1966-21116), **75 %** de la base reguladora;
+  Real Decreto 53/1980, artículo único (https://www.boe.es/buscar/doc.php?id=BOE-A-1980-1003), **60 %** del 4.º al 20.º día (enfermedad común o accidente no laboral).
+- **Reclamaciones de consumo** — TRLGDCU art. 21 (https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555), redacción en vigor desde el 28/12/2025,
+  leído el 07/12/2026: justificante por escrito, en papel o en cualquier otro soporte duradero, con clave identificativa; con atención telefónica o electrónica, atención personal directa; respuesta «en el plazo más breve posible» y en **15 días** como máximo; teléfono sin coste
+  superior a una llamada normal y gratuito en servicios básicos (agua, energía, financieros y seguros, postales, transporte aéreo, ferrocarril, autobús, sanitarios);
+  si no se resuelve, entidad de resolución alternativa notificada a la Comisión Europea.
+- **Certificado de antecedentes penales** — Sede Electrónica de Justicia (https://sede.mjusticia.gob.es/es/tramites/certificado-antecedentes) y
+  solicitud presencial (https://www.mjusticia.gob.es/ciudadania/tramites/solicitud-certificado-antecedentes-penales-presencial), leído el 07/12/2026:
+  acredita antecedentes en el Registro Central de Penados; no sirve para trabajar con menores (certificado de delitos de naturaleza sexual); mayores
+  de edad; por internet con Cl@ve o certificado, pago por la pasarela de la AEAT, normalmente inmediato, si no 24 h, en general no más de 3 días hábiles;
+  plazo legal **10 días hábiles** (nacionales de la UE, hasta **30 días naturales**); apostilla; presencial con cita en la Oficina Central (Madrid) o
+  Gerencias Territoriales, en cualquier oficina de registro o por correo, con el modelo 790 y documento de identidad (DNI, TIE, pasaporte, carné de
+  conducir…); seguimiento en «Consulta de Estado» o «¿Cómo va lo mío?»; tasa **3,86 €**.
+- **Empadronamiento** — LBRL (https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392), arts. 15 y 16, y Reglamento de Población (RD 1690/1986,
+  https://www.boe.es/buscar/act.php?id=BOE-A-1986-21944), arts. 54, 59, 61 y 70, leídos el 07/12/2026: inscripción obligatoria en el municipio de
+  residencia habitual (el de más tiempo al año); prueba de residencia y domicilio; certificados = documento público, volantes informativos; extranjeros
+  no UE sin residencia de larga duración renuevan cada **2 años**, si no, caducidad de la inscripción (art. 16); menores con sus padres; sin domicilio, previa comunicación a servicios sociales;
+  documentos (DNI, certificado de registro UE, TIE, pasaporte, libro de familia o certificado de nacimiento, título de ocupación de la vivienda);
+  al cambiar de municipio, alta en el nuevo y baja de oficio en el anterior.
+- **Tarjeta sanitaria** — Ley 16/2003 (https://www.boe.es/buscar/act.php?id=BOE-A-2003-10715), arts. 3 y 3 bis, y RD 183/2004
+  (https://www.boe.es/buscar/act.php?id=BOE-A-2004-2591), arts. 1 a 4, leídos el 07/12/2026: titulares (españoles con residencia habitual,
+  extranjeros con residencia legal y habitual sin otra cobertura obligatoria, otros títulos sin tercero obligado al pago); convenio especial para el
+  resto; MUFACE, MUGEJU e ISFAS con régimen propio; reconoce el derecho el Ministerio de Sanidad y expide la tarjeta la administración sanitaria
+  autonómica; válida en todo el SNS; código CIP-SNS vitalicio; formato físico o virtual con QR. **Sin verificar**: el procedimiento de cada comunidad.
+- **Subsidio por desempleo** — LGSS (https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724), arts. 274 a 278 (última actualización en vigor
+  desde el 23/05/2024), leídos el 07/12/2026: acceso tras agotar la prestación o, en situación legal de desempleo, con al menos **90 días**
+  cotizados sin llegar a la contributiva; inscripción y acuerdo de actividad; rentas propias del mes anterior ≤ **75 % del SMI** sin la parte
+  de dos pagas extra, o responsabilidades familiares (rentas de la unidad familiar entre sus miembros ≤ 75 % del SMI); solicitud en **15 días
+  hábiles** (hasta 6 meses, perdiendo días); duración por cotización (art. 277.2): 90 días → 3 meses, 120 → 4, 150 → 5, 180 → 6 (21 con
+  responsabilidades familiares); cuantía (art. 278): **95 %** del IPREM mensual los primeros 180 días, **90 %** del 181 al 360, **80 %** después.
+  **Sin verificar**: el subsidio para mayores de 52 años (art. 280).
+- **Pensión no contributiva de jubilación** — LGSS arts. 363, 364, 369, 370 y 373, leídos el 07/12/2026: desde **65 años**; residencia legal
+  **10 años** entre los 16 y la solicitud, **2** consecutivos inmediatamente anteriores; ingresos anuales inferiores a la cuantía; con unidad
+  económica, cuantía + **70 %** por conviviente menos uno, ×**2,5** si convive con descendientes o ascendientes de primer grado; compatibles
+  ingresos propios hasta el **35 %** de la cuantía, el exceso se descuenta; mínimo **25 %**; gestión: IMSERSO o comunidades con servicios
+  transferidos. Cuantía 2026: RDL 3/2026, art. 2.5 (https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548), **8.803,20 €** anuales
+  (desde el 01/01/2026 hasta la Ley de Presupuestos). **Sin verificar**: la PNC de invalidez (no se evalúa).
+- **Bono social eléctrico** — RD 897/2017 (https://www.boe.es/buscar/act.php?id=BOE-A-2017-11505), arts. 3 (actualización en vigor desde el
+  01/11/2024) y 6 (desde el 28/01/2026), leídos el 07/12/2026: titular persona física con PVPC en su vivienda habitual; renta anual de la unidad
+  de convivencia ≤ **1,5 × IPREM de 14 pagas**, +**0,3** por adulto adicional y +**0,5** por menor; +**1** por discapacidad ≥33 %, violencia de
+  género, terrorismo, dependencia II/III, familia monoparental o electrodependencia; o familia numerosa; o el consumidor y todos los miembros con ingresos pensionistas de jubilación o incapacidad permanente con
+  la pensión mínima y ≤ **500 €** anuales de otros ingresos; o IMV. Vulnerable severo: ≤ **50 %** del umbral. Descuento sobre el PVPC: **35 %** (severo **50 %**), con límite
+  de energía. Descuentos extraordinarios de 2026 (42,5 % y 57,5 %): RDL 16/2025 (BOE-A-2025-26458) y RDL 2/2026 (BOE-A-2026-2547), **ambos
+  derogados** por el Congreso (Resoluciones de 27/01/2026 y 26/02/2026); revisados los títulos de los RDL de 2026 y los del Plan de Respuesta
+  a Oriente Medio (7, 18 y 25/2026) sin hallar otra prórroga. **Sin verificar**: la web bonosocial.gob.es (redirige a
+  miteco.gob.es, no accesible desde aquí).
+- **Deducción por nacimiento o adopción (Andalucía)** — Ley 5/2021 de Tributos Cedidos (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915),
+  art. 11 (redacción en vigor desde el 01/01/2026, efectos desde 2025 de la Ley 8/2025), leído el 07/12/2026: **200 €** por hijo nacido, adoptado o
+  menor acogido en el periodo impositivo; **400 €** en municipios con problemas de despoblación; +**200 €** por hijo en partos o adopciones múltiples;
+  reparto a partes iguales entre dos contribuyentes; incompatible con las de adopción internacional (art. 12) y familia numerosa (art. 14). Sin límite
+  de base imponible (el apartado que lo fijaba se suprimió).
+- **Deducción por nacimiento o adopción (Comunitat Valenciana)** — Ley 13/1997 del tramo autonómico (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202),
+  art. 4.Uno.a.1, Cuatro y Cinco (última actualización en vigor desde el 03/07/2026), leído el 07/12/2026: **600 €** (primer hijo), **750 €** (segundo),
+  **900 €** (tercero y siguientes), también los **2** ejercicios posteriores; hijo con derecho al mínimo por descendientes; base liquidable general y
+  del ahorro ≤ **30.000 €** individual / **47.000 €** conjunta, importe completo por debajo de **27.000 €** / **44.000 €** y reducción lineal entre
+  ambas cifras; reparto a partes iguales. Múltiples: +**246 €** (art. 4.Uno.b, no se evalúa).
+- **Deducción por nacimiento o adopción (Cataluña)** — Agència Tributària de Catalunya, «Deduccions del tram autonòmic de l'IRPF»
+  (https://atc.gencat.cat/ca/tributs/irpf/deduccions-tram-irpf/), leído el 07/12/2026: ejercicio 2025, por nacimiento o adopción en el periodo
+  impositivo, **150 €** en la declaración individual de cada progenitor, **300 €** en conjunta y **300 €** para el progenitor de una familia
+  monoparental; también por acogimiento de menores (Ley 14/2010); adopción incompatible con acogimiento. Para 2026 la página solo añade
+  deducciones para municipios rurales (Ley 8/2025). **Sin verificar**: el texto de la Ley 21/2001 (no consolidado en el BOE).
+- **IPREM** — Ley 31/2022 de Presupuestos Generales del Estado para 2023 (https://www.boe.es/buscar/act.php?id=BOE-A-2022-22128),
+  disposición adicional nonagésima, leída el 07/12/2026: **20 €** diarios, **600 €** mensuales, **7.200 €** anuales y **8.400 €** anuales cuando la
+  norma se refiere al SMI en cómputo anual (14 pagas). Vigente por la prórroga de los Presupuestos: la API del BOE no da ninguna Ley de Presupuestos
+  posterior (solo órdenes de elaboración de 2024, 2025 y 2026), el RDL 3/2026 rige «hasta la aprobación de la correspondiente Ley de Presupuestos
+  Generales del Estado», y ninguna de las 80 normas estatales de rango ley de diciembre de 2025 a 2026 revisadas fija otra cuantía.
+- **Retenciones IRPF 2019** (solo para comparar con el año actual: análisis «A igual salario real» y Mi Nómina) — versiones consolidadas del BOE
+  vigentes en 2019, leídas el 07/12/2026. Ley 35/2006: art. 19 (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&b=31&tn=1&p=20141128), art. 20
+  (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&b=32&tn=1&p=20180704), arts. 57 a 61 (mismo documento, `b=81` a `b=85`, `p=20141128`) y art. 68
+  (`b=96`, `p=20180704`). RD 439/2007: art. 81 (https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820&b=130&tn=1&p=20181222), art. 83 (`b=132`, `p=20150711`),
+  art. 85 (`b=134`, `p=20141206`) y art. 86 (`b=136`, `p=20181222`). Gastos **2.000 €**, más **2.000** por movilidad y **3.500 / 7.750** por discapacidad;
+  reducción art. 20 **5.565 €** hasta **13.115 €** de rendimiento neto, menos **1,5** por euro hasta **16.825 €**; reducciones de la base de retención
+  **600** (pensionista; más de dos descendientes) y **1.200** (desempleado); mínimo personal **5.550**, +**1.150** a los 65, +**1.400** a los 75;
+  descendientes **2.400 / 2.700 / 4.000 / 4.500**, +**2.800** menor de 3; ascendientes **1.150 / 1.400**; discapacidad **3.000 / 9.000**, asistencia **3.000**;
+  anualidades **1.980**. Límites exentos (art. 81): situación 1 — / **15.947** / **17.100**; situación 2 **15.456 / 16.481 / 17.634**; situación 3
+  **14.000 / 14.516 / 15.093**. Límite del **43 %** de la diferencia sobre **22.000 €**. Escala **19 / 24 / 30 / 37 / 45 %** con tramos en 12.450,
+  20.200, 35.200 y 60.000 €. Tipo mínimo **2 %** (contratos inferiores al año) y **15 %** (relaciones especiales); préstamo de vivienda: **2** puntos
+  menos por debajo de **33.007,20 €**. Ceuta y Melilla: la deducción del 60 % (art. 68.4) está en la ley, pero el factor que la aplica en la retención
+  viene del algoritmo de la AEAT de 2019, no leído: la calculadora no hace ese caso.
+- **Cotización del trabajador 2019** — Orden TMS/83/2019 (https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-1366), arts. 2, 3, 4 y 32, leída el
+  07/12/2026: contingencias comunes **4,70 %**; desempleo indefinido **1,55 %**, duración determinada **1,60 %**; formación profesional **0,10 %**;
+  sin MEI ni cotización de solidaridad. Base máxima **4.070,10 €/mes**; bases mínimas grupo 1 **1.466,40**, grupos 4 a 7 **1.050 €/mes**.
 ## Comunicado por agentes como texto literal (recomprobar antes de publicar)
 Nada pendiente: lo comunicado antes se ha leído en la fuente y está arriba.
 
 ## Solo resumen automático: NO publicar sin leer el BOE o la fuente
-ET 37.9, 48 bis; LAU 10.3, 20; bono social (MITECO).
+ET 37.9, 48 bis; LAU 10.3, 20.
 
 ## Sin verificar: no usar
 Reparto de las semanas de nacimiento tras las 6 obligatorias; cuantía 2026 de la tarifa plana de autónomos; gastos de difícil justificación del IRPF;
-tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; PNC; requisitos de los subsidios; empadronamiento; tarjeta sanitaria; antecedentes penales (salvo su consulta en Carpeta Ciudadana); frecuencia de revisión del kit; URL de ITSS. Cantidades de comida por persona: ninguna fuente oficial consultada las da (Protección Civil estatal y Generalitat solo indican el tipo de alimentos).
+tipo del impuesto eléctrico en agosto, noviembre y diciembre de 2026 (condicionado al IPC); Bono Alquiler Joven; frecuencia de revisión del kit; URL de ITSS. Cantidades de comida por persona: ninguna fuente oficial consultada las da (Protección Civil estatal y Generalitat solo indican el tipo de alimentos).
 La UE solo fija el objetivo de 72 h de autosuficiencia (https://commission.europa.eu/topics/preparedness_en).

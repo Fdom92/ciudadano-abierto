@@ -1,4 +1,4 @@
-import { IRPF_RETENCIONES as P, EJERCICIO } from './parametros';
+import { IRPF_RETENCIONES as P, EJERCICIO, ParametrosRetencion } from './parametros';
 import { round2 } from '@ca/utilities';
 
 /**
@@ -78,21 +78,22 @@ export interface ResultadoRetencion {
 export const truncar2 = (v: number): number => Math.trunc(v * 100 + (v >= 0 ? 1e-9 : -1e-9)) / 100;
 
 /** Aplica la escala de retención (tabla 2) a una base. */
-export function escalaRetencion(base: number): number {
+export function escalaRetencion(base: number, p: ParametrosRetencion = P): number {
   if (base <= 0) return 0;
-  let tramo: readonly number[] = P.escala[0];
-  for (const t of P.escala) if (base > t[0]) tramo = t;
+  let tramo: readonly number[] = p.escala[0];
+  for (const t of p.escala) if (base > t[0]) tramo = t;
   const [desde, cuota, tipo] = tramo;
   return cuota + (base - desde) * (tipo / 100);
 }
 
 /** Reducción por obtención de rendimientos del trabajo (art. 20 LIRPF), redondeada a céntimos. */
-export function reduccionArt20(rnt: number): number {
-  const r = P.reduccionArt20;
+export function reduccionArt20(rnt: number, p: ParametrosRetencion = P): number {
+  const r = p.reduccionArt20;
   let red = 0;
   if (rnt <= r.umbral1) red = r.maxima;
   else if (rnt <= r.umbral2) red = r.maxima - r.pendiente1 * (rnt - r.umbral1);
-  else if (rnt < r.umbral3) red = r.valorEnUmbral2 - r.pendiente2 * (rnt - r.umbral2);
+  // Tercer tramo desde 2023; en 2019 la reducción acababa en umbral2.
+  else if (r.umbral3 !== undefined && rnt < r.umbral3) red = (r.valorEnUmbral2 ?? 0) - (r.pendiente2 ?? 0) * (rnt - r.umbral2);
   return round2(Math.max(0, red));
 }
 
@@ -112,48 +113,51 @@ function ascendientesComputables(lista: Ascendiente[], ejercicio: number): Ascen
 }
 
 /** Mínimo personal y familiar a efectos de retención. */
-export function minimoPersonalFamiliar(e: EntradaRetencion): number {
-  const ej = e.ejercicio ?? EJERCICIO;
+export function minimoPersonalFamiliar(e: EntradaRetencion, p: ParametrosRetencion = P): number {
+  const ej = e.ejercicio ?? p.ejercicio ?? EJERCICIO;
   const edad = ej - e.anioNacimiento;
-  let total = P.minimoPersonal + (edad > 64 ? P.minimoMayor65 : 0) + (edad > 74 ? P.minimoMayor75 : 0);
+  let total = p.minimoPersonal + (edad > 64 ? p.minimoMayor65 : 0) + (edad > 74 ? p.minimoMayor75 : 0);
 
   const des = descendientesComputables(e.descendientes ?? [], ej);
   des.forEach((d, i) => {
-    total += P.minimoDescendientes[Math.min(i, 3)] * peso(d);
+    total += p.minimoDescendientes[Math.min(i, 3)] * peso(d);
     const menor3 = d.anioNacimiento > ej - 3 || (d.anioAdopcion !== undefined && d.anioAdopcion >= d.anioNacimiento && d.anioAdopcion > ej - 3);
-    if (menor3) total += P.minimoDescendienteMenor3 * peso(d);
-    total += discapacidadFamiliar(d.discapacidad, d.movilidadReducida) * peso(d);
+    if (menor3) total += p.minimoDescendienteMenor3 * peso(d);
+    total += discapacidadFamiliar(d.discapacidad, d.movilidadReducida, p) * peso(d);
   });
 
   for (const a of ascendientesComputables(e.ascendientes ?? [], ej)) {
     const conv = Math.max(1, Math.round(a.convivencia));
     const edadA = ej - a.anioNacimiento;
-    if (edadA > 64 || (a.discapacidad ?? 'ninguna') !== 'ninguna') total += P.minimoAscendiente65 / conv;
-    if (edadA > 74) total += P.minimoAscendiente75 / conv;
-    total += discapacidadFamiliar(a.discapacidad, a.movilidadReducida) / conv;
+    if (edadA > 64 || (a.discapacidad ?? 'ninguna') !== 'ninguna') total += p.minimoAscendiente65 / conv;
+    if (edadA > 74) total += p.minimoAscendiente75 / conv;
+    total += discapacidadFamiliar(a.discapacidad, a.movilidadReducida, p) / conv;
   }
 
   const disc = e.discapacidad ?? 'ninguna';
-  if (disc === 'desde65') total += P.minimoDiscapacidad65 + P.gastosAsistencia;
-  else if (disc === '33a65') total += P.minimoDiscapacidad33a65 + (e.movilidadReducida ? P.gastosAsistencia : 0);
+  if (disc === 'desde65') total += p.minimoDiscapacidad65 + p.gastosAsistencia;
+  else if (disc === '33a65') total += p.minimoDiscapacidad33a65 + (e.movilidadReducida ? p.gastosAsistencia : 0);
   return round2(total);
 }
 
-function discapacidadFamiliar(d: Discapacidad | undefined, movilidad: boolean | undefined): number {
-  if (d === 'desde65') return P.minimoDiscapacidad65 + P.gastosAsistencia;
-  if (d === '33a65') return P.minimoDiscapacidad33a65 + (movilidad ? P.gastosAsistencia : 0);
+function discapacidadFamiliar(d: Discapacidad | undefined, movilidad: boolean | undefined, p: ParametrosRetencion): number {
+  if (d === 'desde65') return p.minimoDiscapacidad65 + p.gastosAsistencia;
+  if (d === '33a65') return p.minimoDiscapacidad33a65 + (movilidad ? p.gastosAsistencia : 0);
   return 0;
 }
 
 /** Límite excluyente de retención (art. 81 RIRPF) sin incrementos; `null` si la combinación no es válida. */
-export function limiteExento(situacion: SituacionFamiliar, numDescendientes: number): number | null {
-  const fila = P.limitesExentos[`situacion${situacion}`];
+export function limiteExento(situacion: SituacionFamiliar, numDescendientes: number, p: ParametrosRetencion = P): number | null {
+  const fila = p.limitesExentos[`situacion${situacion}`];
   return fila[Math.min(numDescendientes, 2)];
 }
 
-/** Calcula el tipo y el importe anual de la retención. */
-export function calcularRetencion(e: EntradaRetencion): ResultadoRetencion {
-  const ej = e.ejercicio ?? EJERCICIO;
+/** Calcula el tipo y el importe anual de la retención con los parámetros `p` (por defecto, los vigentes; `parametrosRetencion(año)` para otro ejercicio). */
+export function calcularRetencion(e: EntradaRetencion, p: ParametrosRetencion = P): ResultadoRetencion {
+  const ej = e.ejercicio ?? p.ejercicio ?? EJERCICIO;
+  if (e.ceutaMelillaLaPalma && !p.ceutaMelillaLaPalma) {
+    throw new Error(`Sin parámetros verificados de Ceuta, Melilla o La Palma para ${p.ejercicio}.`);
+  }
   const retrib = Math.max(0, e.retribucion);
   const cotiz = Math.max(0, e.cotizaciones);
   const laboral = e.situacionLaboral ?? 'activo';
@@ -165,47 +169,48 @@ export function calcularRetencion(e: EntradaRetencion): ResultadoRetencion {
   }
 
   let otrosGastos =
-    P.gastosGenerales +
-    (e.movilidadGeografica ? P.incrementoMovilidad : 0) +
+    p.gastosGenerales +
+    (e.movilidadGeografica ? p.incrementoMovilidad : 0) +
     (laboral === 'activo'
       ? disc === 'desde65' || (disc === '33a65' && e.movilidadReducida)
-        ? P.incrementoDiscapacidad65oMovilidad
+        ? p.incrementoDiscapacidad65oMovilidad
         : disc === '33a65'
-          ? P.incrementoDiscapacidad33a65
+          ? p.incrementoDiscapacidad33a65
           : 0
       : 0);
   otrosGastos = Math.max(0, Math.min(otrosGastos, retrib - cotiz));
 
   const rendimientoNeto = Math.max(0, retrib - cotiz);
-  const reduccionTrabajo = reduccionArt20(rendimientoNeto);
+  const reduccionTrabajo = reduccionArt20(rendimientoNeto, p);
   const rendimientoNetoReducido = Math.max(0, rendimientoNeto - otrosGastos - reduccionTrabajo);
 
-  const pension = laboral === 'pensionista' ? P.reduccionPensionista : 0;
-  const desem = laboral === 'desempleado' ? P.reduccionDesempleado : 0;
-  const hijos = numDes > 2 ? P.reduccionMasDeDosDescendientes : 0;
+  const pension = laboral === 'pensionista' ? p.reduccionPensionista : 0;
+  const desem = laboral === 'desempleado' ? p.reduccionDesempleado : 0;
+  const hijos = numDes > 2 ? p.reduccionMasDeDosDescendientes : 0;
   const reducciones = pension + hijos + desem;
   const base = Math.max(0, rendimientoNetoReducido - reducciones);
-  const minimo = minimoPersonalFamiliar(e);
+  const minimo = minimoPersonalFamiliar(e, p);
 
   const base0 = { otrosGastos, rendimientoNeto, reduccionTrabajo, rendimientoNetoReducido, reducciones, base, minimoPersonalFamiliar: minimo };
 
-  const limite = limiteExento(e.situacionFamiliar, numDes);
+  const limite = limiteExento(e.situacionFamiliar, numDes, p);
   const umbral = limite === null ? null : limite + pension + desem;
   if (umbral !== null && retrib <= umbral) {
     return { ...base0, exento: true, cuota: 0, tipo: 0, importe: 0 };
   }
 
-  let cuota = Math.max(0, escalaRetencion(base) - escalaRetencion(minimo));
-  if (retrib <= P.limiteCuotaRetribucion && umbral !== null) {
-    cuota = Math.min(cuota, (retrib - umbral) * P.limiteCuotaPorcentaje);
+  let cuota = Math.max(0, escalaRetencion(base, p) - escalaRetencion(minimo, p));
+  if (retrib <= p.limiteCuotaRetribucion && umbral !== null) {
+    cuota = Math.min(cuota, (retrib - umbral) * p.limiteCuotaPorcentaje);
   }
 
-  const minoracion = e.prestamoVivienda && retrib < P.prestamoVivienda.limiteRetribucion ? truncar2((P.prestamoVivienda.porcentaje / 100) * retrib) : 0;
-  const diferencia = Math.max(0, (e.ceutaMelillaLaPalma ? cuota * P.ceutaMelillaLaPalma.factorCuota : cuota) - minoracion);
+  const minoracion = e.prestamoVivienda && retrib < p.prestamoVivienda.limiteRetribucion ? truncar2((p.prestamoVivienda.porcentaje / 100) * retrib) : 0;
+  const diferencia = Math.max(0, (e.ceutaMelillaLaPalma && p.ceutaMelillaLaPalma ? cuota * p.ceutaMelillaLaPalma.factorCuota : cuota) - minoracion);
   let tipo = retrib > 0 ? truncar2((diferencia / retrib) * 100) : 0;
-  const [minEspecial, minInferior] = e.ceutaMelillaLaPalma
-    ? [P.ceutaMelillaLaPalma.tipoMinimoEspecial, P.ceutaMelillaLaPalma.tipoMinimoInferiorAnio]
-    : [P.tipoMinimoEspecial, P.tipoMinimoInferiorAnio];
+  const [minEspecial, minInferior] =
+    e.ceutaMelillaLaPalma && p.ceutaMelillaLaPalma
+      ? [p.ceutaMelillaLaPalma.tipoMinimoEspecial, p.ceutaMelillaLaPalma.tipoMinimoInferiorAnio]
+      : [p.tipoMinimoEspecial, p.tipoMinimoInferiorAnio];
   if (contrato === 'especial') tipo = Math.max(tipo, minEspecial);
   if (contrato === 'inferiorAnio') tipo = Math.max(tipo, minInferior);
 

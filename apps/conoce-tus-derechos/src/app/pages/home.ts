@@ -44,7 +44,7 @@ import { DERECHOS } from '@ca/data-access';
       Información general, no asesoramiento jurídico: tu convenio o tu contrato pueden mejorar estos mínimos. Ante un caso concreto, un sindicato, una asesoría
       o una oficina de consumo.
     </p>
-    <ca-sources [sources]="fuentes" updated="2026-11-30" />
+    <ca-sources [sources]="fuentes" updated="2026-12-07" />
   `,
 })
 export class HomePage {
@@ -52,6 +52,7 @@ export class HomePage {
     { label: 'BOE · Estatuto de los Trabajadores', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430' },
     { label: 'BOE · Ley de Arrendamientos Urbanos', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003' },
     { label: 'BOE · Ley General para la Defensa de los Consumidores y Usuarios', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555' },
+    { label: 'BOE · Ley General de la Seguridad Social', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724' },
   ];
   protected readonly q = signal('');
   protected readonly lista = computed(() => {

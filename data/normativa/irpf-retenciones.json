@@ -11,6 +11,103 @@
   },
   "periodos": [
     {
+      "ejercicio": 2019,
+      "vigencia": {
+        "desde": "2019-01-01",
+        "hasta": "2019-12-31"
+      },
+      "fuente": {
+        "titulo": "Ley 35/2006 del IRPF (arts. 19, 20 y 57 a 60) y Reglamento, RD 439/2007 (arts. 81, 83, 84, 85 y 86), en la redacción vigente en 2019 (versiones consolidadas del BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820&b=134&tn=1&p=20141206",
+        "estado": "fuente-leida",
+        "consultado": "2026-12-07"
+      },
+      "nota": "Solo para comparar con años anteriores («a igual salario real»). Sin parámetros de Ceuta y Melilla: la retención allí la fija el algoritmo de la AEAT, no leído para 2019. Escala de retención sin el tramo del 47 % (añadido en 2021). Límite del 43 % de la cuota para retribuciones de hasta 22.000 €.",
+      "valores": {
+        "gastosGenerales": 2000,
+        "incrementoMovilidad": 2000,
+        "incrementoDiscapacidad33a65": 3500,
+        "incrementoDiscapacidad65oMovilidad": 7750,
+        "reduccionArt20": {
+          "maxima": 5565,
+          "umbral1": 13115,
+          "umbral2": 16825,
+          "pendiente1": 1.5
+        },
+        "reduccionPensionista": 600,
+        "reduccionMasDeDosDescendientes": 600,
+        "reduccionDesempleado": 1200,
+        "minimoPersonal": 5550,
+        "minimoMayor65": 1150,
+        "minimoMayor75": 1400,
+        "minimoDescendientes": [
+          2400,
+          2700,
+          4000,
+          4500
+        ],
+        "minimoDescendienteMenor3": 2800,
+        "minimoAscendiente65": 1150,
+        "minimoAscendiente75": 1400,
+        "minimoDiscapacidad33a65": 3000,
+        "minimoDiscapacidad65": 9000,
+        "gastosAsistencia": 3000,
+        "incrementoMinimoAnualidades": 1980,
+        "limitesExentos": {
+          "situacion1": [
+            null,
+            15947,
+            17100
+          ],
+          "situacion2": [
+            15456,
+            16481,
+            17634
+          ],
+          "situacion3": [
+            14000,
+            14516,
+            15093
+          ]
+        },
+        "limiteCuotaPorcentaje": 0.43,
+        "limiteCuotaRetribucion": 22000,
+        "escala": [
+          [
+            0,
+            0,
+            19
+          ],
+          [
+            12450,
+            2365.5,
+            24
+          ],
+          [
+            20200,
+            4225.5,
+            30
+          ],
+          [
+            35200,
+            8725.5,
+            37
+          ],
+          [
+            60000,
+            17901.5,
+            45
+          ]
+        ],
+        "tipoMinimoInferiorAnio": 2,
+        "tipoMinimoEspecial": 15,
+        "prestamoVivienda": {
+          "limiteRetribucion": 33007.2,
+          "porcentaje": 2
+        }
+      }
+    },
+    {
       "ejercicio": 2026,
       "vigencia": {
         "desde": "2026-09-10"

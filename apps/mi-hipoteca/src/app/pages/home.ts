@@ -10,13 +10,13 @@ import {
   tiposHipoteca,
 } from '@ca/calculators';
 import { dataBaseUrl, fetchDataset, Historico } from '@ca/data-access';
-import { CaEspera, CaLineChart, CaNumber, CaResultHero, CaSelect, CaSiguiente, CaSources, CaTool, Option, Paso } from '@ca/ui';
+import { CaAvisoCaducidad, CaEspera, CaLineChart, CaNumber, CaResultHero, CaSelect, CaSiguiente, CaSources, CaTool, Option, Paso } from '@ca/ui';
 import { formatEur, formatNumber } from '@ca/utilities';
 import { aCondiciones, CaCondiciones, CaEuribor, faltaDiferencial, TIPO_INICIAL, TipoHipoteca } from './condiciones';
 
 @Component({
   selector: 'ca-home',
-  imports: [CaTool, CaEspera, CaSiguiente, CaResultHero, CaSources, CaNumber, CaSelect, CaLineChart, CaCondiciones, CaEuribor],
+  imports: [CaAvisoCaducidad, CaTool, CaEspera, CaSiguiente, CaResultHero, CaSources, CaNumber, CaSelect, CaLineChart, CaCondiciones, CaEuribor],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-tool
@@ -42,6 +42,7 @@ import { aCondiciones, CaCondiciones, CaEuribor, faltaDiferencial, TIPO_INICIAL,
         }
       </ng-container>
       <ng-container caResultado>
+        <ca-aviso-caducidad [cifras]="cifrasLey" />
         @if (!listo()) {
           <ca-espera>
             <p>
@@ -176,6 +177,8 @@ import { aCondiciones, CaCondiciones, CaEuribor, faltaDiferencial, TIPO_INICIAL,
   `,
 })
 export class HomePage {
+  /** Cifras de la ley que usa el cálculo: si alguna ha caducado, se avisa. */
+  protected readonly cifrasLey = [HIPOTECA_TIPO_VARIABLE];
   protected readonly fuentes = [
     { label: 'Cálculo propio con fórmulas financieras estándar (código abierto en libs/calculators)' },
     referenciaFuente(HIPOTECA_TIPO_VARIABLE.fuente),

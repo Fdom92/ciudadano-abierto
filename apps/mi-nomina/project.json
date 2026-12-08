@@ -22,6 +22,11 @@
           {
             "glob": "**/*",
             "input": "apps/mi-nomina/public"
+          },
+          {
+            "glob": "historico.json",
+            "input": "data",
+            "output": "datos"
           }
         ],
         "styles": [

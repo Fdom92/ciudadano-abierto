@@ -27,6 +27,11 @@
             "glob": "*.json",
             "input": "data",
             "output": "datos"
+          },
+          {
+            "glob": "municipios/*.json",
+            "input": "data",
+            "output": "datos"
           }
         ],
         "styles": [

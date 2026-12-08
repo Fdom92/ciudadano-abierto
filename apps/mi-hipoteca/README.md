@@ -24,7 +24,9 @@ de dos ofertas.
 
 ## Datos y fuentes
 Fórmula del préstamo de cuota constante; Euríbor a 12 meses de Eurostat (`irt_st_m`); límites del tipo variable de la Ley 5/2019, art. 21
-(`docs/PARAMETROS-VERIFICADOS.md`).
+(`docs/PARAMETROS-VERIFICADOS.md`). **Casos oficiales**: los tests de `prestamo.spec.ts` reproducen el simulador del Banco de España
+(cuota, intereses, capital pendiente, mixta y amortización anticipada; `docs/fuentes/casos-oficiales/bde-prestamo.json`, rehechos con
+`scripts/casos-oficiales/bde-prestamo.mjs`). Cada mes se redondea al céntimo, como el recibo y el simulador.
 
 ## Límites
 - Sin comisiones, seguros ni gastos de formalización.

@@ -178,6 +178,52 @@ for key, name, item, note in [
     include(key, "Fiscalidad", name, "% del PIB", "gov_10a_taxag", dict(unit="PC_GDP", sector="S13_S212", na_item=item), note)
 
 
+# Series añadidas para la versión 1.5 (catálogo ampliado: varias medidas de lo mismo, docs/superpowers/specs/2026-12-07-catalogo-series-design.md).
+for key, group, name in [
+        ("ipca-bebidas-tabaco", "CP02", "bebidas alcohólicas y tabaco"),
+        ("ipca-vestido", "CP03", "vestido y calzado"),
+        ("ipca-vivienda", "CP04", "vivienda, agua, electricidad, gas y otros combustibles"),
+        ("ipca-hogar", "CP05", "muebles, artículos del hogar y mantenimiento"),
+        ("ipca-sanidad", "CP06", "sanidad"),
+        ("ipca-transporte", "CP07", "transporte"),
+        ("ipca-comunicaciones", "CP08", "comunicaciones"),
+        ("ipca-ocio", "CP09", "ocio y cultura"),
+        ("ipca-ensenanza", "CP10", "enseñanza"),
+        ("ipca-restaurantes", "CP11", "restaurantes y hoteles"),
+        ("ipca-otros", "CP12", "otros bienes y servicios"),
+        ("ipca-energia", "NRG", "energía"),
+        ("ipca-servicios", "SERV", "servicios"),
+        ("inflacion-subyacente", "TOT_X_NRG_FOOD", "la cesta sin energía ni alimentos (inflación subyacente)")]:
+    include(key, "Economía", "Inflación de " + name, "% anual", "prc_hicp_aind", dict(coicop=group, unit="RCH_A_AVG"),
+            f"Variación media anual del IPCA para {name} (clasificación ECOICOP {group}). Mide cómo cambian los precios de ese grupo, no lo que gasta un hogar concreto.")
+include("ipca-indice", "Economía", "Índice armonizado de precios de consumo", "índice 2015 = 100", "prc_hicp_aind",
+        dict(coicop="CP00", unit="INX_A_AVG"), "Media anual del IPCA de toda la cesta, base 2015 = 100. Sirve para pasar importes de un año a euros de otro.")
+for key, age, name in [("renta-mediana", "TOTAL", "Renta mediana equivalente"),
+                       ("renta-mediana-65", "Y_GE65", "Renta mediana equivalente de las personas de 65 años o más"),
+                       ("renta-mediana-18-64", "Y18-64", "Renta mediana equivalente de las personas de 18 a 64 años")]:
+    include(key, "Familia y bienestar", name, "€ corrientes por persona y año", "ilc_di03",
+            dict(age=age, sex="T", statinfo="MED_EI", unit="EUR"),
+            "EU-SILC. Renta disponible del hogar dividida entre sus unidades de consumo (escala OCDE modificada) y asignada a cada miembro; la mitad de las personas queda por encima. La encuesta de cada año recoge la renta del año anterior. Hasta 2001 la fuente es el PHOGUE (ECHP); Eurostat marca rupturas de serie en 2004 y 2008.")
+include("renta-relativa-65", "Pensiones", "Renta mediana de los mayores de 65 frente a la de los menores de 65", "ratio",
+        "ilc_pnp2", dict(age="Y_GE65", sex="T", statinfo="R_MED_I"),
+        "EU-SILC. Renta mediana equivalente de las personas de 65 años o más dividida entre la de las menores de 65. Un valor de 1 indica la misma renta mediana. Eurostat marca rupturas de serie en 2004 y 2008.")
+include("tasa-sustitucion-pensiones", "Pensiones", "Tasa de sustitución agregada de las pensiones", "ratio",
+        "ilc_pnp3", dict(sex="T", unit="PC"),
+        "EU-SILC. Pensión individual mediana de las personas de 65 a 74 años dividida entre los ingresos del trabajo medianos de las de 50 a 59. Excluye otras prestaciones sociales.")
+for key, age, name in [("pobreza-65", "Y_GE65", "de 65 años o más"), ("pobreza-18-64", "Y18-64", "de 18 a 64 años"), ("pobreza-menores", "Y_LT18", "menores de 18 años")]:
+    include(key, "Familia y bienestar", "Riesgo de pobreza de las personas " + name, "% de población", "ilc_li02",
+            dict(unit="PC", age=age, sex="T", rskpovth="B_60", statinfo="MED_EI"),
+            f"EU-SILC. Personas {name} con renta disponible equivalente inferior al 60 % de la mediana nacional, después de transferencias sociales. Mide renta relativa, no carencias. Consulta las marcas de ruptura de serie antes de comparar años alejados.")
+include("arope-65", "Familia y bienestar", "Riesgo de pobreza o exclusión social de las personas de 65 años o más", "% de población",
+        "ilc_peps01n", dict(unit="PC", age="Y_GE65", sex="T"),
+        "AROPE (objetivo UE 2030) entre las personas de 65 años o más: pobreza monetaria, privación material y social severa o baja intensidad laboral del hogar.")
+for key, struct, name in [("salario-bruto-soltero", "GRS", "bruto"), ("salario-neto-soltero", "NET", "neto")]:
+    include(key, "Empleo", f"Salario {name} anual de una persona soltera sin hijos con el salario medio", "€ corrientes por año", "earn_nt_net",
+            dict(estruct=struct, currency="EUR", ecase="P1_NCH_AW100"),
+            "Caso tipo de Eurostat y la OCDE (modelo de impuestos y prestaciones): persona soltera sin hijos que gana el 100 % del salario medio. "
+            + ("Antes de impuestos y cotizaciones." if struct == "GRS" else "Después de IRPF y cotizaciones del trabajador, más prestaciones familiares si las hubiera."))
+
+
 def collect(spec):
     area = ["ES", "EU27_2020"] if spec["compare"] else ["ES"]
     filters = dict(spec["filters"], geo=area, freq="A", sinceTimePeriod="2000")

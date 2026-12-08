@@ -1,6 +1,6 @@
 import { round2 } from '@ca/utilities';
 import { calcularRetencion, EntradaRetencion, ResultadoRetencion } from './irpf-retencion';
-import { COTIZACION_GENERAL as C, RETRIBUCION_FLEXIBLE as F } from './parametros';
+import { COTIZACION_GENERAL, ParametrosCotizacion, parametrosCotizacion, parametrosRetencion, RETRIBUCION_FLEXIBLE as F } from './parametros';
 
 /**
  * Estimación de nómina de una persona trabajadora por cuenta ajena en el régimen general.
@@ -79,7 +79,7 @@ export interface ResultadoNomina {
 }
 
 /** Cotización de solidaridad mensual a cargo del trabajador sobre la retribución que excede la base máxima. */
-export function cotizacionSolidaridad(retribucionMensual: number): number {
+export function cotizacionSolidaridad(retribucionMensual: number, C: ParametrosCotizacion = COTIZACION_GENERAL): number {
   let total = 0;
   let desde: number = C.baseMaximaMensual;
   for (const [hasta, tipo] of C.solidaridad) {
@@ -116,33 +116,42 @@ function especie(f: RetribucionFlexible = {}): { total: number; exento: number; 
   return { total, exento: comidaExenta + transporteExento + seguroExento + n(f.guarderiaAnual) + formacion, formacion };
 }
 
-function cotizacionesDe(baseMensual: number, retribucionMensual: number, duracion: EntradaNomina['duracion']): ConceptoNomina[] {
+function cotizacionesDe(baseMensual: number, retribucionMensual: number, duracion: EntradaNomina['duracion'], C: ParametrosCotizacion): ConceptoNomina[] {
   const desempleo = duracion === 'temporal' ? C.desempleoTemporal : C.desempleoIndefinido;
-  const tipos: [string, number][] = [
-    ['Contingencias comunes', C.contingenciasComunes],
-    ['Desempleo', desempleo],
-    ['Formación profesional', C.formacionProfesional],
-    ['Mecanismo de equidad intergeneracional (MEI)', C.mei],
-  ];
+  const tipos = (
+    [
+      ['Contingencias comunes', C.contingenciasComunes],
+      ['Desempleo', desempleo],
+      ['Formación profesional', C.formacionProfesional],
+      ['Mecanismo de equidad intergeneracional (MEI)', C.mei],
+    ] as [string, number][]
+  ).filter(([, tipo]) => tipo > 0); // el MEI no existía antes de 2023
   const cotizaciones: ConceptoNomina[] = tipos.map(([concepto, tipo]) => ({ concepto, tipo, anual: round2(baseMensual * (tipo / 100) * 12) }));
-  const solidaridad = round2(cotizacionSolidaridad(retribucionMensual) * 12);
+  const solidaridad = round2(cotizacionSolidaridad(retribucionMensual, C) * 12);
   if (solidaridad > 0) cotizaciones.push({ concepto: 'Cotización de solidaridad', anual: solidaridad });
   return cotizaciones;
 }
 
-export function calcularNomina(e: EntradaNomina): ResultadoNomina {
+/**
+ * Nómina anual con las cifras vigentes o, con `ejercicio`, con las verificadas de ese año (para comparar «a igual salario real»).
+ * La retribución flexible solo tiene cifras verificadas del año vigente.
+ */
+export function calcularNomina(e: EntradaNomina, ejercicio?: number): ResultadoNomina {
+  const C = parametrosCotizacion(ejercicio);
+  const P = parametrosRetencion(ejercicio);
   const bruto = Math.max(0, e.brutoAnual);
   const sp = especie(e.flexible);
+  if (ejercicio !== undefined && sp.total > 0) throw new Error(`Sin cifras verificadas de retribución flexible para ${ejercicio}.`);
   // Cotiza todo el bruto, en dinero o en especie, salvo la formación exigida por el puesto (LGSS art. 147.2.d).
   const mensual = (bruto - sp.formacion) / 12;
   const base = Math.min(Math.max(mensual, e.baseMinimaMensual ?? 0), C.baseMaximaMensual);
-  const cotizaciones = cotizacionesDe(base, mensual, e.duracion);
+  const cotizaciones = cotizacionesDe(base, mensual, e.duracion, C);
   const cotizacionAnual = round2(cotizaciones.reduce((s, c) => s + c.anual, 0));
 
   // Tributa el bruto menos la parte exenta de la especie.
   const persona = datosIrpf(e);
-  const retencion = calcularRetencion({ ...persona, retribucion: Math.max(0, bruto - sp.exento), cotizaciones: cotizacionAnual });
-  const sinFlexible = sp.total > 0 ? calcularRetencion({ ...persona, retribucion: bruto, cotizaciones: cotizacionAnual }) : retencion;
+  const retencion = calcularRetencion({ ...persona, retribucion: Math.max(0, bruto - sp.exento), cotizaciones: cotizacionAnual }, P);
+  const sinFlexible = sp.total > 0 ? calcularRetencion({ ...persona, retribucion: bruto, cotizaciones: cotizacionAnual }, P) : retencion;
   const netoAnual = round2(bruto - cotizacionAnual - retencion.importe);
   const netoDinerario = round2(netoAnual - sp.total);
 

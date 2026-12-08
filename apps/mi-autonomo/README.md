@@ -23,7 +23,8 @@ lo que te queda, la tarifa por hora necesaria y el salario por cuenta ajena equi
 
 ## Datos y fuentes
 Orden de cotización del año (tramos y tipos), Ley General de la Seguridad Social (art. 308: deducción y base mínima de societarios), AEAT
-(IVA y retención profesional). Todo en `docs/PARAMETROS-VERIFICADOS.md`.
+(IVA y retención profesional). Todo en `docs/PARAMETROS-VERIFICADOS.md`. **Casos calculados a mano** desde la Orden PJC/297/2026
+(no hay simulador público del RETA): los límites de cada tabla y tramo, con la cuota al 31,50 % (`hogar-energia-autonomo.spec.ts`).
 
 ## Límites
 - Explica la tarifa plana de inicio, pero no la aplica al cálculo: su cuantía para el año no está publicada en el BOE.

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { calcularAutonomo, cuotaReta, salarioEquivalente, tarifaHoraria, tramoReta } from './autonomo';
 import {
   bateriaRespaldo,
@@ -5,11 +7,11 @@ import {
   compararFacturas,
   costeConsumo,
   EntradaFactura,
-  ivaElectricidad2026,
+  tiposElectricidad,
   placasQueCaben,
   simularAutoconsumo,
 } from './energia';
-import { IMPUESTO_ELECTRICIDAD } from './parametros';
+import { IMPUESTO_ELECTRICIDAD, IVA } from './parametros';
 import { reservaAgua, reservaComida } from './hogar';
 import { calcularNomina } from './nomina';
 import { balancePorMes, gastosPorCategoria, Movimiento, progresoObjetivo } from './presupuesto';
@@ -137,12 +139,59 @@ describe('energía y factura', () => {
     expect(c.ahorroPeriodo).toBeGreaterThan(0);
     expect(c.ahorroAnual).toBeCloseTo((c.ahorroPeriodo / 30) * 365, 1);
   });
-  it('aplica el IVA de la electricidad de 2026', () => {
-    expect(ivaElectricidad2026('2026-04-15', 4.6)).toBe(10);
-    expect(ivaElectricidad2026('2026-03-21', 4.6)).toBe(21);
-    expect(ivaElectricidad2026('2026-05-31', 10)).toBe(10);
-    expect(ivaElectricidad2026('2026-04-15', 15)).toBe(21);
-    expect(ivaElectricidad2026('2025-04-15', 4.6)).toBeNull();
+  describe('tiposElectricidad: IVA e impuesto eléctrico según la fecha de la factura', () => {
+    const GENERAL = IMPUESTO_ELECTRICIDAD.tipoGeneral;
+    it('rebaja del 22/03 al 31/05/2026: IVA 10 % e impuesto 0,5 %', () => {
+      expect(tiposElectricidad('2026-04-15', 4.6)).toMatchObject({ ivaPct: 10, impuestoElectricoPct: 0.5 });
+      expect(tiposElectricidad('2026-04-15', 4.6)?.motivoIva).toContain('Real Decreto-ley 7/2026');
+      expect(tiposElectricidad('2026-04-15', 4.6)?.motivoImpuesto).toContain('Real Decreto-ley 7/2026, art. 40');
+    });
+    it('el día antes de la rebaja, tipos generales', () => {
+      expect(tiposElectricidad('2026-03-21', 4.6)).toMatchObject({ ivaPct: 21, impuestoElectricoPct: GENERAL });
+      expect(tiposElectricidad('2026-03-21', 4.6)?.motivoIva).toContain('tipo general');
+    });
+    it('10 kW exactos: 10 % desde el 22/03 (el RDL 10/2026 aclara «inferior o igual a 10 kW» sin cambiar el contenido)', () => {
+      expect(tiposElectricidad('2026-03-22', 10)?.ivaPct).toBe(10);
+      expect(tiposElectricidad('2026-04-15', 10)?.ivaPct).toBe(10);
+      expect(tiposElectricidad('2026-05-31', 10)?.ivaPct).toBe(10);
+      expect(tiposElectricidad('2026-06-01', 10)?.ivaPct).toBe(21);
+    });
+    it('más de 10 kW: IVA general salvo vulnerable severo; el impuesto eléctrico baja igual', () => {
+      expect(tiposElectricidad('2026-04-15', 10.01)).toMatchObject({ ivaPct: 21, impuestoElectricoPct: 0.5 });
+      expect(tiposElectricidad('2026-04-15', 10.01, true)?.ivaPct).toBe(10);
+      expect(tiposElectricidad('2026-04-15', 10.01, true)?.motivoIva).toContain('vulnerable severo');
+    });
+    it('junio de 2026: la condición del IPC no se cumplió, tipos generales', () => {
+      const t = tiposElectricidad('2026-06-15', 4.6);
+      expect(t).toMatchObject({ ivaPct: 21, impuestoElectricoPct: GENERAL });
+      expect(t?.motivoIva).toContain('no se cumplió');
+    });
+    it('sin datos del año: null', () => {
+      expect(tiposElectricidad('2025-12-31', 4.6)).toBeNull();
+      expect(tiposElectricidad('2027-01-15', 4.6)).toBeNull();
+    });
+    it('un mes con la condición sin resolver: null', () => {
+      const pendientes = [...IVA.electricidadReducida, ...IMPUESTO_ELECTRICIDAD.rebajas].filter((r) => r.condicion?.cumplida === null);
+      for (const r of pendientes) expect(tiposElectricidad(r.desde, 4.6)).toBeNull();
+    });
+  });
+});
+
+describe('RETA calculado a mano desde la Orden PJC/297/2026, art. 18', () => {
+  // Base mínima del tramo × 31,50 % (art. 18: 28,30 + 1,30 + 0,90 MEI; art. 37: 0,90 cese + 0,10 FP), al céntimo.
+  const casos: [number, 'reducida' | 'general', number, number, number][] = [
+    [670, 'reducida', 1, 653.59, 205.88],
+    [670.01, 'reducida', 2, 718.95, 226.47],
+    [1166.69, 'reducida', 3, 849.67, 267.65],
+    [1166.7, 'general', 1, 950.98, 299.56],
+    [6000, 'general', 11, 1732.03, 545.59],
+    [6000.01, 'general', 12, 1928.1, 607.35],
+  ];
+  it.each(casos)('%d €/mes → tabla %s, tramo %d, base %d, cuota %d', (rendimiento, tabla, numero, base, cuota) => {
+    const r = cuotaReta(rendimiento);
+    expect(r.tramo).toMatchObject({ tabla, numero });
+    expect(r.base).toBe(base);
+    expect(r.cuota).toBe(cuota);
   });
 });
 
@@ -162,7 +211,7 @@ describe('autónomo', () => {
     expect(cuotaReta(2500, 99999).base).toBe(2760);
     expect(cuotaReta(2500, 1).base).toBe(1356.21);
   });
-  it('elige el tramo tras restar el 7 % de gastos genéricos (LGSS art. 308.1.c regla 2.ª): 2.900 − 400 → 2.325 → tramo 6, 401,47 €', () => {
+  it('elige el tramo tras restar el 7 % de gastos genéricos (LGSS art. 308.1.c regla 2.ª; calculado a mano): 2.900 − 400 → 2.325 → tramo 6, 401,47 €', () => {
     const r = calcularAutonomo({ facturacionMensual: 2900, gastosMensuales: 400, provisionIrpfPct: 20 });
     expect(r.rendimientoNeto).toBe(2500);
     expect(r.deduccionGastosGenericosPct).toBe(7);
@@ -172,7 +221,7 @@ describe('autónomo', () => {
     // El 7 % solo sirve para elegir el tramo: el beneficio es el rendimiento real menos la cuota.
     expect(r.beneficio).toBe(2098.53);
   });
-  it('con el 3 % (305.2 b y e) elige otro tramo y no baja de la base mínima del grupo 7 del Régimen General', () => {
+  it('con el 3 % (305.2 b y e; calculado a mano) elige otro tramo y no baja de la base mínima del grupo 7 del Régimen General', () => {
     const r = calcularAutonomo({ facturacionMensual: 2900, gastosMensuales: 400, provisionIrpfPct: 20, deduccionGastosGenericosPct: 3 });
     expect(r.rendimientoComputable).toBe(2425);
     expect(r.tramo).toMatchObject({ tabla: 'general', numero: 7 });
@@ -243,4 +292,49 @@ describe('batería de respaldo', () => {
     expect(bateriaRespaldo({ consumoW: 0, horas: 8 }).capacidadKwh).toBe(0);
     expect(bateriaRespaldo({ consumoW: 300, horas: 0 }).capacidadKwh).toBe(0);
   });
+});
+
+/** Casos guardados por scripts/casos-oficiales/cnmc-factura.mjs (simulador de la factura de la CNMC, PVPC, CP 28001). */
+interface CasoCnmc {
+  id: string;
+  hasta: string;
+  potenciaKw: number;
+  kwh: number;
+  dias: number;
+  terminoFijo: number;
+  terminoVariable: number;
+  financiacionBonoSocial: number;
+  impuestoElectrico: number;
+  equipoMedida: number;
+  iva: number;
+  ivaPct: number;
+  total: number;
+}
+const CNMC: { consultado: string; casos: CasoCnmc[] } = JSON.parse(
+  readFileSync(join(import.meta.dirname, '../../../../docs/fuentes/casos-oficiales/cnmc-factura.json'), 'utf8'),
+);
+
+describe(`contrastado con el simulador de la factura de la CNMC (${CNMC.consultado})`, () => {
+  it('tiene los casos', () => expect(CNMC.casos.length).toBeGreaterThanOrEqual(7));
+  for (const c of CNMC.casos) {
+    it(`${c.id}: con los tipos de la fecha de la factura (${c.hasta}) da el impuesto eléctrico, el IVA y el total de la CNMC`, () => {
+      const tipos = tiposElectricidad(c.hasta, c.potenciaKw);
+      expect(tipos?.ivaPct).toBe(c.ivaPct);
+      const r = calcularFactura({
+        dias: c.dias,
+        energia: [{ periodo: 'Total', kwh: c.kwh, precioKwh: c.terminoVariable / c.kwh }],
+        potencia: [{ periodo: 'Total', kw: c.potenciaKw, precioKwDia: c.terminoFijo / (c.potenciaKw * c.dias) }],
+        impuestoElectricoPct: tipos?.impuestoElectricoPct,
+        // La CNMC incluye la financiación del bono social en la base del impuesto eléctrico; el contador, no.
+        otros: [
+          { concepto: 'Financiación del bono social', importe: c.financiacionBonoSocial, enBaseImpuestoElectrico: true },
+          { concepto: 'Equipo de medida', importe: c.equipoMedida },
+        ],
+        ivaPct: tipos?.ivaPct ?? NaN,
+      });
+      expect(r.impuestoElectrico).toBe(c.impuestoElectrico);
+      expect(r.iva).toBe(c.iva);
+      expect(r.total).toBe(c.total);
+    });
+  }
 });

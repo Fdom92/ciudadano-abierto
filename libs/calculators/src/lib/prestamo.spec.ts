@@ -161,3 +161,54 @@ describe('escenarios de Euríbor', () => {
     expect(e.tipoVariable).toBeNull();
   });
 });
+
+/**
+ * Casos oficiales: simuladores del Portal del Cliente Bancario del Banco de España, consultados el 08/12/2026.
+ * Entradas y resultados completos en docs/fuentes/casos-oficiales/bde-prestamo.json (scripts/casos-oficiales/bde-prestamo.mjs).
+ * El simulador cobra cada cuota redondeada al céntimo y redondea los intereses de cada mes; la última cuota cierra el préstamo.
+ */
+describe('contrastado con el simulador del Banco de España (08/12/2026)', () => {
+  const a = () => amortizar({ capital: 150000, tipoAnual: 3, plazoMeses: 360 });
+  it('A: 150.000 € al 3 % a 30 años: cuota 632,41 €, intereses 77.665,33 € y última cuota 630,14 €', () => {
+    const r = a();
+    expect(r.cuota).toBe(632.41);
+    expect(r.totalIntereses).toBeCloseTo(77665.33, 2);
+    expect(r.tabla[0].pendiente).toBeCloseTo(149742.59, 2);
+    expect(r.tabla[23].pendiente).toBeCloseTo(143641.24, 2);
+    expect(r.tabla[59].pendiente).toBeCloseTo(133359.25, 2);
+    expect(r.tabla[60].pendiente).toBeCloseTo(133060.24, 2);
+    expect(r.meses).toBe(360);
+    expect(r.tabla[359].cuota).toBeCloseTo(630.14, 2);
+  });
+  it('B: 200.000 € al 2,5 % a 25 años: cuota 897,23 €, intereses 69.170,47 € y última cuota 898,70 €', () => {
+    const r = amortizar({ capital: 200000, tipoAnual: 2.5, plazoMeses: 300 });
+    expect(r.cuota).toBe(897.23);
+    expect(r.totalIntereses).toBeCloseTo(69170.47, 2);
+    expect(r.tabla[11].pendiente).toBeCloseTo(194166.71, 2);
+    expect(r.tabla[59].pendiente).toBeCloseTo(169320.58, 2);
+    expect(r.tabla[299].cuota).toBeCloseTo(898.7, 2);
+  });
+  it('C: mixta, 180.000 € al 2 % cinco años y al 3,5 % después: cuota 665,32 €, desde el mes 61 785,82 €', () => {
+    const r = amortizarHipoteca(180000, { modalidad: 'mixta', tipoFijo: 2, mesesFijos: 60, euribor: 3.5, diferencial: 0, plazoMeses: 360 });
+    expect(r.cuota).toBe(665.32);
+    expect(r.revisiones).toEqual([{ mes: 61, tipoAnual: 3.5, cuota: 785.82 }]);
+    // Pendiente tras 5 años: el del simulador sin tipo posterior (caso C0, filas al céntimo). Con tipo posterior, el simulador no
+    // redondea las filas (156.967,85 € en el mes 60) y sus intereses totales (95.664,33 €) se separan unos céntimos de un recibo real.
+    expect(r.tabla[59].pendiente).toBeCloseTo(156967.57, 2);
+    expect(Math.abs(r.totalIntereses - 95664.33)).toBeLessThan(1);
+  });
+  // D y E: el simulador de amortización parcial parte del pendiente tras la cuota 24 del caso A (143.641,24 €), 28 años y 10.000 €.
+  const interesesDesde25 = (r: ReturnType<typeof a>) => r.tabla.slice(24).reduce((s, f) => s + f.intereses, 0);
+  it('D: 10.000 € anticipados en el mes 24 reduciendo plazo: misma cuota, 301 meses más e intereses de 56.677,28 €', () => {
+    const r = amortizar({ capital: 150000, tipoAnual: 3, plazoMeses: 360 }, [{ mes: 24, importe: 10000, modo: 'plazo' }]);
+    expect(r.meses - 24).toBe(301);
+    expect(r.tabla[30].cuota).toBe(632.41);
+    expect(interesesDesde25(r)).toBeCloseTo(56677.28, 2);
+  });
+  it('E: 10.000 € anticipados en el mes 24 reduciendo cuota: 588,38 €, mismo plazo e intereses de 64.053,79 €', () => {
+    const r = amortizar({ capital: 150000, tipoAnual: 3, plazoMeses: 360 }, [{ mes: 24, importe: 10000, modo: 'cuota' }]);
+    expect(r.meses).toBe(360);
+    expect(r.tabla[30].cuota).toBe(588.38);
+    expect(interesesDesde25(r)).toBeCloseTo(64053.79, 2);
+  });
+});

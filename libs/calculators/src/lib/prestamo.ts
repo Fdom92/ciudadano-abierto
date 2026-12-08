@@ -90,8 +90,9 @@ export function amortizar(e: EntradaPrestamo, anticipadas: AmortizacionAnticipad
       cuota = cuotaMensual(pendiente, tipo, quedan);
       revisiones.push({ mes, tipoAnual: tipo, cuota: round2(cuota) });
     }
-    const intereses = pendiente * i;
-    let amortizacion = Math.min(cuota - intereses, pendiente);
+    // Como en un recibo: la cuota se cobra al céntimo y los intereses del mes se redondean al céntimo.
+    const intereses = round2(pendiente * i);
+    let amortizacion = Math.min(round2(cuota) - intereses, pendiente);
     pendiente -= amortizacion;
     let anticipada = 0;
     for (const a of anticipadas.filter((x) => x.mes === mes)) {
@@ -100,6 +101,7 @@ export function amortizar(e: EntradaPrestamo, anticipadas: AmortizacionAnticipad
       anticipada += importe;
       if (a.modo === 'cuota') cuota = cuotaMensual(pendiente, tipo, plazo - mes);
     }
+    pendiente = round2(pendiente);
     if (mes === plazo && pendiente > 0) {
       amortizacion += pendiente;
       pendiente = 0;

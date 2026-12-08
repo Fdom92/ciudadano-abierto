@@ -149,6 +149,7 @@ const IMPACTO_ANALISIS: Record<string, 1 | 2 | 3> = {
   'hogares-viviendas': 3,
   emancipacion: 3,
   'pensiones-salarios': 3,
+  'poder-adquisitivo-medidas': 3,
   'pobreza-transferencias': 3,
   'sanidad-resultados': 3,
   'paro-europa': 3,

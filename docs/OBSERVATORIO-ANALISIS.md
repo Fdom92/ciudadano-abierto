@@ -65,7 +65,7 @@ Revisión de `data/historico.json`, `data/vivienda.json` y `data/cuentas.json` (
 | 4 | Nuevos hogares frente a viviendas terminadas | `viv-terminadas` | **Pendiente**: falta serie de hogares (INE, Encuesta Continua de Hogares) |
 | 5 | Salario bruto frente a neto | `@ca/calculators` (parámetros 2026) | **Viable como simulación 2026**; la serie histórica necesita parámetros de otros años, sin verificar |
 | 6 | Ocupación frente a horas trabajadas | `ocupacion-trimestral`, `horas-efectivas` (INE, EPA 2002–2026) | **Publicado** (29/11/2026), tercer trimestre de cada año |
-| 7 | Pensiones frente a salarios | — | **Pendiente**: faltan pensión media (Seguridad Social) y salario medio y mediano (INE) |
+| 7 | Pensiones frente a salarios | `pension-media-jubilacion-1dic`, `pension-media-1dic` (Seguridad Social, 2008–2025), `salario-medio-anual`, `salario-mediano-anual` (INE, EES 2008–2024) | **Publicado** (desde 2008 el 07/12/2026). Se completa con `poder-adquisitivo-medidas`: seis medidas por tres índices de precios |
 | 8 | Cotizaciones frente a gasto en pensiones | `ss-cotizaciones`, `ss-contributivas`, `ss-cobertura` | **Viable con reserva**: la recopilación procede de una fuente secundaria (todoloquepagas.com); conviene sustituirla por liquidaciones oficiales |
 | 9 | Cada 100 € de gasto público | `cuentas.json` (Eurostat COFOG `gov_10a_exp`, 2000–2025) | **Viable** |
 | 10 | Gasto sanitario frente a resultados asistenciales | `gasto-sanidad`, `espera-medica`, `consulta-no-atendida`, `camas-hospitalarias`, `esperanza-vida` | **Viable** con advertencia de correlación |
@@ -132,9 +132,10 @@ Las categorías coinciden con `AnalysisCategory`. Cada análisis se muestra en s
 | ¿Por qué cuesta cada vez más comprar una vivienda? | ✅ `vivienda-renta` (renta del hogar; falta salario) |
 | ¿Construimos suficientes viviendas para los nuevos hogares? | ✅ `hogares-viviendas` (hogares de la EPA vía Eurostat), `poblacion-vivienda` |
 | ¿Cuánto poder adquisitivo pierde o gana un trabajador? | ✅ `salarios-inflacion`, `coste-vida` |
-| ¿Pagamos más impuestos por el mismo salario real? | ⏳ `irpf-salario-real`: parámetros de IRPF y cotización de años anteriores (BOE), sin verificar |
+| ¿Pagamos más impuestos por el mismo salario real? | ✅ `irpf-salario-real` (reglas de 2019, verificadas en el BOE, frente a las actuales) |
 | ¿Hay más empleo o realmente trabajamos más? | ✅ `ocupacion-horas` |
-| ¿Cómo evolucionan salarios y pensiones? | ✅ `pensiones-salarios` (desde 2022) |
+| ¿Cómo evolucionan salarios y pensiones? | ✅ `pensiones-salarios` (desde 2008) |
+| ¿Han ganado poder adquisitivo pensionistas y trabajadores? | ✅ `poder-adquisitivo-medidas` (según la medida y el índice de precios) |
 | ¿A dónde va cada euro de nuestros impuestos? | ✅ `cada-100-euros` |
 | ¿Crece la población al mismo ritmo que los servicios públicos? | ✅ `poblacion-servicios` |
 | ¿Se traduce una mayor recaudación en mejores servicios públicos? | ✅ `recaudacion-servicios` |
@@ -180,7 +181,7 @@ Las categorías coinciden con `AnalysisCategory`. Cada análisis se muestra en s
 | Gráfica | Estado |
 |---------|--------|
 | Pensión media frente a salario medio y mediano | ✅ `pensiones-salarios` |
-| Evolución real de pensiones y salarios | ◐ `pensiones-salarios` (euros de hoy desde 2022); ⏳ serie anterior a 2022 |
+| Evolución real de pensiones y salarios | ✅ `pensiones-salarios` y `poder-adquisitivo-medidas` (euros de hoy desde 2008) |
 | Cotizaciones frente a gasto contributivo | ✅ `cotizaciones-pensiones` (fuente secundaria señalada) |
 | Fondo de reserva frente a deuda de la Seguridad Social | ⏳ informes del Fondo de Reserva y del Banco de España |
 | Trabajadores por pensionista | ⏳ afiliación media y número de pensiones (Seguridad Social) |
@@ -191,7 +192,7 @@ Las categorías coinciden con `AnalysisCategory`. Cada análisis se muestra en s
 ### 5. Fiscalidad y dinero público
 | Gráfica | Estado |
 |---------|--------|
-| IRPF a igual salario real en distintos años | ⏳ `irpf-salario-real`: parámetros de IRPF de años anteriores (BOE) |
+| IRPF a igual salario real en distintos años | ✅ `irpf-salario-real` (2019 frente al año actual; otros años, pendientes de verificar) |
 | Recaudación desglosada por impuestos | ✅ `recaudacion-impuestos` (AEAT 2025 y Eurostat desde 2000) |
 | Destino de cada 100 € de gasto | ✅ `cada-100-euros` |
 | Gasto público real por habitante | ✅ `gasto-real-habitante` |
@@ -236,5 +237,5 @@ Las categorías coinciden con `AnalysisCategory`. Cada análisis se muestra en s
 | Tiempo de resolución judicial | ⏳ CGPJ y Cuadro de Indicadores de la Justicia de la UE |
 | Compromisos frente a cumplimiento documentado | ◐ expedientes en «Gobierno y elecciones» (muestra parcial, no representativa) |
 
-**Recuento**: 30 análisis publicados y 1 pendiente con definición (`irpf-salario-real`). De las 65 gráficas del catálogo,
-30 están cubiertas, 11 tienen una aproximación y 24 esperan una serie oficial o un método acordado.
+**Recuento**: 32 análisis publicados y ninguno pendiente con definición. De las 65 gráficas del catálogo,
+32 están cubiertas, 10 tienen una aproximación y 23 esperan una serie oficial o un método acordado.

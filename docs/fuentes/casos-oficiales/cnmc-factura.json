@@ -1,0 +1,485 @@
+{
+  "fuente": "CNMC, simulador de la factura de electricidad (PVPC, contador tradicional, sin bono social)",
+  "url": "https://comparador.cnmc.gob.es/facturaluz/inicio/",
+  "api": "https://comparador.cnmc.gob.es/api/publico/ofertas/pvpc",
+  "codigoPostal": "28001",
+  "consultado": "2026-12-08",
+  "casos": [
+    {
+      "id": "abril",
+      "desde": "2026-04-01",
+      "hasta": "2026-04-30",
+      "potenciaKw": 4.6,
+      "punta": 81,
+      "llano": 81,
+      "valle": 108,
+      "nota": "Rebaja del IVA y del impuesto eléctrico",
+      "kwh": 270,
+      "dias": 29,
+      "terminoFijo": 11.54,
+      "terminoVariable": 34.73,
+      "financiacionBonoSocial": 0.55,
+      "impuestoElectrico": 0.27,
+      "impuestoElectricoPct": null,
+      "equipoMedida": 0.77,
+      "iva": 4.79,
+      "ivaPct": 10,
+      "total": 52.65,
+      "lineas": [
+        {
+          "concepto": "Periodo: del 01/04/2026 al 30/04/2026",
+          "importe": null,
+          "explicacion": ""
+        },
+        {
+          "concepto": "Días facturables en total: 29 días",
+          "importe": null,
+          "explicacion": ""
+        },
+        {
+          "concepto": "Término Fijo",
+          "importe": 11.54,
+          "explicacion": "Importe por peajes de transporte y distribución y cargos = 10,40 €\nP1 (Punta): 4,6 kW x 27,704413 €/kW/año x 29 días / 365 días = 10,13 €\nP2 (Valle): 4,6 kW x 0,725423 €/kW/año x 29 días / 365 días = 0,27 €\n\nMargen de comercialización fijo: 4,6 kW x 3,113 €/kW/año x 29 días / 365 días = 1,14 €"
+        },
+        {
+          "concepto": "Término variable",
+          "importe": 34.73,
+          "explicacion": "Importe por peajes de transporte y distribución y cargos = 10,63 €\nP1 (Punta): 81 kWh x 0,097553 € / kWh = 7,90 €\nP2 (Llano): 81 kWh x 0,029267 € / kWh = 2,37 €\nP3 (Valle): 108 kWh x 0,003292 € / kWh = 0,36 €\n\nCoste energía = 24,10 €\nCoste energía: 270 kWh x 0,089259 €/kWh = 24,10 €\n\nLos precios medios del término variable por periodo, incluyendo peajes de transporte y distribución y cargos y coste de la energía, han resultado:\nP1 (Punta): 0,182222 €/kWh\nP2 (Llano): 0,11321 €/kWh\nP3 (Valle): 0,1 €/kWh\n\nEl precio medio del término variable, incluyendo peajes de transporte y distribución y cargos y coste de la energía, ha resultado: 0,12863 €/kWh\n\nNota: los consumos mostrados en la factura de tu Comercializador pueden diferir en ±1kWh respecto a los consumos del resultado de esta simulación. Esta diferencia puede producirse por ajustes de cálculo según lo establecido en la Resolución del 02/06/2015."
+        },
+        {
+          "concepto": "Financiación del bono social",
+          "importe": 0.55,
+          "explicacion": "6,979247 €/año x 1 €/año x 29 días / 365 días = 0,55 €"
+        },
+        {
+          "concepto": "Impuesto eléctrico",
+          "importe": 0.27,
+          "explicacion": "270 kWh x 0,001 €/kWh = 0,27 €\nTipo vigente a 30/04/2026. Los impuestos incluidos en tu factura son los vigentes en la fecha de emisión."
+        },
+        {
+          "concepto": "Equipo de medida",
+          "importe": 0.77,
+          "explicacion": "Importe alquiler contador = 0,77 € \nEl precio del alquiler mensual del contador (si éste no es en propiedad), está establecido en 0,81 €/mes. El cálculo del alquiler del contador en la factura se realiza teniendo en cuenta el número de días."
+        },
+        {
+          "concepto": "IVA o equivalente",
+          "importe": 4.79,
+          "explicacion": "10 % de 47,86 € = 4,79 € \n( 47,86 € = 11,54 € + 34,73 € + 0,55 € + 0,27 € + 0,77 € )\nTipo vigente a 30/04/2026. Los impuestos incluidos en tu factura son los vigentes en la fecha de emisión."
+        },
+        {
+          "concepto": "TOTAL FACTURA",
+          "importe": 52.65,
+          "explicacion": "11,54 € + 34,73 € + 0,55 € + 0,27 € + 0,77  € + 4,79 € = 52,65 €"
+        }
+      ]
+    },
+    {
+      "id": "julio",
+      "desde": "2026-07-01",
+      "hasta": "2026-07-31",
+      "potenciaKw": 4.6,
+      "punta": 81,
+      "llano": 81,
+      "valle": 108,
+      "nota": "Tipos generales",
+      "kwh": 270,
+      "dias": 30,
+      "terminoFijo": 11.92,
+      "terminoVariable": 44.68,
+      "financiacionBonoSocial": 0.74,
+      "impuestoElectrico": 2.93,
+      "impuestoElectricoPct": 5.11,
+      "equipoMedida": 0.8,
+      "iva": 12.82,
+      "ivaPct": 21,
+      "total": 73.89,
+      "lineas": [
+        {
+          "concepto": "Periodo: del 01/07/2026 al 31/07/2026",
+          "importe": null,
+          "explicacion": ""
+        },
+        {
+          "concepto": "Días facturables en total: 30 días",
+          "importe": null,
+          "explicacion": ""
+        },
+        {
+          "concepto": "Término Fijo",
+          "importe": 11.92,
+          "explicacion": "Importe por peajes de transporte y distribución y cargos = 10,74 €\nP1 (Punta): 4,6 kW x 27,704413 €/kW/año x 30 días / 365 días = 10,47 €\nP2 (Valle): 4,6 kW x 0,725423 €/kW/año x 30 días / 365 días = 0,27 €\n\nMargen de comercialización fijo: 4,6 kW x 3,113 €/kW/año x 30 días / 365 días = 1,18 €"
+        },
+        {
+          "concepto": "Término variable",
+          "importe": 44.68,
+          "explicacion": "Importe por peajes de transporte y distribución y cargos = 10,63 €\nP1 (Punta): 81 kWh x 0,097553 € / kWh = 7,90 €\nP2 (Llano): 81 kWh x 0,029267 € / kWh = 2,37 €\nP3 (Valle): 108 kWh x 0,003292 € / kWh = 0,36 €\n\nCoste energía = 34,05 €\nCoste energía: 270 kWh x 0,126111 €/kWh = 34,05 €\n\nLos precios medios del término variable por periodo, incluyendo peajes de transporte y distribución y cargos y coste de la energía, han resultado:\nP1 (Punta): 0,218272 €/kWh\nP2 (Llano): 0,147901 €/kWh\nP3 (Valle): 0,139074 €/kWh\n\nEl precio medio del término variable, incluyendo peajes de transporte y distribución y cargos y coste de la energía, ha resultado: 0,165481 €/kWh\n\nNota: los consumos mostrados en la factura de tu Comercializador pueden diferir en ±1kWh respecto a los consumos del resultado de esta simulación. Esta diferencia puede producirse por ajustes de cálculo según lo establecido en la Resolución del 02/06/2015."
+        },
+        {
+          "concepto": "Financiación del bono social",
+          "importe": 0.74,
+          "explicacion": "9,011295 €/año x 1 €/año x 30 días / 365 días = 0,74 €"
+        },
+        {
+          "concepto": "Impuesto eléctrico",
+          "importe": 2.93,
+          "explicacion": "5,11% x ( 11,92 € + 44,68 € + 0,74 € ) = 2,93 €\nTipo vigente a 31/07/2026. Los impuestos incluidos en tu factura son los vigentes en la fecha de emisión."
+        },
+        {
+          "concepto": "Equipo de medida",
+          "importe": 0.8,
+          "explicacion": "Importe alquiler contador = 0,80 € \nEl precio del alquiler mensual del contador (si éste no es en propiedad), está establecido en 0,81 €/mes. El cálculo del alquiler del contador en la factura se realiza teniendo en cuenta el número de días."
+        },
+        {
+          "concepto": "IVA o equivalente",
+          "importe": 12.82,
+          "explicacion": "21 % de 61,07 € = 12,82 € \n( 61,07 € = 11,92 € + 44,68 € + 0,74 € + 2,93 € + 0,80 € )\nTipo vigente a 31/07/2026. Los impuestos incluidos en tu factura son los vigentes en la fecha de emisión."
+        },
+        {
+          "concepto": "TOTAL FACTURA",
+          "importe": 73.89,
+          "explicacion": "11,92 € + 44,68 € + 0,74 € + 2,93 € + 0,80  € + 12,82 € = 73,89 €"
+        }
+      ]
+    },
+    {
+      "id": "abril-poco-consumo",
+      "desde": "2026-04-01",
+      "hasta": "2026-04-30",
+      "potenciaKw": 9.9,
+      "punta": 10,
+      "llano": 10,
+      "valle": 10,
+      "nota": "Impuesto eléctrico al 0,5 % por encima del mínimo de 1 €/MWh",
+      "kwh": 30,
+      "dias": 29,
+      "terminoFijo": 24.81,
+      "terminoVariable": 3.95,
+      "financiacionBonoSocial": 0.55,
+      "impuestoElectrico": 0.15,
+      "impuestoElectricoPct": 0.5,
+      "equipoMedida": 0.77,
+      "iva": 3.02,
+      "ivaPct": 10,
+      "total": 33.25,
+      "lineas": [
+        {
+          "concepto": "Periodo: del 01/04/2026 al 30/04/2026",
+          "importe": null,
+          "explicacion": ""
+        },
+        {
+          "concepto": "Días facturables en total: 29 días",
+          "importe": null,
+          "explicacion": ""
+        },
+        {
+          "concepto": "Término Fijo",
+          "importe": 24.81,
+          "explicacion": "Importe por peajes de transporte y distribución y cargos = 22,36 €\nP1 (Punta): 9,9 kW x 27,704413 €/kW/año x 29 días / 365 días = 21,79 €\nP2 (Valle): 9,9 kW x 0,725423 €/kW/año x 29 días / 365 días = 0,57 €\n\nMargen de comercialización fijo: 9,9 kW x 3,113 €/kW/año x 29 días / 365 días = 2,45 €"
+        },
+        {
+          "concepto": "Término variable",
+          "importe": 3.95,
+          "explicacion": "Importe por peajes de transporte y distribución y cargos = 1,30 €\nP1 (Punta): 10 kWh x 0,097553 € / kWh = 0,98 €\nP2 (Llano): 10 kWh x 0,029267 € / kWh = 0,29 €\nP3 (Valle): 10 kWh x 0,003292 € / kWh = 0,03 €\n\nCoste energía = 2,65 €\nCoste energía: 30 kWh x 0,088333 €/kWh = 2,65 €\n\nLos precios medios del término variable por periodo, incluyendo peajes de transporte y distribución y cargos y coste de la energía, han resultado:\nP1 (Punta): 0,182 €/kWh\nP2 (Llano): 0,113 €/kWh\nP3 (Valle): 0,1 €/kWh\n\nEl precio medio del término variable, incluyendo peajes de transporte y distribución y cargos y coste de la energía, ha resultado: 0,131667 €/kWh\n\nNota: los consumos mostrados en la factura de tu Comercializador pueden diferir en ±1kWh respecto a los consumos del resultado de esta simulación. Esta diferencia puede producirse por ajustes de cálculo según lo establecido en la Resolución del 02/06/2015."
+        },
+        {
+          "concepto": "Financiación del bono social",
+          "importe": 0.55,
+          "explicacion": "6,979247 €/año x 1 €/año x 29 días / 365 días = 0,55 €"
+        },
+        {
+          "concepto": "Impuesto eléctrico",
+          "importe": 0.15,
+          "explicacion": "0,50% x ( 24,81 € + 3,95 € + 0,55 € ) = 0,15 €\nTipo vigente a 30/04/2026. Los impuestos incluidos en tu factura son los vigentes en la fecha de emisión."
+        },
+        {
+          "concepto": "Equipo de medida",
+          "importe": 0.77,
+          "explicacion": "Importe alquiler contador = 0,77 € \nEl precio del alquiler mensual del contador (si éste no es en propiedad), está establecido en 0,81 €/mes. El cálculo del alquiler del contador en la factura se realiza teniendo en cuenta el número de días."
+        },
+        {
+          "concepto": "IVA o equivalente",
+          "importe": 3.02,
+          "explicacion": "10 % de 30,23 € = 3,02 € \n( 30,23 € = 24,81 € + 3,95 € + 0,55 € + 0,15 € + 0,77 € )\nTipo vigente a 30/04/2026. Los impuestos incluidos en tu factura son los vigentes en la fecha de emisión."
+        },
+        {
+          "concepto": "TOTAL FACTURA",
+          "importe": 33.25,
+          "explicacion": "24,81 € + 3,95 € + 0,55 € + 0,15 € + 0,77  € + 3,02 € = 33,25 €"
+        }
+      ]
+    },
+    {
+      "id": "abril-12kw",
+      "desde": "2026-04-01",
+      "hasta": "2026-04-30",
+      "potenciaKw": 12,
+      "punta": 81,
+      "llano": 81,
+      "valle": 108,
+      "nota": "Más de 10 kW: IVA general, impuesto rebajado",
+      "kwh": 270,
+      "dias": 29,
+      "terminoFijo": 30.07,
+      "terminoVariable": 34.73,
+      "financiacionBonoSocial": 0.55,
+      "impuestoElectrico": 0.33,
+      "impuestoElectricoPct": 0.5,
+      "equipoMedida": 0.77,
+      "iva": 13.95,
+      "ivaPct": 21,
+      "total": 80.4,
+      "lineas": [
+        {
+          "concepto": "Periodo: del 01/04/2026 al 30/04/2026",
+          "importe": null,
+          "explicacion": ""
+        },
+        {
+          "concepto": "Días facturables en total: 29 días",
+          "importe": null,
+          "explicacion": ""
+        },
+        {
+          "concepto": "Término Fijo",
+          "importe": 30.07,
+          "explicacion": "Importe por peajes de transporte y distribución y cargos = 27,10 €\nP1 (Punta): 12,0 kW x 27,704413 €/kW/año x 29 días / 365 días = 26,41 €\nP2 (Valle): 12,0 kW x 0,725423 €/kW/año x 29 días / 365 días = 0,69 €\n\nMargen de comercialización fijo: 12,0 kW x 3,113 €/kW/año x 29 días / 365 días = 2,97 €"
+        },
+        {
+          "concepto": "Término variable",
+          "importe": 34.73,
+          "explicacion": "Importe por peajes de transporte y distribución y cargos = 10,63 €\nP1 (Punta): 81 kWh x 0,097553 € / kWh = 7,90 €\nP2 (Llano): 81 kWh x 0,029267 € / kWh = 2,37 €\nP3 (Valle): 108 kWh x 0,003292 € / kWh = 0,36 €\n\nCoste energía = 24,10 €\nCoste energía: 270 kWh x 0,089259 €/kWh = 24,10 €\n\nLos precios medios del término variable por periodo, incluyendo peajes de transporte y distribución y cargos y coste de la energía, han resultado:\nP1 (Punta): 0,182222 €/kWh\nP2 (Llano): 0,11321 €/kWh\nP3 (Valle): 0,1 €/kWh\n\nEl precio medio del término variable, incluyendo peajes de transporte y distribución y cargos y coste de la energía, ha resultado: 0,12863 €/kWh\n\nNota: los consumos mostrados en la factura de tu Comercializador pueden diferir en ±1kWh respecto a los consumos del resultado de esta simulación. Esta diferencia puede producirse por ajustes de cálculo según lo establecido en la Resolución del 02/06/2015."
+        },
+        {
+          "concepto": "Financiación del bono social",
+          "importe": 0.55,
+          "explicacion": "6,979247 €/año x 1 €/año x 29 días / 365 días = 0,55 €"
+        },
+        {
+          "concepto": "Impuesto eléctrico",
+          "importe": 0.33,
+          "explicacion": "0,50% x ( 30,07 € + 34,73 € + 0,55 € ) = 0,33 €\nTipo vigente a 30/04/2026. Los impuestos incluidos en tu factura son los vigentes en la fecha de emisión."
+        },
+        {
+          "concepto": "Equipo de medida",
+          "importe": 0.77,
+          "explicacion": "Importe alquiler contador = 0,77 € \nEl precio del alquiler mensual del contador (si éste no es en propiedad), está establecido en 0,81 €/mes. El cálculo del alquiler del contador en la factura se realiza teniendo en cuenta el número de días."
+        },
+        {
+          "concepto": "IVA o equivalente",
+          "importe": 13.95,
+          "explicacion": "21 % de 66,45 € = 13,95 € \n( 66,45 € = 30,07 € + 34,73 € + 0,55 € + 0,33 € + 0,77 € )\nTipo vigente a 30/04/2026. Los impuestos incluidos en tu factura son los vigentes en la fecha de emisión."
+        },
+        {
+          "concepto": "TOTAL FACTURA",
+          "importe": 80.4,
+          "explicacion": "30,07 € + 34,73 € + 0,55 € + 0,33 € + 0,77  € + 13,95 € = 80,40 €"
+        }
+      ]
+    },
+    {
+      "id": "abril-10kw-antes-del-30",
+      "desde": "2026-04-01",
+      "hasta": "2026-04-15",
+      "potenciaKw": 10,
+      "punta": 81,
+      "llano": 81,
+      "valle": 108,
+      "nota": "10 kW exactos antes del 30/04/2026 (el art. 42.a original pedía «inferior a 10 kW»)",
+      "kwh": 270,
+      "dias": 14,
+      "terminoFijo": 12.1,
+      "terminoVariable": 35.1,
+      "financiacionBonoSocial": 0.27,
+      "impuestoElectrico": 0.27,
+      "impuestoElectricoPct": null,
+      "equipoMedida": 0.37,
+      "iva": 4.81,
+      "ivaPct": 10,
+      "total": 52.92,
+      "lineas": [
+        {
+          "concepto": "Periodo: del 01/04/2026 al 15/04/2026",
+          "importe": null,
+          "explicacion": ""
+        },
+        {
+          "concepto": "Días facturables en total: 14 días",
+          "importe": null,
+          "explicacion": ""
+        },
+        {
+          "concepto": "Término Fijo",
+          "importe": 12.1,
+          "explicacion": "Importe por peajes de transporte y distribución y cargos = 10,91 €\nP1 (Punta): 10,0 kW x 27,704413 €/kW/año x 14 días / 365 días = 10,63 €\nP2 (Valle): 10,0 kW x 0,725423 €/kW/año x 14 días / 365 días = 0,28 €\n\nMargen de comercialización fijo: 10,0 kW x 3,113 €/kW/año x 14 días / 365 días = 1,19 €"
+        },
+        {
+          "concepto": "Término variable",
+          "importe": 35.1,
+          "explicacion": "Importe por peajes de transporte y distribución y cargos = 10,63 €\nP1 (Punta): 81 kWh x 0,097553 € / kWh = 7,90 €\nP2 (Llano): 81 kWh x 0,029267 € / kWh = 2,37 €\nP3 (Valle): 108 kWh x 0,003292 € / kWh = 0,36 €\n\nCoste energía = 24,47 €\nCoste energía: 270 kWh x 0,09063 €/kWh = 24,47 €\n\nLos precios medios del término variable por periodo, incluyendo peajes de transporte y distribución y cargos y coste de la energía, han resultado:\nP1 (Punta): 0,187531 €/kWh\nP2 (Llano): 0,117407 €/kWh\nP3 (Valle): 0,096296 €/kWh\n\nEl precio medio del término variable, incluyendo peajes de transporte y distribución y cargos y coste de la energía, ha resultado: 0,13 €/kWh\n\nNota: los consumos mostrados en la factura de tu Comercializador pueden diferir en ±1kWh respecto a los consumos del resultado de esta simulación. Esta diferencia puede producirse por ajustes de cálculo según lo establecido en la Resolución del 02/06/2015."
+        },
+        {
+          "concepto": "Financiación del bono social",
+          "importe": 0.27,
+          "explicacion": "6,979247 €/año x 1 €/año x 14 días / 365 días = 0,27 €"
+        },
+        {
+          "concepto": "Impuesto eléctrico",
+          "importe": 0.27,
+          "explicacion": "270 kWh x 0,001 €/kWh = 0,27 €\nTipo vigente a 15/04/2026. Los impuestos incluidos en tu factura son los vigentes en la fecha de emisión."
+        },
+        {
+          "concepto": "Equipo de medida",
+          "importe": 0.37,
+          "explicacion": "Importe alquiler contador = 0,37 € \nEl precio del alquiler mensual del contador (si éste no es en propiedad), está establecido en 0,81 €/mes. El cálculo del alquiler del contador en la factura se realiza teniendo en cuenta el número de días."
+        },
+        {
+          "concepto": "IVA o equivalente",
+          "importe": 4.81,
+          "explicacion": "10 % de 48,11 € = 4,81 € \n( 48,11 € = 12,10 € + 35,10 € + 0,27 € + 0,27 € + 0,37 € )\nTipo vigente a 15/04/2026. Los impuestos incluidos en tu factura son los vigentes en la fecha de emisión."
+        },
+        {
+          "concepto": "TOTAL FACTURA",
+          "importe": 52.92,
+          "explicacion": "12,10 € + 35,10 € + 0,27 € + 0,27 € + 0,37  € + 4,81 € = 52,92 €"
+        }
+      ]
+    },
+    {
+      "id": "agosto",
+      "desde": "2026-08-01",
+      "hasta": "2026-08-31",
+      "potenciaKw": 4.6,
+      "punta": 81,
+      "llano": 81,
+      "valle": 108,
+      "nota": "Mes condicionado al IPC de junio",
+      "kwh": 270,
+      "dias": 30,
+      "terminoFijo": 11.92,
+      "terminoVariable": 46.15,
+      "financiacionBonoSocial": 0.74,
+      "impuestoElectrico": 3.01,
+      "impuestoElectricoPct": 5.11,
+      "equipoMedida": 0.8,
+      "iva": 13.15,
+      "ivaPct": 21,
+      "total": 75.77,
+      "lineas": [
+        {
+          "concepto": "Periodo: del 01/08/2026 al 31/08/2026",
+          "importe": null,
+          "explicacion": ""
+        },
+        {
+          "concepto": "Días facturables en total: 30 días",
+          "importe": null,
+          "explicacion": ""
+        },
+        {
+          "concepto": "Término Fijo",
+          "importe": 11.92,
+          "explicacion": "Importe por peajes de transporte y distribución y cargos = 10,74 €\nP1 (Punta): 4,6 kW x 27,704413 €/kW/año x 30 días / 365 días = 10,47 €\nP2 (Valle): 4,6 kW x 0,725423 €/kW/año x 30 días / 365 días = 0,27 €\n\nMargen de comercialización fijo: 4,6 kW x 3,113 €/kW/año x 30 días / 365 días = 1,18 €"
+        },
+        {
+          "concepto": "Término variable",
+          "importe": 46.15,
+          "explicacion": "Importe por peajes de transporte y distribución y cargos = 10,63 €\nP1 (Punta): 81 kWh x 0,097553 € / kWh = 7,90 €\nP2 (Llano): 81 kWh x 0,029267 € / kWh = 2,37 €\nP3 (Valle): 108 kWh x 0,003292 € / kWh = 0,36 €\n\nCoste energía = 35,52 €\nCoste energía: 270 kWh x 0,131556 €/kWh = 35,52 €\n\nLos precios medios del término variable por periodo, incluyendo peajes de transporte y distribución y cargos y coste de la energía, han resultado:\nP1 (Punta): 0,219383 €/kWh\nP2 (Llano): 0,143827 €/kWh\nP3 (Valle): 0,154907 €/kWh\n\nEl precio medio del término variable, incluyendo peajes de transporte y distribución y cargos y coste de la energía, ha resultado: 0,170926 €/kWh\n\nNota: los consumos mostrados en la factura de tu Comercializador pueden diferir en ±1kWh respecto a los consumos del resultado de esta simulación. Esta diferencia puede producirse por ajustes de cálculo según lo establecido en la Resolución del 02/06/2015."
+        },
+        {
+          "concepto": "Financiación del bono social",
+          "importe": 0.74,
+          "explicacion": "9,011295 €/año x 1 €/año x 30 días / 365 días = 0,74 €"
+        },
+        {
+          "concepto": "Impuesto eléctrico",
+          "importe": 3.01,
+          "explicacion": "5,11% x ( 11,92 € + 46,15 € + 0,74 € ) = 3,01 €\nTipo vigente a 31/08/2026. Los impuestos incluidos en tu factura son los vigentes en la fecha de emisión."
+        },
+        {
+          "concepto": "Equipo de medida",
+          "importe": 0.8,
+          "explicacion": "Importe alquiler contador = 0,80 € \nEl precio del alquiler mensual del contador (si éste no es en propiedad), está establecido en 0,81 €/mes. El cálculo del alquiler del contador en la factura se realiza teniendo en cuenta el número de días."
+        },
+        {
+          "concepto": "IVA o equivalente",
+          "importe": 13.15,
+          "explicacion": "21 % de 62,62 € = 13,15 € \n( 62,62 € = 11,92 € + 46,15 € + 0,74 € + 3,01 € + 0,80 € )\nTipo vigente a 31/08/2026. Los impuestos incluidos en tu factura son los vigentes en la fecha de emisión."
+        },
+        {
+          "concepto": "TOTAL FACTURA",
+          "importe": 75.77,
+          "explicacion": "11,92 € + 46,15 € + 0,74 € + 3,01 € + 0,80  € + 13,15 € = 75,77 €"
+        }
+      ]
+    },
+    {
+      "id": "noviembre",
+      "desde": "2026-11-01",
+      "hasta": "2026-11-30",
+      "potenciaKw": 4.6,
+      "punta": 81,
+      "llano": 81,
+      "valle": 108,
+      "nota": "Mes condicionado al IPC de septiembre",
+      "kwh": 270,
+      "dias": 29,
+      "terminoFijo": 11.54,
+      "terminoVariable": 60.59,
+      "financiacionBonoSocial": 0.72,
+      "impuestoElectrico": 3.72,
+      "impuestoElectricoPct": 5.11,
+      "equipoMedida": 0.77,
+      "iva": 16.24,
+      "ivaPct": 21,
+      "total": 93.58,
+      "lineas": [
+        {
+          "concepto": "Periodo: del 01/11/2026 al 30/11/2026",
+          "importe": null,
+          "explicacion": ""
+        },
+        {
+          "concepto": "Días facturables en total: 29 días",
+          "importe": null,
+          "explicacion": ""
+        },
+        {
+          "concepto": "Término Fijo",
+          "importe": 11.54,
+          "explicacion": "Importe por peajes de transporte y distribución y cargos = 10,40 €\nP1 (Punta): 4,6 kW x 27,704413 €/kW/año x 29 días / 365 días = 10,13 €\nP2 (Valle): 4,6 kW x 0,725423 €/kW/año x 29 días / 365 días = 0,27 €\n\nMargen de comercialización fijo: 4,6 kW x 3,113 €/kW/año x 29 días / 365 días = 1,14 €"
+        },
+        {
+          "concepto": "Término variable",
+          "importe": 60.59,
+          "explicacion": "Importe por peajes de transporte y distribución y cargos = 10,63 €\nP1 (Punta): 81 kWh x 0,097553 € / kWh = 7,90 €\nP2 (Llano): 81 kWh x 0,029267 € / kWh = 2,37 €\nP3 (Valle): 108 kWh x 0,003292 € / kWh = 0,36 €\n\nCoste energía = 49,96 €\nCoste energía: 270 kWh x 0,185037 €/kWh = 49,96 €\n\nLos precios medios del término variable por periodo, incluyendo peajes de transporte y distribución y cargos y coste de la energía, han resultado:\nP1 (Punta): 0,290988 €/kWh\nP2 (Llano): 0,213086 €/kWh\nP3 (Valle): 0,182963 €/kWh\n\nEl precio medio del término variable, incluyendo peajes de transporte y distribución y cargos y coste de la energía, ha resultado: 0,224407 €/kWh\n\nNota: los consumos mostrados en la factura de tu Comercializador pueden diferir en ±1kWh respecto a los consumos del resultado de esta simulación. Esta diferencia puede producirse por ajustes de cálculo según lo establecido en la Resolución del 02/06/2015."
+        },
+        {
+          "concepto": "Financiación del bono social",
+          "importe": 0.72,
+          "explicacion": "9,011295 €/año x 1 €/año x 29 días / 365 días = 0,72 €"
+        },
+        {
+          "concepto": "Impuesto eléctrico",
+          "importe": 3.72,
+          "explicacion": "5,11% x ( 11,54 € + 60,59 € + 0,72 € ) = 3,72 €\nTipo vigente a 30/11/2026. Los impuestos incluidos en tu factura son los vigentes en la fecha de emisión."
+        },
+        {
+          "concepto": "Equipo de medida",
+          "importe": 0.77,
+          "explicacion": "Importe alquiler contador = 0,77 € \nEl precio del alquiler mensual del contador (si éste no es en propiedad), está establecido en 0,81 €/mes. El cálculo del alquiler del contador en la factura se realiza teniendo en cuenta el número de días."
+        },
+        {
+          "concepto": "IVA o equivalente",
+          "importe": 16.24,
+          "explicacion": "21 % de 77,34 € = 16,24 € \n( 77,34 € = 11,54 € + 60,59 € + 0,72 € + 3,72 € + 0,77 € )\nTipo vigente a 30/11/2026. Los impuestos incluidos en tu factura son los vigentes en la fecha de emisión."
+        },
+        {
+          "concepto": "TOTAL FACTURA",
+          "importe": 93.58,
+          "explicacion": "11,54 € + 60,59 € + 0,72 € + 3,72 € + 0,77  € + 16,24 € = 93,58 €"
+        }
+      ]
+    }
+  ]
+}

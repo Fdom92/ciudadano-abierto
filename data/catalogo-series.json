@@ -1,0 +1,661 @@
+{
+  "crecimiento-real": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "economia"
+  },
+  "pib-real-habitante": {
+    "medida": "nivel",
+    "precios": "constantes",
+    "frecuencia": "anual",
+    "familia": "economia",
+    "base": "2020"
+  },
+  "inflacion-armonizada": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "precios-alimentos": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "paro-anual": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "empleo"
+  },
+  "paro-joven": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "empleo"
+  },
+  "empleo-2064": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "empleo"
+  },
+  "presion-fiscal": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "fiscalidad"
+  },
+  "iva": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "fiscalidad"
+  },
+  "deuda-pib": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "gasto-publico"
+  },
+  "saldo-publico": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "gasto-publico"
+  },
+  "deuda-euros": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "gasto-publico"
+  },
+  "gasto-publico": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "gasto-publico"
+  },
+  "gasto-vejez": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pension"
+  },
+  "gasto-sanidad": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "gasto-publico"
+  },
+  "esperanza-vida": {
+    "medida": "nivel",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "sanidad"
+  },
+  "gasto-bolsillo": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "sanidad"
+  },
+  "gasto-educacion": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "gasto-publico"
+  },
+  "abandono-educativo": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "educacion"
+  },
+  "poblacion-residente": {
+    "medida": "recuento",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "poblacion"
+  },
+  "saldo-migratorio": {
+    "medida": "nivel",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "poblacion"
+  },
+  "homicidio": {
+    "medida": "nivel",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "otros"
+  },
+  "fecundidad": {
+    "medida": "nivel",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "poblacion"
+  },
+  "riesgo-pobreza": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pobreza"
+  },
+  "gasto-familia": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "gasto-publico"
+  },
+  "renovables": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "energia"
+  },
+  "dependencia-energetica": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "energia"
+  },
+  "gasto-transporte": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "gasto-publico"
+  },
+  "muertos-carretera": {
+    "medida": "recuento",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "otros"
+  },
+  "gasto-tribunales": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "gasto-publico"
+  },
+  "percepcion-corrupcion": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "otros"
+  },
+  "gasto-defensa": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "gasto-publico"
+  },
+  "precio-vivienda": {
+    "medida": "indice",
+    "precios": null,
+    "frecuencia": "anual",
+    "base": "2015",
+    "familia": "vivienda"
+  },
+  "alquileres-ipca": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "temporalidad-asalariada": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "empleo"
+  },
+  "parcialidad": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "empleo"
+  },
+  "parcialidad-involuntaria": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "empleo"
+  },
+  "paro-larga-duracion": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "empleo"
+  },
+  "sobrecarga-vivienda": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "vivienda"
+  },
+  "sobrecarga-alquiler-mercado": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "vivienda"
+  },
+  "atrasos-vivienda": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "vivienda"
+  },
+  "hacinamiento": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "vivienda"
+  },
+  "temperatura-vivienda": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "energia"
+  },
+  "consulta-no-atendida": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "sanidad"
+  },
+  "espera-medica": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "sanidad"
+  },
+  "camas-hospitalarias": {
+    "medida": "nivel",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "sanidad"
+  },
+  "educacion-superior-joven": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "educacion"
+  },
+  "sin-empleo-formacion": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "educacion"
+  },
+  "formacion-adultos": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "educacion"
+  },
+  "precios-energia": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "tasa-ahorro-hogares": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "economia"
+  },
+  "productividad-hora": {
+    "medida": "indice",
+    "precios": null,
+    "frecuencia": "anual",
+    "base": "2015",
+    "familia": "economia"
+  },
+  "remuneracion-hora": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "salario"
+  },
+  "hogares": {
+    "medida": "recuento",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "vivienda"
+  },
+  "edad-emancipacion": {
+    "medida": "nivel",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "vivienda"
+  },
+  "nacimientos": {
+    "medida": "recuento",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "poblacion"
+  },
+  "defunciones": {
+    "medida": "recuento",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "poblacion"
+  },
+  "inmigracion": {
+    "medida": "recuento",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "poblacion"
+  },
+  "emigracion": {
+    "medida": "recuento",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "poblacion"
+  },
+  "pobreza-infantil": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pobreza"
+  },
+  "pobreza-antes-transferencias": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pobreza"
+  },
+  "pobreza-despues-transferencias": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pobreza"
+  },
+  "recaudacion-renta-hogares": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "fiscalidad"
+  },
+  "recaudacion-sociedades": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "fiscalidad"
+  },
+  "cotizaciones-sociales": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "fiscalidad"
+  },
+  "temporalidad": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "trimestral",
+    "familia": "empleo"
+  },
+  "parcial-invol": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "trimestral",
+    "familia": "empleo"
+  },
+  "sueldo-mediano": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "salario"
+  },
+  "sueldo-medio": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "salario"
+  },
+  "horas-efectivas": {
+    "medida": "nivel",
+    "precios": null,
+    "frecuencia": "trimestral",
+    "familia": "empleo"
+  },
+  "smi-anual": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "salario"
+  },
+  "paro-trimestral": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "trimestral",
+    "familia": "empleo"
+  },
+  "ocupacion-trimestral": {
+    "medida": "recuento",
+    "precios": null,
+    "frecuencia": "trimestral",
+    "familia": "empleo"
+  },
+  "mediana-real": {
+    "medida": "nivel",
+    "precios": "constantes",
+    "frecuencia": "anual",
+    "familia": "salario",
+    "base": "2025"
+  },
+  "fd-actividad": {
+    "medida": "recuento",
+    "precios": null,
+    "frecuencia": "trimestral",
+    "familia": "empleo"
+  },
+  "fd-inactividad": {
+    "medida": "recuento",
+    "precios": null,
+    "frecuencia": "trimestral",
+    "familia": "empleo"
+  },
+  "pension-media": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "pension"
+  },
+  "pension-media-jubilacion": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "pension"
+  },
+  "numero-pensiones": {
+    "medida": "recuento",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pension"
+  },
+  "ipca-bebidas-tabaco": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-vestido": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-vivienda": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-hogar": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-sanidad": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-transporte": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-comunicaciones": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-ocio": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-ensenanza": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-restaurantes": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-otros": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-energia": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-servicios": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "inflacion-subyacente": {
+    "medida": "tasa",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "precios"
+  },
+  "ipca-indice": {
+    "medida": "indice",
+    "precios": null,
+    "frecuencia": "anual",
+    "base": "2015",
+    "familia": "precios"
+  },
+  "renta-mediana": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "renta"
+  },
+  "renta-mediana-65": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "renta"
+  },
+  "renta-mediana-18-64": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "renta"
+  },
+  "renta-relativa-65": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pension"
+  },
+  "tasa-sustitucion-pensiones": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pension"
+  },
+  "pobreza-65": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pobreza"
+  },
+  "pobreza-18-64": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pobreza"
+  },
+  "pobreza-menores": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pobreza"
+  },
+  "arope-65": {
+    "medida": "porcentaje",
+    "precios": null,
+    "frecuencia": "anual",
+    "familia": "pobreza"
+  },
+  "salario-bruto-soltero": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "salario"
+  },
+  "salario-neto-soltero": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "salario"
+  },
+  "salario-medio-anual": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "salario"
+  },
+  "salario-mediano-anual": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "salario"
+  },
+  "pension-media-1dic": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "pension"
+  },
+  "pension-media-jubilacion-1dic": {
+    "medida": "nivel",
+    "precios": "corrientes",
+    "frecuencia": "anual",
+    "familia": "pension"
+  }
+}

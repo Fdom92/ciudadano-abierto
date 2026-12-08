@@ -6,16 +6,18 @@ import { formatEur, formatNumber } from '@ca/utilities';
 import {
   buscarMunicipios,
   comparar,
-  DeudaMunicipal,
-  deudaPorHabitante,
-  municipiosDe,
-  ParoMunicipal,
+  compararMunicipios,
+  deudaHabitante,
+  FichaMunicipio,
+  IndiceMunicipios,
+  MediasMunicipales,
+  ParteProvincia,
   puntos,
-  rentaMedia,
-  RentaMunicipal,
-  Territorio,
   ultimo,
 } from './municipios';
+
+/** Código de provincia de una clave de municipio (`MU-28079` → `28`): los dos primeros dígitos del código INE. */
+const provinciaDe = (key: string | undefined) => (key && /^MU-\d{5}$/.test(key) ? key.slice(3, 5) : undefined);
 
 @Component({
   selector: 'ca-home',
@@ -26,7 +28,7 @@ import {
       <h1>¿Cómo está mi municipio?</h1>
       <p class="ca-muted">Población, paro, renta y deuda del ayuntamiento, comparados con tu provincia y con España.</p>
     </header>
-    @if (territorios.error()) {
+    @if (indice.error()) {
       <ca-notice kind="aviso"><p>No se pudieron cargar los datos de municipios. Comprueba la conexión y recarga la página.</p></ca-notice>
     }
     <label class="ca-field" style="max-width:32rem">
@@ -37,24 +39,32 @@ import {
         placeholder="Ej.: Talavera de la Reina"
         [value]="q()"
         (input)="q.set($any($event.target).value)"
-        [disabled]="!territorios.hasValue()"
+        [disabled]="!indice.hasValue()"
       />
     </label>
-    @if (!territorios.hasValue() && !territorios.error()) {
+    @if (!indice.hasValue() && !indice.error()) {
       <p role="status">Cargando el directorio de municipios…</p>
     }
     @if (resultados().length) {
       <ul class="ca-grid" style="list-style:none;padding:0;margin-top:.8rem" aria-label="Resultados">
-        @for (r of resultados(); track r.t.key) {
+        @for (r of resultados(); track r.key) {
           <li>
-            <button type="button" class="ca-card" style="width:100%;text-align:left;cursor:pointer" (click)="elegir(r.t.key)">
-              <strong>{{ r.t.name }}</strong><br /><span class="ca-muted">{{ r.provincia }}</span>
+            <button type="button" class="ca-card" style="width:100%;text-align:left;cursor:pointer" (click)="elegir(r.key)">
+              <strong>{{ r.name }}</strong><br /><span class="ca-muted">{{ r.provincia }}</span>
             </button>
           </li>
         }
       </ul>
-    } @else if (q().trim().length > 1 && territorios.hasValue()) {
+    } @else if (q().trim().length > 1 && indice.hasValue()) {
       <p class="ca-muted">No hay municipios con ese nombre.</p>
+    } @else if (m() && !municipio()) {
+      @if (parteA.error()) {
+        <ca-notice kind="aviso"><p>No se pudieron cargar los datos de este municipio. Comprueba la conexión y recarga la página.</p></ca-notice>
+      } @else if (parteA.hasValue()) {
+        <p role="status">No encontramos ese municipio. Búscalo por su nombre.</p>
+      } @else {
+        <p role="status">Cargando el municipio…</p>
+      }
     } @else if (!municipio() && masPoblados().length) {
       <p class="ca-muted" style="margin-bottom:.3rem">Para empezar, prueba con uno de los municipios más poblados:</p>
       <p class="ca-questions" style="gap:.4rem;border:0;padding:0">
@@ -116,9 +126,71 @@ import {
             </p>
           </div>
         }
-        @if (!otros.hasValue() && !otros.error()) {
-          <p role="status">Cargando paro, renta y deuda…</p>
+        @if (parteA.error() || medias.error()) {
+          <ca-notice kind="aviso"><p>No se pudieron cargar los datos de este municipio. Comprueba la conexión y recarga la página.</p></ca-notice>
         }
+        <section class="ca-card" style="margin:1rem 0" aria-labelledby="titulo-comparar">
+          <h3 id="titulo-comparar" style="margin-top:0">Comparar con otro municipio</h3>
+          @if (otro(); as o) {
+            <div class="ca-scroll">
+              <table class="ca-table ca-tabla-compacta">
+                <caption class="ca-muted" style="text-align:left">
+                  Cada cifra lleva su año: el último con dato de cada municipio.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Dato</th>
+                    <th scope="col" class="num">{{ nombres()[0] }}</th>
+                    <th scope="col" class="num">{{ nombres()[1] }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (f of filasComparacion(); track f.nombre) {
+                    <tr>
+                      <th scope="row">{{ f.nombre }}</th>
+                      <td class="num">{{ celda(f.a, f.unidad) }}</td>
+                      <td class="num">{{ celda(f.b, f.unidad) }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            @if (puntosRentaComparada().length) {
+              <ca-line-chart
+                [title]="'Renta neta media por habitante: ' + nombres()[0] + ' y ' + nombres()[1]"
+                unit="Euros por habitante"
+                [digits]="0"
+                [series]="puntosRentaComparada()"
+              />
+            }
+            <p class="ca-muted">
+              Población a 1 de enero; paro registrado en octubre; deuda del ayuntamiento a 31 de diciembre entre la población a 1 de enero siguiente (cálculo
+              propio). Un municipio más grande tiene más paro y más deuda en total: compáralos por habitante.
+            </p>
+            <button type="button" class="ca-button secondary" (click)="quitarComparacion()">Quitar la comparación</button>
+          } @else {
+            @if (c() && !parteB.hasValue() && !parteB.error()) {
+              <p role="status">Cargando el otro municipio…</p>
+            }
+            <label class="ca-field" style="max-width:32rem">
+              <span>Nombre del otro municipio</span>
+              <input type="search" autocomplete="off" placeholder="Ej.: Getafe" [value]="q2()" (input)="q2.set($any($event.target).value)" />
+            </label>
+            @if (resultados2().length) {
+              <ul class="ca-grid" style="list-style:none;padding:0;margin-top:.8rem" aria-label="Municipios para comparar">
+                @for (r of resultados2(); track r.key) {
+                  <li>
+                    <button type="button" class="ca-card" style="width:100%;text-align:left;cursor:pointer" (click)="compararCon(r.key)">
+                      <strong>{{ r.name }}</strong><br /><span class="ca-muted">{{ r.provincia }}</span>
+                    </button>
+                  </li>
+                }
+              </ul>
+            } @else if (q2().trim().length > 1) {
+              <p class="ca-muted">No hay municipios con ese nombre.</p>
+            }
+          }
+        </section>
         <details class="ca-tool-detalle">
           <summary>Ver la evolución y qué significan estos datos</summary>
           <div class="ca-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))">
@@ -173,76 +245,77 @@ import {
 export class HomePage {
   /** Código del municipio en la URL (`?m=MU-28079`) para poder compartir la ficha. */
   readonly m = input<string>();
+  /** Municipio con el que se compara (`&c=MU-08019`). */
+  readonly c = input<string>();
   private readonly router = inject(Router);
   protected readonly ds = DATASETS;
   protected readonly q = signal('');
-  protected readonly territorios = resource({ loader: () => fetchDataset<Territorio[]>('territorios', dataBaseUrl()) });
-  protected readonly otros = resource({
-    params: () => (this.m() ? true : undefined),
-    loader: async () => {
-      const [paro, deuda, renta] = await Promise.all([
-        fetchDataset<ParoMunicipal>('paro-municipal', dataBaseUrl()),
-        fetchDataset<DeudaMunicipal>('deuda-municipal', dataBaseUrl()),
-        fetchDataset<RentaMunicipal>('renta-municipal', dataBaseUrl()),
-      ]);
-      return { paro, deuda, renta };
-    },
+  protected readonly q2 = signal('');
+  /** Índice ligero para buscar; la ficha de cada municipio se descarga con su provincia. */
+  protected readonly indice = resource({ loader: () => fetchDataset<IndiceMunicipios>('municipios/indice', dataBaseUrl()) });
+  protected readonly parteA = resource({
+    params: () => provinciaDe(this.m()),
+    loader: ({ params }) => fetchDataset<ParteProvincia>(`municipios/pr-${params}`, dataBaseUrl()),
   });
-  private readonly porClave = computed(() => new Map((this.territorios.value() ?? []).map((t) => [t.key, t])));
-  protected readonly resultados = computed(() => buscarMunicipios(this.territorios.value() ?? [], this.q()));
+  protected readonly parteB = resource({
+    params: () => provinciaDe(this.c()),
+    loader: ({ params }) => fetchDataset<ParteProvincia>(`municipios/pr-${params}`, dataBaseUrl()),
+  });
+  protected readonly medias = resource({
+    params: () => (this.m() ? true : undefined),
+    loader: () => fetchDataset<MediasMunicipales>('municipios/medias', dataBaseUrl()),
+  });
+  private readonly buscar = (q: string) => {
+    const i = this.indice.value();
+    return i ? buscarMunicipios(i, q) : [];
+  };
+  protected readonly resultados = computed(() => this.buscar(this.q()));
+  protected readonly resultados2 = computed(() => this.buscar(this.q2()).filter((r) => r.key !== this.m()));
   /** Seis municipios con más población según el último censo: atajos para quien llega sin un municipio en mente. */
   protected readonly masPoblados = computed(() =>
-    (this.territorios.value() ?? [])
-      .filter((t) => t.level === 'Municipio')
-      .map((t) => ({ t, p: ultimo(t.population)?.[1] ?? 0 }))
-      .sort((a, b) => b.p - a.p)
+    [...(this.indice.value()?.municipios ?? [])]
+      .sort((a, b) => b[3] - a[3])
       .slice(0, 6)
-      .map(({ t }) => t),
+      .map(([cod, name]) => ({ key: `MU-${cod}`, name })),
   );
-  protected readonly municipio = computed(() => {
-    const k = this.m();
-    return k ? this.porClave().get(k) : undefined;
-  });
-  private readonly prov = computed(() => this.porClave().get(this.municipio()?.parent ?? ''));
-  protected readonly provincia = computed(() => this.prov()?.name ?? '');
-  protected readonly comunidad = computed(() => this.porClave().get(this.prov()?.parent ?? '')?.name ?? '');
+  protected readonly municipio = computed<FichaMunicipio | undefined>(() => this.parteA.value()?.municipios[this.m() ?? '']);
+  protected readonly otro = computed<FichaMunicipio | undefined>(() => this.parteB.value()?.municipios[this.c() ?? '']);
+  private readonly codProv = computed(() => provinciaDe(this.m()) ?? '');
+  protected readonly provincia = computed(() => this.indice.value()?.provincias[this.codProv()]?.[0] ?? '');
+  protected readonly comunidad = computed(() => this.indice.value()?.provincias[this.codProv()]?.[1] ?? '');
   protected readonly pob = computed(() => ultimo(this.municipio()?.population));
   protected readonly puntosPob = computed(() => puntos(this.municipio()?.population));
-  private readonly paro = computed(() => this.otros.value()?.paro.values[this.m() ?? '']);
-  protected readonly paroUlt = computed(() => ultimo(this.paro()));
+  protected readonly paroUlt = computed(() => ultimo(this.municipio()?.paro));
   protected readonly paroTexto = computed(() => {
     const v = this.paroUlt()?.[1];
     return v === undefined ? 'Sin dato' : typeof v === 'number' ? formatNumber(v, 0) : 'Menos de 5';
   });
-  protected readonly puntosParo = computed(() => puntos(this.paro()));
-  private readonly deuda = computed(() => this.otros.value()?.deuda.values[this.m() ?? '']);
-  protected readonly deudaUlt = computed(() => ultimo(this.deuda()));
-  protected readonly puntosDeuda = computed(() => puntos(this.deuda()));
+  protected readonly puntosParo = computed(() => puntos(this.municipio()?.paro));
+  protected readonly deudaUlt = computed(() => ultimo(this.municipio()?.deuda));
+  protected readonly puntosDeuda = computed(() => puntos(this.municipio()?.deuda));
   protected readonly deudaHab = computed(() => {
-    const d = this.deudaUlt();
-    const p = d ? this.municipio()?.population[String(Number(d[0]) + 1)] : undefined;
-    return d && p ? d[1] / p : null;
-  });
-  /** Renta y deuda por habitante del municipio frente a la media de su provincia y de España, en el mismo año. */
-  protected readonly comparacion = computed(() => {
-    const o = this.otros.value();
     const m = this.municipio();
-    const todos = this.territorios.value() ?? [];
-    if (!o || !m) return [];
-    const prov = municipiosDe(todos, m.parent);
-    const es = municipiosDe(todos, 'ES');
+    const d = m && deudaHabitante(m);
+    return d ? (d.valor as number) : null;
+  });
+  protected readonly rentaUlt = computed(() => ultimo(this.municipio()?.renta));
+  /** Renta y deuda por habitante del municipio frente a la media de su provincia y de España, en el mismo año (medias precalculadas). */
+  protected readonly comparacion = computed(() => {
+    const md = this.medias.value();
+    if (!md || !this.municipio()) return [];
+    const prov = this.codProv();
     const filas: { nombre: string; municipio: number; provincia: number | null; espana: number | null; frase: string }[] = [];
     const r = this.rentaUlt();
     if (r) {
-      const provincia = rentaMedia(prov, o.renta, r[0]);
-      const espana = rentaMedia(es, o.renta, r[0]);
+      const provincia = md.renta[prov]?.[r[0]] ?? null;
+      const espana = md.renta['ES']?.[r[0]] ?? null;
       filas.push({ nombre: `Renta media (${r[0]})`, municipio: r[1], provincia, espana, frase: this.frase('La renta media', r[1], provincia, espana) });
     }
     const d = this.deudaUlt();
     const h = this.deudaHab();
     if (d && h !== null) {
-      const provincia = deudaPorHabitante(prov, o.deuda, d[0]);
-      const espana = deudaPorHabitante(es, o.deuda, d[0]);
+      const provincia = md.deudaHab[prov]?.[d[0]] ?? null;
+      const espana = md.deudaHab['ES']?.[d[0]] ?? null;
       filas.push({
         nombre: `Deuda municipal (${d[0]})`,
         municipio: h,
@@ -253,15 +326,48 @@ export class HomePage {
     }
     return filas;
   });
+  protected readonly filasComparacion = computed(() => {
+    const a = this.municipio();
+    const b = this.otro();
+    return a && b ? compararMunicipios(a, b) : [];
+  });
+  /** Nombres de los dos municipios comparados; si se llaman igual, con su provincia para distinguirlos. */
+  protected readonly nombres = computed((): [string, string] => {
+    const a = this.municipio()?.name ?? '';
+    const b = this.otro()?.name ?? '';
+    if (a !== b) return [a, b];
+    const prov = (key: string | null | undefined) => this.indice.value()?.provincias[provinciaDe(key ?? undefined) ?? '']?.[0] ?? '';
+    return [`${a} (${prov(this.m())})`, `${b} (${prov(this.c())})`];
+  });
+  protected readonly puntosRentaComparada = computed(() => {
+    const a = this.municipio();
+    const b = this.otro();
+    if (!a?.renta || !b?.renta) return [];
+    return [
+      { name: this.nombres()[0], kind: 'oficial' as const, points: puntos(a.renta) },
+      { name: this.nombres()[1], kind: 'oficial' as const, points: puntos(b.renta) },
+    ];
+  });
   private frase(que: string, v: number, provincia: number | null, espana: number | null): string {
     const partes = [provincia ? `${comparar(v, provincia)} la media de la provincia` : '', espana ? `${comparar(v, espana)} la de España` : ''].filter(Boolean);
     return partes.length ? `${que} es ${partes.join(' y ')}.` : '';
   }
-  protected readonly rentaUlt = computed(() => ultimo(this.otros.value()?.renta[(this.m() ?? '').replace(/^MU-/, '')]));
   protected readonly fuentes = (['territorios', 'paro-municipal', 'renta-municipal', 'deuda-municipal'] as const).flatMap((id) => DATASETS[id].sources);
   protected elegir(key: string): void {
     this.q.set('');
-    this.router.navigate([], { queryParams: { m: key } });
+    this.router.navigate([], { queryParams: { m: key, c: null }, queryParamsHandling: 'merge' });
+  }
+  protected compararCon(key: string): void {
+    this.q2.set('');
+    this.router.navigate([], { queryParams: { c: key }, queryParamsHandling: 'merge' });
+  }
+  protected quitarComparacion(): void {
+    this.router.navigate([], { queryParams: { c: null }, queryParamsHandling: 'merge' });
+  }
+  protected celda(x: { valor: number | string; anio: string } | undefined, unidad: 'personas' | 'euros'): string {
+    if (!x) return 'Sin dato';
+    const v = typeof x.valor === 'string' ? x.valor : unidad === 'euros' ? formatEur(x.valor, 0) : formatNumber(x.valor, 0);
+    return `${v} (${x.anio})`;
   }
   protected num = (v: number | undefined) => formatNumber(v, 0);
   protected readonly notaDeuda = computed(() => {

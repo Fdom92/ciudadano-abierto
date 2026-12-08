@@ -4,9 +4,10 @@
 - Neto por paga ordinaria y extra, neto anual y tipo de retención
 - Desglose de cotizaciones y retención
 - Comparación de dos salarios
+- El mismo sueldo real con las reglas de 2019 (1.5)
 
 ## Próximas versiones
-- Parámetros de otros años para comparar «a igual salario real»
+- Parámetros de más años (hoy solo 2019) para comparar «a igual salario real»
 - Pensión compensatoria y anualidades por alimentos
 
 Las cifras normativas solo se incorporan desde `docs/PARAMETROS-VERIFICADOS.md`.

@@ -1,17 +1,20 @@
-import { buscarMunicipios, comparar, deudaPorHabitante, municipiosDe, puntos, rentaMedia, Territorio, ultimo } from './municipios';
+import { buscarMunicipios, comparar, compararMunicipios, deudaPorHabitante, municipiosDe, puntos, rentaMedia, Territorio, ultimo } from './municipios';
+import { IndiceMunicipios } from './partes';
 
-const T: Territorio[] = [
-  { key: 'PR-28', name: 'Madrid', parent: 'CA-13', level: 'Ámbito provincial', population: { '2026': 7000000 } },
-  { key: 'MU-28079', name: 'Madrid', parent: 'PR-28', level: 'Municipio', population: { '2025': 3400000, '2026': 3500000 } },
-  { key: 'MU-28092', name: 'Móstoles', parent: 'PR-28', level: 'Municipio', population: { '2026': 210000 } },
-  { key: 'MU-09999', name: 'Villamadrid', parent: 'PR-09', level: 'Municipio', population: { '2026': 100 } },
-];
+const I: IndiceMunicipios = {
+  provincias: { '28': ['Madrid', 'Comunidad de Madrid'], '09': ['Burgos', 'Castilla y León'] },
+  municipios: [
+    ['09999', 'Villamadrid', '09', 100],
+    ['28079', 'Madrid', '28', 3500000],
+    ['28092', 'Móstoles', '28', 210000],
+  ],
+};
 
 describe('municipios', () => {
   it('busca sin tildes, solo municipios, y prioriza los que empiezan por el texto', () => {
-    expect(buscarMunicipios(T, 'madrid').map((c) => c.t.key)).toEqual(['MU-28079', 'MU-09999']);
-    expect(buscarMunicipios(T, 'mostoles')[0].provincia).toBe('Madrid');
-    expect(buscarMunicipios(T, 'm')).toEqual([]);
+    expect(buscarMunicipios(I, 'madrid').map((c) => c.key)).toEqual(['MU-28079', 'MU-09999']);
+    expect(buscarMunicipios(I, 'mostoles')[0]).toEqual({ key: 'MU-28092', name: 'Móstoles', provincia: 'Madrid' });
+    expect(buscarMunicipios(I, 'm')).toEqual([]);
   });
   it('toma el último año con dato y deja huecos para los recuentos ocultos', () => {
     expect(ultimo({ '2024': 1, '2026': 3, '2025': 2 })).toEqual(['2026', 3]);
@@ -43,5 +46,25 @@ describe('comparación con la provincia y España', () => {
     expect(comparar(112, 100)).toBe('un 12 % más alta que');
     expect(comparar(95, 100)).toBe('un 5 % más baja que');
     expect(comparar(101, 100)).toBe('parecida a');
+  });
+});
+
+describe('comparar dos municipios', () => {
+  const a = {
+    name: 'A',
+    population: { '2025': 1000, '2026': 1100 },
+    paro: { '2026': 50 },
+    renta: { '2023': 15000, '2024': 16000 },
+    deuda: { '2025': 110000 },
+  };
+  const b = { name: 'B', population: { '2026': 500 }, paro: { '2026': '<5' }, renta: { '2023': 18000 } };
+
+  it('pone cada cifra con su año, calcula la deuda por habitante y deja «Sin dato» donde falta', () => {
+    expect(compararMunicipios(a, b)).toEqual([
+      { nombre: 'Población', unidad: 'personas', a: { valor: 1100, anio: '2026' }, b: { valor: 500, anio: '2026' } },
+      { nombre: 'Paro registrado (octubre)', unidad: 'personas', a: { valor: 50, anio: '2026' }, b: { valor: 'Menos de 5', anio: '2026' } },
+      { nombre: 'Renta neta media por habitante', unidad: 'euros', a: { valor: 16000, anio: '2024' }, b: { valor: 18000, anio: '2023' } },
+      { nombre: 'Deuda del ayuntamiento por habitante', unidad: 'euros', a: { valor: 100, anio: '2025' }, b: undefined },
+    ]);
   });
 });

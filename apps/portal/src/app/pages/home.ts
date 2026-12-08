@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { ICONOS } from '@ca/ui';
-import { CATEGORIES, Category, CATEGORY_DESC, CATEGORY_LABEL, searchTools, Tool, TOOLS } from '@ca/search';
+import { CATEGORIES, Category, CATEGORY_DESC, CATEGORY_LABEL, searchItems, searchTools, Tool, TOOLS } from '@ca/search';
 
 /** Color de cada categoría (paleta categórica del tema): el color del icono dice a qué grupo pertenece la herramienta. */
 const COLOR: Record<Category, string> = {
@@ -11,6 +11,64 @@ const COLOR: Record<Category, string> = {
   vida: 'var(--ca-s4)',
   pais: 'var(--ca-s1)',
 };
+
+/**
+ * Itinerarios «¿Qué hago si…?» (los datos y sus pasos están en `data/contenido/itinerarios.json`; la página se carga aparte).
+ * Aquí solo el título y las palabras para el buscador, para no meter todo el contenido en la portada; un test comprueba que coinciden.
+ */
+export const SITUACIONES = [
+  {
+    id: 'tengo-un-hijo',
+    titulo: 'Tengo un hijo',
+    palabras: [
+      'hijo',
+      'bebe',
+      'embarazo',
+      'nacimiento',
+      'maternidad',
+      'paternidad',
+      'tener un hijo',
+      'adopcion',
+      'tener un bebe',
+      'voy a ser madre',
+      'voy a ser padre',
+    ],
+  },
+  {
+    id: 'me-quedo-en-paro',
+    titulo: 'Me quedo en paro',
+    palabras: [
+      'paro',
+      'despido',
+      'desempleo',
+      'me despiden',
+      'fin de contrato',
+      'sin trabajo',
+      'subsidio',
+      'prestacion',
+      'despedido',
+      'me han despedido',
+      'me echan del trabajo',
+    ],
+  },
+  {
+    id: 'me-independizo',
+    titulo: 'Me independizo',
+    palabras: [
+      'independizarse',
+      'alquiler',
+      'piso',
+      'mudanza',
+      'irme de casa',
+      'vivir solo',
+      'emanciparse',
+      'contrato de alquiler',
+      'irme de alquiler',
+      'me voy de alquiler',
+      'primer piso',
+    ],
+  },
+];
 
 /** Lo más buscado: accesos directos bajo el buscador. */
 const ATAJOS = [
@@ -71,8 +129,26 @@ class Herramienta {
       </nav>
     </header>
 
+    <nav class="pt-situaciones" aria-labelledby="que-hago-si">
+      <h2 id="que-hago-si">¿Qué hago si…?</h2>
+      <ul>
+        @for (s of situaciones; track s.id) {
+          <li>
+            <a [routerLink]="['/que-hago-si', s.id]">{{ s.titulo }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
     @if (q().trim()) {
       <section aria-live="polite" aria-label="Resultados de la búsqueda">
+        @if (situacionesHalladas().length) {
+          <p class="pt-situacion-hallada">
+            @for (h of situacionesHalladas(); track h.item.id) {
+              <a [routerLink]="['/que-hago-si', h.item.id]">¿Qué hago si… {{ h.item.titulo.toLowerCase() }}?</a>
+            }
+          </p>
+        }
         @if (hits().length) {
           <ul class="pt-mosaico">
             @for (h of hits(); track h.item.id) {
@@ -81,7 +157,7 @@ class Herramienta {
               </li>
             }
           </ul>
-        } @else {
+        } @else if (!situacionesHalladas().length) {
           <p>No hemos encontrado una herramienta para eso. Prueba con otras palabras o mira el catálogo de abajo.</p>
         }
       </section>
@@ -110,9 +186,17 @@ class Herramienta {
 export class HomePage {
   protected readonly q = signal('');
   protected readonly hits = computed(() => searchTools(this.q()));
+  protected readonly situacionesHalladas = computed(() =>
+    searchItems(
+      SITUACIONES.map((x) => ({ ...x, title: x.titulo, keywords: x.palabras })),
+      this.q(),
+      1,
+    ),
+  );
   protected readonly categorias = CATEGORIES;
   protected readonly descripcion = CATEGORY_DESC;
   protected readonly atajos = ATAJOS;
+  protected readonly situaciones = SITUACIONES;
   protected readonly etiqueta = CATEGORY_LABEL;
   /** Las herramientas «Próximamente» van al final de su categoría. */
   protected porCategoria = (c: Category) =>

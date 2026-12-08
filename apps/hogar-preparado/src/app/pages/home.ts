@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { AGUA_EMERGENCIA, reservaAgua, reservaComida } from '@ca/calculators';
 import { readLocal, writeLocal } from '@ca/storage';
-import { CaEdicion, CaNumber, CaSources, CaStat } from '@ca/ui';
+import { CaAvisoCaducidad, CaEdicion, CaNumber, CaSources, CaStat } from '@ca/ui';
 import { ageInDays, formatDate, formatNumber } from '@ca/utilities';
 import { KIT, KIT_FUENTES } from '@ca/data-access';
 
@@ -10,7 +10,7 @@ const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v ==
 
 @Component({
   selector: 'ca-home',
-  imports: [CaNumber, CaStat, CaSources],
+  imports: [CaAvisoCaducidad, CaNumber, CaStat, CaSources],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [CaEdicion],
   template: `
@@ -19,6 +19,7 @@ const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v ==
       <p class="ca-muted">Cuánta agua y comida guardar y una lista para revisar. Funciona sin conexión.</p>
     </header>
     <h2>Reserva de agua y comida</h2>
+    <ca-aviso-caducidad [cifras]="cifrasLey" />
     <div class="ca-split">
       <section class="ca-card ca-form">
         <ca-number label="Personas adultas" [min]="0" [max]="30" [(value)]="adultos" />
@@ -90,6 +91,8 @@ const isIsoOrEmpty = (v: unknown): v is string => typeof v === 'string' && (v ==
   `,
 })
 export class HomePage {
+  /** Cifras de la ley que usa el cálculo: si alguna ha caducado, se avisa. */
+  protected readonly cifrasLey = [AGUA_EMERGENCIA];
   /** Estado de edición de los campos: sin anunciar en cada tecla ni dar por bueno un dato a medias. */
   protected readonly edicion = inject(CaEdicion);
   protected readonly diasUE = AGUA_EMERGENCIA.diasAutosuficienciaUE;

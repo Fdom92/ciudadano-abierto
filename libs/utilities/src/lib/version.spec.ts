@@ -8,6 +8,6 @@ describe('versión del proyecto', () => {
     expect(VERSION).toBe(pkg.version);
   });
   it('tiene una forma corta para mostrar', () => {
-    expect(VERSION_CORTA).toBe('1.0');
+    expect(VERSION_CORTA).toBe('1.5');
   });
 });

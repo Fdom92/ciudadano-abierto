@@ -1,4 +1,15 @@
-import { evaluar, limitePatrimonio, rentaGarantizada, Resultado, Situacion } from './ayudas';
+import {
+  evaluar,
+  limiteIngresosPnc,
+  limitePatrimonio,
+  limiteRentasSubsidio,
+  multiploBonoSocial,
+  rentaGarantizada,
+  subsidioMes,
+  umbralBonoSocial,
+  Resultado,
+  Situacion,
+} from './ayudas';
 
 const base: Situacion = {
   edad: 35,
@@ -79,6 +90,78 @@ describe('evaluar', () => {
   });
 });
 
+describe('subsidio por desempleo (LGSS, arts. 274 a 278)', () => {
+  const parado: Partial<Situacion> = { sinEmpleo: true, diasCotizadosParo6: 200 };
+  it('límite de rentas: 75 % del SMI de 2026 sin pagas extra', () => {
+    expect(limiteRentasSubsidio()).toBe(915.75);
+  });
+  it('de 90 a 359 días cotizados sin prestación', () => {
+    expect(de({ ...parado, diasCotizadosParo6: 89 }, 'subsidio').estado).toBe('no');
+    expect(de({ ...parado, diasCotizadosParo6: 90 }, 'subsidio').estado).toBe('podria');
+    expect(de({ ...parado, diasCotizadosParo6: 360 }, 'subsidio').estado).toBe('no');
+    expect(de({ diasCotizadosParo6: 200 }, 'subsidio').estado).toBe('no');
+  });
+  it('duración según lo cotizado y la familia', () => {
+    expect(de({ ...parado, diasCotizadosParo6: 130 }, 'subsidio').motivos.join(' ')).toContain('hasta 4 meses');
+    expect(de(parado, 'subsidio').motivos.join(' ')).toContain('hasta 6 meses.');
+    expect(de({ ...parado, menores6a17: 1 }, 'subsidio').motivos.join(' ')).toContain('21 con responsabilidades familiares');
+  });
+  it('rentas por miembro por encima del límite: revisar', () => {
+    expect(de({ ...parado, ingresosMes: 1000 }, 'subsidio').estado).toBe('revisar');
+    expect(de({ ...parado, adultos: 2, ingresosMes: 900 }, 'subsidio').estado).toBe('podria');
+    // Media por miembro bajo el límite, pero el hogar entero por encima: depende de si hay responsabilidades familiares.
+    expect(de({ ...parado, adultos: 2, ingresosMes: 1000 }, 'subsidio').estado).toBe('revisar');
+  });
+  it('cuantía en % del IPREM', () => {
+    expect([subsidioMes(95), subsidioMes(90), subsidioMes(80)]).toEqual([570, 540, 480]);
+    expect(de(parado, 'subsidio').cuantia).toMatch(/^570\s€ al mes los primeros 180 días, 540\s€ hasta el día 360 y 480\s€ después/);
+  });
+});
+
+describe('pensión no contributiva de jubilación (LGSS y RDL 3/2026)', () => {
+  const mayor: Partial<Situacion> = { edad: 70, ingresosMes: 300 };
+  it('límite de ingresos: la cuantía más un 70 % por conviviente', () => {
+    expect(limiteIngresosPnc(1)).toBe(8803.2);
+    expect(limiteIngresosPnc(2)).toBe(14965.44);
+  });
+  it('desde los 65 años, con ingresos por debajo de la cuantía anual', () => {
+    expect(de(mayor, 'pnc').estado).toBe('podria');
+    expect(de({ ...mayor, edad: 64 }, 'pnc').estado).toBe('no');
+    expect(de({ ...mayor, ingresosMes: 740 }, 'pnc').estado).toBe('no');
+    expect(de(mayor, 'pnc').cuantia).toMatch(/8\.803,20\s€/);
+  });
+  it('conviviendo: revisar si solo cumple con hijos o padres', () => {
+    expect(de({ ...mayor, adultos: 2, ingresosMes: 700 }, 'pnc').estado).toBe('podria');
+    // El hogar bajo el límite, pero 14.400 € al año pueden ser solo tuyos: revisar.
+    expect(de({ ...mayor, adultos: 2, ingresosMes: 1200 }, 'pnc').estado).toBe('revisar');
+    expect(limiteIngresosPnc(2)).toBe(14965.44);
+    expect(de({ ...mayor, adultos: 2, ingresosMes: 14965.44 / 12 }, 'pnc').estado).toBe('revisar');
+    expect(de({ ...mayor, adultos: 2, ingresosMes: 1300 }, 'pnc').estado).toBe('revisar');
+    expect(de({ ...mayor, adultos: 2, ingresosMes: 3200 }, 'pnc').estado).toBe('no');
+  });
+});
+
+describe('bono social eléctrico (RD 897/2017)', () => {
+  it('umbral de renta en veces el IPREM: 1,5 más 0,3 por adulto y 0,5 por menor; +1 monoparental', () => {
+    expect(multiploBonoSocial(base)).toBe(1.5);
+    expect(multiploBonoSocial({ ...base, adultos: 2, menores0a2: 1, menores6a17: 1 })).toBe(2.8);
+    expect(multiploBonoSocial({ ...base, menores3a5: 1, monoparental: true })).toBe(3);
+    expect(multiploBonoSocial({ ...base, adultos: 2, menores3a5: 1, monoparental: true })).toBe(2.3);
+  });
+  it('umbral en euros con el IPREM de 14 pagas (8.400 €)', () => {
+    expect(umbralBonoSocial(base)).toBe(12600);
+    expect(umbralBonoSocial({ ...base, adultos: 2, menores0a2: 1, menores6a17: 1 })).toBe(23520);
+  });
+  it('podría con ingresos bajo el umbral; severo bajo la mitad; revisar por encima', () => {
+    const bajo = de({ ingresosMes: 900 }, 'bono-social');
+    expect(bajo.estado).toBe('podria');
+    expect(bajo.cuantia).toMatch(/^Un 35 %/);
+    expect(de({ ingresosMes: 400 }, 'bono-social').cuantia).toMatch(/^Un 50 %/);
+    expect(de({ ingresosMes: 1100 }, 'bono-social').estado).toBe('revisar');
+    expect(de({ ingresosMes: 1100 }, 'bono-social').motivos.join(' ')).toContain('1,5 veces el IPREM');
+  });
+});
+
 describe('ayudas por comunidad: natalidad de la Comunidad de Madrid', () => {
   const madrid: Partial<Situacion> = { comunidad: 'madrid', edad: 28, madre: true, bebe: true, residenciaMadrid5de10: true, ingresosMes: 2000 };
   it('solo aparece si vives en la Comunidad de Madrid', () => {
@@ -120,5 +203,51 @@ describe('deducción por maternidad (IRPF, estatal)', () => {
   });
   it('avisa de que no cuenta los meses con complemento de infancia', () => {
     expect(de({ ...madre, ingresosMes: 0 }, 'maternidad').motivos.join(' ')).toContain('Complemento de Ayuda para la Infancia');
+  });
+});
+
+describe('ayudas por comunidad: deducciones por nacimiento de Andalucía y la Comunitat Valenciana', () => {
+  const bebe: Partial<Situacion> = { menores0a2: 1, nacimiento: true, ingresosMes: 1500 };
+  it('cada una solo aparece en su comunidad', () => {
+    const ids = (c: string) => evaluar({ ...base, ...bebe, comunidad: c }).map((r) => r.id);
+    expect(ids('andalucia')).toContain('nacimiento-andalucia');
+    expect(ids('andalucia')).not.toContain('nacimiento-valenciana');
+    expect(ids('valenciana')).toContain('nacimiento-valenciana');
+    expect(ids('cataluna')).not.toContain('nacimiento-andalucia');
+  });
+  it('Andalucía: 200 € por hijo, 400 € con despoblación', () => {
+    const r = de({ ...bebe, comunidad: 'andalucia' }, 'nacimiento-andalucia');
+    expect(r.estado).toBe('podria');
+    expect(r.cuantia).toMatch(/200\s€.*400\s€/);
+    expect(de({ comunidad: 'andalucia' }, 'nacimiento-andalucia').estado).toBe('no');
+    // Solo un menor de 0 a 2 años, sin saber si nació este año: revisar, no «podría».
+    expect(de({ comunidad: 'andalucia', menores0a2: 1 }, 'nacimiento-andalucia').estado).toBe('revisar');
+  });
+  it('Comunitat Valenciana: según el orden del hijo y la base liquidable', () => {
+    expect(de({ ...bebe, comunidad: 'valenciana' }, 'nacimiento-valenciana').estado).toBe('podria');
+    expect(de({ ...bebe, comunidad: 'valenciana', menores6a17: 1 }, 'nacimiento-valenciana').cuantia).toMatch(/750\s€ por el último/);
+    expect(de({ ...bebe, comunidad: 'valenciana', ingresosMes: 2400 }, 'nacimiento-valenciana').estado).toBe('revisar');
+    expect(de({ ...bebe, comunidad: 'valenciana', adultos: 2, ingresosMes: 3000 }, 'nacimiento-valenciana').estado).toBe('podria');
+    expect(de({ comunidad: 'valenciana' }, 'nacimiento-valenciana').estado).toBe('no');
+    expect(de({ comunidad: 'valenciana', menores0a2: 1 }, 'nacimiento-valenciana').estado).toBe('revisar');
+    expect(de({ ...bebe, comunidad: 'valenciana', menores6a17: 3 }, 'nacimiento-valenciana').cuantia).toMatch(/900\s€ por el último/);
+    expect(de({ ...bebe, comunidad: 'valenciana', ingresosMes: 27000 / 12 }, 'nacimiento-valenciana').estado).toBe('revisar');
+    expect(de({ ...bebe, comunidad: 'valenciana', adultos: 2, ingresosMes: 44000 / 12 }, 'nacimiento-valenciana').estado).toBe('revisar');
+  });
+});
+
+describe('ayudas por comunidad: deducción por nacimiento de Cataluña (ATC)', () => {
+  const bebe: Partial<Situacion> = { comunidad: 'cataluna', nacimiento: true, menores0a2: 1 };
+  it('150 € por progenitor (300 € en conjunta); 300 € en familia monoparental', () => {
+    const r = de(bebe, 'nacimiento-cataluna');
+    expect(r.estado).toBe('podria');
+    expect(r.ambito).toBe('Cataluña');
+    expect(r.cuantia).toMatch(/^150\s€ por progenitor/);
+    expect(de({ ...bebe, monoparental: true }, 'nacimiento-cataluna').cuantia).toMatch(/^300\s€/);
+  });
+  it('sin hijo, no; con un menor de 0 a 2 años de otro año, revisar; solo en Cataluña', () => {
+    expect(de({ comunidad: 'cataluna' }, 'nacimiento-cataluna').estado).toBe('no');
+    expect(de({ comunidad: 'cataluna', menores0a2: 1 }, 'nacimiento-cataluna').estado).toBe('revisar');
+    expect(evaluar({ ...base, ...bebe, comunidad: 'madrid' }).some((r) => r.id === 'nacimiento-cataluna')).toBe(false);
   });
 });

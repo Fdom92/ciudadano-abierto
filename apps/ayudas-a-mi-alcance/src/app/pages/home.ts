@@ -1,7 +1,28 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { CaCheckbox, CaEspera, CaNumber, CaSelect, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
+import { CaAvisoCaducidad, CaCheckbox, CaEspera, CaNumber, CaSelect, CaSiguiente, CaSources, CaTool, Paso } from '@ca/ui';
 import { formatEur } from '@ca/utilities';
-import { CAPI, COMUNIDADES, COMUNIDADES_REVISADAS, evaluar, FUENTES, IMV, MATERNIDAD, NACIMIENTO, NATALIDAD_MADRID, PARO, Situacion } from './ayudas';
+import {
+  BONO_SOCIAL,
+  CAPI,
+  COMUNIDADES,
+  COMUNIDADES_REVISADAS,
+  evaluar,
+  FUENTES,
+  IMV,
+  IPREM,
+  limiteRentasSubsidio,
+  MATERNIDAD,
+  NACIMIENTO,
+  NACIMIENTO_ANDALUCIA,
+  NACIMIENTO_CATALUNA,
+  NACIMIENTO_VALENCIANA,
+  NATALIDAD_MADRID,
+  PARO,
+  PNC,
+  SMI,
+  Situacion,
+  SUBSIDIO,
+} from './ayudas';
 
 const INICIAL: Situacion = {
   edad: 35,
@@ -30,7 +51,7 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
 
 @Component({
   selector: 'ca-home',
-  imports: [CaTool, CaEspera, CaSiguiente, CaNumber, CaCheckbox, CaSelect, CaSources],
+  imports: [CaAvisoCaducidad, CaTool, CaEspera, CaSiguiente, CaNumber, CaCheckbox, CaSelect, CaSources],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ca-tool
@@ -127,6 +148,7 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
         }
       </ng-container>
       <ng-container caResultado>
+        <ca-aviso-caducidad [cifras]="cifrasLey" />
         @if (!tocado()) {
           <ca-espera><p>Escribe tus datos y aquí verás qué ayudas podrían corresponderte.</p></ca-espera>
         } @else {
@@ -150,14 +172,14 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
                 <p class="ca-ayuda-cuantia">{{ r.cuantia }}</p>
               }
               <details>
-                <summary>{{ r.estado === 'no' ? 'Por qué no' : 'Por qué y cómo pedirla' }}</summary>
+                <summary>{{ r.estado === 'no' ? 'Por qué no' : 'Por qué y qué tener en cuenta' }}</summary>
                 <ul>
                   @for (m of r.motivos; track $index) {
                     <li>{{ m }}</li>
                   }
                 </ul>
                 <p>
-                  <a [href]="r.fuente.url" target="_blank" rel="noopener">Requisitos completos ({{ r.organismo }})</a>
+                  <a [href]="r.fuente.url" target="_blank" rel="noopener">Requisitos completos: {{ r.fuente.label }}</a>
                   @if (r.solicitud && r.estado !== 'no') {
                     · <a [href]="r.solicitud" target="_blank" rel="noopener">Cómo solicitarla</a>
                   }
@@ -190,6 +212,22 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
             calculamos la duración ni los topes.
           </li>
           <li>
+            <strong>Subsidio por desempleo:</strong> con al menos {{ subsidio.diasCotizadosMinimos }} días cotizados sin llegar a la prestación (o tras
+            agotarla), si tus rentas no pasan de {{ eur(limiteSubsidio) }} al mes ({{ subsidio.rentasPctSmi }} % del salario mínimo sin pagas extra). Se cobra
+            un porcentaje del IPREM ({{ eur(iprem.mensual) }} al mes): {{ subsidio.porcentajesIprem.join(', ') }} % según el tramo. Solo evaluamos el acceso por
+            cotización insuficiente.
+          </li>
+          <li>
+            <strong>Pensión no contributiva de jubilación:</strong> desde los {{ pnc.edadMinima }} años, con {{ pnc.aniosResidencia }} años de residencia legal
+            e ingresos por debajo de {{ eur(pnc.importeAnual) }} al año (más un {{ pnc.porcentajeConviviente }} % por cada conviviente). Cuantía de hasta
+            {{ eur(pnc.importeAnual) }} al año.
+          </li>
+          <li>
+            <strong>Bono social eléctrico:</strong> {{ bonoSocial.descuento }} % de descuento en la luz ({{ bonoSocial.descuentoSevero }} % para el vulnerable
+            severo) con tarifa regulada (PVPC). El límite de renta del hogar va en veces el IPREM de 14 pagas ({{ eur(iprem.anual14) }} al año):
+            {{ num(bonoSocial.multiplicadorBase) }} viviendo solo, más {{ num(bonoSocial.porAdulto) }} por adulto y {{ num(bonoSocial.porMenor) }} por menor.
+          </li>
+          <li>
             <strong>Deducción por maternidad (Estado):</strong> {{ eur(maternidad.importeMensual) }} al mes por hijo menor de 3 años, más hasta
             {{ eur(maternidad.guarderiaAnual) }} al año con gastos de guardería, para madres que trabajan de alta o cobraban el paro al nacer el hijo.
           </li>
@@ -199,18 +237,50 @@ const CLASE = { podria: 'ok', revisar: 'warn', no: 'bad' } as const;
             los últimos {{ natalidadMadrid.aniosVentana }} años en la Comunidad de Madrid e ingresos inferiores a
             {{ eur(natalidadMadrid.rentaIndividual) }} (individual) o {{ eur(natalidadMadrid.rentaConjunta) }} (conjunta).
           </li>
+          <li>
+            <strong>Deducción por nacimiento o adopción (Andalucía):</strong> {{ eur(andalucia.importe) }} por hijo en el IRPF del año en que nace ({{
+              eur(andalucia.importeDespoblacion)
+            }}
+            en municipios con problemas de despoblación).
+          </li>
+          <li>
+            <strong>Deducción por nacimiento o adopción (Comunitat Valenciana):</strong> {{ eur(valenciana.importes[0]) }}, {{ eur(valenciana.importes[1]) }} o
+            {{ eur(valenciana.importes[2]) }} según sea el primer, el segundo o el tercer hijo, el año del nacimiento y los
+            {{ valenciana.aniosSiguientes }} siguientes, con base liquidable de hasta {{ eur(valenciana.limiteIndividual) }} (individual) o
+            {{ eur(valenciana.limiteConjunta) }} (conjunta). Tomamos como orden del hijo el número de menores del hogar.
+          </li>
+          <li>
+            <strong>Deducción por nacimiento o adopción (Cataluña):</strong> {{ eur(cataluna.individual) }} en la declaración de cada progenitor,
+            {{ eur(cataluna.conjunta) }} en la conjunta o {{ eur(cataluna.monoparental) }} en familias monoparentales, el año del nacimiento.
+          </li>
         </ul>
         <p class="ca-muted">
-          Más adelante: subsidios por desempleo, bono social, pensiones no contributivas y las ayudas de las demás comunidades, cuando sus requisitos estén
-          comprobados.
+          Más adelante: el subsidio para mayores de 52 años, la pensión no contributiva de invalidez y las ayudas de las demás comunidades, cuando sus
+          requisitos estén comprobados.
         </p>
-        <ca-sources [sources]="fuentes" updated="2026-11-30" />
+        <ca-sources [sources]="fuentes" updated="2026-12-07" />
       </div>
       <ca-siguiente caSiguiente [pasos]="siguiente" />
     </ca-tool>
   `,
 })
 export class HomePage {
+  /** Cifras de la ley que usa el cálculo: si alguna ha caducado, se avisa. */
+  protected readonly cifrasLey = [
+    IMV,
+    NACIMIENTO,
+    PARO,
+    SUBSIDIO,
+    SMI,
+    IPREM,
+    PNC,
+    BONO_SOCIAL,
+    MATERNIDAD,
+    NATALIDAD_MADRID,
+    NACIMIENTO_ANDALUCIA,
+    NACIMIENTO_VALENCIANA,
+    NACIMIENTO_CATALUNA,
+  ];
   protected readonly s = signal<Situacion>(INICIAL);
   /** No hay resultado hasta que la persona cambia algún dato: nada de resultados de ejemplo. */
   protected readonly tocado = signal(false);
@@ -222,10 +292,26 @@ export class HomePage {
   protected readonly posibles = computed(() => this.resultados().filter((r) => r.estado !== 'no').length);
   protected readonly etiqueta = ETIQUETA;
   protected readonly clase = CLASE;
-  protected readonly fuentes = [FUENTES.imv, FUENTES.nacimiento, FUENTES.paro, FUENTES.maternidad, FUENTES.natalidadMadrid];
+  protected readonly fuentes = [
+    FUENTES.imv,
+    FUENTES.nacimiento,
+    FUENTES.paro,
+    FUENTES.subsidio,
+    FUENTES.iprem,
+    FUENTES.pnc,
+    FUENTES.bonoSocial,
+    FUENTES.maternidad,
+    FUENTES.natalidadMadrid,
+    FUENTES.nacimientoAndalucia,
+    FUENTES.nacimientoValenciana,
+    FUENTES.nacimientoCataluna,
+  ];
   protected readonly comunidades = COMUNIDADES;
   protected readonly maternidad = MATERNIDAD;
   protected readonly natalidadMadrid = NATALIDAD_MADRID;
+  protected readonly andalucia = NACIMIENTO_ANDALUCIA;
+  protected readonly valenciana = NACIMIENTO_VALENCIANA;
+  protected readonly cataluna = NACIMIENTO_CATALUNA;
   /** Nombre de la comunidad elegida si aún no tenemos sus ayudas revisadas. */
   protected readonly sinRevisar = computed(() => {
     const c = this.s().comunidad;
@@ -236,8 +322,15 @@ export class HomePage {
   protected readonly capi = CAPI;
   protected readonly nacimiento = NACIMIENTO;
   protected readonly paro = PARO;
+  protected readonly subsidio = SUBSIDIO;
+  protected readonly iprem = IPREM;
+  protected readonly limiteSubsidio = limiteRentasSubsidio();
+  protected readonly pnc = PNC;
+  protected readonly bonoSocial = BONO_SOCIAL;
   /** Importe en euros, sin «,00» cuando es redondo («115 €», «80,50 €»). */
   protected eur = (v: number) => formatEur(v, Number.isInteger(v) ? 0 : 2);
+  /** Un número con coma decimal («1,5»). */
+  protected num = (v: number) => v.toLocaleString('es-ES', { maximumFractionDigits: 2 });
   /** Un múltiplo (0,3 = 30 %; 3 = 300 %) escrito como porcentaje. */
   protected pct = (m: number) => `${Math.round(m * 100)} %`;
   protected set<K extends keyof Situacion>(k: K, v: Situacion[K]): void {

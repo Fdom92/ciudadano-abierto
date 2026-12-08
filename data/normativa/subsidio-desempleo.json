@@ -1,0 +1,56 @@
+{
+  "id": "subsidio-desempleo",
+  "titulo": "Subsidio por desempleo",
+  "descripcion": "Subsidio para quien no llega a la cotización de la prestación contributiva o la ha agotado: requisitos, duración y cuantía (LGSS, arts. 274 a 278).",
+  "campos": {
+    "diasCotizadosMinimos": "Días cotizados mínimos para acceder sin haber cobrado la prestación (art. 274.1.b)",
+    "rentasPctSmi": "Límite de rentas, en % del SMI mensual sin pagas extra (art. 275)",
+    "duracionPorCotizacion": "Meses de subsidio según los días cotizados, sin y con responsabilidades familiares (art. 277.2)",
+    "porcentajesIprem": "Cuantía en % del IPREM mensual: días 1-180, 181-360 y desde el 361 (art. 278)",
+    "plazoDiasHabiles": "Días hábiles para pedirlo sin perder días (art. 276.1)",
+    "solicitud": "Dirección oficial para solicitarlo"
+  },
+  "periodos": [
+    {
+      "fuente": {
+        "titulo": "Ley General de la Seguridad Social (BOE-A-2015-11724), artículos 274 a 278",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "estado": "fuente-leida",
+        "consultado": "2026-12-07"
+      },
+      "valores": {
+        "diasCotizadosMinimos": 90,
+        "rentasPctSmi": 75,
+        "duracionPorCotizacion": [
+          {
+            "dias": 90,
+            "meses": 3,
+            "mesesConFamilia": 3
+          },
+          {
+            "dias": 120,
+            "meses": 4,
+            "mesesConFamilia": 4
+          },
+          {
+            "dias": 150,
+            "meses": 5,
+            "mesesConFamilia": 5
+          },
+          {
+            "dias": 180,
+            "meses": 6,
+            "mesesConFamilia": 21
+          }
+        ],
+        "porcentajesIprem": [
+          95,
+          90,
+          80
+        ],
+        "plazoDiasHabiles": 15,
+        "solicitud": "https://sede.sepe.gob.es/portalSede/procedimientos-y-servicios/personas/proteccion-por-desempleo/solicitud-de-prestaciones.html"
+      }
+    }
+  ]
+}

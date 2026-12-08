@@ -20,6 +20,9 @@
       "@ca/ui": [
         "./libs/ui/src/index.ts"
       ],
+      "@ca/calculators/caducidad": [
+        "./libs/calculators/src/lib/caducidad.ts"
+      ],
       "@ca/calculators": [
         "./libs/calculators/src/index.ts"
       ],
