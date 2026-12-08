@@ -31,6 +31,10 @@ Registro de lectura: qué se leyó, dónde y cuándo. Las cifras que usan las he
   ≤1.850: 1.143,79/1.850 · ≤2.030: 1.209,15/2.030 · ≤2.330: 1.274,51/2.330 · ≤2.760: 1.356,21/2.760 · ≤3.190: 1.437,91/3.190 ·
   ≤3.620: 1.519,61/3.620 · ≤4.050: 1.601,31/4.050 · ≤6.000: 1.732,03/5.101,20 · >6.000: 1.928,10/5.101,20.
   Tipos: contingencias comunes 28,30 %; profesionales 1,30 %; cese de actividad 0,90 %; formación profesional 0,10 %; MEI 0,90 % (suma: 31,50 %, cálculo propio).
+  Releída el 08/12/2026: contingencias comunes, profesionales y MEI en el art. 18; cese de actividad y formación profesional en el art. 37.
+  La guía de Import@ss (https://portal.seg-social.gob.es/wps/portal/importass/importass/Colectivos/Trabajo+Autonomo/guia,
+  «¿Cómo se calcula la cuota mensual a pagar?», consultada el 07/12/2026) dice 31,40 %; manda la Orden (31,50 %). Sin simulador público
+  del RETA, los casos de prueba de los límites de tramo están calculados a mano desde la Orden.
   Rendimiento neto para cotizar en estimación directa: casilla 0224 + 0186 (AEAT, sistema de cotización de autónomos; pendiente de releer).
   Numeración (art. 18.1): **tabla reducida, tramos 1 a 3** (≤670; >670 y ≤900; >900 y <1.166,70) y **tabla general, tramos 1 a 12**
   (≥1.166,70 y ≤1.300 … >6.000). Cada tabla empieza en el tramo 1.

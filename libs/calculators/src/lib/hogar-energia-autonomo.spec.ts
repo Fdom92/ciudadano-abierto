@@ -146,6 +146,24 @@ describe('energía y factura', () => {
   });
 });
 
+describe('RETA calculado a mano desde la Orden PJC/297/2026, art. 18', () => {
+  // Base mínima del tramo × 31,50 % (art. 18: 28,30 + 1,30 + 0,90 MEI; art. 37: 0,90 cese + 0,10 FP), al céntimo.
+  const casos: [number, 'reducida' | 'general', number, number, number][] = [
+    [670, 'reducida', 1, 653.59, 205.88],
+    [670.01, 'reducida', 2, 718.95, 226.47],
+    [1166.69, 'reducida', 3, 849.67, 267.65],
+    [1166.7, 'general', 1, 950.98, 299.56],
+    [6000, 'general', 11, 1732.03, 545.59],
+    [6000.01, 'general', 12, 1928.1, 607.35],
+  ];
+  it.each(casos)('%d €/mes → tabla %s, tramo %d, base %d, cuota %d', (rendimiento, tabla, numero, base, cuota) => {
+    const r = cuotaReta(rendimiento);
+    expect(r.tramo).toMatchObject({ tabla, numero });
+    expect(r.base).toBe(base);
+    expect(r.cuota).toBe(cuota);
+  });
+});
+
 describe('autónomo', () => {
   it('numera los tramos como la Orden PJC/297/2026: tabla reducida 1-3 y tabla general 1-12', () => {
     expect(tramoReta(-500)).toMatchObject({ tabla: 'reducida', numero: 1 });
@@ -162,7 +180,7 @@ describe('autónomo', () => {
     expect(cuotaReta(2500, 99999).base).toBe(2760);
     expect(cuotaReta(2500, 1).base).toBe(1356.21);
   });
-  it('elige el tramo tras restar el 7 % de gastos genéricos (LGSS art. 308.1.c regla 2.ª): 2.900 − 400 → 2.325 → tramo 6, 401,47 €', () => {
+  it('elige el tramo tras restar el 7 % de gastos genéricos (LGSS art. 308.1.c regla 2.ª; calculado a mano): 2.900 − 400 → 2.325 → tramo 6, 401,47 €', () => {
     const r = calcularAutonomo({ facturacionMensual: 2900, gastosMensuales: 400, provisionIrpfPct: 20 });
     expect(r.rendimientoNeto).toBe(2500);
     expect(r.deduccionGastosGenericosPct).toBe(7);
@@ -172,7 +190,7 @@ describe('autónomo', () => {
     // El 7 % solo sirve para elegir el tramo: el beneficio es el rendimiento real menos la cuota.
     expect(r.beneficio).toBe(2098.53);
   });
-  it('con el 3 % (305.2 b y e) elige otro tramo y no baja de la base mínima del grupo 7 del Régimen General', () => {
+  it('con el 3 % (305.2 b y e; calculado a mano) elige otro tramo y no baja de la base mínima del grupo 7 del Régimen General', () => {
     const r = calcularAutonomo({ facturacionMensual: 2900, gastosMensuales: 400, provisionIrpfPct: 20, deduccionGastosGenericosPct: 3 });
     expect(r.rendimientoComputable).toBe(2425);
     expect(r.tramo).toMatchObject({ tabla: 'general', numero: 7 });
