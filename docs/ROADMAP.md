@@ -3,31 +3,22 @@
 Principio: **una pregunta, una respuesta comprensible y todas las evidencias necesarias para comprobarla.** Antes que más herramientas,
 que las que hay sean excelentes y estén al día. Lo ya publicado está en `CHANGELOG.md`; el detalle de cada herramienta, en `apps/<app>/ROADMAP.md`.
 
-## Versión actual: 1.0
-13 herramientas con el mismo marco y capa de datos única (`data/`). La 1.0 amplía las herramientas: retribución flexible en Mi Nómina,
-hipotecas variables y mixtas con el Euríbor oficial, placas según el tejado y batería de respaldo en Mi Luz, reserva de comida, ayudas por
-comunidad autónoma (empezando por Madrid) y deducción por maternidad, y trámites de pasaporte, certificado en el móvil y Carpeta Ciudadana.
-
-## En preparación: 1.5
-Reúne trabajo de las próximas versiones, por bloques y en este orden: aviso de caducidad de las cifras de la ley (**hecho**), carga por
-partes y comparación de municipios en el Observatorio Municipal (**hecho**), más ayudas y contenido verificado (lo de la 1.1; **hecho**) itinerarios «¿Qué hago si…?» (lo de la
-1.3; **hecho**), catálogo de series ampliado con metadatos de cada serie (**hecho**) y herramientas que lo usan: IPC por grupos de gasto
-en Mi Poder Adquisitivo, pensiones frente a salarios y «Poder adquisitivo: depende de la medida» en el Observatorio, y «a igual salario
-real» (reglas de 2019 frente a las actuales) en Mi Nómina y el Observatorio (**hecho**), y exactitud comprobada (lo de la 1.2; **hecho**):
-casos de referencia en los tests de Mi Hipoteca (Banco de España), Mi Luz (CNMC), cotizaciones y RETA (a mano desde la Orden), e
-impuestos de Mi Luz según la fecha de la factura. **La 1.5 está completa.**
+## Versión actual: 1.5
+13 herramientas con el mismo marco y capa de datos única (`data/`). La 1.5 cierra lo que estaba previsto para las versiones 1.1 a 1.4:
+aviso de caducidad de las cifras de la ley; carga por partes y comparación de municipios en el Observatorio Municipal; más ayudas
+(subsidio por desempleo, pensión no contributiva, bono social y deducciones de Andalucía, Cataluña y la Comunitat Valenciana), trámites y
+derechos verificados; itinerarios «¿Qué hago si…?»; catálogo de series con metadatos, IPC por grupos de gasto y comparaciones «a igual
+salario real» con las reglas de 2019; y exactitud comprobada, con casos oficiales en los tests (Banco de España, CNMC, AEAT) y los
+impuestos de Mi Luz según la fecha de la factura.
 
 ## Próximas versiones
-| Versión | Objetivo | Qué incluye |
-|---------|----------|-------------|
-| **1.1** | Más ayudas y contenido verificado | Ayudas de más comunidades autónomas (empezando por las más pobladas), bono social, subsidios por desempleo y pensiones no contributivas. Trámites: padrón, tarjeta sanitaria y antecedentes penales. Derechos: baja médica y reclamaciones. Todo lo que hoy figura como «sin verificar» en `docs/PARAMETROS-VERIFICADOS.md`, solo tras leerlo en la fuente oficial. |
-| **1.3** | ¿Qué hago si…? | Itinerarios por situaciones de vida (tengo un hijo, me quedo en paro, me independizo) que encadenan ayudas, trámites y derechos ya verificados. |
-| **1.4** | Datos siempre al día | Cifras de más años anteriores (hoy solo 2019) para comparar «a igual salario real» en Mi Nómina y en el Observatorio. |
+No hay versiones nuevas planificadas. El trabajo previsto es de mantenimiento: cifras de la ley de cada año nuevo (el aviso de
+caducidad dice cuáles toca revisar), series al día con el workflow semanal y correcciones.
 
-En todas las versiones: auditoría funcional, prueba con lector de pantalla, revisión de fuentes y pruebas con personas usuarias reales.
-
-Mejoras por herramienta que pueden entrar en cualquier versión (detalle en su `ROADMAP.md`): análisis visuales avanzados del Observatorio España
-(`docs/OBSERVATORIO-ANALISIS.md`) y varios periodos horarios en Mi Luz.
+Mejoras por herramienta que pueden entrar en cualquier momento (detalle en su `ROADMAP.md`): varios periodos horarios en Mi Luz, cifras de
+más años anteriores para comparar «a igual salario real» (hoy, 2019), ayudas de más comunidades autónomas y análisis visuales avanzados
+del Observatorio España (`docs/OBSERVATORIO-ANALISIS.md`). Siempre: auditoría funcional, prueba con lector de pantalla, revisión de
+fuentes y pruebas con personas usuarias reales.
 
 ## Para empezar a aportar
 Tareas acotadas, buenas para un primer cambio (receta de cada una en `CONTRIBUTING.md`):

@@ -1,6 +1,6 @@
 # Cambios
 
-## 1.5.0 · en preparación
+## 1.5.0 · todo lo previsto hasta la 1.4, en una versión (08/12/2026)
 
 ### Catálogo de series y herramientas que lo usan
 - **Catálogo de metadatos** (`data/catalogo-series.json`): cada serie dice si es un nivel, una tasa, un índice, un porcentaje o un recuento,
