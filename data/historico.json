@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-12-08",
+  "retrieved": "2026-12-15",
   "series": [
     {
       "id": "crecimiento-real",
@@ -65,7 +65,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?na_item=B1GQ&unit=CLV_PCH_PRE&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · nama_10_gdp",
-      "updated": "2026-12-07",
+      "updated": "2026-12-09",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -180,7 +180,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?na_item=B1GQ&unit=CLV20_EUR_HAB&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · nama_10_pc",
-      "updated": "2026-12-07",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -501,7 +501,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a?age=Y15-74&unit=PC_ACT&sex=T&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · une_rt_a",
-      "updated": "2026-11-06",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -593,7 +593,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a?age=Y15-24&unit=PC_ACT&sex=T&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · une_rt_a",
-      "updated": "2026-11-06",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -703,7 +703,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_ergan?age=Y20-64&sex=T&citizen=TOTAL&unit=PC&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · lfsa_ergan",
-      "updated": "2026-10-30",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -758,7 +758,7 @@
         73.1,
         74.6,
         75.3,
-        75.7,
+        75.8,
         76.1
       ]
     },
@@ -1699,7 +1699,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_mlexpec?age=Y_LT1&sex=T&unit=YR&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · demo_mlexpec",
-      "updated": "2026-11-26",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -2028,7 +2028,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_14?age=Y18-24&sex=T&wstatus=POP&unit=PC&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · edat_lfse_14",
-      "updated": "2026-10-30",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -2415,7 +2415,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_find?indic_de=TOTFERRT&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · demo_find",
-      "updated": "2026-11-26",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -2495,7 +2495,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_peps01n?unit=PC&age=TOTAL&sex=T&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · ilc_peps01n",
-      "updated": "2026-10-20",
+      "updated": "2026-12-08",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -2694,11 +2694,11 @@
         21.837,
         24.981,
         25.417,
-        26.0
+        27.042
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?nrg_bal=REN&unit=PC&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · nrg_ind_ren",
-      "updated": "2026-12-02",
+      "updated": "2026-12-11",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -2716,9 +2716,7 @@
         },
         "machineUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?nrg_bal=REN&unit=PC&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000"
       },
-      "flags": {
-        "2025": "p"
-      },
+      "flags": {},
       "euValues": [
         9.605,
         10.182,
@@ -2741,7 +2739,7 @@
         23.003,
         24.579,
         25.241,
-        26.2
+        26.697
       ]
     },
     {
@@ -2775,7 +2773,8 @@
         "2021",
         "2022",
         "2023",
-        "2024"
+        "2024",
+        "2025"
       ],
       "values": [
         76.797,
@@ -2799,14 +2798,15 @@
         73.613,
         75.034,
         67.892,
-        69.38,
-        74.202,
-        68.261,
-        68.871
+        69.247,
+        74.059,
+        68.112,
+        68.694,
+        69.673
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_07_50?siec=TOTAL&unit=PC&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · sdg_07_50",
-      "updated": "2026-07-16",
+      "updated": "2026-12-11",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -2836,21 +2836,22 @@
         57.219,
         58.37,
         57.172,
-        55.745,
-        56.331,
-        54.882,
-        53.897,
-        54.4,
-        55.999,
-        56.12,
-        57.494,
-        58.112,
-        60.49,
-        57.459,
-        55.501,
-        62.513,
-        58.342,
-        57.286
+        55.759,
+        56.338,
+        54.892,
+        53.912,
+        54.418,
+        56.02,
+        56.139,
+        57.511,
+        58.129,
+        60.501,
+        57.489,
+        55.512,
+        62.511,
+        58.357,
+        56.765,
+        56.711
       ]
     },
     {
@@ -3200,7 +3201,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_16_50?unit=SC&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · sdg_16_50",
-      "updated": "2026-03-04",
+      "updated": "2026-12-14",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -3618,7 +3619,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_etpgan?unit=PC&sex=T&age=Y15-64&citizen=TOTAL&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · lfsa_etpgan",
-      "updated": "2026-10-30",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -3741,7 +3742,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_eppga?unit=PC&sex=T&age=Y15-64&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · lfsa_eppga",
-      "updated": "2026-10-30",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -3863,7 +3864,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_eppgai?unit=PC&sex=T&age=Y15-64&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · lfsa_eppgai",
-      "updated": "2026-10-30",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -3962,7 +3963,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_ltu_a?indic_em=LTU&unit=PC_ACT&sex=T&age=Y15-74&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · une_ltu_a",
-      "updated": "2026-11-06",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -4065,7 +4066,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho07a?unit=PC&rskpovth=TOTAL&age=TOTAL&sex=T&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · ilc_lvho07a",
-      "updated": "2026-10-29",
+      "updated": "2026-12-08",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -4163,7 +4164,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho07c?unit=PC&tenure=RENT_MKT&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · ilc_lvho07c",
-      "updated": "2026-10-29",
+      "updated": "2026-12-08",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -4363,7 +4364,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05a?unit=PC&rskpovth=TOTAL&age=TOTAL&sex=T&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · ilc_lvho05a",
-      "updated": "2026-10-20",
+      "updated": "2026-12-08",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -4873,7 +4874,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_03?unit=PC&sex=T&age=Y25-34&isced11=ED5-8&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · edat_lfse_03",
-      "updated": "2026-10-30",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -4991,7 +4992,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_20?unit=PC&sex=T&age=Y15-29&training=NO_FE_NO_NFE&wstatus=NEMP&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · edat_lfse_20",
-      "updated": "2026-10-30",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -5047,7 +5048,7 @@
         13.8,
         13.1,
         11.7,
-        11.3,
+        11.2,
         11.2,
         11.0
       ]
@@ -5116,7 +5117,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/trng_lfse_01?unit=PC&sex=T&age=Y25-64&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · trng_lfse_01",
-      "updated": "2026-10-30",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -5164,7 +5165,7 @@
         10.7,
         10.8,
         9.1,
-        10.9,
+        10.8,
         11.9,
         12.8,
         13.5,
@@ -5460,7 +5461,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_lp_ulc?na_item=RLPR_HW&unit=I15&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · nama_10_lp_ulc",
-      "updated": "2026-12-07",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -5575,7 +5576,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_lp_ulc?na_item=D1_SAL_HW&unit=EUR&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · nama_10_lp_ulc",
-      "updated": "2026-12-07",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -5678,7 +5679,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfst_hhnhtych?phhcomp=TOTAL&n_child=TOTAL&agechild=TOTAL&unit=THS_HH&geo=ES&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · lfst_hhnhtych",
-      "updated": "2026-09-10",
+      "updated": "2026-12-10",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -6188,7 +6189,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_peps01n?unit=PC&age=Y_LT18&sex=T&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · ilc_peps01n",
-      "updated": "2026-10-20",
+      "updated": "2026-12-08",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -6284,7 +6285,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li10?unit=PC&age=TOTAL&sex=T&rskpovth=B_60&statinfo=MED_EI&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · ilc_li10",
-      "updated": "2026-10-20",
+      "updated": "2026-12-08",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -6401,7 +6402,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?unit=PC&age=TOTAL&sex=T&rskpovth=B_60&statinfo=MED_EI&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · ilc_li02",
-      "updated": "2026-10-20",
+      "updated": "2026-12-08",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -8527,7 +8528,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di03?age=TOTAL&sex=T&statinfo=MED_EI&unit=EUR&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · ilc_di03",
-      "updated": "2026-10-20",
+      "updated": "2026-12-08",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -8638,7 +8639,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di03?age=Y_GE65&sex=T&statinfo=MED_EI&unit=EUR&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · ilc_di03",
-      "updated": "2026-10-20",
+      "updated": "2026-12-08",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -8745,7 +8746,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di03?age=Y18-64&sex=T&statinfo=MED_EI&unit=EUR&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · ilc_di03",
-      "updated": "2026-10-20",
+      "updated": "2026-12-08",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -8854,7 +8855,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pnp2?age=Y_GE65&sex=T&statinfo=R_MED_I&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · ilc_pnp2",
-      "updated": "2026-09-17",
+      "updated": "2026-12-08",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -8948,7 +8949,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pnp3?sex=T&unit=PC&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · ilc_pnp3",
-      "updated": "2026-10-20",
+      "updated": "2026-12-08",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -9048,7 +9049,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?unit=PC&age=Y_GE65&sex=T&rskpovth=B_60&statinfo=MED_EI&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · ilc_li02",
-      "updated": "2026-10-20",
+      "updated": "2026-12-08",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -9157,7 +9158,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?unit=PC&age=Y18-64&sex=T&rskpovth=B_60&statinfo=MED_EI&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · ilc_li02",
-      "updated": "2026-10-20",
+      "updated": "2026-12-08",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -9262,7 +9263,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?unit=PC&age=Y_LT18&sex=T&rskpovth=B_60&statinfo=MED_EI&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · ilc_li02",
-      "updated": "2026-10-20",
+      "updated": "2026-12-08",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
@@ -9345,7 +9346,7 @@
       ],
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_peps01n?unit=PC&age=Y_GE65&sex=T&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000",
       "sourceLabel": "Eurostat · ilc_peps01n",
-      "updated": "2026-10-20",
+      "updated": "2026-12-08",
       "confidence": "Alta",
       "method": "Anual",
       "profile": {
