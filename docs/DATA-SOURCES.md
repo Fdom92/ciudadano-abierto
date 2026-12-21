@@ -1,6 +1,6 @@
 # Fuentes de datos
 
-Inventario generado a partir de `data/` (edición del 08/12/2026). Cada serie conserva en su fichero la fuente, la nota metodológica y la fecha.
+Inventario generado a partir de `data/` (edición del 21/12/2026). Cada serie conserva en su fichero la fuente, la nota metodológica y la fecha.
 
 Clases de fuente: **oficial** (organismo productor), **secundaria** (recopilación de terceros a partir de datos oficiales; se indica en la interfaz).
 
@@ -34,7 +34,7 @@ Clases de fuente: **oficial** (organismo productor), **secundaria** (recopilaci�
 | Riesgo de pobreza o exclusión social (`riesgo-pobreza`) | Familia y bienestar | 2025 | [Eurostat · ilc_peps01n](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_peps01n?unit=PC&age=TOTAL&sex=T&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
 | Gasto público en familia e infancia (`gasto-familia`) | Familia y bienestar | 2024 | [Eurostat · gov_10a_exp](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?sector=S13&na_item=TE&cofog99=GF1004&unit=PC_GDP&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
 | Renovables en el consumo final bruto (`renovables`) | Energía y clima | 2025 | [Eurostat · nrg_ind_ren](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?nrg_bal=REN&unit=PC&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
-| Dependencia de importaciones de energía (`dependencia-energetica`) | Energía y clima | 2024 | [Eurostat · sdg_07_50](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_07_50?siec=TOTAL&unit=PC&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
+| Dependencia de importaciones de energía (`dependencia-energetica`) | Energía y clima | 2025 | [Eurostat · sdg_07_50](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_07_50?siec=TOTAL&unit=PC&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
 | Gasto público en transporte (`gasto-transporte`) | Infraestructuras | 2024 | [Eurostat · gov_10a_exp](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?sector=S13&na_item=TE&cofog99=GF0405&unit=PC_GDP&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
 | Fallecidos en siniestros viales (`muertos-carretera`) | Infraestructuras | 2024 | [Eurostat · tran_sf_roadve](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadve?vehicle=TOTAL&unit=NR&geo=ES&freq=A&sinceTimePeriod=2000) | oficial |
 | Gasto público en tribunales de justicia (`gasto-tribunales`) | Instituciones | 2024 | [Eurostat · gov_10a_exp](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?sector=S13&na_item=TE&cofog99=GF0303&unit=PC_GDP&geo=ES&geo=EU27_2020&freq=A&sinceTimePeriod=2000) | oficial |
